@@ -4,6 +4,10 @@
   "updatedAt": "2026-12-01",
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
+    {"id": "r158-authority-20261201", "family": "continuity", "path": "CVF_SESSION/authority/CCMAI-RUNTIME-158.json", "status": "ACTIVE", "description": "R158 authority."},
+    {"id": "r158-tranche-20261201", "family": "continuity", "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-158.json", "status": "ACTIVE", "description": "R158 tranche."},
+    {"id": "r158-work-order-20261201", "family": "continuity", "path": "docs/work_orders/CCMAI_RUNTIME_158_M2_ENTRY_PATH_AUDIT.md", "status": "ACTIVE", "description": "R158 work order."},
+    {"id": "r158-r158-handoff-history-20261201", "family": "continuity", "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R157_M2_OPENAI_2026-12-01.md", "status": "ACTIVE", "description": "R158 r158 handoff history."},
     {"id": "r157-receipt-25bc7ab958-20261201", "family": "continuity", "path": "docs/reviews/R157_M2_OPENAI_INDEPENDENT_REVIEW_2026-12-01.md", "status": "ACTIVE", "description": "R157 receipt 25bc7ab958."},
     {"id": "r157-receipt-8dca128271-20261201", "family": "continuity", "path": "docs/reviews/probes/r157_m2_openai_20261201/campaign_usage.json", "status": "ACTIVE", "description": "R157 receipt 8dca128271."},
     {"id": "r157-receipt-b64860f463-20261201", "family": "continuity", "path": "docs/reviews/probes/r157_m2_openai_20261201/tester_cases.json", "status": "ACTIVE", "description": "R157 receipt b64860f463."},
@@ -5615,9 +5619,9 @@
     {
       "id": "continuity-initial-handoff",
       "family": "continuity",
-      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R157_M2_OPENAI_2026-12-01.md",
+      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R158_M2_ENTRY_PATH_2026-12-01.md",
       "status": "ACTIVE",
-      "description": "Current R157 finite M2 verification handoff with separate live release."
+      "description": "Current R158 M2 entry-path verification and VN-15 rubric handoff."
     },
     {
       "id": "r060-work-order",

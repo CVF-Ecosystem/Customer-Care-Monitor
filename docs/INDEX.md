@@ -16,7 +16,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Historical pre-message F02 evidence/FREEZE assessment; next-step recommendation superseded by the post-R032 assessment.: `docs/reviews/F02_REMAINING_EVIDENCE_AND_FREEZE_ASSESSMENT_2026-10-02.md`
 - Historical post-R032 assessment/proposal; owner delegates local closure decisions, now executed under R033; live remains OPEN.: `docs/reviews/F02_POST_R032_EVIDENCE_AND_LOCAL_FREEZE_PROPOSAL_2026-10-03.md`
-- Current R157 finite M2 verification handoff with separate live release.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R157_M2_OPENAI_2026-12-01.md`
+- Current R158 M2 entry-path verification and VN-15 rubric handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R158_M2_ENTRY_PATH_2026-12-01.md`
 - Downstream gate learning intake for CVF parent assessment and transfer; source evidence and deferred disposition.: `docs/reviews/learnings/CCMAI_TO_CVF_DOWNSTREAM_GATE_LEARNING_INTAKE_2026-10-01.md`
 - Owner-agreed shared finding/learning folder convention: immediate project learning and CVF parent intake.: `docs/reviews/learnings/README.md`
 - Shared learning: repair acknowledgment, continuity synchronization, mutation validity and evidence honesty; read before BUILD/REPAIR.: `docs/reviews/learnings/feedback_cvf_repair_workflow.md`
@@ -5391,6 +5391,10 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - R157 receipt b64860f463.: `docs/reviews/probes/r157_m2_openai_20261201/tester_cases.json`
 - R157 tranche.: `CVF_SESSION/tranches/CCMAI-RUNTIME-157.json`
 - R157 work order.: `docs/work_orders/CCMAI_RUNTIME_157_M2_OPENAI_VERIFY.md`
+- R158 authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-158.json`
+- R158 r158 handoff history.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R157_M2_OPENAI_2026-12-01.md`
+- R158 tranche.: `CVF_SESSION/tranches/CCMAI-RUNTIME-158.json`
+- R158 work order.: `docs/work_orders/CCMAI_RUNTIME_158_M2_ENTRY_PATH_AUDIT.md`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.json`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/manifest.json`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.stdout.bin`

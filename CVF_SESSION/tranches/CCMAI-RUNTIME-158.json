@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0",
+  "trancheId": "CCMAI-RUNTIME-158",
+  "authorityKind": "DISPATCHER_OWNED_M2_ENTRY_PATH_SOURCE_REVIEW",
+  "riskCeiling": "R2",
+  "roles": {
+    "workOrderAuthor": "Root ORCHESTRATOR / WORK_ORDER_AUTHOR",
+    "implementationWorker": "Sol 6.2 Medium source review and Terra 6.1 High rubric contributor",
+    "reviewer": "Root independent R2 REVIEWER for submitted material",
+    "commitSteward": "Root COMMIT_STEWARD",
+    "closer": "Root CLOSER / SESSION_SYNC_STEWARD"
+  },
+  "allowedPaths": [
+    ".cvf/workspace-activation.json",
+    "CVF_SESSION/**",
+    "CVF_SESSION_MEMORY.md",
+    "IMPLEMENTATION_STATUS.json",
+    "docs/INDEX.md",
+    "docs/catalog/ARTIFACT_REGISTRY.json",
+    "docs/work_orders/CCMAI_RUNTIME_158_M2_ENTRY_PATH_AUDIT.md",
+    "docs/reviews/R158_*.md",
+    "docs/reviews/probes/r158_m2_entry_path_20261201/**"
+  ],
+  "prohibitedEffects": [
+    "No backend, frontend, inherited controls, Core or old receipts changed.",
+    "No provider/API calls, external credentials, runtime tests, holdout reads, deployment, or publication.",
+    "No product behavior acceptance, bypass reproduction, or authorization of follow-up repair."
+  ],
+  "workOrder": "docs/work_orders/CCMAI_RUNTIME_158_M2_ENTRY_PATH_AUDIT.md",
+  "baseCommit": "a772692edcfc33a5faa93d5898bb5bbf2aa53b4b",
+  "buildCommit": null,
+  "reviewEvidence": [],
+  "disposition": "DISPATCH_PENDING",
+  "freeze": "OPEN",
+  "history": [
+    "WORK_ORDER",
+    "DISPATCH_READY"
+  ],
+  "parentTranche": "CCMAI-RUNTIME-157",
+  "status": "DISPATCH_READY",
+  "phase": "WORK_ORDER",
+  "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
+  "workOrderStatus": "DISPATCH_READY"
+}
