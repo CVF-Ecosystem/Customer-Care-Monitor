@@ -1,0 +1,44 @@
+[
+  {
+    "status": 200,
+    "body": {
+      "request_id": "34b38b50-9dd4-4fa1-922e-0186caa490f8",
+      "request_intent": "AWAITING_EXECUTION_AUTHORITY",
+      "execution_present": true,
+      "phase": "CALL_MAY_HAVE_STARTED",
+      "observed_at": "2026-12-01T10:44:52.138377731Z"
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "request_id": "34b38b50-9dd4-4fa1-922e-0186caa490f8",
+      "request_intent": "AWAITING_EXECUTION_AUTHORITY",
+      "execution_present": true,
+      "phase": "CALL_MAY_HAVE_STARTED",
+      "observed_at": "2026-12-01T10:44:53.323003372Z"
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "request_id": "34b38b50-9dd4-4fa1-922e-0186caa490f8",
+      "request_intent": "AWAITING_EXECUTION_AUTHORITY",
+      "execution_present": true,
+      "phase": "CALL_MAY_HAVE_STARTED",
+      "observed_at": "2026-12-01T10:44:54.46397009Z"
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "request_id": "34b38b50-9dd4-4fa1-922e-0186caa490f8",
+      "request_intent": "AWAITING_EXECUTION_AUTHORITY",
+      "execution_present": true,
+      "phase": "PUBLISHED",
+      "observed_at": "2026-12-01T10:44:55.607988215Z",
+      "published_case_version": 4,
+      "proposal_available": true
+    }
+  }
+]

@@ -32,16 +32,18 @@
   "reviewEvidence": [
     "docs/reviews/R160_M2_OPENAI_RERUN_PREDISPATCH_REVIEW_2026-12-01.md"
   ],
-  "disposition": "VERIFY_RELEASE_PENDING_ACTIVATION",
+  "disposition": "WORKER_RETURNED_INDEPENDENT_REVIEW_OPEN",
   "freeze": "OPEN",
   "history": [
     "WORK_ORDER",
     "DISPATCH_READY",
-    "BUILD"
+    "BUILD",
+    "REVIEW_PENDING"
   ],
   "parentTranche": "CCMAI-RUNTIME-159",
-  "status": "BUILD",
-  "phase": "BUILD",
+  "status": "REVIEW_PENDING",
+  "phase": "REVIEW",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "ACTIVE"
+  "workOrderStatus": "COMPLETE_PENDING_REVIEW",
+  "governanceReceipt": "docs/reviews/probes/r160_rerun_20261201/governance_receipt.json"
 }

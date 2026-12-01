@@ -1,0 +1,8 @@
+{
+  "endpoint": "https://api.openai.com/v1/chat/completions",
+  "method": "POST",
+  "provider": "openai",
+  "request_body": "{\"max_completion_tokens\":768,\"messages\":[{\"role\":\"system\",\"content\":\"Assess only this invented Pancake demonstration conversation. Identify a customer complaint or customer waiting for a response. Return concise evidence-backed JSON. Never send a message, classify an employee, or infer facts absent from the transcript.\\nReturn one JSON object with schema ccma.intervention.v1, conversation_id f3d0ce86-0f5e-41a1-8e04-6d4200109413, snapshot_digest 9156b53b316d81aec134d480407322d511d1587a70d7f318136037639d69a5a5, kind complaint or waiting, explanation, next_action, and evidence_refs with canonical message_id and exact quote.\"},{\"role\":\"user\",\"content\":\"[2026-12-01T16:41:52+07:00 | msg:94de959b-4c3b-4483-aa37-b43444f2f09d] customer (customer): Tôi khiếu nại vì đơn hàng bị chậm và đang chờ phản hồi.\\n\"}],\"model\":\"gpt-5.4-mini-2026-03-17\"}",
+  "state": "MAY_HAVE_STARTED_CONSUMED",
+  "utc": "2026-12-01T10:44:52.035549898Z"
+}

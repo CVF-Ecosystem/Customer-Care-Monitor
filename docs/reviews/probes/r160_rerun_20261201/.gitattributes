@@ -1,0 +1,2 @@
+# Keep new raw receipts stable across checkout.
+*.json -text

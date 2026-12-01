@@ -1,0 +1,78 @@
+{
+  "app": "ccm-r160-app",
+  "db": "ccm-r160-db",
+  "tenant_id": "single-workspace",
+  "actor": "47d62cb4-a2c9-4bdb-bca0-c504cefb8660",
+  "job_id": "cc45e401-07b4-4e6a-81ed-9f65b5f4ceae",
+  "case_id": "debf3eaa-fbcf-4487-b78a-fa3ade38d05b",
+  "request_id": "34b38b50-9dd4-4fa1-922e-0186caa490f8",
+  "grant_id": "6bb6d7c4-88c1-46d2-97c8-fa16fbbe850c",
+  "conversation_id": "f3d0ce86-0f5e-41a1-8e04-6d4200109413",
+  "message_id": "94de959b-4c3b-4483-aa37-b43444f2f09d",
+  "snapshot_digest": "9156b53b316d81aec134d480407322d511d1587a70d7f318136037639d69a5a5",
+  "original": {
+    "version": 1,
+    "snapshot_id": "81056b42-faae-4e36-9be0-b9a290aef151",
+    "snapshot_digest": "3df00bffecf0ef1d1f300c9b32bac20eeec5175e5cad5009fc8c9aa933dab355",
+    "run_id": "43721e00-06ad-47d6-8feb-447898716506"
+  },
+  "revision": {
+    "actor_id": "47d62cb4-a2c9-4bdb-bca0-c504cefb8660",
+    "case_id": "debf3eaa-fbcf-4487-b78a-fa3ade38d05b",
+    "case_version": 2,
+    "conversation_id": "f3d0ce86-0f5e-41a1-8e04-6d4200109413",
+    "coverage": "complete",
+    "coverage_reasons": [],
+    "created_at": "2026-12-01T10:44:13.203756276Z",
+    "digest": "9156b53b316d81aec134d480407322d511d1587a70d7f318136037639d69a5a5",
+    "id": "014fb746-35a1-4549-8a3b-7378a0e0f4bc",
+    "job_id": "cc45e401-07b4-4e6a-81ed-9f65b5f4ceae",
+    "message_count": 1,
+    "observation_status": "LOCAL_MATCH_CURRENTNESS_UNVERIFIED",
+    "original_snapshot_digest": "3df00bffecf0ef1d1f300c9b32bac20eeec5175e5cad5009fc8c9aa933dab355",
+    "original_snapshot_id": "81056b42-faae-4e36-9be0-b9a290aef151",
+    "originating_case_version": 1,
+    "reason": "Synthetic data completed for review"
+  },
+  "case_version": 3,
+  "readiness_without_grant": {
+    "state": "AWAITING_OPERATOR_AUTHORITY",
+    "request_id": "34b38b50-9dd4-4fa1-922e-0186caa490f8",
+    "server_now": "2026-12-01T10:44:13.492469306Z"
+  },
+  "reader_status": 403,
+  "reader_response": {
+    "error": "permission_denied"
+  },
+  "grant_before_release": {
+    "state": "ISSUED",
+    "consumed_execution_id": null
+  },
+  "readiness_with_grant": {
+    "state": "READY",
+    "request_id": "34b38b50-9dd4-4fa1-922e-0186caa490f8",
+    "server_now": "2026-12-01T10:44:17.149332397Z",
+    "expected_case_version": 3,
+    "expires_at": "2026-12-01T10:59:13.513Z",
+    "grant_handle": "6bb6d7c4-88c1-46d2-97c8-fa16fbbe850c"
+  },
+  "stale_status": 409,
+  "stale_response": {
+    "error": "case_conflict"
+  },
+  "before": {
+    "cap": 1,
+    "consumed": 0,
+    "attempts": 0,
+    "executions": 0,
+    "proposals": 0
+  },
+  "after": {
+    "cap": 1,
+    "consumed": 0,
+    "attempts": 0,
+    "executions": 0,
+    "proposals": 0
+  },
+  "observer": "no wire marker before and after; counter validity requires independent boot review"
+}

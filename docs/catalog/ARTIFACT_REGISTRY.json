@@ -4,6 +4,9 @@
   "updatedAt": "2026-12-01",
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
+    {"id": "r160-receipt-a2b3d918b8-20261201", "family": "continuity", "path": "docs/reviews/R160_M2_OPENAI_RERUN_WORKER_RETURN_2026-12-01.md", "status": "ACTIVE", "description": "R160 receipt a2b3d918b8."},
+    {"id": "r160-receipt-a34a0a47fd-20261201", "family": "continuity", "path": "docs/reviews/R160_M2_OPENAI_RERUN_INDEPENDENT_REVIEW_2026-12-01.md", "status": "ACTIVE", "description": "R160 receipt a34a0a47fd."},
+    {"id": "r160-receipt-460cc10986-20261201", "family": "continuity", "path": "docs/reviews/probes/r160_rerun_20261201/independent_readback.json", "status": "ACTIVE", "description": "R160 receipt 460cc10986."},
     {"id": "r160-predispatch-review-20261201", "family": "continuity", "path": "docs/reviews/R160_M2_OPENAI_RERUN_PREDISPATCH_REVIEW_2026-12-01.md", "status": "ACTIVE", "description": "R160 predispatch review."},
     {"id": "r160-authority-20261201", "family": "continuity", "path": "CVF_SESSION/authority/CCMAI-RUNTIME-160.json", "status": "ACTIVE", "description": "R160 authority."},
     {"id": "r160-tranche-20261201", "family": "continuity", "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-160.json", "status": "ACTIVE", "description": "R160 tranche."},

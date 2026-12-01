@@ -1,0 +1,7 @@
+{
+  "stage": "native data revision",
+  "original_http_status": 404,
+  "fixture_state": "same WAIT case; completed synthetic message present; no revision or attempt row; no wire claim",
+  "retained_successor": "resume existing fixture once using loopback client with the write side kept open",
+  "original_physical_provider_attempts": 0
+}

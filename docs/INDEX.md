@@ -5409,6 +5409,9 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - R160 authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-160.json`
 - R160 predispatch review.: `docs/reviews/R160_M2_OPENAI_RERUN_PREDISPATCH_REVIEW_2026-12-01.md`
 - R160 r159 handoff history.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R159_MCP_INTERVENTION_REJECTION_2026-12-01.md`
+- R160 receipt 460cc10986.: `docs/reviews/probes/r160_rerun_20261201/independent_readback.json`
+- R160 receipt a2b3d918b8.: `docs/reviews/R160_M2_OPENAI_RERUN_WORKER_RETURN_2026-12-01.md`
+- R160 receipt a34a0a47fd.: `docs/reviews/R160_M2_OPENAI_RERUN_INDEPENDENT_REVIEW_2026-12-01.md`
 - R160 tranche.: `CVF_SESSION/tranches/CCMAI-RUNTIME-160.json`
 - R160 work order.: `docs/work_orders/CCMAI_RUNTIME_160_M2_OPENAI_RERUN_VERIFY.md`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.json`

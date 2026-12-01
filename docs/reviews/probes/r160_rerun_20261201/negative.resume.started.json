@@ -1,0 +1,4 @@
+{
+  "observation": "404 on first data revision. Exact WAIT case, completed source and zero DB attempt/revision retained. Keep HTTP write side open during API response.",
+  "utc": "2026-12-01T10:44:12.978806+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "provider": "OpenAI",
+  "providerCall": true,
+  "mock": false,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "inputDataClass": "invented Pancake fixture",
+  "request": "docs/reviews/probes/r160_rerun_20261201/wire-claim.json",
+  "response": "docs/reviews/probes/r160_rerun_20261201/wire-response.json",
+  "requestId": "req_0dee47417c6f4d41b04fff6562884682",
+  "httpStatus": 200,
+  "scope": "One native granted rerun on the current scoped synthetic backend. Adjacent no-grant, reader and stale-version cases were observed with zero provider effects."
+}

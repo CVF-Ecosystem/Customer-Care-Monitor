@@ -2,11 +2,11 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R160_M2_OPENAI_RERUN_2026-12-01.md", "activeTranche": "CCMAI-RUNTIME-160", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "REVIEW", "activePhase": "REVIEW", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R160_M2_OPENAI_RERUN_2026-12-01.md", "activeTranche": "CCMAI-RUNTIME-160", "parked": true} -->
 
 ## Current R160 M2 single OpenAI rerun verification — 2026-12-01
 
-CCMAI-RUNTIME-160 BUILD. Only after exact ACTIVE packet activation passes and Root commits release, run the authorized isolated zero checks and return evidence for Root release review. The physical provider effect stays held pending exact prerequisite evidence and separate Root release. R154/RC-01, R151 and R139/M3 retain their holds, R152 remains DRAFT, and Facebook/Zalo OA remain parked.
+CCMAI-RUNTIME-160 REVIEW_PENDING. Review exact one-call and zero-call evidence and local closure. R139/M3, R151 and R154/RC-01 remain held. Facebook/Zalo OA parked.
 
 ## Current R159 M2 synchronous MCP intervention rejection — 2026-12-01
 
@@ -239,11 +239,11 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: BUILD
-- Active phase: BUILD
+- Current mode: REVIEW
+- Active phase: REVIEW
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R160_M2_OPENAI_RERUN_2026-12-01.md
 
-CCMAI-RUNTIME-160 BUILD. Only after exact ACTIVE packet activation passes and Root commits release, run the authorized isolated zero checks and return evidence for Root release review. The physical provider effect stays held pending exact prerequisite evidence and separate Root release. R154/RC-01, R151 and R139/M3 retain their holds, R152 remains DRAFT, and Facebook/Zalo OA remain parked.
+CCMAI-RUNTIME-160 REVIEW_PENDING. Review exact one-call and zero-call evidence and local closure. R139/M3, R151 and R154/RC-01 remain held. Facebook/Zalo OA parked.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 

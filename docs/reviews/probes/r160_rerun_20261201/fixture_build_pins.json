@@ -1,0 +1,8 @@
+{
+  "source_commit": "0f3a1057a8c9db3b247800a5874cc4a93e0d489b",
+  "backend_tree": "82d3d28dd5829964a6baa696c7f254710cc95a0f",
+  "verified_source_files": 277,
+  "file_inventory_sha256": "1f162eafde5e9bcfbdaa4501c7e4bf41518c30c020e52b8d3231e4e0d73fbac7",
+  "observer_sha256": "26554bf4760c7ce67098e9a488dfa29a473b767b81e3986c8743330ab2a7d53b",
+  "dockerfile_sha256": "2f6d30ed7496f66dcf441630b0d5a0483b4047f7168708fbe5b7413a51bd51a6"
+}

@@ -1,0 +1,13 @@
+{
+  "conversation_id": "f3d0ce86-0f5e-41a1-8e04-6d4200109413",
+  "snapshot_digest": "9156b53b316d81aec134d480407322d511d1587a70d7f318136037639d69a5a5",
+  "message_id": "94de959b-4c3b-4483-aa37-b43444f2f09d",
+  "authority": "R160 owner approval USD10 at one physical request, exact BUILD f38d3b4c and root independent negative review",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "output_tokens": 768,
+  "negative_sha256": "636761dcc773363fa5e926b1a5ccc6718bc1e5f133c501e8a164d9326439de62",
+  "deadline_utc": "2026-12-01T10:52:47Z",
+  "max_physical_requests": 1,
+  "max_total_usd": "10",
+  "reserved_estimated_usd": "0.009492"
+}
