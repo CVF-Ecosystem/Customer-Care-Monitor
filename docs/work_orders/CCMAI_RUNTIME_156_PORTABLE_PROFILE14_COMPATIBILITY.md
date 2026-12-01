@@ -1,6 +1,6 @@
 # R156 portable profile 1.4 compatibility
 
-Status: COMPLETE_PENDING_REVIEW
+Status: CLOSED
 workOrderStatusGrammar: cvf.workOrderStatusGrammar@1.0.0
 Tranche: CCMAI-RUNTIME-156
 Authority: `CVF_SESSION/authority/CCMAI-RUNTIME-156.json`

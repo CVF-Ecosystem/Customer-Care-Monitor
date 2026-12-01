@@ -49,22 +49,25 @@
   ],
   "workOrder": "docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md",
   "baseCommit": "1ff7882d5d63dc2ff2b58f4fb2041dbf9a7c2664",
-  "buildCommit": null,
+  "buildCommit": "dd4c0baf1fd8c13b97094f35bd491339cbdaf8bc",
   "reviewEvidence": [
     "docs/reviews/R155_WORKSPACE_BASELINE_PREDISPATCH_REVIEW_2026-12-01.md",
     "docs/reviews/R155_WORKSPACE_BASELINE_INDEPENDENT_REVIEW_2026-12-01.md"
   ],
-  "disposition": "DOCTOR_29_OF_29_PORTABLE_PROFILE_COMPATIBILITY_HOLD",
-  "freeze": "OPEN",
+  "disposition": "REVIEW_PASS",
+  "freeze": "FROZEN",
   "history": [
     "WORK_ORDER",
     "DISPATCH_READY",
     "BUILD",
-    "REVIEW_PENDING"
+    "REVIEW_PENDING",
+    "REVIEW_PASS",
+    "FROZEN"
   ],
   "parentTranche": "CCMAI-RUNTIME-152",
-  "status": "REVIEW_PENDING",
-  "phase": "REVIEW",
+  "status": "FROZEN",
+  "phase": "FREEZE",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "COMPLETE_PENDING_REVIEW"
+  "workOrderStatus": "CLOSED",
+  "closer": "Root CLOSER"
 }

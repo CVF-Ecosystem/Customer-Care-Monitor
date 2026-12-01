@@ -1,0 +1,8 @@
+[PASS] CVF-DG-INST-01 PASS
+[PASS] CVF-DG-CONT-01 PASS
+[PASS] CVF-DG-COV-01 PASS
+       note: checked: docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md, docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md
+       note: mechanical joins only; Local owns semantic acceptance
+[PASS] CVF-DG-ACT-01 PASS
+       note: Mechanical evidence bindings; Local reviews semantic authority and invocation truth.
+RESULT: PASS phase=bootstrap mandatoryControls=4 failed=0

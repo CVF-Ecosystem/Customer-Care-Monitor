@@ -4,14 +4,16 @@ Status: ACTIVE
 
 ## Current State
 
-- Current mode: REVIEW
-- Active phase: REVIEW
-- Active role: Root independent R2 REVIEWER / ORCHESTRATOR / COMMIT_STEWARD; Terra implementation returned
+- Current mode: FREEZE
+- Active phase: FREEZE
+- Active role: Root CLOSER / SESSION_SYNC_STEWARD / COMMIT_STEWARD; Terra worker return independently accepted
 - Active tranche: CCMAI-RUNTIME-156
-- Next allowed move: CCMAI-RUNTIME-156 REVIEW_PENDING: independently verify exact two-file patch, required units, portable preflight, native action receipt and the inherited R155 workspace result before committing. R154/RC-01, R151 and R139/M3 remain blocked, R152 remains DRAFT, and Facebook/Zalo OA remain parked.
+- Next allowed move: CCMAI-RUNTIME-156 FROZEN: R155/R156 WB-01 local workspace cleanup accepted with public doctor 29/29, portable preflight 7/7 and 131 gate units. Rehydrate before any new separately admitted source work. R154/RC-01, R151 and R139/M3 remain blocked, R152 remains DRAFT, and Facebook/Zalo OA remain parked.
 - Parked operator checkpoint: OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS
 
 ## Transition acknowledgment
+
+Root rehydrated and recorded FREEZE transition. Material-SHA marker: `docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md` SHA-256 `10f0604e3d6c464d610ebde2ef46a986cdbdf2cb9991cccce33c925dbd010299`.
 
 Root rehydrated and recorded REVIEW transition. Material-SHA marker: `docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md` SHA-256 `b3a5405c02a109830fee18c3fb37cb67e6c373a5533b5c1119baf1cd65d6ea37`.
 

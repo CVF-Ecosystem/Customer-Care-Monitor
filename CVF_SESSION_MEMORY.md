@@ -2,11 +2,11 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "REVIEW", "activePhase": "REVIEW", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R156_PORTABLE_PROFILE14_2026-12-01.md", "activeTranche": "CCMAI-RUNTIME-156", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "FREEZE", "activePhase": "FREEZE", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R156_PORTABLE_PROFILE14_2026-12-01.md", "activeTranche": "CCMAI-RUNTIME-156", "parked": true} -->
 
 ## Current R156 portable profile compatibility — 2026-12-01
 
-CCMAI-RUNTIME-156 REVIEW_PENDING: independently verify exact two-file patch, required units, portable preflight, native action receipt and the inherited R155 workspace result before committing. R154/RC-01, R151 and R139/M3 remain blocked, R152 remains DRAFT, and Facebook/Zalo OA remain parked.
+CCMAI-RUNTIME-156 FROZEN: R155/R156 WB-01 local workspace cleanup accepted with public doctor 29/29, portable preflight 7/7 and 131 gate units. Rehydrate before any new separately admitted source work. R154/RC-01, R151 and R139/M3 remain blocked, R152 remains DRAFT, and Facebook/Zalo OA remain parked.
 
 ## Current R155 public CVF workspace baseline — 2026-12-01
 
@@ -223,11 +223,11 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: REVIEW
-- Active phase: REVIEW
+- Current mode: FREEZE
+- Active phase: FREEZE
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R156_PORTABLE_PROFILE14_2026-12-01.md
 
-CCMAI-RUNTIME-156 REVIEW_PENDING: independently verify exact two-file patch, required units, portable preflight, native action receipt and the inherited R155 workspace result before committing. R154/RC-01, R151 and R139/M3 remain blocked, R152 remains DRAFT, and Facebook/Zalo OA remain parked.
+CCMAI-RUNTIME-156 FROZEN: R155/R156 WB-01 local workspace cleanup accepted with public doctor 29/29, portable preflight 7/7 and 131 gate units. Rehydrate before any new separately admitted source work. R154/RC-01, R151 and R139/M3 remain blocked, R152 remains DRAFT, and Facebook/Zalo OA remain parked.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 

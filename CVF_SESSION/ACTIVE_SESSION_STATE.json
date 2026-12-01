@@ -81,8 +81,8 @@
   },
   "schemaVersion": "1.0",
   "projectName": "Customer-Care-Monitor-AI",
-  "currentMode": "REVIEW",
-  "activePhase": "REVIEW",
+  "currentMode": "FREEZE",
+  "activePhase": "FREEZE",
   "phaseModel": [
     "INTAKE",
     "DESIGN",
@@ -94,9 +94,9 @@
   ],
   "activeTranche": "CCMAI-RUNTIME-156",
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R156_PORTABLE_PROFILE14_2026-12-01.md",
-  "nextAllowedMove": "CCMAI-RUNTIME-156 REVIEW_PENDING: independently verify exact two-file patch, required units, portable preflight, native action receipt and the inherited R155 workspace result before committing. R154/RC-01, R151 and R139/M3 remain blocked, R152 remains DRAFT, and Facebook/Zalo OA remain parked.",
+  "nextAllowedMove": "CCMAI-RUNTIME-156 FROZEN: R155/R156 WB-01 local workspace cleanup accepted with public doctor 29/29, portable preflight 7/7 and 131 gate units. Rehydrate before any new separately admitted source work. R154/RC-01, R151 and R139/M3 remain blocked, R152 remains DRAFT, and Facebook/Zalo OA remain parked.",
   "parkedOperatorCheckpoint": "OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS: Facebook account and Zalo OA account setup/credentials/connectivity/live tests parked until owner resumes; prior local acceptance preserved.",
-  "activeRole": "Root independent R2 REVIEWER / ORCHESTRATOR / COMMIT_STEWARD; Terra implementation returned",
+  "activeRole": "Root CLOSER / SESSION_SYNC_STEWARD / COMMIT_STEWARD; Terra worker return independently accepted",
   "updatedAt": "2026-12-01",
   "x-resolvedCoreCommit": "15e39450853184eb65dbde73398c69c3171a6241",
   "x-ownerRoadmapDiscipline": {

@@ -17,7 +17,7 @@
   "actions": [
     {
       "packet": "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md",
-      "sha256": "b3a5405c02a109830fee18c3fb37cb67e6c373a5533b5c1119baf1cd65d6ea37",
+      "sha256": "10f0604e3d6c464d610ebde2ef46a986cdbdf2cb9991cccce33c925dbd010299",
       "criteria": [
         "WB-01"
       ]
@@ -35,8 +35,8 @@
       "disposition": "HELD",
       "independenceEvidence": [
         {
-          "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_activation_supplemental_independence.json",
-          "sha256": "1e802154b4f735cd84d4129a1564eebb3453233312857be72071ec4489eca921"
+          "path": "docs/reviews/probes/r156_portable_profile14_20261201/closed_activation_supplemental_independence.json",
+          "sha256": "84370f25357d6efc177093eb4481048e77ffda8cf850d04203b5a08d597dc0fe"
         }
       ]
     }
@@ -55,15 +55,15 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md",
-          "sha256": "b3a5405c02a109830fee18c3fb37cb67e6c373a5533b5c1119baf1cd65d6ea37",
+          "sha256": "10f0604e3d6c464d610ebde2ef46a986cdbdf2cb9991cccce33c925dbd010299",
           "criteria": [
             "WB-01"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_pre_receipt_stdout.txt",
-        "sha256": "6d0bf1659391640033159fd744650a796534b66003f46fa1c3a25fd69ee05cac"
+        "path": "docs/reviews/probes/r156_portable_profile14_20261201/closed_pre_receipt_stdout.txt",
+        "sha256": "65515c1e5a6287173136a84ec45b5fe610c1b18e7299edfe409eb1b419aeebcc"
       },
       "reason": "Independent Root review accepted actual exact-action trusted public pre-dispatch result for this control.",
       "disposition": "APPLIED",
@@ -73,8 +73,8 @@
       },
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_activation_review_cvf_dg_inst_01.json",
-          "sha256": "a97f840d1d2adb19a3673acf32cc173fb6874d155bfbbe58c78dd66c415f7589"
+          "path": "docs/reviews/probes/r156_portable_profile14_20261201/closed_activation_review_cvf_dg_inst_01.json",
+          "sha256": "1a109589d145309f4fedc644c82c025ea4b7c4143d94533be438e9dbf4d5c00d"
         }
       ]
     },
@@ -91,15 +91,15 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md",
-          "sha256": "b3a5405c02a109830fee18c3fb37cb67e6c373a5533b5c1119baf1cd65d6ea37",
+          "sha256": "10f0604e3d6c464d610ebde2ef46a986cdbdf2cb9991cccce33c925dbd010299",
           "criteria": [
             "WB-01"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_pre_receipt_stdout.txt",
-        "sha256": "6d0bf1659391640033159fd744650a796534b66003f46fa1c3a25fd69ee05cac"
+        "path": "docs/reviews/probes/r156_portable_profile14_20261201/closed_pre_receipt_stdout.txt",
+        "sha256": "65515c1e5a6287173136a84ec45b5fe610c1b18e7299edfe409eb1b419aeebcc"
       },
       "reason": "Independent Root review accepted actual exact-action trusted public pre-dispatch result for this control.",
       "disposition": "APPLIED",
@@ -109,8 +109,8 @@
       },
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_activation_review_cvf_dg_cont_01.json",
-          "sha256": "b554bbb43594f09df5d6d098d6ec0211e8b58c0f10c944aeb59fe770c2867398"
+          "path": "docs/reviews/probes/r156_portable_profile14_20261201/closed_activation_review_cvf_dg_cont_01.json",
+          "sha256": "4e78c9d81cd986e707a49add813136365b0ababce7944b6024077401ea2ae1f0"
         }
       ]
     },
@@ -127,15 +127,15 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md",
-          "sha256": "b3a5405c02a109830fee18c3fb37cb67e6c373a5533b5c1119baf1cd65d6ea37",
+          "sha256": "10f0604e3d6c464d610ebde2ef46a986cdbdf2cb9991cccce33c925dbd010299",
           "criteria": [
             "WB-01"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_pre_receipt_stdout.txt",
-        "sha256": "6d0bf1659391640033159fd744650a796534b66003f46fa1c3a25fd69ee05cac"
+        "path": "docs/reviews/probes/r156_portable_profile14_20261201/closed_pre_receipt_stdout.txt",
+        "sha256": "65515c1e5a6287173136a84ec45b5fe610c1b18e7299edfe409eb1b419aeebcc"
       },
       "reason": "Independent Root review accepted actual exact-action trusted public pre-dispatch result for this control.",
       "disposition": "APPLIED",
@@ -145,8 +145,8 @@
       },
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_activation_review_cvf_dg_range_01.json",
-          "sha256": "95a352fd12c830ff18efa3b0e916a6e2f25bb6055e5a72d5a4e1ad5ae8548c45"
+          "path": "docs/reviews/probes/r156_portable_profile14_20261201/closed_activation_review_cvf_dg_range_01.json",
+          "sha256": "378880d7b7b5c26ec8f60e21544e64df370efd91f0709e9edf7cf3562456477b"
         }
       ]
     },
@@ -163,15 +163,15 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md",
-          "sha256": "b3a5405c02a109830fee18c3fb37cb67e6c373a5533b5c1119baf1cd65d6ea37",
+          "sha256": "10f0604e3d6c464d610ebde2ef46a986cdbdf2cb9991cccce33c925dbd010299",
           "criteria": [
             "WB-01"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_pre_receipt_stdout.txt",
-        "sha256": "6d0bf1659391640033159fd744650a796534b66003f46fa1c3a25fd69ee05cac"
+        "path": "docs/reviews/probes/r156_portable_profile14_20261201/closed_pre_receipt_stdout.txt",
+        "sha256": "65515c1e5a6287173136a84ec45b5fe610c1b18e7299edfe409eb1b419aeebcc"
       },
       "reason": "every candidate is explicitly not active; closeability contract was not checked",
       "disposition": "NOT_APPLICABLE_WITH_EVIDENCE"
@@ -189,15 +189,15 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md",
-          "sha256": "b3a5405c02a109830fee18c3fb37cb67e6c373a5533b5c1119baf1cd65d6ea37",
+          "sha256": "10f0604e3d6c464d610ebde2ef46a986cdbdf2cb9991cccce33c925dbd010299",
           "criteria": [
             "WB-01"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_pre_receipt_stdout.txt",
-        "sha256": "6d0bf1659391640033159fd744650a796534b66003f46fa1c3a25fd69ee05cac"
+        "path": "docs/reviews/probes/r156_portable_profile14_20261201/closed_pre_receipt_stdout.txt",
+        "sha256": "65515c1e5a6287173136a84ec45b5fe610c1b18e7299edfe409eb1b419aeebcc"
       },
       "reason": "no dispatch packet declares dispatchKind in scope",
       "disposition": "NOT_APPLICABLE_WITH_EVIDENCE"
@@ -215,15 +215,15 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md",
-          "sha256": "b3a5405c02a109830fee18c3fb37cb67e6c373a5533b5c1119baf1cd65d6ea37",
+          "sha256": "10f0604e3d6c464d610ebde2ef46a986cdbdf2cb9991cccce33c925dbd010299",
           "criteria": [
             "WB-01"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_pre_receipt_stdout.txt",
-        "sha256": "6d0bf1659391640033159fd744650a796534b66003f46fa1c3a25fd69ee05cac"
+        "path": "docs/reviews/probes/r156_portable_profile14_20261201/closed_pre_receipt_stdout.txt",
+        "sha256": "65515c1e5a6287173136a84ec45b5fe610c1b18e7299edfe409eb1b419aeebcc"
       },
       "reason": "Independent Root review accepted actual exact-action trusted public pre-dispatch result for this control.",
       "disposition": "APPLIED",
@@ -233,8 +233,8 @@
       },
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_activation_review_cvf_dg_cov_01.json",
-          "sha256": "7d4ca510655df9037e551d4134bb607370af083cb7ff79e614d110592dc48da4"
+          "path": "docs/reviews/probes/r156_portable_profile14_20261201/closed_activation_review_cvf_dg_cov_01.json",
+          "sha256": "0742ed6570f180d3b733e8f18e3d3c7b0e051000fa28d191b196af2a77a3c0ba"
         }
       ]
     }
