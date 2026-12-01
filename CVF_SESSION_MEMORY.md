@@ -2,11 +2,11 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "REVIEW", "activePhase": "REVIEW", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R157_M2_OPENAI_2026-12-01.md", "activeTranche": "CCMAI-RUNTIME-157", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "FREEZE", "activePhase": "FREEZE", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R157_M2_OPENAI_2026-12-01.md", "activeTranche": "CCMAI-RUNTIME-157", "parked": true} -->
 
 ## Current R157 M2 finite synthetic verification — 2026-12-01
 
-CCMAI-RUNTIME-157 REVIEW_PENDING. Root verifies M2-09 and bounded tester receipts and local closure. R139/M3, R151 and R154 remain held. Facebook/Zalo OA parked.
+CCMAI-RUNTIME-157 FROZEN. M2-09 accepted for the synthetic manual path. Next separately scoped M2 work is entry-path coverage and the VN-15 triage rule. R139/M3, R151 and R154 remain held; Facebook/Zalo OA parked.
 
 ## Current R156 portable profile compatibility — 2026-12-01
 
@@ -227,11 +227,11 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: REVIEW
-- Active phase: REVIEW
+- Current mode: FREEZE
+- Active phase: FREEZE
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R157_M2_OPENAI_2026-12-01.md
 
-CCMAI-RUNTIME-157 REVIEW_PENDING. Root verifies M2-09 and bounded tester receipts and local closure. R139/M3, R151 and R154 remain held. Facebook/Zalo OA parked.
+CCMAI-RUNTIME-157 FROZEN. M2-09 accepted for the synthetic manual path. Next separately scoped M2 work is entry-path coverage and the VN-15 triage rule. R139/M3, R151 and R154 remain held; Facebook/Zalo OA parked.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 
