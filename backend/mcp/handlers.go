@@ -347,6 +347,10 @@ func toolTriggerJob(tenantID, jobID string, args map[string]interface{}) (interf
 		}
 	}
 
+	if job.JobType == "intervention" {
+		return errResult("intervention_manual_only")
+	}
+
 	runID, err := jobdispatch.Default.Dispatch(job, jobdispatch.Params{Mode: "since_last"})
 	switch {
 	case err == nil:

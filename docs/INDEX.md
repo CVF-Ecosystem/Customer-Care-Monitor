@@ -5401,6 +5401,9 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - R159 authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-159.json`
 - R159 predispatch review.: `docs/reviews/R159_MCP_INTERVENTION_PREDISPATCH_REVIEW_2026-12-01.md`
 - R159 r158 handoff history.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R158_M2_ENTRY_PATH_2026-12-01.md`
+- R159 receipt 15e5bc35ca.: `docs/reviews/R159_MCP_INTERVENTION_WORKER_RETURN_2026-12-01.md`
+- R159 receipt 2c77140097.: `docs/reviews/probes/r159_mcp_20261201/native_mcp_result.json`
+- R159 receipt 8593d8a155.: `docs/reviews/R159_MCP_INTERVENTION_INDEPENDENT_REVIEW_2026-12-01.md`
 - R159 tranche.: `CVF_SESSION/tranches/CCMAI-RUNTIME-159.json`
 - R159 work order.: `docs/work_orders/CCMAI_RUNTIME_159_MCP_INTERVENTION_REJECTION.md`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.json`

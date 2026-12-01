@@ -81,8 +81,8 @@
   },
   "schemaVersion": "1.0",
   "projectName": "Customer-Care-Monitor-AI",
-  "currentMode": "BUILD",
-  "activePhase": "BUILD",
+  "currentMode": "REVIEW",
+  "activePhase": "REVIEW",
   "phaseModel": [
     "INTAKE",
     "DESIGN",
@@ -94,9 +94,9 @@
   ],
   "activeTranche": "CCMAI-RUNTIME-159",
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R159_MCP_INTERVENTION_REJECTION_2026-12-01.md",
-  "nextAllowedMove": "CCMAI-RUNTIME-159 BUILD. Only after exact ACTIVE packet activation passes and Root commits release, apply the authorized synchronous rejection and return focused regression evidence. The packet permits no runtime or provider effects. R154/RC-01, R151 and R139/M3 retain their holds, R152 remains DRAFT, and Facebook/Zalo OA remain parked.",
+  "nextAllowedMove": "CCMAI-RUNTIME-159 REVIEW_PENDING. Check exact patch, focused MCP native evidence and scope before closure. R139/M3, R151 and R154/RC-01 remain held. Facebook/Zalo OA parked.",
   "parkedOperatorCheckpoint": "OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS: Facebook account and Zalo OA account setup/credentials/connectivity/live tests parked until owner resumes; prior local acceptance preserved.",
-  "activeRole": "Terra 6.1 High IMPLEMENTATION_WORKER; Root independent R2 REVIEWER / ORCHESTRATOR / COMMIT_STEWARD",
+  "activeRole": "Root independent R2 REVIEWER / ORCHESTRATOR / COMMIT_STEWARD",
   "updatedAt": "2026-12-01",
   "x-resolvedCoreCommit": "15e39450853184eb65dbde73398c69c3171a6241",
   "x-ownerRoadmapDiscipline": {

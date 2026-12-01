@@ -803,6 +803,42 @@ func TestTriggerExtraArgumentsAreRejectedBeforeDispatch(t *testing.T) {
 	}
 }
 
+// Intervention jobs must be rejected synchronously by MCP, before configuration or reservation.
+// The mounted route and job_runs count use the existing disposable MySQL fixture.
+func TestTriggerInterventionRejectedBeforeDispatch(t *testing.T) {
+	f := newMCPFixture(t)
+	f.admit(t)
+	f.exec(t, `UPDATE jobs SET job_type = 'intervention' WHERE id = ? AND tenant_id = ?`, f.jobID(), f.tenantA)
+
+	_, resp := f.rpc(t, f.token, f.triggerBody())
+	if resp["error"] != nil {
+		t.Fatalf("unexpected JSON-RPC error: %v", resp["error"])
+	}
+	if text, isErr := resultText(t, resp); !isErr || text != "intervention_manual_only" {
+		t.Fatalf("got %q isErr=%v, want intervention_manual_only tool error", text, isErr)
+	}
+	if loads, starts := f.disp.counts(); loads != 0 || starts != 0 {
+		t.Fatalf("unexpected config loads %d or worker starts %d", loads, starts)
+	}
+	if n := f.jobRuns(t); n != 0 {
+		t.Fatalf("intervention rejection reserved %d job runs", n)
+	}
+
+	// Preserve argument-validation precedence for an authorized caller.
+	args := map[string]interface{}{"tenant_id": f.tenantA, "job_id": f.jobID(), "mode": "full"}
+	if got := f.direct(t, f.userID, "cqa_trigger_job", args); got.rpcErr != nil || !got.isErr || got.text != "invalid_run_parameters" {
+		t.Fatalf("invalid arguments: %+v", got)
+	}
+	// Permission denial remains prior to argument and job-type disclosure.
+	f.setMember(t, "member", permsExcept("jobs", "w"))
+	if got := f.direct(t, f.userID, "cqa_trigger_job", args); got.text != "permission denied" {
+		t.Fatalf("denied caller got %q", got.text)
+	}
+	if loads, starts := f.disp.counts(); loads != 0 || starts != 0 || f.jobRuns(t) != 0 {
+		t.Fatalf("precedence checks caused loads %d starts %d runs %d", loads, starts, f.jobRuns(t))
+	}
+}
+
 // JE-04: every dispatch failure is a ToolResult error with a fixed generic text, never a success,
 // never a run_id and never a JSON-RPC protocol error; no configuration or driver detail escapes.
 func TestTriggerDispatchFailuresAreGenericToolErrors(t *testing.T) {

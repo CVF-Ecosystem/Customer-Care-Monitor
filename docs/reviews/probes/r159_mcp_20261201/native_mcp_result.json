@@ -1,0 +1,26 @@
+{
+  "test_image": "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+  "db_image": "mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+  "case_names": [
+    "TestTriggerInterventionRejectedBeforeDispatch",
+    "TestTriggerAdmittedDirectAndMounted",
+    "TestTriggerAdmissionPrecedesLookup",
+    "TestTriggerLookupKeepsTenantPredicateAndGenericErrors",
+    "TestTriggerExtraArgumentsAreRejectedBeforeDispatch",
+    "TestTriggerDescriptionAndToolsList"
+  ],
+  "network_driver": "internal private bridge",
+  "provider_calls": 0,
+  "db_port_published": false,
+  "exit_code": 0,
+  "actual_passed": [
+    "TestTriggerAdmissionPrecedesLookup",
+    "TestTriggerAdmittedDirectAndMounted",
+    "TestTriggerDescriptionAndToolsList",
+    "TestTriggerExtraArgumentsAreRejectedBeforeDispatch",
+    "TestTriggerInterventionRejectedBeforeDispatch",
+    "TestTriggerLookupKeepsTenantPredicateAndGenericErrors"
+  ],
+  "skipped": [],
+  "cleanup_verified": true
+}

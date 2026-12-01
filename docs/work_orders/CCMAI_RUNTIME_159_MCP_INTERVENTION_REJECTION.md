@@ -1,6 +1,6 @@
 # R159 synchronous MCP intervention-job rejection
 
-Status: ACTIVE
+Status: COMPLETE_PENDING_REVIEW
 Tranche: CCMAI-RUNTIME-159
 Authority: `CVF_SESSION/authority/CCMAI-RUNTIME-159.json`
 Risk: R2

@@ -38,16 +38,17 @@
   "reviewEvidence": [
     "docs/reviews/R159_MCP_INTERVENTION_PREDISPATCH_REVIEW_2026-12-01.md"
   ],
-  "disposition": "IMPLEMENTATION_RELEASE_PENDING_ACTIVATION",
+  "disposition": "WORKER_RETURNED_INDEPENDENT_REVIEW_OPEN",
   "freeze": "OPEN",
   "history": [
     "WORK_ORDER",
     "DISPATCH_READY",
-    "BUILD"
+    "BUILD",
+    "REVIEW_PENDING"
   ],
   "parentTranche": "CCMAI-RUNTIME-158",
-  "status": "BUILD",
-  "phase": "BUILD",
+  "status": "REVIEW_PENDING",
+  "phase": "REVIEW",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "ACTIVE"
+  "workOrderStatus": "COMPLETE_PENDING_REVIEW"
 }

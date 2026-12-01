@@ -1,0 +1,13 @@
+=== RUN   TestTriggerAdmittedDirectAndMounted
+--- PASS: TestTriggerAdmittedDirectAndMounted (1.30s)
+=== RUN   TestTriggerAdmissionPrecedesLookup
+--- PASS: TestTriggerAdmissionPrecedesLookup (1.17s)
+=== RUN   TestTriggerLookupKeepsTenantPredicateAndGenericErrors
+--- PASS: TestTriggerLookupKeepsTenantPredicateAndGenericErrors (0.93s)
+=== RUN   TestTriggerDescriptionAndToolsList
+--- PASS: TestTriggerDescriptionAndToolsList (1.17s)
+=== RUN   TestTriggerExtraArgumentsAreRejectedBeforeDispatch
+--- PASS: TestTriggerExtraArgumentsAreRejectedBeforeDispatch (1.23s)
+=== RUN   TestTriggerInterventionRejectedBeforeDispatch
+--- PASS: TestTriggerInterventionRejectedBeforeDispatch (1.04s)
+PASS

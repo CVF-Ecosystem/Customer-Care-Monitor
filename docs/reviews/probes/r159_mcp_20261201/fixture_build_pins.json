@@ -1,0 +1,8 @@
+{
+  "immutable_base": "71465501ecd006e0fdef7ef52452015f075d95ee",
+  "changed_files": {
+    "backend/mcp/handlers.go": "9842f41a51e31df4233540446ddd1ed84355e19e29ac54b969228cb28eb623cb",
+    "backend/mcp/trigger_execution_test.go": "8ebd5943816d9b13be1db8953a41fd67c29074768a3cc24c6fd870748d15006e"
+  },
+  "test_dockerfile_sha256": "0bb7c7543579cf7e2d1802a148a6cbfc66ed1ae0f2cc5c183b60c5ad2ebf2f5b"
+}
