@@ -30,16 +30,19 @@
   "workOrder": "docs/work_orders/CCMAI_RUNTIME_157_M2_OPENAI_VERIFY.md",
   "baseCommit": "ee147afe813d0be60a7b48cbf9dcbb6f588775e1",
   "buildCommit": null,
-  "reviewEvidence": [],
-  "disposition": "DISPATCH_PENDING",
+  "reviewEvidence": [
+    "docs/reviews/R157_M2_OPENAI_PREDISPATCH_REVIEW_2026-12-01.md"
+  ],
+  "disposition": "OFFLINE_RELEASE_PENDING_ACTIVATION",
   "freeze": "OPEN",
   "history": [
     "WORK_ORDER",
-    "DISPATCH_READY"
+    "DISPATCH_READY",
+    "BUILD"
   ],
   "parentTranche": "CCMAI-RUNTIME-156",
-  "status": "DISPATCH_READY",
-  "phase": "WORK_ORDER",
+  "status": "BUILD",
+  "phase": "BUILD",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "DISPATCH_READY"
+  "workOrderStatus": "ACTIVE"
 }

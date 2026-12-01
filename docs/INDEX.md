@@ -5381,6 +5381,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - R156 worker return, exact scope and focused compatibility verification.: `docs/reviews/R156_PORTABLE_PROFILE14_WORKER_RETURN_2026-12-01.md`
 - Exact portable 1.4 compatibility work order.: `docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md`
 - R157 authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-157.json`
+- R157 predispatch review.: `docs/reviews/R157_M2_OPENAI_PREDISPATCH_REVIEW_2026-12-01.md`
 - R157 r156 handoff history.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R156_PORTABLE_PROFILE14_2026-12-01.md`
 - R157 tranche.: `CVF_SESSION/tranches/CCMAI-RUNTIME-157.json`
 - R157 work order.: `docs/work_orders/CCMAI_RUNTIME_157_M2_OPENAI_VERIFY.md`

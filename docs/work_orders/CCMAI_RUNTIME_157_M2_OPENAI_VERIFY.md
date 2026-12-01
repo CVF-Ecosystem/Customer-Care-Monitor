@@ -1,6 +1,6 @@
 # R157 — CCM M2-09 OpenAI verification
 
-Status: DISPATCH_READY
+Status: ACTIVE
 workOrderStatusGrammar: cvf.workOrderStatusGrammar@1.0.0
 Tranche: CCMAI-RUNTIME-157
 Risk: R2

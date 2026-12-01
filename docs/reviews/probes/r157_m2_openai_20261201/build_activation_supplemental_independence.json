@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_157_M2_OPENAI_VERIFY.md",
+    "sha256": "d38ade9567c216def3dd545bac06f5db558005855af0ad7383d634bb8a5d0dc4",
+    "criteria": [
+      "M2-09"
+    ]
+  },
+  "reviewer": "Root independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-157.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "R157 M2 synthetic verification consumes public Core controls only; the held R152 supplemental has no input to the fixture, model or evidence.",
+  "evidence": {
+    "path": "docs/reviews/probes/r157_m2_openai_20261201/build_core_comparison.json",
+    "sha256": "3511ee23f4c4eb97acbc11dc8eda97b5ffde2712e0530c9111f2ba12d8a531ad"
+  }
+}
