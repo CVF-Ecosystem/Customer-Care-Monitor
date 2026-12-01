@@ -1,6 +1,10 @@
 {
   "schemaVersion": "cvf.milestoneAuthority@1.1.0",
   "milestones": {
+    "WB": {
+      "path": "docs/reviews/planning/CCMA_WORKSPACE_BASELINE_2026-12-01.md",
+      "heading": "## Workspace baseline criterion"
+    },
     "M3": {
       "path": "docs/reviews/planning/CCMA_PRODUCT_DELIVERY_ROADMAP_2026-10-13.md",
       "heading": "## 7. M3 — Người duyệt, giao việc và kết quả xử lý"

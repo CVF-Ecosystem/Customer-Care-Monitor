@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0",
+  "trancheId": "CCMAI-RUNTIME-155",
+  "authorityKind": "DISPATCHER_OWNED_PUBLIC_WORKSPACE_BASELINE_MAINTENANCE",
+  "riskCeiling": "R2",
+  "roles": {
+    "workOrderAuthor": "Root ORCHESTRATOR / WORK_ORDER_AUTHOR",
+    "implementationWorker": "Terra 6.1 High IMPLEMENTATION_WORKER",
+    "reviewer": "Root independent R2 REVIEWER of the implementation worker",
+    "designAdvisor": "Sol 6.2 Medium worker for preparatory design",
+    "commitSteward": "Root COMMIT_STEWARD",
+    "closer": "Root CLOSER / SESSION_SYNC_STEWARD"
+  },
+  "allowedPaths": [
+    ".cvf/manifest.json",
+    ".cvf/policy.json",
+    ".cvf/gate-profile.lock.json",
+    ".github/workflows/cvf-downstream-gates.yml",
+    "AGENTS.md",
+    "scripts/cvf_gates/**",
+    "docs/reviews/probes/r155_workspace_baseline_20261201/**",
+    "docs/reviews/R155_WORKSPACE_BASELINE_WORKER_RETURN_2026-12-01.md",
+    ".cvf/workspace-activation.json",
+    "CVF_SESSION/**",
+    "CVF_SESSION_MEMORY.md",
+    "IMPLEMENTATION_STATUS.json",
+    "docs/milestone-coverage-authority.json",
+    "docs/reviews/planning/CCMA_WORKSPACE_BASELINE_2026-12-01.md",
+    "docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md",
+    "docs/reviews/R155_*.md",
+    "docs/INDEX.md",
+    "docs/catalog/ARTIFACT_REGISTRY.json"
+  ],
+  "workerAllowedPaths": [
+    ".cvf/manifest.json",
+    ".cvf/policy.json",
+    ".cvf/gate-profile.lock.json",
+    ".github/workflows/cvf-downstream-gates.yml",
+    "AGENTS.md",
+    "scripts/cvf_gates/**",
+    "docs/reviews/probes/r155_workspace_baseline_20261201/**",
+    "docs/reviews/R155_WORKSPACE_BASELINE_WORKER_RETURN_2026-12-01.md"
+  ],
+  "prohibitedEffects": [
+    "No changes to public Core source or checkout commit, operator-local pack, other project pin, published branch, or historical authority/packet/evidence; preserve R154 and all existing holds and costs",
+    "No provider/credential, browser, Windows product process, product runtime, database, channel, deployment, push, merge, hosted CI effect or live governance claim",
+    "No reuse of held R151 as the selected activation action, no false review or APPLIED claim, and no hand edit of inherited gate files or lock",
+    "Before BUILD the exact packet and installed 1.3 gate results must be reviewed independently of the implementation worker. One native installer invocation, one pre-receipt exact-packet run per lifecycle hash only when required, and one identified repair at most; stop on unexplained source movement, unacceptable control or widened scope"
+  ],
+  "workOrder": "docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md",
+  "baseCommit": "1ff7882d5d63dc2ff2b58f4fb2041dbf9a7c2664",
+  "buildCommit": null,
+  "reviewEvidence": [
+    "docs/reviews/R155_WORKSPACE_BASELINE_PREDISPATCH_REVIEW_2026-12-01.md"
+  ],
+  "disposition": "DRAFT_OWNER_APPROVED_PUBLIC_PIN_MAINTENANCE",
+  "freeze": "OPEN",
+  "history": [
+    "WORK_ORDER",
+    "DISPATCH_READY",
+    "BUILD"
+  ],
+  "parentTranche": "CCMAI-RUNTIME-152",
+  "status": "BUILD",
+  "phase": "BUILD",
+  "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
+  "workOrderStatus": "ACTIVE"
+}

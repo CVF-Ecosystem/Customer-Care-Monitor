@@ -1,6 +1,6 @@
 # R154 — repository reconciliation handoff
 
-Status: ACTIVE
+Status: HISTORICAL
 Disposition: BUILD_BLOCKED_REQUIRED_RANGE_GATE
 
 ## Current State

@@ -2,7 +2,12 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R154_REPOSITORY_RECONCILIATION_2026-11-06.md", "activeTranche": "CCMAI-RUNTIME-154", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R155_WORKSPACE_BASELINE_2026-12-01.md", "activeTranche": "CCMAI-RUNTIME-155", "parked": true} -->
+
+## Current R155 public CVF workspace baseline — 2026-12-01
+
+CCMAI-RUNTIME-155 BUILD: Terra must rehydrate this handoff and acknowledge the ACTIVE material hash before one native Core 1.4 migration; return actual source and invocation evidence for independent Root review. R154/RC-01, R151 and R139/M3 remain blocked; R152 remains DRAFT; Facebook and Zalo OA remain parked.
+
 ## Current R154 repository reconciliation BUILD_BLOCKED - 2026-11-06
 
 - Current mode: BUILD
@@ -216,9 +221,9 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 - Contract: cvf.downstreamContinuityContract@1.0.0
 - Current mode: BUILD
 - Active phase: BUILD
-- Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R154_REPOSITORY_RECONCILIATION_2026-11-06.md
+- Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R155_WORKSPACE_BASELINE_2026-12-01.md
 
-CCMAI-RUNTIME-154 BUILD_BLOCKED: merge `229d98b3` preserves both histories and R150 evidence; independent R2 review accepts provenance. Draft PR #21 is open; hosted gate run 42195844783 confirms PR-range COV_REPAIR_ACTION_MISMATCH. RC-01 closure and main merge require parent-reviewed historical admission binding and deliberate pinned delivery. No green CI/FREEZE claim. R153 one-pass T0 inventory remains FROZEN with its 12-file cap spent and M2 OPEN/UNKNOWN. R152 profile1.4 installation deferred at DRAFT; R151 BUILD_BLOCKED with third-repair NO-GO, R139/M3 blocked, R150 Windows INCONCLUSIVE/A2 UNRUN/cleanup UNKNOWN and Facebook/Zalo OA parked.
+CCMAI-RUNTIME-155 BUILD: Terra must rehydrate this handoff and acknowledge the ACTIVE material hash before one native Core 1.4 migration; return actual source and invocation evidence for independent Root review. R154/RC-01, R151 and R139/M3 remain blocked; R152 remains DRAFT; Facebook and Zalo OA remain parked.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 

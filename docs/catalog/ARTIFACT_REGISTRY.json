@@ -1,9 +1,15 @@
 {
   "schemaVersion": "1.0",
   "projectName": "Customer-Care-Monitor-AI",
-  "updatedAt": "2026-11-06",
+  "updatedAt": "2026-12-01",
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
+    {"id": "r155-predispatch-20261201", "family": "continuity", "path": "docs/reviews/R155_WORKSPACE_BASELINE_PREDISPATCH_REVIEW_2026-12-01.md", "status": "ACTIVE", "description": "Independent R2 pre-dispatch review and exact pinned gate evidence for R155."},
+    {"id": "r155-authority-20261201", "family": "continuity", "path": "CVF_SESSION/authority/CCMAI-RUNTIME-155.json", "status": "ACTIVE", "description": "Owner-approved authority for local public baseline maintenance."},
+    {"id": "r155-tranche-20261201", "family": "continuity", "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-155.json", "status": "ACTIVE", "description": "R155 local baseline tranche record."},
+    {"id": "r154-reconciliation-handoff-history-20261201", "family": "continuity", "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R154_REPOSITORY_RECONCILIATION_2026-11-06.md", "status": "ACTIVE", "description": "R154 historical handoff; the PR range remains blocked."},
+    {"id": "r155-work-order-20261201", "family": "continuity", "path": "docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md", "status": "ACTIVE", "description": "Bounded R155 work order for pinned profile and activation."},
+    {"id": "r155-criterion-20261201", "family": "continuity", "path": "docs/reviews/planning/CCMA_WORKSPACE_BASELINE_2026-12-01.md", "status": "ACTIVE", "description": "Project maintenance baseline criterion WB-01."},
     {"id": "r154-postmerge-gate-hold-20261106", "family": "continuity", "path": "docs/reviews/R154_POSTMERGE_PROVENANCE_AND_GATE_HOLD_2026-11-06.md", "status": "ACTIVE", "description": "Independent R2 merge provenance acceptance and required installed PR-range coverage hold."},
     {"id": "r154-worker-return-20261106", "family": "continuity", "path": "docs/reviews/R154_WORKER_RETURN_2026-11-06.md", "status": "ACTIVE", "description": "R154 no-commit merge candidate, byte provenance and qualifications; postmerge review records gate hold."},
     {"id": "r154-cloud-r150-provenance-20261106", "family": "continuity", "path": "CVF_SESSION/history/r150-cloud-errata-4164a28d/provenance.json", "status": "ACTIVE", "description": "Archived cloud R150 seed, tranche and original handoff identities, separate from canonical Windows R150."},
@@ -5588,7 +5594,7 @@
     {
       "id": "continuity-initial-handoff",
       "family": "continuity",
-      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R154_REPOSITORY_RECONCILIATION_2026-11-06.md",
+      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R155_WORKSPACE_BASELINE_2026-12-01.md",
       "status": "ACTIVE",
       "description": "Current R154 repository reconciliation handoff; R153 frozen inventory and all product holds retained."
     },
