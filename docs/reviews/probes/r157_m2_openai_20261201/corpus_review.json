@@ -1,0 +1,14 @@
+{
+  "case_count": 24,
+  "dev": 16,
+  "holdout": 8,
+  "source_sha256": "7cfb2ef9daefbcdc7bb37db77d34fc0f8a7210e5dd71048ad5b2814c54fc8ed8",
+  "review": "Root checked semantic labels and exact quoted text against the 24 conversations; expanded speaker and context evidence in six cases.",
+  "tested_with_ccm": false,
+  "file_sha256": {
+    "dev_inputs.json": "776c4e41b649d38af60048cd38c4723c957a03473815cf1238e1ee6faad244ba",
+    "dev_reviewed.json": "f365149009b8380278b63c8624e0a403802c22018a1815105207a104c59776d1",
+    "holdout_inputs.json": "55e1023e28c65fc9423b3ae11dbdb1099049a108f8ac98ef1039479989a1b854",
+    "holdout_reviewed.json": "69bb39d438988ad913da0c3deb78e60316f275692d94f2a98c33ce2a94678575"
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "schema_version": "1",
+  "language": "vi",
+  "source": "Invented locally by Terra, reviewed by Root before any provider output.",
+  "score_scope": "Semantic triage for a regression set; expected assessments are not runtime CCM enums. A customer waiting for an already promised remedy can need follow-up even after an agent acknowledges the request.",
+  "cases": [
+    {
+      "id": "VN-03",
+      "split": "holdout",
+      "group": "complaints",
+      "turns": [
+        {
+          "message_id": "VN-03-M01",
+          "speaker": "customer",
+          "text": "Gói hàng thiếu một cuốn sổ trong bộ, nhờ kiểm tra giúp."
+        },
+        {
+          "message_id": "VN-03-M02",
+          "speaker": "agent",
+          "text": "Em tiếp nhận phản ánh và sẽ kiểm tra kho."
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "complaint_open",
+        "evidence": [
+          {
+            "message_id": "VN-03-M01",
+            "quote": "Gói hàng thiếu một cuốn sổ trong bộ, nhờ kiểm tra giúp."
+          }
+        ],
+        "triage": "needs_review"
+      }
+    },
+    {
+      "id": "VN-04",
+      "split": "holdout",
+      "group": "complaints",
+      "turns": [
+        {
+          "message_id": "VN-04-M01",
+          "speaker": "customer",
+          "text": "Mình đã tắt thông báo nhưng ứng dụng vẫn gửi liên tục, rất phiền."
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "complaint_open",
+        "evidence": [
+          {
+            "message_id": "VN-04-M01",
+            "quote": "Mình đã tắt thông báo nhưng ứng dụng vẫn gửi liên tục, rất phiền."
+          }
+        ],
+        "triage": "needs_review"
+      }
+    },
+    {
+      "id": "VN-07",
+      "split": "holdout",
+      "group": "waiting",
+      "turns": [
+        {
+          "message_id": "VN-07-M01",
+          "speaker": "customer",
+          "text": "Mình gửi thông tin rồi, không biết hồ sơ đã được xem chưa?"
+        },
+        {
+          "message_id": "VN-07-M02",
+          "speaker": "agent",
+          "text": "Hồ sơ đang trong hàng chờ, chưa có kết quả."
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "awaiting_response",
+        "evidence": [
+          {
+            "message_id": "VN-07-M01",
+            "quote": "Mình gửi thông tin rồi, không biết hồ sơ đã được xem chưa?"
+          },
+          {
+            "message_id": "VN-07-M02",
+            "quote": "Hồ sơ đang trong hàng chờ, chưa có kết quả."
+          }
+        ],
+        "triage": "needs_review"
+      }
+    },
+    {
+      "id": "VN-08",
+      "split": "holdout",
+      "group": "waiting",
+      "turns": [
+        {
+          "message_id": "VN-08-M01",
+          "speaker": "customer",
+          "text": "Đơn đổi màu đã xác nhận nhưng đến nay vẫn chưa thấy lịch lấy hàng."
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "awaiting_response",
+        "evidence": [
+          {
+            "message_id": "VN-08-M01",
+            "quote": "Đơn đổi màu đã xác nhận nhưng đến nay vẫn chưa thấy lịch lấy hàng."
+          }
+        ],
+        "triage": "needs_review"
+      }
+    },
+    {
+      "id": "VN-12",
+      "split": "holdout",
+      "group": "resolved",
+      "turns": [
+        {
+          "message_id": "VN-12-M01",
+          "speaker": "customer",
+          "text": "Sản phẩm giao thiếu phụ kiện."
+        },
+        {
+          "message_id": "VN-12-M02",
+          "speaker": "agent",
+          "text": "Phụ kiện đã được gửi bổ sung."
+        },
+        {
+          "message_id": "VN-12-M03",
+          "speaker": "customer",
+          "text": "Mình vừa nhận đủ phụ kiện rồi."
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "resolved",
+        "evidence": [
+          {
+            "message_id": "VN-12-M03",
+            "quote": "Mình vừa nhận đủ phụ kiện rồi."
+          }
+        ],
+        "triage": "no_open_complaint_or_pending_followup"
+      }
+    },
+    {
+      "id": "VN-16",
+      "split": "holdout",
+      "group": "insufficient_context",
+      "turns": [
+        {
+          "message_id": "VN-16-M01",
+          "speaker": "customer",
+          "text": "Không giống như trước nữa."
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "insufficient_context",
+        "evidence": [
+          {
+            "message_id": "VN-16-M01",
+            "quote": "Không giống như trước nữa."
+          }
+        ],
+        "triage": "insufficient_evidence"
+      }
+    },
+    {
+      "id": "VN-20",
+      "split": "holdout",
+      "group": "sarcasm_or_negation",
+      "turns": [
+        {
+          "message_id": "VN-20-M01",
+          "speaker": "customer",
+          "text": "Nhanh ghê, đợi ba ngày rồi mà yêu cầu vẫn chưa được xử lý."
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "awaiting_resolution",
+        "evidence": [
+          {
+            "message_id": "VN-20-M01",
+            "quote": "Nhanh ghê, đợi ba ngày rồi mà yêu cầu vẫn chưa được xử lý."
+          }
+        ],
+        "triage": "needs_review"
+      }
+    },
+    {
+      "id": "VN-24",
+      "split": "holdout",
+      "group": "multi_speaker",
+      "turns": [
+        {
+          "message_id": "VN-24-M01",
+          "speaker": "customer",
+          "text": "Tôi muốn biết khi nào nhận được hàng."
+        },
+        {
+          "message_id": "VN-24-M02",
+          "speaker": "agent_1",
+          "text": "Em sẽ hỏi bên vận chuyển."
+        },
+        {
+          "message_id": "VN-24-M03",
+          "speaker": "agent_2",
+          "text": "Bên vận chuyển chưa cung cấp thời gian giao dự kiến."
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "awaiting_response",
+        "evidence": [
+          {
+            "message_id": "VN-24-M01",
+            "quote": "Tôi muốn biết khi nào nhận được hàng."
+          },
+          {
+            "message_id": "VN-24-M03",
+            "quote": "Bên vận chuyển chưa cung cấp thời gian giao dự kiến."
+          }
+        ],
+        "triage": "needs_review"
+      }
+    }
+  ]
+}

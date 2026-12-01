@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "body": {
+    "id": "70fb7a32-e7ed-462f-a7fa-0291b26813a8",
+    "tenant_id": "single-workspace",
+    "job_id": "8f6f2ade-8447-4d83-beee-77fb260e5001",
+    "run_id": "3555d8c7-6e01-42c8-b755-704a7eda5ed3",
+    "conversation_id": "6086f543-8615-45ad-8443-28ed96ac02ef",
+    "use_case": "pancake_complaint_wait",
+    "version": 1,
+    "snapshot_id": "be971de3-d605-42ea-b5bd-562e32d12439",
+    "snapshot_digest": "e86b78631458cd9ea71d0129cd60e44cd3ca9b6d451656c3ca16a1d1f5136a33",
+    "eligibility": "ELIGIBLE",
+    "execution": "LLM_SUCCEEDED",
+    "disposition": "PENDING_REVIEW",
+    "work_state": "OPEN",
+    "reason_code": "",
+    "next_action": "",
+    "data_owner_id": null,
+    "assignee_id": null,
+    "due_at": null,
+    "human_assessment": "",
+    "human_explanation": "",
+    "human_next_action": "",
+    "outcome_text": "",
+    "actor_id": "6a346497-4b6c-4bed-a932-92e4ed5d8132",
+    "policy_version": "ccma.synthetic.intervention.v1",
+    "prompt_version": "synthetic-activation-v1",
+    "schema_version": "ccma.intervention.v1",
+    "created_at": "2026-12-01T06:37:16.657125368Z",
+    "updated_at": "2026-12-01T06:37:16.657125368Z"
+  }
+}

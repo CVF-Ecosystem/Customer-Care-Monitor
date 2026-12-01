@@ -5383,6 +5383,11 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - R157 authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-157.json`
 - R157 predispatch review.: `docs/reviews/R157_M2_OPENAI_PREDISPATCH_REVIEW_2026-12-01.md`
 - R157 r156 handoff history.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R156_PORTABLE_PROFILE14_2026-12-01.md`
+- R157 receipt 1518cbc6d6.: `docs/reviews/probes/r157_m2_openai_20261201/holdout_reviewed.json`
+- R157 receipt 34014ffb25.: `docs/reviews/probes/r157_m2_openai_20261201/dev_reviewed.json`
+- R157 receipt 39dea3f277.: `docs/reviews/R157_M2_OPENAI_WORKER_RETURN_2026-12-01.md`
+- R157 receipt 8dca128271.: `docs/reviews/probes/r157_m2_openai_20261201/campaign_usage.json`
+- R157 receipt b64860f463.: `docs/reviews/probes/r157_m2_openai_20261201/tester_cases.json`
 - R157 tranche.: `CVF_SESSION/tranches/CCMAI-RUNTIME-157.json`
 - R157 work order.: `docs/work_orders/CCMAI_RUNTIME_157_M2_OPENAI_VERIFY.md`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.json`

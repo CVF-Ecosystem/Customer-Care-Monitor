@@ -1,0 +1,29 @@
+{
+  "batch": "tester-batch-1",
+  "http_status": 200,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "observed_usage": {
+    "prompt_tokens": 505,
+    "completion_tokens": 371,
+    "total_tokens": 876,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "raw_response_retained": true,
+  "strict_evidence_shape": "FAILED",
+  "observed_field": "text",
+  "required_field": "quote",
+  "source_quotes_verified": 4,
+  "semantically_agree": 4,
+  "original_batch_retry": false,
+  "decision": "Preserve the original raw response and strict-shape failure. Explicitly specify field names and JSON Schema on the three previously unsent batches. No resend of the first four cases.",
+  "owner": "Root independent reviewer"
+}

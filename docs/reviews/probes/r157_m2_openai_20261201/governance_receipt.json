@@ -1,0 +1,12 @@
+{
+  "provider": "OpenAI",
+  "providerCall": true,
+  "mock": false,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "inputDataClass": "invented Pancake fixture",
+  "request": "docs/reviews/probes/r157_m2_openai_20261201/wire-claim.json",
+  "response": "docs/reviews/probes/r157_m2_openai_20261201/wire-response.json",
+  "requestId": "req_787e2944f8e142dda705b49c5890bac7",
+  "httpStatus": 200,
+  "scope": "One real native complaint request under measured permission-denied and empty-source controls. Human production decisions and other entry paths outside scope."
+}

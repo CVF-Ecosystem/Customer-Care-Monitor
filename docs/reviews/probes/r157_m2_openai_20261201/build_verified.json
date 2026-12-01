@@ -1,0 +1,11 @@
+{
+  "source_commit": "e389026e7486904c01547c8e9c9706626bd83513",
+  "backend_tree": "d1eb457978ee78683c25cda98cd7e12a63ea423f",
+  "verified_files": 277,
+  "file_set_digest": "e1994531aba0fbefa7bc9349c007e0461b9dda9742295d99d04ebbe9c15545a5",
+  "observer_sha256": "772b29af4787a6eb1c480de67526a83d48676fade5af1ee86e1621051a8cd9ed",
+  "dockerfile_sha256": "49899725814b115a5f5ca6d8c7ba7a16cd21731748a24d4ed07e8b472cf6b0d1",
+  "app_image": "sha256:34af05b83b7a810c07d1a84db7378ecaca2566098eaf4083131e84112158abc2",
+  "db_image": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+  "observed_limitation": "Instrumented fixture app includes a one-call observation and admission wrapper on the native HTTP transport."
+}

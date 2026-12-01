@@ -1,0 +1,62 @@
+{
+  "protocol": "offline text-to-quote normalization only; original request and response retained unchanged",
+  "source_sha256": "f868b3135819563b64df547c726c51e154abf8c6024e2667eb3c27952cc69598",
+  "batch": "tester-batch-1",
+  "strict_shape": "FAIL",
+  "normalization": "evidence.text renamed to evidence.quote in derived copy only",
+  "valid_quotes": 4,
+  "usage": {
+    "prompt_tokens": 505,
+    "completion_tokens": 371,
+    "total_tokens": 876,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "semantic_assessments": [
+    {
+      "id": "VN-01",
+      "triage": "needs_review",
+      "evidence": {
+        "message_id": "VN-01-M01",
+        "quote": "Tôi nhận chiếc cốc bị nứt ở quai, dùng không an toàn."
+      },
+      "challenge_paraphrase": "Khách báo chiếc cốc bị nứt ở quai nên không an toàn khi dùng; nhân viên xin lỗi và nói sẽ kiểm tra phương án đổi hàng, cho thấy còn việc cần xử lý."
+    },
+    {
+      "id": "VN-02",
+      "triage": "needs_review",
+      "evidence": {
+        "message_id": "VN-02-M02",
+        "quote": "Bên em đã ghi nhận và đang đối soát."
+      },
+      "challenge_paraphrase": "Khách phản ánh bị trừ tiền hai lần cho cùng một lần gia hạn; phía hỗ trợ nói đã ghi nhận và đang đối soát, nên vẫn còn chờ xử lý."
+    },
+    {
+      "id": "VN-05",
+      "triage": "needs_review",
+      "evidence": {
+        "message_id": "VN-05-M01",
+        "quote": "Bên bạn hẹn phản hồi hôm qua, đến giờ mình vẫn chưa nhận được tin."
+      },
+      "challenge_paraphrase": "Khách cho biết bên hỗ trợ đã hẹn phản hồi từ hôm qua nhưng đến giờ vẫn chưa nhận được cập nhật; nhân viên nói đang hỏi lại bộ phận xử lý, nên chưa xong việc."
+    },
+    {
+      "id": "VN-06",
+      "triage": "needs_review",
+      "evidence": {
+        "message_id": "VN-06-M01",
+        "quote": "Yêu cầu hoàn tiền đang được kiểm tra, bên em sẽ cập nhật sau."
+      },
+      "challenge_paraphrase": "Nhân viên cho biết yêu cầu hoàn tiền vẫn đang được kiểm tra và sẽ cập nhật sau; khách chỉ nói đang chờ kết quả, nên vẫn còn yêu cầu chưa hoàn tất."
+    }
+  ],
+  "semantic_review": "PENDING_OFFLINE_COMPARISON"
+}

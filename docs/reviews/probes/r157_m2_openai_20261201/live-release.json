@@ -1,0 +1,11 @@
+{
+  "authority": "Owner 2026-12-01; R157 seed ee147afe, committed BUILD 8dff20fd. Root reviewed observed credential suffix, billing, M2-09 DENY and WAIT; one complaint only.",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "conversation_id": "6086f543-8615-45ad-8443-28ed96ac02ef",
+  "output_tokens": 768,
+  "negative_sha256": "2e05efaebf4f32d4977b7102dbcd417d46352d563cfd629b71b34652b0ccf026",
+  "deadline_utc": "2026-12-01T07:01:47Z",
+  "max_requests": 1,
+  "max_cost_usd": "0.009492",
+  "rate_basis": "8048 upper input tokens at USD 0.75/M plus 768 output at USD 4.50/M"
+}

@@ -1,0 +1,10 @@
+{
+  "failure": "Docker suppressed requested loopback port on internal-only network",
+  "wire_claim": false,
+  "database_ready": true,
+  "published_port": false,
+  "app_running": true,
+  "docker_port_exit": 1,
+  "client_start_marker": false,
+  "repair": "Reach localhost from inside the same owned app container. Retain original app/database and isolation."
+}

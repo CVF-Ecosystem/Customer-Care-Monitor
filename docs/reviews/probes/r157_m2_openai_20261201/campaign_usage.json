@@ -1,0 +1,59 @@
+{
+  "model": "gpt-5.4-mini-2026-03-17",
+  "source_commit": "e389026e7486904c01547c8e9c9706626bd83513",
+  "grant_shown_usd": "50.81",
+  "grant_expiry_date": "2026-12-02",
+  "customer_data_used": false,
+  "total_requests": 5,
+  "max_requests": 40,
+  "max_usd": "5",
+  "total_input_tokens": 2573,
+  "total_output_tokens": 1438,
+  "estimated_usd": "0.00840075",
+  "price_url": "https://developers.openai.com/api/docs/models/gpt-5.4-mini",
+  "final_billing_usd": null,
+  "requests": [
+    {
+      "action": "CCM complaint",
+      "status": 200,
+      "request_id": "req_787e2944f8e142dda705b49c5890bac7",
+      "input_tokens": 213,
+      "output_tokens": 170,
+      "estimated_usd": "0.00092475"
+    },
+    {
+      "action": "tester-batch-1",
+      "status": 200,
+      "request_id": "req_da3f52791508436c9a31c543e4c3ee50",
+      "input_tokens": 505,
+      "output_tokens": 371,
+      "estimated_usd": "0.00204825"
+    },
+    {
+      "action": "tester-batch-2",
+      "status": 200,
+      "request_id": "req_076d17099d824aa39f5c188781306389",
+      "input_tokens": 638,
+      "output_tokens": 271,
+      "estimated_usd": "0.001698"
+    },
+    {
+      "action": "tester-batch-3",
+      "status": 200,
+      "request_id": "req_ce6e4838572345cd98940fa7eb3c6c3b",
+      "input_tokens": 507,
+      "output_tokens": 328,
+      "estimated_usd": "0.00185625"
+    },
+    {
+      "action": "tester-batch-4",
+      "status": 200,
+      "request_id": "req_8227927aaec04792bd6654717b27ab6c",
+      "input_tokens": 710,
+      "output_tokens": 298,
+      "estimated_usd": "0.0018735"
+    }
+  ],
+  "holdout_exposed_to_provider": 0,
+  "cleanup": "Verified all owned containers, networks, DB volume and temporary key workspace removed; non-secret build images remain cached."
+}

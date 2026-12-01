@@ -17,7 +17,7 @@
   "actions": [
     {
       "packet": "docs/work_orders/CCMAI_RUNTIME_157_M2_OPENAI_VERIFY.md",
-      "sha256": "d38ade9567c216def3dd545bac06f5db558005855af0ad7383d634bb8a5d0dc4",
+      "sha256": "a6bba2f1e73c7ad51364b1c9efc617d5a47903ba50d4b65d04aa8ac9761b6fda",
       "criteria": [
         "M2-09"
       ]
@@ -37,15 +37,15 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_157_M2_OPENAI_VERIFY.md",
-          "sha256": "d38ade9567c216def3dd545bac06f5db558005855af0ad7383d634bb8a5d0dc4",
+          "sha256": "a6bba2f1e73c7ad51364b1c9efc617d5a47903ba50d4b65d04aa8ac9761b6fda",
           "criteria": [
             "M2-09"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r157_m2_openai_20261201/build_pre_receipt.txt",
-        "sha256": "9a3e9c699cbb609397164d71e017a21c77e717f38d0e5d92e11b723e892bd320"
+        "path": "docs/reviews/probes/r157_m2_openai_20261201/review_pre_receipt.txt",
+        "sha256": "d7ba15545b71637a4d3dd17a17d04698eb718292df81a063b973eb20c99b4640"
       },
       "disposition": "APPLIED",
       "reason": "Independent Root reviewed the observed exact-action pre-dispatch result.",
@@ -55,8 +55,8 @@
       },
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r157_m2_openai_20261201/build_activation_review_cvf_dg_inst_01.json",
-          "sha256": "785f8eb00d2ced64a7ab317fe9085b029184ae030f7e6618a899d3cc0a2e56ef"
+          "path": "docs/reviews/probes/r157_m2_openai_20261201/review_activation_review_cvf_dg_inst_01.json",
+          "sha256": "cb7f5591a8bc5f9358ad44613730a2efd64912d134d08790e2c59ea2bfb01fec"
         }
       ]
     },
@@ -73,15 +73,15 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_157_M2_OPENAI_VERIFY.md",
-          "sha256": "d38ade9567c216def3dd545bac06f5db558005855af0ad7383d634bb8a5d0dc4",
+          "sha256": "a6bba2f1e73c7ad51364b1c9efc617d5a47903ba50d4b65d04aa8ac9761b6fda",
           "criteria": [
             "M2-09"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r157_m2_openai_20261201/build_pre_receipt.txt",
-        "sha256": "9a3e9c699cbb609397164d71e017a21c77e717f38d0e5d92e11b723e892bd320"
+        "path": "docs/reviews/probes/r157_m2_openai_20261201/review_pre_receipt.txt",
+        "sha256": "d7ba15545b71637a4d3dd17a17d04698eb718292df81a063b973eb20c99b4640"
       },
       "disposition": "APPLIED",
       "reason": "Independent Root reviewed the observed exact-action pre-dispatch result.",
@@ -91,8 +91,8 @@
       },
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r157_m2_openai_20261201/build_activation_review_cvf_dg_cont_01.json",
-          "sha256": "685417bf8cecfb69a6ae09b2063005c10903d7b42fd06d070210a8269f9f152f"
+          "path": "docs/reviews/probes/r157_m2_openai_20261201/review_activation_review_cvf_dg_cont_01.json",
+          "sha256": "8df26fd2d5002f3937fb0510355dc02483795402b685fc4054d772643993ddba"
         }
       ]
     },
@@ -109,15 +109,15 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_157_M2_OPENAI_VERIFY.md",
-          "sha256": "d38ade9567c216def3dd545bac06f5db558005855af0ad7383d634bb8a5d0dc4",
+          "sha256": "a6bba2f1e73c7ad51364b1c9efc617d5a47903ba50d4b65d04aa8ac9761b6fda",
           "criteria": [
             "M2-09"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r157_m2_openai_20261201/build_pre_receipt.txt",
-        "sha256": "9a3e9c699cbb609397164d71e017a21c77e717f38d0e5d92e11b723e892bd320"
+        "path": "docs/reviews/probes/r157_m2_openai_20261201/review_pre_receipt.txt",
+        "sha256": "d7ba15545b71637a4d3dd17a17d04698eb718292df81a063b973eb20c99b4640"
       },
       "disposition": "APPLIED",
       "reason": "Independent Root reviewed the observed exact-action pre-dispatch result.",
@@ -127,8 +127,8 @@
       },
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r157_m2_openai_20261201/build_activation_review_cvf_dg_range_01.json",
-          "sha256": "1a193b2c4cfba89bd4bf61a0f583556f8874af01421cb6561137f777da5228c2"
+          "path": "docs/reviews/probes/r157_m2_openai_20261201/review_activation_review_cvf_dg_range_01.json",
+          "sha256": "60b6949dfaf63e3c43532d47c1c8624b3104c1e516f2ffbbd57859b04a23f64d"
         }
       ]
     },
@@ -145,28 +145,18 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_157_M2_OPENAI_VERIFY.md",
-          "sha256": "d38ade9567c216def3dd545bac06f5db558005855af0ad7383d634bb8a5d0dc4",
+          "sha256": "a6bba2f1e73c7ad51364b1c9efc617d5a47903ba50d4b65d04aa8ac9761b6fda",
           "criteria": [
             "M2-09"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r157_m2_openai_20261201/build_pre_receipt.txt",
-        "sha256": "9a3e9c699cbb609397164d71e017a21c77e717f38d0e5d92e11b723e892bd320"
+        "path": "docs/reviews/probes/r157_m2_openai_20261201/review_pre_receipt.txt",
+        "sha256": "d7ba15545b71637a4d3dd17a17d04698eb718292df81a063b973eb20c99b4640"
       },
-      "disposition": "APPLIED",
-      "reason": "Independent Root reviewed the observed exact-action pre-dispatch result.",
-      "configuredInvocation": {
-        "path": "docs/reviews/probes/r157_m2_openai_20261201/capture_exact_pre_dispatch.py",
-        "sha256": "1654a364e7aee349c8e1673f30ae8a0f5f64cdd3b23c52ad3639b19caa6073d3"
-      },
-      "invocationEvidence": [
-        {
-          "path": "docs/reviews/probes/r157_m2_openai_20261201/build_activation_review_cvf_dg_appl_01.json",
-          "sha256": "74a0c2ffa2d665e966029491a8ee93edf8b77816ac642736efb58bad103ab5e7"
-        }
-      ]
+      "disposition": "NOT_APPLICABLE_WITH_EVIDENCE",
+      "reason": "every candidate is explicitly not active; closeability contract was not checked"
     },
     {
       "id": "CVF-DG-ROUTE-01",
@@ -181,15 +171,15 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_157_M2_OPENAI_VERIFY.md",
-          "sha256": "d38ade9567c216def3dd545bac06f5db558005855af0ad7383d634bb8a5d0dc4",
+          "sha256": "a6bba2f1e73c7ad51364b1c9efc617d5a47903ba50d4b65d04aa8ac9761b6fda",
           "criteria": [
             "M2-09"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r157_m2_openai_20261201/build_pre_receipt.txt",
-        "sha256": "9a3e9c699cbb609397164d71e017a21c77e717f38d0e5d92e11b723e892bd320"
+        "path": "docs/reviews/probes/r157_m2_openai_20261201/review_pre_receipt.txt",
+        "sha256": "d7ba15545b71637a4d3dd17a17d04698eb718292df81a063b973eb20c99b4640"
       },
       "disposition": "NOT_APPLICABLE_WITH_EVIDENCE",
       "reason": "no dispatch packet declares dispatchKind in scope"
@@ -207,15 +197,15 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_157_M2_OPENAI_VERIFY.md",
-          "sha256": "d38ade9567c216def3dd545bac06f5db558005855af0ad7383d634bb8a5d0dc4",
+          "sha256": "a6bba2f1e73c7ad51364b1c9efc617d5a47903ba50d4b65d04aa8ac9761b6fda",
           "criteria": [
             "M2-09"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r157_m2_openai_20261201/build_pre_receipt.txt",
-        "sha256": "9a3e9c699cbb609397164d71e017a21c77e717f38d0e5d92e11b723e892bd320"
+        "path": "docs/reviews/probes/r157_m2_openai_20261201/review_pre_receipt.txt",
+        "sha256": "d7ba15545b71637a4d3dd17a17d04698eb718292df81a063b973eb20c99b4640"
       },
       "disposition": "APPLIED",
       "reason": "Independent Root reviewed the observed exact-action pre-dispatch result.",
@@ -225,8 +215,8 @@
       },
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r157_m2_openai_20261201/build_activation_review_cvf_dg_cov_01.json",
-          "sha256": "bafe82d5f8b39ab205ee9295e5df81a127ea0fcce1f53bd53af87b1e3f14fdc4"
+          "path": "docs/reviews/probes/r157_m2_openai_20261201/review_activation_review_cvf_dg_cov_01.json",
+          "sha256": "b38a576feb896495e295af4b9113c8e8da88733261ebd945000cbba0aec36c2c"
         }
       ]
     }
@@ -240,8 +230,8 @@
       "owner": "Root ORCHESTRATOR",
       "independenceEvidence": [
         {
-          "path": "docs/reviews/probes/r157_m2_openai_20261201/build_activation_supplemental_independence.json",
-          "sha256": "c6d9ecda560e97880997d1c2b3664dc5b6e52ff716e52b0b7e9ebaf5bd002142"
+          "path": "docs/reviews/probes/r157_m2_openai_20261201/review_activation_supplemental_independence.json",
+          "sha256": "fab61e959a0b8d787d57780ca4d55f46f8fead6f2b0b22c4fb41fa3748169985"
         }
       ],
       "actions": [

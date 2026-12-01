@@ -4,6 +4,11 @@
   "updatedAt": "2026-12-01",
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
+    {"id": "r157-receipt-8dca128271-20261201", "family": "continuity", "path": "docs/reviews/probes/r157_m2_openai_20261201/campaign_usage.json", "status": "ACTIVE", "description": "R157 receipt 8dca128271."},
+    {"id": "r157-receipt-b64860f463-20261201", "family": "continuity", "path": "docs/reviews/probes/r157_m2_openai_20261201/tester_cases.json", "status": "ACTIVE", "description": "R157 receipt b64860f463."},
+    {"id": "r157-receipt-34014ffb25-20261201", "family": "continuity", "path": "docs/reviews/probes/r157_m2_openai_20261201/dev_reviewed.json", "status": "ACTIVE", "description": "R157 receipt 34014ffb25."},
+    {"id": "r157-receipt-1518cbc6d6-20261201", "family": "continuity", "path": "docs/reviews/probes/r157_m2_openai_20261201/holdout_reviewed.json", "status": "ACTIVE", "description": "R157 receipt 1518cbc6d6."},
+    {"id": "r157-receipt-39dea3f277-20261201", "family": "continuity", "path": "docs/reviews/R157_M2_OPENAI_WORKER_RETURN_2026-12-01.md", "status": "ACTIVE", "description": "R157 receipt 39dea3f277."},
     {"id": "r157-predispatch-review-20261201", "family": "continuity", "path": "docs/reviews/R157_M2_OPENAI_PREDISPATCH_REVIEW_2026-12-01.md", "status": "ACTIVE", "description": "R157 predispatch review."},
     {"id": "r157-authority-20261201", "family": "continuity", "path": "CVF_SESSION/authority/CCMAI-RUNTIME-157.json", "status": "ACTIVE", "description": "R157 authority."},
     {"id": "r157-tranche-20261201", "family": "continuity", "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-157.json", "status": "ACTIVE", "description": "R157 tranche."},

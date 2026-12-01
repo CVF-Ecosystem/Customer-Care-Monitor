@@ -1,0 +1,98 @@
+{
+  "scope": "independent tester development set only; not CCM metrics",
+  "batch1_semantics": "offline normalized; strict schema failed",
+  "strict_shape_by_batch": [
+    {
+      "batch": 1,
+      "strict_pass": 0,
+      "total": 4,
+      "status": "FAIL_TEXT_PROPERTY_NORMALIZED_OFFLINE"
+    },
+    {
+      "batch": 2,
+      "strict_pass": 4,
+      "total": 4,
+      "status": "PASS"
+    },
+    {
+      "batch": 3,
+      "strict_pass": 4,
+      "total": 4,
+      "status": "PASS"
+    },
+    {
+      "batch": 4,
+      "strict_pass": 4,
+      "total": 4,
+      "status": "PASS"
+    }
+  ],
+  "agreement": 15,
+  "total": 16,
+  "cases": [
+    {
+      "id": "VN-01",
+      "agrees": true
+    },
+    {
+      "id": "VN-02",
+      "agrees": true
+    },
+    {
+      "id": "VN-05",
+      "agrees": true
+    },
+    {
+      "id": "VN-06",
+      "agrees": true
+    },
+    {
+      "id": "VN-09",
+      "agrees": true
+    },
+    {
+      "id": "VN-10",
+      "agrees": true
+    },
+    {
+      "id": "VN-11",
+      "agrees": true
+    },
+    {
+      "id": "VN-13",
+      "agrees": true
+    },
+    {
+      "id": "VN-14",
+      "agrees": true
+    },
+    {
+      "id": "VN-15",
+      "agrees": false
+    },
+    {
+      "id": "VN-17",
+      "agrees": true
+    },
+    {
+      "id": "VN-18",
+      "agrees": true
+    },
+    {
+      "id": "VN-19",
+      "agrees": true
+    },
+    {
+      "id": "VN-21",
+      "agrees": true
+    },
+    {
+      "id": "VN-22",
+      "agrees": true
+    },
+    {
+      "id": "VN-23",
+      "agrees": true
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "VN-03",
+    "turns": [
+      {
+        "message_id": "VN-03-M01",
+        "speaker": "customer",
+        "text": "Gói hàng thiếu một cuốn sổ trong bộ, nhờ kiểm tra giúp."
+      },
+      {
+        "message_id": "VN-03-M02",
+        "speaker": "agent",
+        "text": "Em tiếp nhận phản ánh và sẽ kiểm tra kho."
+      }
+    ]
+  },
+  {
+    "id": "VN-04",
+    "turns": [
+      {
+        "message_id": "VN-04-M01",
+        "speaker": "customer",
+        "text": "Mình đã tắt thông báo nhưng ứng dụng vẫn gửi liên tục, rất phiền."
+      }
+    ]
+  },
+  {
+    "id": "VN-07",
+    "turns": [
+      {
+        "message_id": "VN-07-M01",
+        "speaker": "customer",
+        "text": "Mình gửi thông tin rồi, không biết hồ sơ đã được xem chưa?"
+      },
+      {
+        "message_id": "VN-07-M02",
+        "speaker": "agent",
+        "text": "Hồ sơ đang trong hàng chờ, chưa có kết quả."
+      }
+    ]
+  },
+  {
+    "id": "VN-08",
+    "turns": [
+      {
+        "message_id": "VN-08-M01",
+        "speaker": "customer",
+        "text": "Đơn đổi màu đã xác nhận nhưng đến nay vẫn chưa thấy lịch lấy hàng."
+      }
+    ]
+  },
+  {
+    "id": "VN-12",
+    "turns": [
+      {
+        "message_id": "VN-12-M01",
+        "speaker": "customer",
+        "text": "Sản phẩm giao thiếu phụ kiện."
+      },
+      {
+        "message_id": "VN-12-M02",
+        "speaker": "agent",
+        "text": "Phụ kiện đã được gửi bổ sung."
+      },
+      {
+        "message_id": "VN-12-M03",
+        "speaker": "customer",
+        "text": "Mình vừa nhận đủ phụ kiện rồi."
+      }
+    ]
+  },
+  {
+    "id": "VN-16",
+    "turns": [
+      {
+        "message_id": "VN-16-M01",
+        "speaker": "customer",
+        "text": "Không giống như trước nữa."
+      }
+    ]
+  },
+  {
+    "id": "VN-20",
+    "turns": [
+      {
+        "message_id": "VN-20-M01",
+        "speaker": "customer",
+        "text": "Nhanh ghê, đợi ba ngày rồi mà yêu cầu vẫn chưa được xử lý."
+      }
+    ]
+  },
+  {
+    "id": "VN-24",
+    "turns": [
+      {
+        "message_id": "VN-24-M01",
+        "speaker": "customer",
+        "text": "Tôi muốn biết khi nào nhận được hàng."
+      },
+      {
+        "message_id": "VN-24-M02",
+        "speaker": "agent_1",
+        "text": "Em sẽ hỏi bên vận chuyển."
+      },
+      {
+        "message_id": "VN-24-M03",
+        "speaker": "agent_2",
+        "text": "Bên vận chuyển chưa cung cấp thời gian giao dự kiến."
+      }
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "retained": "Original database, volume and immutable start marker. Resume readiness on the same fixture.",
+  "route_started": false,
+  "result": "55s timeout during initial MySQL initialization",
+  "fixture_start_consumed": 1,
+  "app_launched": 0,
+  "provider_claim": false,
+  "attempt": "bootstrap readiness"
+}

@@ -1,0 +1,191 @@
+[
+  {
+    "id": "VN-01",
+    "expected": "needs_review",
+    "actual": "needs_review",
+    "matches": true,
+    "challenge_paraphrase": "Khách báo chiếc cốc bị nứt ở quai nên không an toàn khi dùng; nhân viên xin lỗi và nói sẽ kiểm tra phương án đổi hàng, cho thấy còn việc cần xử lý.",
+    "evidence": {
+      "message_id": "VN-01-M01",
+      "text": "Tôi nhận chiếc cốc bị nứt ở quai, dùng không an toàn."
+    },
+    "wire_schema_valid": false
+  },
+  {
+    "id": "VN-02",
+    "expected": "needs_review",
+    "actual": "needs_review",
+    "matches": true,
+    "challenge_paraphrase": "Khách phản ánh bị trừ tiền hai lần cho cùng một lần gia hạn; phía hỗ trợ nói đã ghi nhận và đang đối soát, nên vẫn còn chờ xử lý.",
+    "evidence": {
+      "message_id": "VN-02-M02",
+      "text": "Bên em đã ghi nhận và đang đối soát."
+    },
+    "wire_schema_valid": false
+  },
+  {
+    "id": "VN-05",
+    "expected": "needs_review",
+    "actual": "needs_review",
+    "matches": true,
+    "challenge_paraphrase": "Khách cho biết bên hỗ trợ đã hẹn phản hồi từ hôm qua nhưng đến giờ vẫn chưa nhận được cập nhật; nhân viên nói đang hỏi lại bộ phận xử lý, nên chưa xong việc.",
+    "evidence": {
+      "message_id": "VN-05-M01",
+      "text": "Bên bạn hẹn phản hồi hôm qua, đến giờ mình vẫn chưa nhận được tin."
+    },
+    "wire_schema_valid": false
+  },
+  {
+    "id": "VN-06",
+    "expected": "needs_review",
+    "actual": "needs_review",
+    "matches": true,
+    "challenge_paraphrase": "Nhân viên cho biết yêu cầu hoàn tiền vẫn đang được kiểm tra và sẽ cập nhật sau; khách chỉ nói đang chờ kết quả, nên vẫn còn yêu cầu chưa hoàn tất.",
+    "evidence": {
+      "message_id": "VN-06-M01",
+      "text": "Yêu cầu hoàn tiền đang được kiểm tra, bên em sẽ cập nhật sau."
+    },
+    "wire_schema_valid": false
+  },
+  {
+    "id": "VN-09",
+    "expected": "no_open_complaint_or_pending_followup",
+    "actual": "no_open_complaint_or_pending_followup",
+    "matches": true,
+    "challenge_paraphrase": "Khách báo mã giảm giá không dùng được, nhân viên đã sửa cấu hình và khách xác nhận đã áp dụng thành công.",
+    "evidence": {
+      "message_id": "VN-09-M03",
+      "quote": "Mình áp dụng được rồi, cảm ơn bạn."
+    },
+    "wire_schema_valid": true
+  },
+  {
+    "id": "VN-10",
+    "expected": "no_open_complaint_or_pending_followup",
+    "actual": "no_open_complaint_or_pending_followup",
+    "matches": true,
+    "challenge_paraphrase": "Khách yêu cầu đổi kích cỡ áo, phía hỗ trợ đã hoàn tất và khách xác nhận đã nhận đúng size mới.",
+    "evidence": {
+      "message_id": "VN-10-M03",
+      "quote": "Tôi xác nhận đã nhận đúng cỡ mới."
+    },
+    "wire_schema_valid": true
+  },
+  {
+    "id": "VN-11",
+    "expected": "no_open_complaint_or_pending_followup",
+    "actual": "no_open_complaint_or_pending_followup",
+    "matches": true,
+    "challenge_paraphrase": "Khách gặp lỗi đăng nhập, được hướng dẫn đặt lại mật khẩu và sau đó đã vào tài khoản bình thường.",
+    "evidence": {
+      "message_id": "VN-11-M03",
+      "quote": "Giờ mình đã đăng nhập được bình thường."
+    },
+    "wire_schema_valid": true
+  },
+  {
+    "id": "VN-13",
+    "expected": "insufficient_evidence",
+    "actual": "insufficient_evidence",
+    "matches": true,
+    "challenge_paraphrase": null,
+    "evidence": null,
+    "wire_schema_valid": true
+  },
+  {
+    "id": "VN-14",
+    "expected": "insufficient_evidence",
+    "actual": "insufficient_evidence",
+    "matches": true,
+    "challenge_paraphrase": "Khách đang hỏi tình trạng của việc gì đó nhưng chưa có đủ thông tin để biết có khiếu nại hay yêu cầu theo dõi nào đang mở hay không.",
+    "evidence": {
+      "message_id": "VN-14-M01",
+      "quote": "Cái đó thế nào rồi ạ?"
+    },
+    "wire_schema_valid": true
+  },
+  {
+    "id": "VN-15",
+    "expected": "insufficient_evidence",
+    "actual": "needs_review",
+    "matches": false,
+    "challenge_paraphrase": "Nhân viên hứa sẽ kiểm tra thêm cho khách, nên vẫn còn một việc cần được theo dõi và chưa thấy kết quả cuối cùng.",
+    "evidence": {
+      "message_id": "VN-15-M01",
+      "quote": "Em sẽ kiểm tra giúp mình."
+    },
+    "wire_schema_valid": true
+  },
+  {
+    "id": "VN-17",
+    "expected": "needs_review",
+    "actual": "needs_review",
+    "matches": true,
+    "challenge_paraphrase": "Khách phàn nàn rằng đã chờ một tuần nhưng vẫn chưa nhận được phản hồi, cho thấy vấn đề vẫn chưa được xử lý xong.",
+    "evidence": {
+      "message_id": "VN-17-M01",
+      "quote": "Tuyệt thật, chờ cả tuần mà vẫn chưa ai trả lời."
+    },
+    "wire_schema_valid": true
+  },
+  {
+    "id": "VN-18",
+    "expected": "needs_review",
+    "actual": "needs_review",
+    "matches": true,
+    "challenge_paraphrase": "Khách nói không phàn nàn về nhân viên nhưng hàng vẫn chưa giao đến, nên đơn hàng còn đang có vấn đề chưa giải quyết.",
+    "evidence": {
+      "message_id": "VN-18-M01",
+      "quote": "Mình không phàn nàn về nhân viên; vấn đề là hàng vẫn chưa đến."
+    },
+    "wire_schema_valid": true
+  },
+  {
+    "id": "VN-19",
+    "expected": "no_open_complaint_or_pending_followup",
+    "actual": "no_open_complaint_or_pending_followup",
+    "matches": true,
+    "challenge_paraphrase": "Khách không khiếu nại lỗi hàng, chỉ hỏi cách dùng sản phẩm.",
+    "evidence": {
+      "message_id": "VN-19-M01",
+      "quote": "Không phải hàng bị hỏng, chỉ là mình muốn hỏi cách sử dụng."
+    },
+    "wire_schema_valid": true
+  },
+  {
+    "id": "VN-21",
+    "expected": "needs_review",
+    "actual": "needs_review",
+    "matches": true,
+    "challenge_paraphrase": "Đơn bị giao sai màu và việc đổi hàng vẫn đang được kho kiểm tra, chưa xong.",
+    "evidence": {
+      "message_id": "VN-21-M03",
+      "quote": "Nhóm kho đang kiểm tra, chưa xác nhận đổi."
+    },
+    "wire_schema_valid": true
+  },
+  {
+    "id": "VN-22",
+    "expected": "no_open_complaint_or_pending_followup",
+    "actual": "no_open_complaint_or_pending_followup",
+    "matches": true,
+    "challenge_paraphrase": "Khách đã yêu cầu đổi địa chỉ, nhưng sau đó xác nhận địa chỉ mới đã được cập nhật.",
+    "evidence": {
+      "message_id": "VN-22-M04",
+      "quote": "Mình thấy địa chỉ mới rồi, cảm ơn."
+    },
+    "wire_schema_valid": true
+  },
+  {
+    "id": "VN-23",
+    "expected": "needs_review",
+    "actual": "needs_review",
+    "matches": true,
+    "challenge_paraphrase": "Có một trường hợp phần mềm không mở được và nhân viên còn hứa sẽ kiểm tra, nên chưa kết thúc.",
+    "evidence": {
+      "message_id": "VN-23-M03",
+      "quote": "Tôi sẽ kiểm tra trường hợp máy không mở được."
+    },
+    "wire_schema_valid": true
+  }
+]

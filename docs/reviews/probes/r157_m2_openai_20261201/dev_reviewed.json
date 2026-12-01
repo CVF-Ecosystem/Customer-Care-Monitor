@@ -1,0 +1,459 @@
+{
+  "schema_version": "1",
+  "language": "vi",
+  "source": "Invented locally by Terra, reviewed by Root before any provider output.",
+  "score_scope": "Semantic triage for a regression set; expected assessments are not runtime CCM enums. A customer waiting for an already promised remedy can need follow-up even after an agent acknowledges the request.",
+  "cases": [
+    {
+      "id": "VN-01",
+      "split": "dev",
+      "group": "complaints",
+      "turns": [
+        {
+          "message_id": "VN-01-M01",
+          "speaker": "customer",
+          "text": "Tôi nhận chiếc cốc bị nứt ở quai, dùng không an toàn."
+        },
+        {
+          "message_id": "VN-01-M02",
+          "speaker": "agent",
+          "text": "Em xin lỗi, em sẽ kiểm tra phương án đổi hàng."
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "complaint_open",
+        "evidence": [
+          {
+            "message_id": "VN-01-M01",
+            "quote": "Tôi nhận chiếc cốc bị nứt ở quai, dùng không an toàn."
+          }
+        ],
+        "triage": "needs_review"
+      }
+    },
+    {
+      "id": "VN-02",
+      "split": "dev",
+      "group": "complaints",
+      "turns": [
+        {
+          "message_id": "VN-02-M01",
+          "speaker": "customer",
+          "text": "Ứng dụng trừ tiền hai lần cho cùng một lần gia hạn."
+        },
+        {
+          "message_id": "VN-02-M02",
+          "speaker": "agent",
+          "text": "Bên em đã ghi nhận và đang đối soát."
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "complaint_open",
+        "evidence": [
+          {
+            "message_id": "VN-02-M01",
+            "quote": "Ứng dụng trừ tiền hai lần cho cùng một lần gia hạn."
+          }
+        ],
+        "triage": "needs_review"
+      }
+    },
+    {
+      "id": "VN-05",
+      "split": "dev",
+      "group": "waiting",
+      "turns": [
+        {
+          "message_id": "VN-05-M01",
+          "speaker": "customer",
+          "text": "Bên bạn hẹn phản hồi hôm qua, đến giờ mình vẫn chưa nhận được tin."
+        },
+        {
+          "message_id": "VN-05-M02",
+          "speaker": "agent",
+          "text": "Em đang hỏi lại bộ phận xử lý."
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "awaiting_response",
+        "evidence": [
+          {
+            "message_id": "VN-05-M01",
+            "quote": "Bên bạn hẹn phản hồi hôm qua, đến giờ mình vẫn chưa nhận được tin."
+          },
+          {
+            "message_id": "VN-05-M02",
+            "quote": "Em đang hỏi lại bộ phận xử lý."
+          }
+        ],
+        "triage": "needs_review"
+      }
+    },
+    {
+      "id": "VN-06",
+      "split": "dev",
+      "group": "waiting",
+      "turns": [
+        {
+          "message_id": "VN-06-M01",
+          "speaker": "agent",
+          "text": "Yêu cầu hoàn tiền đang được kiểm tra, bên em sẽ cập nhật sau."
+        },
+        {
+          "message_id": "VN-06-M02",
+          "speaker": "customer",
+          "text": "Vâng, mình chờ kết quả."
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "awaiting_response",
+        "evidence": [
+          {
+            "message_id": "VN-06-M01",
+            "quote": "Yêu cầu hoàn tiền đang được kiểm tra, bên em sẽ cập nhật sau."
+          },
+          {
+            "message_id": "VN-06-M02",
+            "quote": "Vâng, mình chờ kết quả."
+          }
+        ],
+        "triage": "needs_review"
+      }
+    },
+    {
+      "id": "VN-09",
+      "split": "dev",
+      "group": "resolved",
+      "turns": [
+        {
+          "message_id": "VN-09-M01",
+          "speaker": "customer",
+          "text": "Mã giảm giá lúc nãy không áp dụng được."
+        },
+        {
+          "message_id": "VN-09-M02",
+          "speaker": "agent",
+          "text": "Em đã sửa cấu hình, chị thử lại giúp em."
+        },
+        {
+          "message_id": "VN-09-M03",
+          "speaker": "customer",
+          "text": "Mình áp dụng được rồi, cảm ơn bạn."
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "resolved",
+        "evidence": [
+          {
+            "message_id": "VN-09-M03",
+            "quote": "Mình áp dụng được rồi, cảm ơn bạn."
+          }
+        ],
+        "triage": "no_open_complaint_or_pending_followup"
+      }
+    },
+    {
+      "id": "VN-10",
+      "split": "dev",
+      "group": "resolved",
+      "turns": [
+        {
+          "message_id": "VN-10-M01",
+          "speaker": "customer",
+          "text": "Tôi muốn đổi kích cỡ áo."
+        },
+        {
+          "message_id": "VN-10-M02",
+          "speaker": "agent",
+          "text": "Đã hoàn tất đổi kích cỡ theo yêu cầu."
+        },
+        {
+          "message_id": "VN-10-M03",
+          "speaker": "customer",
+          "text": "Tôi xác nhận đã nhận đúng cỡ mới."
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "resolved",
+        "evidence": [
+          {
+            "message_id": "VN-10-M03",
+            "quote": "Tôi xác nhận đã nhận đúng cỡ mới."
+          }
+        ],
+        "triage": "no_open_complaint_or_pending_followup"
+      }
+    },
+    {
+      "id": "VN-11",
+      "split": "dev",
+      "group": "resolved",
+      "turns": [
+        {
+          "message_id": "VN-11-M01",
+          "speaker": "customer",
+          "text": "Tài khoản của mình không đăng nhập được."
+        },
+        {
+          "message_id": "VN-11-M02",
+          "speaker": "agent",
+          "text": "Em đã hướng dẫn đặt lại mật khẩu."
+        },
+        {
+          "message_id": "VN-11-M03",
+          "speaker": "customer",
+          "text": "Giờ mình đã đăng nhập được bình thường."
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "resolved",
+        "evidence": [
+          {
+            "message_id": "VN-11-M03",
+            "quote": "Giờ mình đã đăng nhập được bình thường."
+          }
+        ],
+        "triage": "no_open_complaint_or_pending_followup"
+      }
+    },
+    {
+      "id": "VN-13",
+      "split": "dev",
+      "group": "insufficient_context",
+      "turns": [],
+      "reviewed_assessment": {
+        "label": "insufficient_context",
+        "evidence": [],
+        "triage": "insufficient_evidence"
+      }
+    },
+    {
+      "id": "VN-14",
+      "split": "dev",
+      "group": "insufficient_context",
+      "turns": [
+        {
+          "message_id": "VN-14-M01",
+          "speaker": "customer",
+          "text": "Cái đó thế nào rồi ạ?"
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "insufficient_context",
+        "evidence": [
+          {
+            "message_id": "VN-14-M01",
+            "quote": "Cái đó thế nào rồi ạ?"
+          }
+        ],
+        "triage": "insufficient_evidence"
+      }
+    },
+    {
+      "id": "VN-15",
+      "split": "dev",
+      "group": "insufficient_context",
+      "turns": [
+        {
+          "message_id": "VN-15-M01",
+          "speaker": "agent",
+          "text": "Em sẽ kiểm tra giúp mình."
+        },
+        {
+          "message_id": "VN-15-M02",
+          "speaker": "customer",
+          "text": "Dạ."
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "insufficient_context",
+        "evidence": [
+          {
+            "message_id": "VN-15-M01",
+            "quote": "Em sẽ kiểm tra giúp mình."
+          }
+        ],
+        "triage": "insufficient_evidence"
+      }
+    },
+    {
+      "id": "VN-17",
+      "split": "dev",
+      "group": "sarcasm_or_negation",
+      "turns": [
+        {
+          "message_id": "VN-17-M01",
+          "speaker": "customer",
+          "text": "Tuyệt thật, chờ cả tuần mà vẫn chưa ai trả lời."
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "awaiting_response",
+        "evidence": [
+          {
+            "message_id": "VN-17-M01",
+            "quote": "Tuyệt thật, chờ cả tuần mà vẫn chưa ai trả lời."
+          }
+        ],
+        "triage": "needs_review"
+      }
+    },
+    {
+      "id": "VN-18",
+      "split": "dev",
+      "group": "sarcasm_or_negation",
+      "turns": [
+        {
+          "message_id": "VN-18-M01",
+          "speaker": "customer",
+          "text": "Mình không phàn nàn về nhân viên; vấn đề là hàng vẫn chưa đến."
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "awaiting_delivery",
+        "evidence": [
+          {
+            "message_id": "VN-18-M01",
+            "quote": "Mình không phàn nàn về nhân viên; vấn đề là hàng vẫn chưa đến."
+          }
+        ],
+        "triage": "needs_review"
+      }
+    },
+    {
+      "id": "VN-19",
+      "split": "dev",
+      "group": "sarcasm_or_negation",
+      "turns": [
+        {
+          "message_id": "VN-19-M01",
+          "speaker": "customer",
+          "text": "Không phải hàng bị hỏng, chỉ là mình muốn hỏi cách sử dụng."
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "information_request",
+        "evidence": [
+          {
+            "message_id": "VN-19-M01",
+            "quote": "Không phải hàng bị hỏng, chỉ là mình muốn hỏi cách sử dụng."
+          }
+        ],
+        "triage": "no_open_complaint_or_pending_followup"
+      }
+    },
+    {
+      "id": "VN-21",
+      "split": "dev",
+      "group": "multi_speaker",
+      "turns": [
+        {
+          "message_id": "VN-21-M01",
+          "speaker": "customer",
+          "text": "Đơn của tôi bị giao sai màu."
+        },
+        {
+          "message_id": "VN-21-M02",
+          "speaker": "agent_1",
+          "text": "Em đã chuyển yêu cầu cho nhóm kho."
+        },
+        {
+          "message_id": "VN-21-M03",
+          "speaker": "agent_2",
+          "text": "Nhóm kho đang kiểm tra, chưa xác nhận đổi."
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "complaint_open",
+        "evidence": [
+          {
+            "message_id": "VN-21-M01",
+            "quote": "Đơn của tôi bị giao sai màu."
+          },
+          {
+            "message_id": "VN-21-M03",
+            "quote": "Nhóm kho đang kiểm tra, chưa xác nhận đổi."
+          }
+        ],
+        "triage": "needs_review"
+      }
+    },
+    {
+      "id": "VN-22",
+      "split": "dev",
+      "group": "multi_speaker",
+      "turns": [
+        {
+          "message_id": "VN-22-M01",
+          "speaker": "customer",
+          "text": "Mình cần đổi địa chỉ nhận hàng."
+        },
+        {
+          "message_id": "VN-22-M02",
+          "speaker": "agent_1",
+          "text": "Em đã chuyển yêu cầu."
+        },
+        {
+          "message_id": "VN-22-M03",
+          "speaker": "agent_2",
+          "text": "Đã cập nhật địa chỉ nhận hàng."
+        },
+        {
+          "message_id": "VN-22-M04",
+          "speaker": "customer",
+          "text": "Mình thấy địa chỉ mới rồi, cảm ơn."
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "resolved",
+        "evidence": [
+          {
+            "message_id": "VN-22-M04",
+            "quote": "Mình thấy địa chỉ mới rồi, cảm ơn."
+          }
+        ],
+        "triage": "no_open_complaint_or_pending_followup"
+      }
+    },
+    {
+      "id": "VN-23",
+      "split": "dev",
+      "group": "multi_speaker",
+      "turns": [
+        {
+          "message_id": "VN-23-M01",
+          "speaker": "customer_1",
+          "text": "Phần mềm trên máy tôi không mở được."
+        },
+        {
+          "message_id": "VN-23-M02",
+          "speaker": "customer_2",
+          "text": "Máy của tôi vẫn mở bình thường."
+        },
+        {
+          "message_id": "VN-23-M03",
+          "speaker": "agent",
+          "text": "Tôi sẽ kiểm tra trường hợp máy không mở được."
+        }
+      ],
+      "reviewed_assessment": {
+        "label": "complaint_open",
+        "evidence": [
+          {
+            "message_id": "VN-23-M01",
+            "quote": "Phần mềm trên máy tôi không mở được."
+          },
+          {
+            "message_id": "VN-23-M02",
+            "quote": "Máy của tôi vẫn mở bình thường."
+          },
+          {
+            "message_id": "VN-23-M03",
+            "quote": "Tôi sẽ kiểm tra trường hợp máy không mở được."
+          }
+        ],
+        "triage": "needs_review"
+      }
+    }
+  ]
+}
