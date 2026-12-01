@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0",
+  "trancheId": "CCMAI-RUNTIME-159",
+  "authorityKind": "DISPATCHER_OWNED_MCP_INTERVENTION_TYPE_REJECTION",
+  "riskCeiling": "R2",
+  "roles": {
+    "workOrderAuthor": "Root ORCHESTRATOR / WORK_ORDER_AUTHOR",
+    "implementationWorker": "Terra 6.1 High IMPLEMENTATION_WORKER",
+    "reviewer": "Root independent R2 REVIEWER",
+    "commitSteward": "Root COMMIT_STEWARD",
+    "closer": "Root CLOSER / SESSION_SYNC_STEWARD"
+  },
+  "allowedPaths": [
+    "backend/mcp/handlers.go",
+    "backend/mcp/trigger_execution_test.go",
+    ".cvf/workspace-activation.json",
+    "CVF_SESSION/**",
+    "CVF_SESSION_MEMORY.md",
+    "IMPLEMENTATION_STATUS.json",
+    "docs/INDEX.md",
+    "docs/catalog/ARTIFACT_REGISTRY.json",
+    "docs/work_orders/CCMAI_RUNTIME_159_MCP_INTERVENTION_REJECTION.md",
+    "docs/reviews/R159_*.md",
+    "docs/reviews/probes/r159_mcp_20261201/**"
+  ],
+  "workerAllowedPaths": [
+    "backend/mcp/handlers.go",
+    "backend/mcp/trigger_execution_test.go"
+  ],
+  "prohibitedEffects": [
+    "No app or test edits beyond the two named backend paths. No production data, credentials, external provider, channel calls, Chrome, deployment or publication.",
+    "No source changes to jobdispatch, shared analyzer, scheduling, intervention admission and M2 triage. Preserve original error precedence.",
+    "Local native application routing tests in one owned disposable MySQL are permitted with egress disabled. Do not claim live AI governance or full M2-04."
+  ],
+  "workOrder": "docs/work_orders/CCMAI_RUNTIME_159_MCP_INTERVENTION_REJECTION.md",
+  "ownerAuthorization": "Owner asked to continue from frozen R158, whose next technical action is synchronous MCP intervention type rejection before reservation. Synthetic local app-layer verification only.",
+  "scope": "In the MCP trigger handler after existing tenant-scoped lookup and argument validation, return intervention_manual_only for explicit intervention jobs before shared dispatch; add a regression test for this result and absence of config loads, starts and durable job rows. Root runs owned native MySQL evidence.",
+  "claimBoundary": "Application-level MCP job eligibility and dispatch behavior only. All other M2 acceptance gaps remain.",
+  "bootstrapException": false
+}
