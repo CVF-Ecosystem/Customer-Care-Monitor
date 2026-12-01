@@ -4,6 +4,10 @@
   "updatedAt": "2026-12-01",
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
+    {"id": "r159-authority-20261201", "family": "continuity", "path": "CVF_SESSION/authority/CCMAI-RUNTIME-159.json", "status": "ACTIVE", "description": "R159 authority."},
+    {"id": "r159-tranche-20261201", "family": "continuity", "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-159.json", "status": "ACTIVE", "description": "R159 tranche."},
+    {"id": "r159-work-order-20261201", "family": "continuity", "path": "docs/work_orders/CCMAI_RUNTIME_159_MCP_INTERVENTION_REJECTION.md", "status": "ACTIVE", "description": "R159 work order."},
+    {"id": "r159-r158-handoff-history-20261201", "family": "continuity", "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R158_M2_ENTRY_PATH_2026-12-01.md", "status": "ACTIVE", "description": "R159 r158 handoff history."},
     {"id": "r158-receipt-cde50f8a02-20261201", "family": "continuity", "path": "docs/reviews/R158_M2_ENTRY_PATH_WORKER_RETURN_2026-12-01.md", "status": "ACTIVE", "description": "R158 receipt cde50f8a02."},
     {"id": "r158-receipt-4e6b2562a3-20261201", "family": "continuity", "path": "docs/reviews/R158_M2_ENTRY_PATH_SOURCE_REVIEW_2026-12-01.md", "status": "ACTIVE", "description": "R158 receipt 4e6b2562a3."},
     {"id": "r158-predispatch-review-20261201", "family": "continuity", "path": "docs/reviews/R158_M2_ENTRY_PATH_PREDISPATCH_REVIEW_2026-12-01.md", "status": "ACTIVE", "description": "R158 predispatch review."},
@@ -5622,9 +5626,9 @@
     {
       "id": "continuity-initial-handoff",
       "family": "continuity",
-      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R158_M2_ENTRY_PATH_2026-12-01.md",
+      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R159_MCP_INTERVENTION_REJECTION_2026-12-01.md",
       "status": "ACTIVE",
-      "description": "Current R158 M2 entry-path verification and VN-15 rubric handoff."
+      "description": "Current R159 M2 synchronous MCP intervention rejection handoff."
     },
     {
       "id": "r060-work-order",

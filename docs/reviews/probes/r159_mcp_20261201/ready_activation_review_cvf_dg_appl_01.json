@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_159_MCP_INTERVENTION_REJECTION.md",
+    "sha256": "4c0ef517e110cbb6f771f6c12b0941e04b4b415852bb16efa5ececc1dd05cf1f",
+    "criteria": [
+      "M2-04"
+    ]
+  },
+  "reviewer": "Root independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-159.json",
+  "decision": "ACCEPTED",
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-APPL-01",
+  "observedInvocation": {
+    "path": "docs/reviews/probes/r159_mcp_20261201/ready_pre_receipt.txt",
+    "sha256": "3f2a83ceef42f289d19bdf92af265d021306e10837b99e70ccc7e6898fcd465d"
+  },
+  "observedOutcome": "PASS"
+}

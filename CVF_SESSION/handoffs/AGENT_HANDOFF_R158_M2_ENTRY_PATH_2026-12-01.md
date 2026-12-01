@@ -1,6 +1,6 @@
 # R158 M2 entry-path verification and VN-15 rubric
 
-Status: ACTIVE
+Status: HISTORICAL
 
 ## Current State
 
