@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_158_M2_ENTRY_PATH_AUDIT.md",
+    "sha256": "af5fb90da04282b0b0b5c642630952b84e4c84ab1870d92280e76a69ba980a19",
+    "criteria": [
+      "M2-04"
+    ]
+  },
+  "reviewer": "Root independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-158.json",
+  "decision": "ACCEPTED",
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-CONT-01",
+  "observedInvocation": {
+    "path": "docs/reviews/probes/r158_m2_entry_path_20261201/accepted_pre_receipt.txt",
+    "sha256": "4ed35a9c7737d8ff3553e534e0aa73e8319afd1ac8d1be528273a514d9405a08"
+  },
+  "observedOutcome": "PASS"
+}

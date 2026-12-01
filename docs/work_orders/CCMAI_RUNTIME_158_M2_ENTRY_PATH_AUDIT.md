@@ -1,6 +1,6 @@
 # R158 M2 entry-path verification and VN-15 triage rubric
 
-Status: COMPLETE_PENDING_REVIEW
+Status: CLOSED
 Tranche: CCMAI-RUNTIME-158
 Authority: `CVF_SESSION/authority/CCMAI-RUNTIME-158.json`
 Risk: R2

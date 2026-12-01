@@ -2,11 +2,11 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "REVIEW", "activePhase": "REVIEW", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R158_M2_ENTRY_PATH_2026-12-01.md", "activeTranche": "CCMAI-RUNTIME-158", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "FREEZE", "activePhase": "FREEZE", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R158_M2_ENTRY_PATH_2026-12-01.md", "activeTranche": "CCMAI-RUNTIME-158", "parked": true} -->
 
 ## Current R158 M2 entry-path verification and VN-15 rubric — 2026-12-01
 
-CCMAI-RUNTIME-158 REVIEW_PENDING. Independently check the static M2 inventory and VN-15 proposed rule. R139/M3 and account parking remain in force.
+CCMAI-RUNTIME-158 FROZEN for the static review. Next separately scoped action is synchronous MCP type rejection before reservation and a bounded regression check. Product Owner decides VN-15 rubric and enabled-path scope. M2-04 remains open; R139/M3, R151, R154 remain held. Facebook/Zalo OA parked.
 
 ## Current R157 M2 finite synthetic verification — 2026-12-01
 
@@ -231,11 +231,11 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: REVIEW
-- Active phase: REVIEW
+- Current mode: FREEZE
+- Active phase: FREEZE
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R158_M2_ENTRY_PATH_2026-12-01.md
 
-CCMAI-RUNTIME-158 REVIEW_PENDING. Independently check the static M2 inventory and VN-15 proposed rule. R139/M3 and account parking remain in force.
+CCMAI-RUNTIME-158 FROZEN for the static review. Next separately scoped action is synchronous MCP type rejection before reservation and a bounded regression check. Product Owner decides VN-15 rubric and enabled-path scope. M2-04 remains open; R139/M3, R151, R154 remain held. Facebook/Zalo OA parked.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 
