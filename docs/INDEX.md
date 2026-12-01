@@ -5394,6 +5394,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - R158 authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-158.json`
 - R158 predispatch review.: `docs/reviews/R158_M2_ENTRY_PATH_PREDISPATCH_REVIEW_2026-12-01.md`
 - R158 r158 handoff history.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R157_M2_OPENAI_2026-12-01.md`
+- R158 receipt 4e6b2562a3.: `docs/reviews/R158_M2_ENTRY_PATH_SOURCE_REVIEW_2026-12-01.md`
+- R158 receipt cde50f8a02.: `docs/reviews/R158_M2_ENTRY_PATH_WORKER_RETURN_2026-12-01.md`
 - R158 tranche.: `CVF_SESSION/tranches/CCMAI-RUNTIME-158.json`
 - R158 work order.: `docs/work_orders/CCMAI_RUNTIME_158_M2_ENTRY_PATH_AUDIT.md`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.json`

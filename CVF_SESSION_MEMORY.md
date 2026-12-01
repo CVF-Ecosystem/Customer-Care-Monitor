@@ -2,11 +2,11 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R158_M2_ENTRY_PATH_2026-12-01.md", "activeTranche": "CCMAI-RUNTIME-158", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "REVIEW", "activePhase": "REVIEW", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R158_M2_ENTRY_PATH_2026-12-01.md", "activeTranche": "CCMAI-RUNTIME-158", "parked": true} -->
 
 ## Current R158 M2 entry-path verification and VN-15 rubric — 2026-12-01
 
-CCMAI-RUNTIME-158 BUILD. Only after exact ACTIVE packet activation passes and Root commits release, run the authorized offline verification and return evidence. The packet permits no runtime or provider effects. R154/RC-01, R151 and R139/M3 retain their holds, R152 remains DRAFT, and Facebook/Zalo OA remain parked.
+CCMAI-RUNTIME-158 REVIEW_PENDING. Independently check the static M2 inventory and VN-15 proposed rule. R139/M3 and account parking remain in force.
 
 ## Current R157 M2 finite synthetic verification — 2026-12-01
 
@@ -231,11 +231,11 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: BUILD
-- Active phase: BUILD
+- Current mode: REVIEW
+- Active phase: REVIEW
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R158_M2_ENTRY_PATH_2026-12-01.md
 
-CCMAI-RUNTIME-158 BUILD. Only after exact ACTIVE packet activation passes and Root commits release, run the authorized offline verification and return evidence. The packet permits no runtime or provider effects. R154/RC-01, R151 and R139/M3 retain their holds, R152 remains DRAFT, and Facebook/Zalo OA remain parked.
+CCMAI-RUNTIME-158 REVIEW_PENDING. Independently check the static M2 inventory and VN-15 proposed rule. R139/M3 and account parking remain in force.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 

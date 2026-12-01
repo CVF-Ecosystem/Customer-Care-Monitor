@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_158_M2_ENTRY_PATH_AUDIT.md",
+    "sha256": "9097a181af23c36ed8aeefa9125110d7cf2fcd8198cd021e1547dd2b8ab278f4",
+    "criteria": [
+      "M2-04"
+    ]
+  },
+  "reviewer": "Root independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-158.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "R158 is a public-Core finite M2 source verification with offline rubric. Held R152 supplemental scope has no dependency on its request, acceptance or closure.",
+  "evidence": {
+    "path": "docs/reviews/probes/r158_m2_entry_path_20261201/review_core_comparison.json",
+    "sha256": "3511ee23f4c4eb97acbc11dc8eda97b5ffde2712e0530c9111f2ba12d8a531ad"
+  }
+}
