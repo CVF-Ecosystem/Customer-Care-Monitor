@@ -16,7 +16,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Historical pre-message F02 evidence/FREEZE assessment; next-step recommendation superseded by the post-R032 assessment.: `docs/reviews/F02_REMAINING_EVIDENCE_AND_FREEZE_ASSESSMENT_2026-10-02.md`
 - Historical post-R032 assessment/proposal; owner delegates local closure decisions, now executed under R033; live remains OPEN.: `docs/reviews/F02_POST_R032_EVIDENCE_AND_LOCAL_FREEZE_PROPOSAL_2026-10-03.md`
-- Current R154 repository reconciliation handoff; R153 frozen inventory and all product holds retained.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R155_WORKSPACE_BASELINE_2026-12-01.md`
+- Current R154 repository reconciliation handoff; R153 frozen inventory and all product holds retained.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R156_PORTABLE_PROFILE14_2026-12-01.md`
 - Downstream gate learning intake for CVF parent assessment and transfer; source evidence and deferred disposition.: `docs/reviews/learnings/CCMAI_TO_CVF_DOWNSTREAM_GATE_LEARNING_INTAKE_2026-10-01.md`
 - Owner-agreed shared finding/learning folder convention: immediate project learning and CVF parent intake.: `docs/reviews/learnings/README.md`
 - Shared learning: repair acknowledgment, continuity synchronization, mutation validity and evidence honesty; read before BUILD/REPAIR.: `docs/reviews/learnings/feedback_cvf_repair_workflow.md`
@@ -5366,10 +5366,15 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - Committed R2 dispatcher seed for one bounded repository history reconciliation.: `CVF_SESSION/authority/CCMAI-RUNTIME-154.json`
 - R154 no-commit merge candidate, byte provenance and qualifications; postmerge review records gate hold.: `docs/reviews/R154_WORKER_RETURN_2026-11-06.md`
 - Owner-approved authority for local public baseline maintenance.: `CVF_SESSION/authority/CCMAI-RUNTIME-155.json`
+- Preserved R155 baseline handoff and review.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R155_WORKSPACE_BASELINE_2026-12-01.md`
 - Project maintenance baseline criterion WB-01.: `docs/reviews/planning/CCMA_WORKSPACE_BASELINE_2026-12-01.md`
 - Independent R2 pre-dispatch review and exact pinned gate evidence for R155.: `docs/reviews/R155_WORKSPACE_BASELINE_PREDISPATCH_REVIEW_2026-12-01.md`
 - R155 local baseline tranche record.: `CVF_SESSION/tranches/CCMAI-RUNTIME-155.json`
 - Bounded R155 work order for pinned profile and activation.: `docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md`
+- R156 immutable scoped compatibility authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-156.json`
+- Independent review of exact R156 dispatch gates.: `docs/reviews/R156_PORTABLE_PROFILE14_PREDISPATCH_REVIEW_2026-12-01.md`
+- R156 successor record with exact WB-01 scope.: `CVF_SESSION/tranches/CCMAI-RUNTIME-156.json`
+- Exact portable 1.4 compatibility work order.: `docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.json`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/manifest.json`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.stdout.bin`

@@ -1,6 +1,6 @@
 # R155 public CVF workspace baseline
 
-Status: ACTIVE
+Status: HISTORICAL
 
 ## Current State
 

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0",
+  "trancheId": "CCMAI-RUNTIME-156",
+  "authorityKind": "DISPATCHER_OWNED_PORTABLE_PROFILE_14_COMPATIBILITY",
+  "riskCeiling": "R2",
+  "roles": {
+    "workOrderAuthor": "Root ORCHESTRATOR / WORK_ORDER_AUTHOR",
+    "implementationWorker": "Terra 6.1 High IMPLEMENTATION_WORKER",
+    "reviewer": "Root independent R2 REVIEWER of the implementation worker",
+    "commitSteward": "Root COMMIT_STEWARD",
+    "closer": "Root CLOSER / SESSION_SYNC_STEWARD"
+  },
+  "allowedPaths": [
+    ".cvf/manifest.json",
+    ".cvf/policy.json",
+    ".cvf/gate-profile.lock.json",
+    ".github/workflows/cvf-downstream-gates.yml",
+    "AGENTS.md",
+    "scripts/cvf_gates/**",
+    "docs/reviews/probes/r155_workspace_baseline_20261201/**",
+    "docs/reviews/R155_WORKSPACE_BASELINE_WORKER_RETURN_2026-12-01.md",
+    ".cvf/workspace-activation.json",
+    "CVF_SESSION/**",
+    "CVF_SESSION_MEMORY.md",
+    "IMPLEMENTATION_STATUS.json",
+    "docs/milestone-coverage-authority.json",
+    "docs/reviews/planning/CCMA_WORKSPACE_BASELINE_2026-12-01.md",
+    "docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md",
+    "docs/reviews/R155_*.md",
+    "docs/INDEX.md",
+    "docs/catalog/ARTIFACT_REGISTRY.json",
+    "scripts/cvf_downstream_gate.py",
+    "scripts/tests/test_cvf_downstream_gate_profile_compatibility.py",
+    "docs/reviews/R156_*.md",
+    "docs/reviews/probes/r156_portable_profile14_20261201/**",
+    "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md"
+  ],
+  "workerAllowedPaths": [
+    "scripts/cvf_downstream_gate.py",
+    "scripts/tests/test_cvf_downstream_gate_profile_compatibility.py",
+    "docs/reviews/probes/r156_portable_profile14_20261201/**",
+    "docs/reviews/R156_PORTABLE_PROFILE14_WORKER_RETURN_2026-12-01.md"
+  ],
+  "prohibitedEffects": [
+    "No edit to public Core, historical authority, product source, provider/browser/network by worker, hosted CI, push, merge, deploy or release",
+    "No reinstall, Core repin, bypass of work-order grammar or treatment of unknown profiles as compatible",
+    "No additional test scope except the existing gate suite and specific exact compatibility regression proof, no R154 or product reopen"
+  ],
+  "workOrder": "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md",
+  "baseCommit": "3a675d70547fcc338bf01e835de628042a0a1d8b",
+  "buildCommit": null,
+  "reviewEvidence": [
+    "docs/reviews/R156_PORTABLE_PROFILE14_PREDISPATCH_REVIEW_2026-12-01.md"
+  ],
+  "disposition": "REVIEWED_RELEASE",
+  "freeze": "OPEN",
+  "history": [
+    "WORK_ORDER",
+    "DISPATCH_READY",
+    "BUILD"
+  ],
+  "parentTranche": "CCMAI-RUNTIME-155",
+  "status": "BUILD",
+  "phase": "BUILD",
+  "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
+  "workOrderStatus": "ACTIVE"
+}

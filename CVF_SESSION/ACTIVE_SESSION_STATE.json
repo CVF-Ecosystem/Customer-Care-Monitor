@@ -92,9 +92,9 @@
     "REVIEW",
     "FREEZE"
   ],
-  "activeTranche": "CCMAI-RUNTIME-155",
-  "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R155_WORKSPACE_BASELINE_2026-12-01.md",
-  "nextAllowedMove": "CCMAI-RUNTIME-155 BUILD: Terra must rehydrate this handoff and acknowledge the ACTIVE material hash before one native Core 1.4 migration; return actual source and invocation evidence for independent Root review. R154/RC-01, R151 and R139/M3 remain blocked; R152 remains DRAFT; Facebook and Zalo OA remain parked.",
+  "activeTranche": "CCMAI-RUNTIME-156",
+  "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R156_PORTABLE_PROFILE14_2026-12-01.md",
+  "nextAllowedMove": "CCMAI-RUNTIME-156 BUILD: restore reviewed R155 profile 1.4 material, verify native admission and apply only the two approved portable compatibility files before independent review. R154/RC-01, R151 and R139/M3 remain blocked, R152 remains DRAFT, and Facebook/Zalo OA remain parked.",
   "parkedOperatorCheckpoint": "OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS: Facebook account and Zalo OA account setup/credentials/connectivity/live tests parked until owner resumes; prior local acceptance preserved.",
   "activeRole": "Terra 6.1 High IMPLEMENTATION_WORKER; Root ORCHESTRATOR / independent R2 REVIEWER / COMMIT_STEWARD",
   "updatedAt": "2026-12-01",
