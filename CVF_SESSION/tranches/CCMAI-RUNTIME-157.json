@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0",
+  "trancheId": "CCMAI-RUNTIME-157",
+  "authorityKind": "DISPATCHER_OWNED_M2_SYNTHETIC_VERIFY",
+  "riskCeiling": "R2",
+  "roles": {
+    "workOrderAuthor": "Root ORCHESTRATOR / WORK_ORDER_AUTHOR",
+    "implementationWorker": "Sol 6.2 Medium technical worker and Terra 6.1 High corpus worker",
+    "reviewer": "Root independent R2 REVIEWER",
+    "commitSteward": "Root COMMIT_STEWARD",
+    "closer": "Root CLOSER / SESSION_SYNC_STEWARD"
+  },
+  "allowedPaths": [
+    "CVF_SESSION/**",
+    "CVF_SESSION_MEMORY.md",
+    "IMPLEMENTATION_STATUS.json",
+    ".cvf/workspace-activation.json",
+    "docs/milestone-coverage-authority.json",
+    "docs/work_orders/CCMAI_RUNTIME_157_M2_OPENAI_VERIFY.md",
+    "docs/reviews/R157_*.md",
+    "docs/reviews/probes/r157_m2_openai_20261201/**",
+    "docs/INDEX.md",
+    "docs/catalog/ARTIFACT_REGISTRY.json"
+  ],
+  "prohibitedEffects": [
+    "No production, customer data, application source edits, historic receipt edits, core edits, deployment, public sync, browser product campaign, or reactivation of R139/R151.",
+    "No provider requests until the key is bound to the approved CVF web billing scope and cumulative caps are enforced. No auto recharge, automatic retries, alternates, transmitting other .env contents, secrets in evidence or credential persistence.",
+    "No more than one physical complaint call. No more than 40 requests and 5 USD cumulatively across the complaint and tester campaign. Stop before grant expiry or either cap. No use of any old call budgets."
+  ],
+  "workOrder": "docs/work_orders/CCMAI_RUNTIME_157_M2_OPENAI_VERIFY.md",
+  "baseCommit": "ee147afe813d0be60a7b48cbf9dcbb6f588775e1",
+  "buildCommit": null,
+  "reviewEvidence": [],
+  "disposition": "DISPATCH_PENDING",
+  "freeze": "OPEN",
+  "history": [
+    "WORK_ORDER",
+    "DISPATCH_READY"
+  ],
+  "parentTranche": "CCMAI-RUNTIME-156",
+  "status": "DISPATCH_READY",
+  "phase": "WORK_ORDER",
+  "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
+  "workOrderStatus": "DISPATCH_READY"
+}

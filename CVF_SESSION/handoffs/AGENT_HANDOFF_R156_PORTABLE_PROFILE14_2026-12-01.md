@@ -1,6 +1,6 @@
 # R156 portable profile 1.4 compatibility
 
-Status: ACTIVE
+Status: HISTORICAL
 
 ## Current State
 

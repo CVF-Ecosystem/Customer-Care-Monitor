@@ -4,6 +4,10 @@
   "updatedAt": "2026-12-01",
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
+    {"id": "r157-authority-20261201", "family": "continuity", "path": "CVF_SESSION/authority/CCMAI-RUNTIME-157.json", "status": "ACTIVE", "description": "R157 authority."},
+    {"id": "r157-tranche-20261201", "family": "continuity", "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-157.json", "status": "ACTIVE", "description": "R157 tranche."},
+    {"id": "r157-work-order-20261201", "family": "continuity", "path": "docs/work_orders/CCMAI_RUNTIME_157_M2_OPENAI_VERIFY.md", "status": "ACTIVE", "description": "R157 work order."},
+    {"id": "r157-r156-handoff-history-20261201", "family": "continuity", "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R156_PORTABLE_PROFILE14_2026-12-01.md", "status": "ACTIVE", "description": "R157 r156 handoff history."},
     {"id": "r156-worker-return-20261201", "family": "continuity", "path": "docs/reviews/R156_PORTABLE_PROFILE14_WORKER_RETURN_2026-12-01.md", "status": "ACTIVE", "description": "R156 worker return, exact scope and focused compatibility verification."},
     {"id": "r156-implementation-review-20261201", "family": "continuity", "path": "docs/reviews/R156_PORTABLE_PROFILE14_INDEPENDENT_REVIEW_2026-12-01.md", "status": "ACTIVE", "description": "Independent R2 review of the portable profile 1.4 fix."},
     {"id": "r156-ready-review-20261201", "family": "continuity", "path": "docs/reviews/R156_PORTABLE_PROFILE14_PREDISPATCH_REVIEW_2026-12-01.md", "status": "ACTIVE", "description": "Independent review of exact R156 dispatch gates."},
@@ -5604,9 +5608,9 @@
     {
       "id": "continuity-initial-handoff",
       "family": "continuity",
-      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R156_PORTABLE_PROFILE14_2026-12-01.md",
+      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R157_M2_OPENAI_2026-12-01.md",
       "status": "ACTIVE",
-      "description": "Current R156 portable profile compatibility handoff; R154 and product holds retained."
+      "description": "Current R157 finite M2 verification handoff with separate live release."
     },
     {
       "id": "r060-work-order",
