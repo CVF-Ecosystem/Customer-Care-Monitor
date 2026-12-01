@@ -4,6 +4,10 @@
   "updatedAt": "2026-12-01",
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
+    {"id": "r160-authority-20261201", "family": "continuity", "path": "CVF_SESSION/authority/CCMAI-RUNTIME-160.json", "status": "ACTIVE", "description": "R160 authority."},
+    {"id": "r160-tranche-20261201", "family": "continuity", "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-160.json", "status": "ACTIVE", "description": "R160 tranche."},
+    {"id": "r160-work-order-20261201", "family": "continuity", "path": "docs/work_orders/CCMAI_RUNTIME_160_M2_OPENAI_RERUN_VERIFY.md", "status": "ACTIVE", "description": "R160 work order."},
+    {"id": "r160-r159-handoff-history-20261201", "family": "continuity", "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R159_MCP_INTERVENTION_REJECTION_2026-12-01.md", "status": "ACTIVE", "description": "R160 r159 handoff history."},
     {"id": "r159-receipt-15e5bc35ca-20261201", "family": "continuity", "path": "docs/reviews/R159_MCP_INTERVENTION_WORKER_RETURN_2026-12-01.md", "status": "ACTIVE", "description": "R159 receipt 15e5bc35ca."},
     {"id": "r159-receipt-8593d8a155-20261201", "family": "continuity", "path": "docs/reviews/R159_MCP_INTERVENTION_INDEPENDENT_REVIEW_2026-12-01.md", "status": "ACTIVE", "description": "R159 receipt 8593d8a155."},
     {"id": "r159-receipt-2c77140097-20261201", "family": "continuity", "path": "docs/reviews/probes/r159_mcp_20261201/native_mcp_result.json", "status": "ACTIVE", "description": "R159 receipt 2c77140097."},
@@ -5630,9 +5634,9 @@
     {
       "id": "continuity-initial-handoff",
       "family": "continuity",
-      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R159_MCP_INTERVENTION_REJECTION_2026-12-01.md",
+      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R160_M2_OPENAI_RERUN_2026-12-01.md",
       "status": "ACTIVE",
-      "description": "Current R159 M2 synchronous MCP intervention rejection handoff."
+      "description": "Current R160 M2 single OpenAI rerun verification handoff."
     },
     {
       "id": "r060-work-order",

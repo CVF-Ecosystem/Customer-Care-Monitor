@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0",
+  "trancheId": "CCMAI-RUNTIME-160",
+  "authorityKind": "DISPATCHER_OWNED_OPENAI_NATIVE_RERUN_VERIFY",
+  "riskCeiling": "R2",
+  "roles": {
+    "workOrderAuthor": "Root ORCHESTRATOR / WORK_ORDER_AUTHOR",
+    "implementationWorker": "Terra 6.1 High native driver and Sol 6.2 Medium fixture/observer worker",
+    "reviewer": "Root independent R2 REVIEWER of worker artifacts and effect steward",
+    "commitSteward": "Root COMMIT_STEWARD",
+    "closer": "Root CLOSER / SESSION_SYNC_STEWARD"
+  },
+  "allowedPaths": [
+    ".cvf/workspace-activation.json",
+    "CVF_SESSION/**",
+    "CVF_SESSION_MEMORY.md",
+    "IMPLEMENTATION_STATUS.json",
+    "docs/INDEX.md",
+    "docs/catalog/ARTIFACT_REGISTRY.json",
+    "docs/work_orders/CCMAI_RUNTIME_160_M2_OPENAI_RERUN_VERIFY.md",
+    "docs/reviews/R160_*.md",
+    "docs/reviews/probes/r160_rerun_20261201/**"
+  ],
+  "prohibitedEffects": [
+    "No product source, CVF Core, old receipts, key files, billing configuration, production material, customer data, Chrome, external publication, deployment or provider by worker.",
+    "Root may use existing parent CVF web OpenAI key, only after observed zero-call prerequisites and verified current source, for exactly one native rerun witness. No retries and no independent GPT calls for this campaign.",
+    "Use cap USD10 total, reserved one physical call, exact standard model gpt-5.4-mini-2026-03-17 and controlled worktree. Stop by 2026-12-01 17:00 UTC. No resetting R157/R117 ledgers. No changes to M3 holds, account parking or product status outside scope."
+  ],
+  "workOrder": "docs/work_orders/CCMAI_RUNTIME_160_M2_OPENAI_RERUN_VERIFY.md",
+  "baseCommit": "b21a395304535c8c5433d20f63c521a37098abc4",
+  "buildCommit": null,
+  "reviewEvidence": [],
+  "disposition": "DISPATCH_PENDING",
+  "freeze": "OPEN",
+  "history": [
+    "WORK_ORDER",
+    "DISPATCH_READY"
+  ],
+  "parentTranche": "CCMAI-RUNTIME-159",
+  "status": "DISPATCH_READY",
+  "phase": "WORK_ORDER",
+  "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
+  "workOrderStatus": "DISPATCH_READY"
+}

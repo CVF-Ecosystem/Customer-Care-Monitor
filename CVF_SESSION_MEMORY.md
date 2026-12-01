@@ -2,7 +2,11 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "FREEZE", "activePhase": "FREEZE", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R159_MCP_INTERVENTION_REJECTION_2026-12-01.md", "activeTranche": "CCMAI-RUNTIME-159", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "WORK_ORDER", "activePhase": "WORK_ORDER", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R160_M2_OPENAI_RERUN_2026-12-01.md", "activeTranche": "CCMAI-RUNTIME-160", "parked": true} -->
+
+## Current R160 M2 single OpenAI rerun verification — 2026-12-01
+
+CCMAI-RUNTIME-160 DISPATCH_READY. Root reviews exact packet activation and may release the bounded implementation after a clean native gate. Dispatch covers the seed-pinned verification, with a distinct Root provider release after negative checks. R154/RC-01, R151 and R139/M3 retain their holds, R152 remains DRAFT, and Facebook/Zalo OA remain parked.
 
 ## Current R159 M2 synchronous MCP intervention rejection — 2026-12-01
 
@@ -235,11 +239,11 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: FREEZE
-- Active phase: FREEZE
-- Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R159_MCP_INTERVENTION_REJECTION_2026-12-01.md
+- Current mode: WORK_ORDER
+- Active phase: WORK_ORDER
+- Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R160_M2_OPENAI_RERUN_2026-12-01.md
 
-CCMAI-RUNTIME-159 FROZEN. MCP intervention is rejected synchronously. Next separately scoped M2-04 work aligns the enabled paths with the product scope, then verifies the after-sync and rerun remainder. Product Owner retains VN-15 rule and acceptance scope. R139/M3, R151 and R154/RC-01 remain held. Facebook/Zalo OA parked.
+CCMAI-RUNTIME-160 DISPATCH_READY. Root reviews exact packet activation and may release the bounded implementation after a clean native gate. Dispatch covers the seed-pinned verification, with a distinct Root provider release after negative checks. R154/RC-01, R151 and R139/M3 retain their holds, R152 remains DRAFT, and Facebook/Zalo OA remain parked.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 

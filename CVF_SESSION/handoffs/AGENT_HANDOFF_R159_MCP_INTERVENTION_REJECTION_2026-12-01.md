@@ -1,6 +1,6 @@
 # R159 M2 synchronous MCP intervention rejection
 
-Status: ACTIVE
+Status: HISTORICAL
 
 ## Current State
 
