@@ -4,6 +4,7 @@
   "updatedAt": "2026-12-01",
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
+    {"id": "r158-predispatch-review-20261201", "family": "continuity", "path": "docs/reviews/R158_M2_ENTRY_PATH_PREDISPATCH_REVIEW_2026-12-01.md", "status": "ACTIVE", "description": "R158 predispatch review."},
     {"id": "r158-authority-20261201", "family": "continuity", "path": "CVF_SESSION/authority/CCMAI-RUNTIME-158.json", "status": "ACTIVE", "description": "R158 authority."},
     {"id": "r158-tranche-20261201", "family": "continuity", "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-158.json", "status": "ACTIVE", "description": "R158 tranche."},
     {"id": "r158-work-order-20261201", "family": "continuity", "path": "docs/work_orders/CCMAI_RUNTIME_158_M2_ENTRY_PATH_AUDIT.md", "status": "ACTIVE", "description": "R158 work order."},

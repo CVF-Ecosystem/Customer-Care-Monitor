@@ -29,16 +29,19 @@
   "workOrder": "docs/work_orders/CCMAI_RUNTIME_158_M2_ENTRY_PATH_AUDIT.md",
   "baseCommit": "a772692edcfc33a5faa93d5898bb5bbf2aa53b4b",
   "buildCommit": null,
-  "reviewEvidence": [],
-  "disposition": "DISPATCH_PENDING",
+  "reviewEvidence": [
+    "docs/reviews/R158_M2_ENTRY_PATH_PREDISPATCH_REVIEW_2026-12-01.md"
+  ],
+  "disposition": "SOURCE_VERIFY_RELEASE_PENDING_ACTIVATION",
   "freeze": "OPEN",
   "history": [
     "WORK_ORDER",
-    "DISPATCH_READY"
+    "DISPATCH_READY",
+    "BUILD"
   ],
   "parentTranche": "CCMAI-RUNTIME-157",
-  "status": "DISPATCH_READY",
-  "phase": "WORK_ORDER",
+  "status": "BUILD",
+  "phase": "BUILD",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "DISPATCH_READY"
+  "workOrderStatus": "ACTIVE"
 }
