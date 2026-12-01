@@ -1,0 +1,3 @@
+Reference 284c6a6ebf8d5fd08d84d5a7506567e75b9150b7: R154 pre-dispatch 130/130 unit checks in 423.922 seconds, recorded in R154 handoff.
+R155 fc310567: exact git diff of scripts/cvf_downstream_gate.py, scripts/cvf_gates, scripts/tests, .cvf/gate-profile.lock.json and .github/workflows/cvf-downstream-gates.yml was empty.
+Current baseline repeat was manually interrupted while still progressing before install; terminal result is not a pass. The original static R155 installed-profile pre-dispatch and portable preflights passed. Full required unit suite must complete on the resulting 1.4 material before any material commit or closure.
