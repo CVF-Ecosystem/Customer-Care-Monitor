@@ -1,6 +1,6 @@
 # R160 current-source single OpenAI rerun verification
 
-Status: DISPATCH_READY
+Status: ACTIVE
 Tranche: CCMAI-RUNTIME-160
 Authority: `CVF_SESSION/authority/CCMAI-RUNTIME-160.json`
 Risk: R2

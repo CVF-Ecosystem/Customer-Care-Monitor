@@ -5407,6 +5407,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - R159 tranche.: `CVF_SESSION/tranches/CCMAI-RUNTIME-159.json`
 - R159 work order.: `docs/work_orders/CCMAI_RUNTIME_159_MCP_INTERVENTION_REJECTION.md`
 - R160 authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-160.json`
+- R160 predispatch review.: `docs/reviews/R160_M2_OPENAI_RERUN_PREDISPATCH_REVIEW_2026-12-01.md`
 - R160 r159 handoff history.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R159_MCP_INTERVENTION_REJECTION_2026-12-01.md`
 - R160 tranche.: `CVF_SESSION/tranches/CCMAI-RUNTIME-160.json`
 - R160 work order.: `docs/work_orders/CCMAI_RUNTIME_160_M2_OPENAI_RERUN_VERIFY.md`
