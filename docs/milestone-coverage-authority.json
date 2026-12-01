@@ -1,6 +1,10 @@
 {
   "schemaVersion": "cvf.milestoneAuthority@1.1.0",
   "milestones": {
+    "M2": {
+      "path": "docs/reviews/planning/CCMA_PRODUCT_DELIVERY_ROADMAP_2026-10-13.md",
+      "heading": "## 6. M2 — Nguồn → gate → AI → đề xuất"
+    },
     "WB": {
       "path": "docs/reviews/planning/CCMA_WORKSPACE_BASELINE_2026-12-01.md",
       "heading": "## Workspace baseline criterion"
