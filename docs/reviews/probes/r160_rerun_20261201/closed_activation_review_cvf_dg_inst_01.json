@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_160_M2_OPENAI_RERUN_VERIFY.md",
+    "sha256": "6bd218b57c761c579800092a43b89e05889ebd162c444cfcf30d0415622a848b",
+    "criteria": [
+      "M2-04"
+    ]
+  },
+  "reviewer": "Root independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-160.json",
+  "decision": "ACCEPTED",
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-INST-01",
+  "observedInvocation": {
+    "path": "docs/reviews/probes/r160_rerun_20261201/closed_pre_receipt.txt",
+    "sha256": "7da3fabc11a555f08d1d7f297e57b1c4b3ca7995982f81859fb8409ffe5e0394"
+  },
+  "observedOutcome": "PASS"
+}
