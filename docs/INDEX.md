@@ -5399,6 +5399,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - R158 tranche.: `CVF_SESSION/tranches/CCMAI-RUNTIME-158.json`
 - R158 work order.: `docs/work_orders/CCMAI_RUNTIME_158_M2_ENTRY_PATH_AUDIT.md`
 - R159 authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-159.json`
+- R159 predispatch review.: `docs/reviews/R159_MCP_INTERVENTION_PREDISPATCH_REVIEW_2026-12-01.md`
 - R159 r158 handoff history.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R158_M2_ENTRY_PATH_2026-12-01.md`
 - R159 tranche.: `CVF_SESSION/tranches/CCMAI-RUNTIME-159.json`
 - R159 work order.: `docs/work_orders/CCMAI_RUNTIME_159_MCP_INTERVENTION_REJECTION.md`

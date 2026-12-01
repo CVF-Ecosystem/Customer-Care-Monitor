@@ -2,11 +2,11 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "WORK_ORDER", "activePhase": "WORK_ORDER", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R159_MCP_INTERVENTION_REJECTION_2026-12-01.md", "activeTranche": "CCMAI-RUNTIME-159", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R159_MCP_INTERVENTION_REJECTION_2026-12-01.md", "activeTranche": "CCMAI-RUNTIME-159", "parked": true} -->
 
 ## Current R159 M2 synchronous MCP intervention rejection — 2026-12-01
 
-CCMAI-RUNTIME-159 DISPATCH_READY. Root reviews exact packet activation and may release the bounded offline phase after a clean native gate. Dispatch covers the seed-pinned source and focused local regression only. R154/RC-01, R151 and R139/M3 retain their holds, R152 remains DRAFT, and Facebook/Zalo OA remain parked.
+CCMAI-RUNTIME-159 BUILD. Only after exact ACTIVE packet activation passes and Root commits release, apply the authorized synchronous rejection and return focused regression evidence. The packet permits no runtime or provider effects. R154/RC-01, R151 and R139/M3 retain their holds, R152 remains DRAFT, and Facebook/Zalo OA remain parked.
 
 ## Current R158 M2 entry-path verification and VN-15 rubric — 2026-12-01
 
@@ -235,11 +235,11 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: WORK_ORDER
-- Active phase: WORK_ORDER
+- Current mode: BUILD
+- Active phase: BUILD
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R159_MCP_INTERVENTION_REJECTION_2026-12-01.md
 
-CCMAI-RUNTIME-159 DISPATCH_READY. Root reviews exact packet activation and may release the bounded offline phase after a clean native gate. Dispatch covers the seed-pinned source and focused local regression only. R154/RC-01, R151 and R139/M3 retain their holds, R152 remains DRAFT, and Facebook/Zalo OA remain parked.
+CCMAI-RUNTIME-159 BUILD. Only after exact ACTIVE packet activation passes and Root commits release, apply the authorized synchronous rejection and return focused regression evidence. The packet permits no runtime or provider effects. R154/RC-01, R151 and R139/M3 retain their holds, R152 remains DRAFT, and Facebook/Zalo OA remain parked.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 

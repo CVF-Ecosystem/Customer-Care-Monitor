@@ -35,16 +35,19 @@
   ],
   "baseCommit": "c09ca67fa16fe85ef070d502f0f670fd5b42dcfd",
   "buildCommit": null,
-  "reviewEvidence": [],
-  "disposition": "DISPATCH_PENDING",
+  "reviewEvidence": [
+    "docs/reviews/R159_MCP_INTERVENTION_PREDISPATCH_REVIEW_2026-12-01.md"
+  ],
+  "disposition": "IMPLEMENTATION_RELEASE_PENDING_ACTIVATION",
   "freeze": "OPEN",
   "history": [
     "WORK_ORDER",
-    "DISPATCH_READY"
+    "DISPATCH_READY",
+    "BUILD"
   ],
   "parentTranche": "CCMAI-RUNTIME-158",
-  "status": "DISPATCH_READY",
-  "phase": "WORK_ORDER",
+  "status": "BUILD",
+  "phase": "BUILD",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "DISPATCH_READY"
+  "workOrderStatus": "ACTIVE"
 }
