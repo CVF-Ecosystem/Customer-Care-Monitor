@@ -81,8 +81,8 @@
   },
   "schemaVersion": "1.0",
   "projectName": "Customer-Care-Monitor-AI",
-  "currentMode": "REVIEW",
-  "activePhase": "REVIEW",
+  "currentMode": "FREEZE",
+  "activePhase": "FREEZE",
   "phaseModel": [
     "INTAKE",
     "DESIGN",
@@ -94,9 +94,9 @@
   ],
   "activeTranche": "CCMAI-RUNTIME-159",
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R159_MCP_INTERVENTION_REJECTION_2026-12-01.md",
-  "nextAllowedMove": "CCMAI-RUNTIME-159 REVIEW_PENDING. Check exact patch, focused MCP native evidence and scope before closure. R139/M3, R151 and R154/RC-01 remain held. Facebook/Zalo OA parked.",
+  "nextAllowedMove": "CCMAI-RUNTIME-159 FROZEN. MCP intervention is rejected synchronously. Next separately scoped M2-04 work aligns the enabled paths with the product scope, then verifies the after-sync and rerun remainder. Product Owner retains VN-15 rule and acceptance scope. R139/M3, R151 and R154/RC-01 remain held. Facebook/Zalo OA parked.",
   "parkedOperatorCheckpoint": "OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS: Facebook account and Zalo OA account setup/credentials/connectivity/live tests parked until owner resumes; prior local acceptance preserved.",
-  "activeRole": "Root independent R2 REVIEWER / ORCHESTRATOR / COMMIT_STEWARD",
+  "activeRole": "Root CLOSER / SESSION_SYNC_STEWARD / COMMIT_STEWARD",
   "updatedAt": "2026-12-01",
   "x-resolvedCoreCommit": "15e39450853184eb65dbde73398c69c3171a6241",
   "x-ownerRoadmapDiscipline": {

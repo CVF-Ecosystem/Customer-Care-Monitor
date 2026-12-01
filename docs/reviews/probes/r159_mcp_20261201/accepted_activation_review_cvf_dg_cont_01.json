@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_159_MCP_INTERVENTION_REJECTION.md",
+    "sha256": "c3b82e8bc2fae9d3f5e008048dc22f36ba38165d8c4ab4238daaf60868ec4c4f",
+    "criteria": [
+      "M2-04"
+    ]
+  },
+  "reviewer": "Root independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-159.json",
+  "decision": "ACCEPTED",
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-CONT-01",
+  "observedInvocation": {
+    "path": "docs/reviews/probes/r159_mcp_20261201/accepted_pre_receipt.txt",
+    "sha256": "7ceb6f852fb3b3ec2608a7b0227c259fecb0e5d0e0287712560d5227fa1064ef"
+  },
+  "observedOutcome": "PASS"
+}

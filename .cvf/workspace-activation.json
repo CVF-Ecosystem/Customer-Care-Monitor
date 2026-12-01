@@ -17,7 +17,7 @@
   "actions": [
     {
       "packet": "docs/work_orders/CCMAI_RUNTIME_159_MCP_INTERVENTION_REJECTION.md",
-      "sha256": "390eafc36ca346c5093eff59b263c54b4ad0d09a5dfcaf7006eff28943e9f03d",
+      "sha256": "bf5824a96cffc0c40930d2b96ab120029988f2e88fb3e2d18b31380f0ed2806c",
       "criteria": [
         "M2-04"
       ]
@@ -37,15 +37,15 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_159_MCP_INTERVENTION_REJECTION.md",
-          "sha256": "390eafc36ca346c5093eff59b263c54b4ad0d09a5dfcaf7006eff28943e9f03d",
+          "sha256": "bf5824a96cffc0c40930d2b96ab120029988f2e88fb3e2d18b31380f0ed2806c",
           "criteria": [
             "M2-04"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r159_mcp_20261201/review_pre_receipt.txt",
-        "sha256": "575cb0fd171eeee8c08dc69757d04b1af1ca0309742bd527933d76492bef0046"
+        "path": "docs/reviews/probes/r159_mcp_20261201/closed_pre_receipt.txt",
+        "sha256": "576f159b25080bec34df36dcd0a38529cbb89000699fde79cf8ed2e6c1fbc392"
       },
       "disposition": "APPLIED",
       "reason": "Independent Root reviewed the observed exact-action pre-dispatch result.",
@@ -55,8 +55,8 @@
       },
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r159_mcp_20261201/review_activation_review_cvf_dg_inst_01.json",
-          "sha256": "75fdcd604abe28d7dce8f1f81bbfaed233662673ac63f4ff85ab90f97c0ebee2"
+          "path": "docs/reviews/probes/r159_mcp_20261201/closed_activation_review_cvf_dg_inst_01.json",
+          "sha256": "2a71d716749f9c9db1a307e013e477ae467bfdff2ff4d7cb1ef47edb421f1eb0"
         }
       ]
     },
@@ -73,15 +73,15 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_159_MCP_INTERVENTION_REJECTION.md",
-          "sha256": "390eafc36ca346c5093eff59b263c54b4ad0d09a5dfcaf7006eff28943e9f03d",
+          "sha256": "bf5824a96cffc0c40930d2b96ab120029988f2e88fb3e2d18b31380f0ed2806c",
           "criteria": [
             "M2-04"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r159_mcp_20261201/review_pre_receipt.txt",
-        "sha256": "575cb0fd171eeee8c08dc69757d04b1af1ca0309742bd527933d76492bef0046"
+        "path": "docs/reviews/probes/r159_mcp_20261201/closed_pre_receipt.txt",
+        "sha256": "576f159b25080bec34df36dcd0a38529cbb89000699fde79cf8ed2e6c1fbc392"
       },
       "disposition": "APPLIED",
       "reason": "Independent Root reviewed the observed exact-action pre-dispatch result.",
@@ -91,8 +91,8 @@
       },
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r159_mcp_20261201/review_activation_review_cvf_dg_cont_01.json",
-          "sha256": "2f5600558be2e6c7e7b2b13a058d7f3485beb2c9ef3d7fe2a23e3c0e23948a93"
+          "path": "docs/reviews/probes/r159_mcp_20261201/closed_activation_review_cvf_dg_cont_01.json",
+          "sha256": "e7c68ee40aa4d7c39d6178c165c5bd807bcc1c43cad6d06a8a70488c1a649280"
         }
       ]
     },
@@ -109,15 +109,15 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_159_MCP_INTERVENTION_REJECTION.md",
-          "sha256": "390eafc36ca346c5093eff59b263c54b4ad0d09a5dfcaf7006eff28943e9f03d",
+          "sha256": "bf5824a96cffc0c40930d2b96ab120029988f2e88fb3e2d18b31380f0ed2806c",
           "criteria": [
             "M2-04"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r159_mcp_20261201/review_pre_receipt.txt",
-        "sha256": "575cb0fd171eeee8c08dc69757d04b1af1ca0309742bd527933d76492bef0046"
+        "path": "docs/reviews/probes/r159_mcp_20261201/closed_pre_receipt.txt",
+        "sha256": "576f159b25080bec34df36dcd0a38529cbb89000699fde79cf8ed2e6c1fbc392"
       },
       "disposition": "APPLIED",
       "reason": "Independent Root reviewed the observed exact-action pre-dispatch result.",
@@ -127,8 +127,8 @@
       },
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r159_mcp_20261201/review_activation_review_cvf_dg_range_01.json",
-          "sha256": "8e4ae151b8af82303800da90d1e6613eef86129eedbea4ceb0023eff2bb6c091"
+          "path": "docs/reviews/probes/r159_mcp_20261201/closed_activation_review_cvf_dg_range_01.json",
+          "sha256": "c3307a26abbc219fb8721200175039e6b1d38f89ce4561d8d951a530358d0825"
         }
       ]
     },
@@ -145,15 +145,15 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_159_MCP_INTERVENTION_REJECTION.md",
-          "sha256": "390eafc36ca346c5093eff59b263c54b4ad0d09a5dfcaf7006eff28943e9f03d",
+          "sha256": "bf5824a96cffc0c40930d2b96ab120029988f2e88fb3e2d18b31380f0ed2806c",
           "criteria": [
             "M2-04"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r159_mcp_20261201/review_pre_receipt.txt",
-        "sha256": "575cb0fd171eeee8c08dc69757d04b1af1ca0309742bd527933d76492bef0046"
+        "path": "docs/reviews/probes/r159_mcp_20261201/closed_pre_receipt.txt",
+        "sha256": "576f159b25080bec34df36dcd0a38529cbb89000699fde79cf8ed2e6c1fbc392"
       },
       "disposition": "NOT_APPLICABLE_WITH_EVIDENCE",
       "reason": "every candidate is explicitly not active; closeability contract was not checked"
@@ -171,15 +171,15 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_159_MCP_INTERVENTION_REJECTION.md",
-          "sha256": "390eafc36ca346c5093eff59b263c54b4ad0d09a5dfcaf7006eff28943e9f03d",
+          "sha256": "bf5824a96cffc0c40930d2b96ab120029988f2e88fb3e2d18b31380f0ed2806c",
           "criteria": [
             "M2-04"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r159_mcp_20261201/review_pre_receipt.txt",
-        "sha256": "575cb0fd171eeee8c08dc69757d04b1af1ca0309742bd527933d76492bef0046"
+        "path": "docs/reviews/probes/r159_mcp_20261201/closed_pre_receipt.txt",
+        "sha256": "576f159b25080bec34df36dcd0a38529cbb89000699fde79cf8ed2e6c1fbc392"
       },
       "disposition": "NOT_APPLICABLE_WITH_EVIDENCE",
       "reason": "no dispatch packet declares dispatchKind in scope"
@@ -197,15 +197,15 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_159_MCP_INTERVENTION_REJECTION.md",
-          "sha256": "390eafc36ca346c5093eff59b263c54b4ad0d09a5dfcaf7006eff28943e9f03d",
+          "sha256": "bf5824a96cffc0c40930d2b96ab120029988f2e88fb3e2d18b31380f0ed2806c",
           "criteria": [
             "M2-04"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r159_mcp_20261201/review_pre_receipt.txt",
-        "sha256": "575cb0fd171eeee8c08dc69757d04b1af1ca0309742bd527933d76492bef0046"
+        "path": "docs/reviews/probes/r159_mcp_20261201/closed_pre_receipt.txt",
+        "sha256": "576f159b25080bec34df36dcd0a38529cbb89000699fde79cf8ed2e6c1fbc392"
       },
       "disposition": "APPLIED",
       "reason": "Independent Root reviewed the observed exact-action pre-dispatch result.",
@@ -215,8 +215,8 @@
       },
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r159_mcp_20261201/review_activation_review_cvf_dg_cov_01.json",
-          "sha256": "120c7448fd74dd2d85d1083d328ba623487a645e43434bdfbfa17135816d0917"
+          "path": "docs/reviews/probes/r159_mcp_20261201/closed_activation_review_cvf_dg_cov_01.json",
+          "sha256": "c3cd5c925593ed2de539e461a242686efca531c653a208446e2d7e7e2a5a03de"
         }
       ]
     }
@@ -230,8 +230,8 @@
       "owner": "Root ORCHESTRATOR",
       "independenceEvidence": [
         {
-          "path": "docs/reviews/probes/r159_mcp_20261201/review_activation_supplemental_independence.json",
-          "sha256": "d7a0254fa585428ab8a77c3e515f46cf30135637eaf1d5c1da7ad10ebed90195"
+          "path": "docs/reviews/probes/r159_mcp_20261201/closed_activation_supplemental_independence.json",
+          "sha256": "432018d58d6920793d79c70849844ac7d7e54e908003accd2c6429faf11729ed"
         }
       ],
       "actions": [

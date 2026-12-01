@@ -34,21 +34,25 @@
     "backend/mcp/trigger_execution_test.go"
   ],
   "baseCommit": "c09ca67fa16fe85ef070d502f0f670fd5b42dcfd",
-  "buildCommit": null,
+  "buildCommit": "8c5e78f54b28f001eb78d4e454267092c559ab85",
   "reviewEvidence": [
-    "docs/reviews/R159_MCP_INTERVENTION_PREDISPATCH_REVIEW_2026-12-01.md"
+    "docs/reviews/R159_MCP_INTERVENTION_PREDISPATCH_REVIEW_2026-12-01.md",
+    "docs/reviews/R159_MCP_INTERVENTION_INDEPENDENT_REVIEW_2026-12-01.md"
   ],
-  "disposition": "WORKER_RETURNED_INDEPENDENT_REVIEW_OPEN",
-  "freeze": "OPEN",
+  "disposition": "REVIEW_PASS",
+  "freeze": "FROZEN",
   "history": [
     "WORK_ORDER",
     "DISPATCH_READY",
     "BUILD",
-    "REVIEW_PENDING"
+    "REVIEW_PENDING",
+    "REVIEW_PASS",
+    "FROZEN"
   ],
   "parentTranche": "CCMAI-RUNTIME-158",
-  "status": "REVIEW_PENDING",
-  "phase": "REVIEW",
+  "status": "FROZEN",
+  "phase": "FREEZE",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "COMPLETE_PENDING_REVIEW"
+  "workOrderStatus": "CLOSED",
+  "closer": "Root CLOSER / SESSION_SYNC_STEWARD"
 }

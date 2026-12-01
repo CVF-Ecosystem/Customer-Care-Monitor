@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_159_MCP_INTERVENTION_REJECTION.md",
+    "sha256": "bf5824a96cffc0c40930d2b96ab120029988f2e88fb3e2d18b31380f0ed2806c",
+    "criteria": [
+      "M2-04"
+    ]
+  },
+  "reviewer": "Root independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-159.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "R159 is a public-Core M2-04 source correction and hermetic component regression. Held R152 supplemental scope has no dependency on its request, acceptance or closure.",
+  "evidence": {
+    "path": "docs/reviews/probes/r159_mcp_20261201/closed_core_comparison.json",
+    "sha256": "3511ee23f4c4eb97acbc11dc8eda97b5ffde2712e0530c9111f2ba12d8a531ad"
+  }
+}

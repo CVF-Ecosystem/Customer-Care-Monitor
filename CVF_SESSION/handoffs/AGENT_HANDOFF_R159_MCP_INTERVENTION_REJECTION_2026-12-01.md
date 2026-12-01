@@ -4,14 +4,22 @@ Status: ACTIVE
 
 ## Current State
 
-- Current mode: REVIEW
-- Active phase: REVIEW
-- Active role: Root independent R2 REVIEWER / ORCHESTRATOR / COMMIT_STEWARD
+- Current mode: FREEZE
+- Active phase: FREEZE
+- Active role: Root CLOSER / SESSION_SYNC_STEWARD / COMMIT_STEWARD
 - Active tranche: CCMAI-RUNTIME-159
-- Next allowed move: CCMAI-RUNTIME-159 REVIEW_PENDING. Check exact patch, focused MCP native evidence and scope before closure. R139/M3, R151 and R154/RC-01 remain held. Facebook/Zalo OA parked.
+- Next allowed move: CCMAI-RUNTIME-159 FROZEN. MCP intervention is rejected synchronously. Next separately scoped M2-04 work aligns the enabled paths with the product scope, then verifies the after-sync and rerun remainder. Product Owner retains VN-15 rule and acceptance scope. R139/M3, R151 and R154/RC-01 remain held. Facebook/Zalo OA parked.
 - Parked operator checkpoint: OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS
 
 ## Transition acknowledgment
+
+Root rehydrated the exact reviewed action and closed the MCP correction after observing terminal Go and MySQL evidence. Material-SHA marker: `docs/work_orders/CCMAI_RUNTIME_159_MCP_INTERVENTION_REJECTION.md` SHA-256 `bf5824a96cffc0c40930d2b96ab120029988f2e88fb3e2d18b31380f0ed2806c`.
+
+MCP rejects intervention synchronously without loading config, starting a worker or creating a run. 6/6 native MySQL routing checks pass, no skips and zero provider calls. Broader M2-04 and VN-15 owner disposition remain open.
+
+Root checked source and evidence hashes, same-scope native tests, preserved positive path and immutable seed scope. Material-SHA marker: `docs/work_orders/CCMAI_RUNTIME_159_MCP_INTERVENTION_REJECTION.md` SHA-256 `c3b82e8bc2fae9d3f5e008048dc22f36ba38165d8c4ab4238daaf60868ec4c4f`.
+
+MCP rejects intervention synchronously without loading config, starting a worker or creating a run. 6/6 native MySQL routing checks pass, no skips and zero provider calls. Broader M2-04 and VN-15 owner disposition remain open.
 
 Root reviewed Terra exact patch, actual MySQL regression receipts, source bindings and resource cleanup. Material-SHA marker: `docs/work_orders/CCMAI_RUNTIME_159_MCP_INTERVENTION_REJECTION.md` SHA-256 `390eafc36ca346c5093eff59b263c54b4ad0d09a5dfcaf7006eff28943e9f03d`.
 
