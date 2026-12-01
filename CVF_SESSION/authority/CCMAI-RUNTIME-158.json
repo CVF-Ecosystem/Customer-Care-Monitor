@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "trancheId": "CCMAI-RUNTIME-158",
+  "authorityKind": "DISPATCHER_OWNED_M2_ENTRY_PATH_SOURCE_REVIEW",
+  "riskCeiling": "R2",
+  "roles": {
+    "workOrderAuthor": "Root ORCHESTRATOR / WORK_ORDER_AUTHOR",
+    "implementationWorker": "Sol 6.2 Medium source review and Terra 6.1 High rubric contributor",
+    "reviewer": "Root independent R2 REVIEWER for submitted material",
+    "commitSteward": "Root COMMIT_STEWARD",
+    "closer": "Root CLOSER / SESSION_SYNC_STEWARD"
+  },
+  "allowedPaths": [
+    ".cvf/workspace-activation.json",
+    "CVF_SESSION/**",
+    "CVF_SESSION_MEMORY.md",
+    "IMPLEMENTATION_STATUS.json",
+    "docs/INDEX.md",
+    "docs/catalog/ARTIFACT_REGISTRY.json",
+    "docs/work_orders/CCMAI_RUNTIME_158_M2_ENTRY_PATH_AUDIT.md",
+    "docs/reviews/R158_*.md",
+    "docs/reviews/probes/r158_m2_entry_path_20261201/**"
+  ],
+  "prohibitedEffects": [
+    "No backend, frontend, inherited controls, Core or old receipts changed.",
+    "No provider/API calls, external credentials, runtime tests, holdout reads, deployment, or publication.",
+    "No product behavior acceptance, bypass reproduction, or authorization of follow-up repair."
+  ],
+  "workOrder": "docs/work_orders/CCMAI_RUNTIME_158_M2_ENTRY_PATH_AUDIT.md",
+  "ownerAuthorization": "Owner requested continuation of the R157 handoff covering M2-04 entry-path inventory and the VN-15 evaluation rule.",
+  "scope": "Finite static verification of M2 entry paths at 864adb0d and a candidate rubric decision for VN-15. The result is an owned remainder and a scope decision, with existing R157 live evidence cited.",
+  "claimBoundary": "Document entry paths and source findings only. M2-04 and all previously open acceptance remain open.",
+  "bootstrapException": false
+}
