@@ -1,0 +1,100 @@
+PACKET: docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md
+PACKET_SHA256_BEFORE: 1e754855a4041e643ddb6a13c6f66dbced205dc8830c65781325aa0afd67a33c
+RUNNER_STDOUT_BEGIN
+{
+  "exitCode": 2,
+  "phase": "pre-dispatch",
+  "range": "WORKTREE_SCOPE mode=WORKTREE_SCOPE base=None head=c7dd53537705b7171d62284f523a86a75a99f9a5 candidates=18 deleted=0",
+  "results": [
+    {
+      "checkedControlIds": [],
+      "controlId": "CVF-DG-INST-01",
+      "findings": [],
+      "notes": [],
+      "ok": true,
+      "outcome": "PASS",
+      "reason": ""
+    },
+    {
+      "checkedControlIds": [],
+      "controlId": "CVF-DG-CONT-01",
+      "findings": [],
+      "notes": [],
+      "ok": true,
+      "outcome": "PASS",
+      "reason": ""
+    },
+    {
+      "checkedControlIds": [],
+      "controlId": "CVF-DG-RANGE-01",
+      "findings": [],
+      "notes": [
+        "WORKTREE_SCOPE mode=WORKTREE_SCOPE base=None head=c7dd53537705b7171d62284f523a86a75a99f9a5 candidates=18 deleted=0"
+      ],
+      "ok": true,
+      "outcome": "PASS",
+      "reason": ""
+    },
+    {
+      "checkedControlIds": [
+        "work_order_status_grammar",
+        "closeability_contract"
+      ],
+      "controlId": "CVF-DG-APPL-01",
+      "findings": [],
+      "notes": [
+        "checked: docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md"
+      ],
+      "ok": true,
+      "outcome": "PASS",
+      "reason": ""
+    },
+    {
+      "checkedControlIds": [
+        "CVF-DG-ROUTE-01"
+      ],
+      "controlId": "CVF-DG-ROUTE-01",
+      "findings": [],
+      "notes": [],
+      "ok": true,
+      "outcome": "NOT_APPLICABLE_WITH_REASON",
+      "reason": "no dispatch packet declares dispatchKind in scope"
+    },
+    {
+      "checkedControlIds": [
+        "milestone_coverage"
+      ],
+      "controlId": "CVF-DG-COV-01",
+      "findings": [],
+      "notes": [
+        "checked: docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md",
+        "mechanical joins only; Local owns semantic acceptance"
+      ],
+      "ok": true,
+      "outcome": "PASS",
+      "reason": ""
+    },
+    {
+      "checkedControlIds": [],
+      "controlId": "CVF-DG-ACT-01",
+      "findings": [
+        {
+          "code": "ACT_INVALID_INPUT",
+          "locator": ".cvf/workspace-activation.json",
+          "message": "[Errno 2] No such file or directory: '<PROJECT_ROOT>\\\\.cvf\\\\workspace-activation.json'"
+        }
+      ],
+      "notes": [
+        "Mechanical evidence bindings; Local reviews semantic authority and invocation truth."
+      ],
+      "ok": false,
+      "outcome": "FAIL",
+      "reason": ""
+    }
+  ]
+}
+RUNNER_STDOUT_END
+RUNNER_STDERR_BEGIN
+RUNNER_STDERR_END
+RUNNER_EXIT_CODE: 2
+PACKET_SHA256_AFTER: 1e754855a4041e643ddb6a13c6f66dbced205dc8830c65781325aa0afd67a33c

@@ -2,15 +2,15 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R156_PORTABLE_PROFILE14_2026-12-01.md", "activeTranche": "CCMAI-RUNTIME-156", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "REVIEW", "activePhase": "REVIEW", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R156_PORTABLE_PROFILE14_2026-12-01.md", "activeTranche": "CCMAI-RUNTIME-156", "parked": true} -->
 
 ## Current R156 portable profile compatibility — 2026-12-01
 
-CCMAI-RUNTIME-156 BUILD: restore reviewed R155 profile 1.4 material, verify native admission and apply only the two approved portable compatibility files before independent review. R154/RC-01, R151 and R139/M3 remain blocked, R152 remains DRAFT, and Facebook/Zalo OA remain parked.
+CCMAI-RUNTIME-156 REVIEW_PENDING: independently verify exact two-file patch, required units, portable preflight, native action receipt and the inherited R155 workspace result before committing. R154/RC-01, R151 and R139/M3 remain blocked, R152 remains DRAFT, and Facebook/Zalo OA remain parked.
 
 ## Current R155 public CVF workspace baseline — 2026-12-01
 
-CCMAI-RUNTIME-155 BUILD: Terra must rehydrate this handoff and acknowledge the ACTIVE material hash before one native Core 1.4 migration; return actual source and invocation evidence for independent Root review. R154/RC-01, R151 and R139/M3 remain blocked; R152 remains DRAFT; Facebook and Zalo OA remain parked.
+CCMAI-RUNTIME-155 REVIEW_PENDING: public doctor passed 29/29 and 1.4 gate units passed 130/130; portable preflight remains 6/7 because its legacy compatibility set rejects profile 1.4. Extend authority for the exact portable checker and compatibility test before a material commit or FREEZE. R154/RC-01, R151 and R139/M3 remain blocked; R152 remains DRAFT; Facebook and Zalo OA remain parked.
 
 ## Current R154 repository reconciliation BUILD_BLOCKED - 2026-11-06
 
@@ -223,11 +223,11 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: BUILD
-- Active phase: BUILD
+- Current mode: REVIEW
+- Active phase: REVIEW
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R156_PORTABLE_PROFILE14_2026-12-01.md
 
-CCMAI-RUNTIME-156 BUILD: restore reviewed R155 profile 1.4 material, verify native admission and apply only the two approved portable compatibility files before independent review. R154/RC-01, R151 and R139/M3 remain blocked, R152 remains DRAFT, and Facebook/Zalo OA remain parked.
+CCMAI-RUNTIME-156 REVIEW_PENDING: independently verify exact two-file patch, required units, portable preflight, native action receipt and the inherited R155 workspace result before committing. R154/RC-01, R151 and R139/M3 remain blocked, R152 remains DRAFT, and Facebook/Zalo OA remain parked.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 

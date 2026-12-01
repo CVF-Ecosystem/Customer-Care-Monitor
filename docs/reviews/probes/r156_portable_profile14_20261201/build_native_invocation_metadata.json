@@ -1,0 +1,12 @@
+{
+  "pre_receipt": {
+    "exitCode": 2,
+    "rawStdoutSha256": "67987cf2a223c07fea1c0cdc6ac66e0aef09ebf83adc3ae4c36ca82ee7d4aa28",
+    "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "comparison": {
+    "exitCode": 0,
+    "rawStdoutSha256": "b4d441dcc8104c3d046f3dfd1f04b81db8273b48d8066f07d902b2b2590d13a8",
+    "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

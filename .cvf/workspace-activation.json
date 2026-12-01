@@ -1,0 +1,242 @@
+{
+  "schemaVersion": "cvf.workspaceActivation@1.0.0",
+  "identity": {
+    "projectRootSha256": "1c0a9d6f62e1b9a6722974c66550cd944856b1687fc0a5def9f845a2cbc04975",
+    "manifestSha256": "3f96c33251cfa054d06fbb5d28fdc774b9a6ec78eceecd2caa5d134ae385769b",
+    "policySha256": "50de7545834e44bd3ea6b53c80fc60eb853d78cc6793c18f286bd3a78b2578d3",
+    "lockSha256": "113d319324457d19d6e494ec7b2bdcf103447029daf8ce7c7a393ab108fdbb7e",
+    "coreCommit": "5e31218cb0942839d075a324f8696e84b004d7ee",
+    "profileId": "cvf.downstreamGateProfile@1.4.0",
+    "profileSha256": "cef123ab02f3c4610e14c8b610ef9f2c00d8312d28ff8b72bd3968cb70d09998",
+    "deliveryFingerprint": "75076f8f12fe6840c8aa104c6b61a2a849510dbee00639b2bd182659ef9f5146",
+    "sourceRoute": "PINNED_CORE"
+  },
+  "sourcePolicy": "CORE_ONLY",
+  "reviewer": "Root independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-156.json",
+  "actions": [
+    {
+      "packet": "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md",
+      "sha256": "b3a5405c02a109830fee18c3fb37cb67e6c373a5533b5c1119baf1cd65d6ea37",
+      "criteria": [
+        "WB-01"
+      ]
+    }
+  ],
+  "supplemental": [
+    {
+      "id": "SUPPLEMENTAL_ASSESSMENT",
+      "mode": "NOT_INSPECTED",
+      "sourceSha256": null,
+      "owner": "Root ORCHESTRATOR",
+      "actions": [
+        "docs/work_orders/CCMAI_RUNTIME_152_WORKSPACE_ACTIVATION.md"
+      ],
+      "disposition": "HELD",
+      "independenceEvidence": [
+        {
+          "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_activation_supplemental_independence.json",
+          "sha256": "1e802154b4f735cd84d4129a1564eebb3453233312857be72071ec4489eca921"
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "CVF-DG-INST-01",
+      "owner": "Terra 6.1 High implementation worker",
+      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-156.json",
+      "actions": [
+        "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md"
+      ],
+      "criteria": [
+        "WB-01"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md",
+          "sha256": "b3a5405c02a109830fee18c3fb37cb67e6c373a5533b5c1119baf1cd65d6ea37",
+          "criteria": [
+            "WB-01"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_pre_receipt_stdout.txt",
+        "sha256": "6d0bf1659391640033159fd744650a796534b66003f46fa1c3a25fd69ee05cac"
+      },
+      "reason": "Independent Root review accepted actual exact-action trusted public pre-dispatch result for this control.",
+      "disposition": "APPLIED",
+      "configuredInvocation": {
+        "path": "docs/reviews/probes/r156_portable_profile14_20261201/run_exact_pre_dispatch.ps1",
+        "sha256": "b4b3a9510f03a289e3557240ab3a3f78dd16c52611ffbc903a39c05a2d32e01a"
+      },
+      "invocationEvidence": [
+        {
+          "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_activation_review_cvf_dg_inst_01.json",
+          "sha256": "a97f840d1d2adb19a3673acf32cc173fb6874d155bfbbe58c78dd66c415f7589"
+        }
+      ]
+    },
+    {
+      "id": "CVF-DG-CONT-01",
+      "owner": "Root SESSION_SYNC_STEWARD",
+      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-156.json",
+      "actions": [
+        "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md"
+      ],
+      "criteria": [
+        "WB-01"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md",
+          "sha256": "b3a5405c02a109830fee18c3fb37cb67e6c373a5533b5c1119baf1cd65d6ea37",
+          "criteria": [
+            "WB-01"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_pre_receipt_stdout.txt",
+        "sha256": "6d0bf1659391640033159fd744650a796534b66003f46fa1c3a25fd69ee05cac"
+      },
+      "reason": "Independent Root review accepted actual exact-action trusted public pre-dispatch result for this control.",
+      "disposition": "APPLIED",
+      "configuredInvocation": {
+        "path": "docs/reviews/probes/r156_portable_profile14_20261201/run_exact_pre_dispatch.ps1",
+        "sha256": "b4b3a9510f03a289e3557240ab3a3f78dd16c52611ffbc903a39c05a2d32e01a"
+      },
+      "invocationEvidence": [
+        {
+          "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_activation_review_cvf_dg_cont_01.json",
+          "sha256": "b554bbb43594f09df5d6d098d6ec0211e8b58c0f10c944aeb59fe770c2867398"
+        }
+      ]
+    },
+    {
+      "id": "CVF-DG-RANGE-01",
+      "owner": "Root COMMIT_STEWARD",
+      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-156.json",
+      "actions": [
+        "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md"
+      ],
+      "criteria": [
+        "WB-01"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md",
+          "sha256": "b3a5405c02a109830fee18c3fb37cb67e6c373a5533b5c1119baf1cd65d6ea37",
+          "criteria": [
+            "WB-01"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_pre_receipt_stdout.txt",
+        "sha256": "6d0bf1659391640033159fd744650a796534b66003f46fa1c3a25fd69ee05cac"
+      },
+      "reason": "Independent Root review accepted actual exact-action trusted public pre-dispatch result for this control.",
+      "disposition": "APPLIED",
+      "configuredInvocation": {
+        "path": "docs/reviews/probes/r156_portable_profile14_20261201/run_exact_pre_dispatch.ps1",
+        "sha256": "b4b3a9510f03a289e3557240ab3a3f78dd16c52611ffbc903a39c05a2d32e01a"
+      },
+      "invocationEvidence": [
+        {
+          "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_activation_review_cvf_dg_range_01.json",
+          "sha256": "95a352fd12c830ff18efa3b0e916a6e2f25bb6055e5a72d5a4e1ad5ae8548c45"
+        }
+      ]
+    },
+    {
+      "id": "CVF-DG-APPL-01",
+      "owner": "Root WORK_ORDER_AUTHOR",
+      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-156.json",
+      "actions": [
+        "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md"
+      ],
+      "criteria": [
+        "WB-01"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md",
+          "sha256": "b3a5405c02a109830fee18c3fb37cb67e6c373a5533b5c1119baf1cd65d6ea37",
+          "criteria": [
+            "WB-01"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_pre_receipt_stdout.txt",
+        "sha256": "6d0bf1659391640033159fd744650a796534b66003f46fa1c3a25fd69ee05cac"
+      },
+      "reason": "every candidate is explicitly not active; closeability contract was not checked",
+      "disposition": "NOT_APPLICABLE_WITH_EVIDENCE"
+    },
+    {
+      "id": "CVF-DG-ROUTE-01",
+      "owner": "Root ORCHESTRATOR",
+      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-156.json",
+      "actions": [
+        "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md"
+      ],
+      "criteria": [
+        "WB-01"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md",
+          "sha256": "b3a5405c02a109830fee18c3fb37cb67e6c373a5533b5c1119baf1cd65d6ea37",
+          "criteria": [
+            "WB-01"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_pre_receipt_stdout.txt",
+        "sha256": "6d0bf1659391640033159fd744650a796534b66003f46fa1c3a25fd69ee05cac"
+      },
+      "reason": "no dispatch packet declares dispatchKind in scope",
+      "disposition": "NOT_APPLICABLE_WITH_EVIDENCE"
+    },
+    {
+      "id": "CVF-DG-COV-01",
+      "owner": "Root ORCHESTRATOR",
+      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-156.json",
+      "actions": [
+        "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md"
+      ],
+      "criteria": [
+        "WB-01"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md",
+          "sha256": "b3a5405c02a109830fee18c3fb37cb67e6c373a5533b5c1119baf1cd65d6ea37",
+          "criteria": [
+            "WB-01"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_pre_receipt_stdout.txt",
+        "sha256": "6d0bf1659391640033159fd744650a796534b66003f46fa1c3a25fd69ee05cac"
+      },
+      "reason": "Independent Root review accepted actual exact-action trusted public pre-dispatch result for this control.",
+      "disposition": "APPLIED",
+      "configuredInvocation": {
+        "path": "docs/reviews/probes/r156_portable_profile14_20261201/run_exact_pre_dispatch.ps1",
+        "sha256": "b4b3a9510f03a289e3557240ab3a3f78dd16c52611ffbc903a39c05a2d32e01a"
+      },
+      "invocationEvidence": [
+        {
+          "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_activation_review_cvf_dg_cov_01.json",
+          "sha256": "7d4ca510655df9037e551d4134bb607370af083cb7ff79e614d110592dc48da4"
+        }
+      ]
+    }
+  ]
+}

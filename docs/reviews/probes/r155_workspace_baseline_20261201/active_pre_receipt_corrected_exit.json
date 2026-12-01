@@ -1,0 +1,11 @@
+{
+  "command": [
+    "powershell",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "docs\\reviews\\probes\\r155_workspace_baseline_20261201\\run_exact_pre_dispatch.ps1"
+  ],
+  "exitCode": 2
+}

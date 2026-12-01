@@ -1,0 +1,14 @@
+{
+  "command": [
+    "powershell",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "../.Controlled-Vibe-Framework-CVF/scripts/check_cvf_workspace_agent_enforcement.ps1",
+    "-ProjectPath",
+    "."
+  ],
+  "exitCode": 0,
+  "stdoutSha256": "b05aff7ef79d7fa6ca6680627050d9a9cfd308ce3748fef90fc40fdf85a9faf6",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

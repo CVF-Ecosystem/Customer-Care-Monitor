@@ -1,0 +1,40 @@
+{
+  "identity": {
+    "projectRootSha256": "1c0a9d6f62e1b9a6722974c66550cd944856b1687fc0a5def9f845a2cbc04975",
+    "manifestSha256": "3f96c33251cfa054d06fbb5d28fdc774b9a6ec78eceecd2caa5d134ae385769b",
+    "policySha256": "50de7545834e44bd3ea6b53c80fc60eb853d78cc6793c18f286bd3a78b2578d3",
+    "lockSha256": "113d319324457d19d6e494ec7b2bdcf103447029daf8ce7c7a393ab108fdbb7e",
+    "coreCommit": "5e31218cb0942839d075a324f8696e84b004d7ee",
+    "profileId": "cvf.downstreamGateProfile@1.4.0",
+    "profileSha256": "cef123ab02f3c4610e14c8b610ef9f2c00d8312d28ff8b72bd3968cb70d09998",
+    "deliveryFingerprint": "75076f8f12fe6840c8aa104c6b61a2a849510dbee00639b2bd182659ef9f5146",
+    "sourceRoute": "PINNED_CORE"
+  },
+  "sourcePolicy": "CORE_ONLY",
+  "delivery": {
+    "mode": "CORE_ONLY",
+    "pack": null
+  },
+  "expectedControls": {
+    "CVF-DG-INST-01": "cvf_dg_install",
+    "CVF-DG-CONT-01": "cvf_dg_continuity",
+    "CVF-DG-RANGE-01": "cvf_dg_common",
+    "CVF-DG-APPL-01": "cvf_dg_applicability",
+    "CVF-DG-ROUTE-01": "cvf_dg_routing",
+    "CVF-DG-COV-01": "cvf_milestone_coverage"
+  },
+  "supplementalRequirement": {
+    "id": "SUPPLEMENTAL_ASSESSMENT",
+    "mode": "NOT_INSPECTED",
+    "sourceSha256": null
+  },
+  "note": "Pinned declarations and verified bytes only; Local reviews authority and invocation truth.",
+  "status": "REVIEW_REQUIRED",
+  "findings": [
+    {
+      "code": "ACT_INVALID_INPUT",
+      "locator": ".cvf/workspace-activation.json",
+      "message": "[Errno 2] No such file or directory: '<PROJECT_ROOT>\\\\.cvf\\\\workspace-activation.json'"
+    }
+  ]
+}

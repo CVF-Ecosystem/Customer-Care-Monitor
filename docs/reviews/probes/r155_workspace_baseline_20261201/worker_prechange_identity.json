@@ -1,0 +1,18 @@
+{
+  ".cvf/manifest.json": "52d60e243634ba7d2b4b40490f4d43a6a9bb29c1985d3e42815b65917752db50",
+  ".cvf/policy.json": "3dbde143840876a642a2885f66015e13d0fe5f6ce25b2e29d8b1241e5632998c",
+  ".cvf/gate-profile.lock.json": "2e536dcf2cee7d44f6715a5875431490e42acbc5ec8b7e5e05280478771439bb",
+  ".github/workflows/cvf-downstream-gates.yml": "f8cb78ebe1c319ce215df2615f53260a4671e920ff2d0feddfa7a85f81a2df4d",
+  "AGENTS.md": "7c0c57a29f28c61057939d9fab7a8bdbb916c0d7ba693ea83e757d51a3a15077",
+  "docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md": "1e754855a4041e643ddb6a13c6f66dbced205dc8830c65781325aa0afd67a33c",
+  "coreHead": "5e31218cb0942839d075a324f8696e84b004d7ee",
+  "coreCachedOriginMain": "5e31218cb0942839d075a324f8696e84b004d7ee",
+  "coreOrigin": "https://github.com/Blackbird081/Controlled-Vibe-Framework-CVF.git",
+  "coreStatus": "clean",
+  "installedBundle": "b047fac687337aa83e8d17608c4a0712ea728eca24c02a66a8805690b3516ee3",
+  "targetProfile": "cef123ab02f3c4610e14c8b610ef9f2c00d8312d28ff8b72bd3968cb70d09998",
+  "targetRunner": "6b608a8a138f54b5dfc0462f5845fcf6a5bc916270ada5b0bf6d6909a153b3bd",
+  "targetBundle": "234e1cccd3a5f69ce2809a515c802c67825cacefe92435290068b343f14901c3",
+  "worker": "Terra 6.1 High IMPLEMENTATION_WORKER",
+  "releaseCommit": "c7dd53537705b7171d62284f523a86a75a99f9a5"
+}

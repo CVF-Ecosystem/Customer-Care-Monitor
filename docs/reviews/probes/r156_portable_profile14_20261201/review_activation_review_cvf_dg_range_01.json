@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md",
+    "sha256": "b3a5405c02a109830fee18c3fb37cb67e6c373a5533b5c1119baf1cd65d6ea37",
+    "criteria": [
+      "WB-01"
+    ]
+  },
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-RANGE-01",
+  "reviewer": "Root independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-156.json",
+  "decision": "ACCEPTED",
+  "observedInvocation": {
+    "path": "docs/reviews/probes/r156_portable_profile14_20261201/review_pre_receipt_stdout.txt",
+    "sha256": "6d0bf1659391640033159fd744650a796534b66003f46fa1c3a25fd69ee05cac"
+  },
+  "observedOutcome": "PASS"
+}

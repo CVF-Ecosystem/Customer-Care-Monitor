@@ -1,0 +1,242 @@
+{
+  "schemaVersion": "cvf.workspaceActivation@1.0.0",
+  "identity": {
+    "projectRootSha256": "1c0a9d6f62e1b9a6722974c66550cd944856b1687fc0a5def9f845a2cbc04975",
+    "manifestSha256": "3f96c33251cfa054d06fbb5d28fdc774b9a6ec78eceecd2caa5d134ae385769b",
+    "policySha256": "50de7545834e44bd3ea6b53c80fc60eb853d78cc6793c18f286bd3a78b2578d3",
+    "lockSha256": "113d319324457d19d6e494ec7b2bdcf103447029daf8ce7c7a393ab108fdbb7e",
+    "coreCommit": "5e31218cb0942839d075a324f8696e84b004d7ee",
+    "profileId": "cvf.downstreamGateProfile@1.4.0",
+    "profileSha256": "cef123ab02f3c4610e14c8b610ef9f2c00d8312d28ff8b72bd3968cb70d09998",
+    "deliveryFingerprint": "75076f8f12fe6840c8aa104c6b61a2a849510dbee00639b2bd182659ef9f5146",
+    "sourceRoute": "PINNED_CORE"
+  },
+  "sourcePolicy": "CORE_ONLY",
+  "reviewer": "Root independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-155.json",
+  "actions": [
+    {
+      "packet": "docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md",
+      "sha256": "8709bbaaf18bf5e07fbfef71b96a16a8f668a63fb81917e53416af9a5e6abbe0",
+      "criteria": [
+        "WB-01"
+      ]
+    }
+  ],
+  "supplemental": [
+    {
+      "id": "SUPPLEMENTAL_ASSESSMENT",
+      "mode": "NOT_INSPECTED",
+      "sourceSha256": null,
+      "owner": "Root ORCHESTRATOR",
+      "actions": [
+        "docs/work_orders/CCMAI_RUNTIME_152_WORKSPACE_ACTIVATION.md"
+      ],
+      "disposition": "HELD",
+      "independenceEvidence": [
+        {
+          "path": "docs/reviews/probes/r155_workspace_baseline_20261201/review_activation_supplemental_independence.json",
+          "sha256": "d3ff27fc262359cedb7b06438b793840d78fa9c96bf1afc39cd83c06db9b4252"
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "CVF-DG-INST-01",
+      "owner": "Terra 6.1 High implementation worker",
+      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-155.json",
+      "actions": [
+        "docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md"
+      ],
+      "criteria": [
+        "WB-01"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md",
+          "sha256": "8709bbaaf18bf5e07fbfef71b96a16a8f668a63fb81917e53416af9a5e6abbe0",
+          "criteria": [
+            "WB-01"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/probes/r155_workspace_baseline_20261201/review_pre_receipt_stdout.txt",
+        "sha256": "2ce11dcde042810a94cd16981fcc9e6f8f6702c782e0a3667782b9d6c9a0a369"
+      },
+      "reason": "Independent Root review accepted actual exact-action trusted public pre-dispatch result for this control.",
+      "disposition": "APPLIED",
+      "configuredInvocation": {
+        "path": "docs/reviews/probes/r155_workspace_baseline_20261201/run_exact_pre_dispatch.ps1",
+        "sha256": "bcb611f09f638a4e884753a3864251265fa5c35bf348a874fa644baed5322e02"
+      },
+      "invocationEvidence": [
+        {
+          "path": "docs/reviews/probes/r155_workspace_baseline_20261201/review_activation_review_cvf_dg_inst_01.json",
+          "sha256": "f13b3d0cb62c8e53d5becd78c9b1814c39b424aa8bf5c6753484a7cb8a838075"
+        }
+      ]
+    },
+    {
+      "id": "CVF-DG-CONT-01",
+      "owner": "Root SESSION_SYNC_STEWARD",
+      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-155.json",
+      "actions": [
+        "docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md"
+      ],
+      "criteria": [
+        "WB-01"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md",
+          "sha256": "8709bbaaf18bf5e07fbfef71b96a16a8f668a63fb81917e53416af9a5e6abbe0",
+          "criteria": [
+            "WB-01"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/probes/r155_workspace_baseline_20261201/review_pre_receipt_stdout.txt",
+        "sha256": "2ce11dcde042810a94cd16981fcc9e6f8f6702c782e0a3667782b9d6c9a0a369"
+      },
+      "reason": "Independent Root review accepted actual exact-action trusted public pre-dispatch result for this control.",
+      "disposition": "APPLIED",
+      "configuredInvocation": {
+        "path": "docs/reviews/probes/r155_workspace_baseline_20261201/run_exact_pre_dispatch.ps1",
+        "sha256": "bcb611f09f638a4e884753a3864251265fa5c35bf348a874fa644baed5322e02"
+      },
+      "invocationEvidence": [
+        {
+          "path": "docs/reviews/probes/r155_workspace_baseline_20261201/review_activation_review_cvf_dg_cont_01.json",
+          "sha256": "6e559af2694b1cf4cec45d34abfe07fa40a6578d1bef9687fa3feffba5f3181a"
+        }
+      ]
+    },
+    {
+      "id": "CVF-DG-RANGE-01",
+      "owner": "Root COMMIT_STEWARD",
+      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-155.json",
+      "actions": [
+        "docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md"
+      ],
+      "criteria": [
+        "WB-01"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md",
+          "sha256": "8709bbaaf18bf5e07fbfef71b96a16a8f668a63fb81917e53416af9a5e6abbe0",
+          "criteria": [
+            "WB-01"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/probes/r155_workspace_baseline_20261201/review_pre_receipt_stdout.txt",
+        "sha256": "2ce11dcde042810a94cd16981fcc9e6f8f6702c782e0a3667782b9d6c9a0a369"
+      },
+      "reason": "Independent Root review accepted actual exact-action trusted public pre-dispatch result for this control.",
+      "disposition": "APPLIED",
+      "configuredInvocation": {
+        "path": "docs/reviews/probes/r155_workspace_baseline_20261201/run_exact_pre_dispatch.ps1",
+        "sha256": "bcb611f09f638a4e884753a3864251265fa5c35bf348a874fa644baed5322e02"
+      },
+      "invocationEvidence": [
+        {
+          "path": "docs/reviews/probes/r155_workspace_baseline_20261201/review_activation_review_cvf_dg_range_01.json",
+          "sha256": "4baa96004c4509c529da07d3927acf059c2f4a8ef02548f46b8fca47ee9faa77"
+        }
+      ]
+    },
+    {
+      "id": "CVF-DG-APPL-01",
+      "owner": "Root WORK_ORDER_AUTHOR",
+      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-155.json",
+      "actions": [
+        "docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md"
+      ],
+      "criteria": [
+        "WB-01"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md",
+          "sha256": "8709bbaaf18bf5e07fbfef71b96a16a8f668a63fb81917e53416af9a5e6abbe0",
+          "criteria": [
+            "WB-01"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/probes/r155_workspace_baseline_20261201/review_pre_receipt_stdout.txt",
+        "sha256": "2ce11dcde042810a94cd16981fcc9e6f8f6702c782e0a3667782b9d6c9a0a369"
+      },
+      "reason": "every candidate is explicitly not active; closeability contract was not checked",
+      "disposition": "NOT_APPLICABLE_WITH_EVIDENCE"
+    },
+    {
+      "id": "CVF-DG-ROUTE-01",
+      "owner": "Root ORCHESTRATOR",
+      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-155.json",
+      "actions": [
+        "docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md"
+      ],
+      "criteria": [
+        "WB-01"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md",
+          "sha256": "8709bbaaf18bf5e07fbfef71b96a16a8f668a63fb81917e53416af9a5e6abbe0",
+          "criteria": [
+            "WB-01"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/probes/r155_workspace_baseline_20261201/review_pre_receipt_stdout.txt",
+        "sha256": "2ce11dcde042810a94cd16981fcc9e6f8f6702c782e0a3667782b9d6c9a0a369"
+      },
+      "reason": "no dispatch packet declares dispatchKind in scope",
+      "disposition": "NOT_APPLICABLE_WITH_EVIDENCE"
+    },
+    {
+      "id": "CVF-DG-COV-01",
+      "owner": "Root ORCHESTRATOR",
+      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-155.json",
+      "actions": [
+        "docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md"
+      ],
+      "criteria": [
+        "WB-01"
+      ],
+      "actionBindings": [
+        {
+          "packet": "docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md",
+          "sha256": "8709bbaaf18bf5e07fbfef71b96a16a8f668a63fb81917e53416af9a5e6abbe0",
+          "criteria": [
+            "WB-01"
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "docs/reviews/probes/r155_workspace_baseline_20261201/review_pre_receipt_stdout.txt",
+        "sha256": "2ce11dcde042810a94cd16981fcc9e6f8f6702c782e0a3667782b9d6c9a0a369"
+      },
+      "reason": "Independent Root review accepted actual exact-action trusted public pre-dispatch result for this control.",
+      "disposition": "APPLIED",
+      "configuredInvocation": {
+        "path": "docs/reviews/probes/r155_workspace_baseline_20261201/run_exact_pre_dispatch.ps1",
+        "sha256": "bcb611f09f638a4e884753a3864251265fa5c35bf348a874fa644baed5322e02"
+      },
+      "invocationEvidence": [
+        {
+          "path": "docs/reviews/probes/r155_workspace_baseline_20261201/review_activation_review_cvf_dg_cov_01.json",
+          "sha256": "c55787a284e72cae48bd8d939f1618960ccac3b6fe17547b0737ef06326c72a0"
+        }
+      ]
+    }
+  ]
+}

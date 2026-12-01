@@ -4,11 +4,16 @@
   "updatedAt": "2026-12-01",
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
+    {"id": "r156-worker-return-20261201", "family": "continuity", "path": "docs/reviews/R156_PORTABLE_PROFILE14_WORKER_RETURN_2026-12-01.md", "status": "ACTIVE", "description": "R156 worker return, exact scope and focused compatibility verification."},
+    {"id": "r156-implementation-review-20261201", "family": "continuity", "path": "docs/reviews/R156_PORTABLE_PROFILE14_INDEPENDENT_REVIEW_2026-12-01.md", "status": "ACTIVE", "description": "Independent R2 review of the portable profile 1.4 fix."},
     {"id": "r156-ready-review-20261201", "family": "continuity", "path": "docs/reviews/R156_PORTABLE_PROFILE14_PREDISPATCH_REVIEW_2026-12-01.md", "status": "ACTIVE", "description": "Independent review of exact R156 dispatch gates."},
     {"id": "r155-baseline-handoff-history-20261201", "family": "continuity", "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R155_WORKSPACE_BASELINE_2026-12-01.md", "status": "ACTIVE", "description": "Preserved R155 baseline handoff and review."},
     {"id": "r156-workorder-20261201", "family": "continuity", "path": "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md", "status": "ACTIVE", "description": "Exact portable 1.4 compatibility work order."},
     {"id": "r156-tranche-20261201", "family": "continuity", "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-156.json", "status": "ACTIVE", "description": "R156 successor record with exact WB-01 scope."},
     {"id": "r156-auth-20261201", "family": "continuity", "path": "CVF_SESSION/authority/CCMAI-RUNTIME-156.json", "status": "ACTIVE", "description": "R156 immutable scoped compatibility authority."},
+    {"id": "r155-worker-return-20261201", "family": "continuity", "path": "docs/reviews/R155_WORKSPACE_BASELINE_WORKER_RETURN_2026-12-01.md", "status": "ACTIVE", "description": "Terra worker return for the approved public Core baseline."},
+    {"id": "r155-implementation-review-20261201", "family": "continuity", "path": "docs/reviews/R155_WORKSPACE_BASELINE_INDEPENDENT_REVIEW_2026-12-01.md", "status": "ACTIVE", "description": "Independent review of public Core profile 1.4 and local activation evidence."},
+    {"id": "r155-activation-receipt-20261201", "family": "continuity", "path": ".cvf/workspace-activation.json", "status": "ACTIVE", "description": "Action-bound native Core-only receipt for the local WB-01 baseline."},
     {"id": "r155-predispatch-20261201", "family": "continuity", "path": "docs/reviews/R155_WORKSPACE_BASELINE_PREDISPATCH_REVIEW_2026-12-01.md", "status": "ACTIVE", "description": "Independent R2 pre-dispatch review and exact pinned gate evidence for R155."},
     {"id": "r155-authority-20261201", "family": "continuity", "path": "CVF_SESSION/authority/CCMAI-RUNTIME-155.json", "status": "ACTIVE", "description": "Owner-approved authority for local public baseline maintenance."},
     {"id": "r155-tranche-20261201", "family": "continuity", "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-155.json", "status": "ACTIVE", "description": "R155 local baseline tranche record."},
@@ -5601,7 +5606,7 @@
       "family": "continuity",
       "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R156_PORTABLE_PROFILE14_2026-12-01.md",
       "status": "ACTIVE",
-      "description": "Current R154 repository reconciliation handoff; R153 frozen inventory and all product holds retained."
+      "description": "Current R156 portable profile compatibility handoff; R154 and product holds retained."
     },
     {
       "id": "r060-work-order",

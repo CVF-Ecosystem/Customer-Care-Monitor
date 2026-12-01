@@ -1,0 +1,3 @@
+Official native doctor returned exit 0 and 29/29. Portable preflight returned exit 1 and 6/7. Only tranche failed:
+CCMAI-RUNTIME-155: workOrderStatusGrammar opt-in requires a known compatible profile lock; got 'cvf.downstreamGateProfile@1.4.0'
+Provenance, continuity, claims, secrets, workflows and catalog passed.

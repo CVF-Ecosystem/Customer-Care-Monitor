@@ -1,0 +1,7 @@
+{
+  "pre_receipt": {
+    "exitCode": 2,
+    "rawStdoutSha256": "315e9facdfec9666e894b0e58796155e3966ca40e92360f2ac16ece71e255f4d",
+    "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

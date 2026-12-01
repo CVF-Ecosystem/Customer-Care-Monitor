@@ -1,0 +1,77 @@
+{
+  "suite": "test_cvf_downstream_gate*.py",
+  "result": "PASS",
+  "tests": 131,
+  "batches": [
+    {
+      "batch": "test_cvf_downstream_gate.1",
+      "tests": 46,
+      "seconds": 49.458,
+      "result": "OK",
+      "rawLogSha256": "8720fafe3445a518c585ba9ac0ece8576125bdfa5f94b743dcfdf3a6f61f28bc"
+    },
+    {
+      "batch": "test_cvf_downstream_gate_core_repin.1",
+      "tests": 5,
+      "seconds": 145.73,
+      "result": "OK",
+      "rawLogSha256": "e8804fb13389728823e6cea41cd4c427097b01f08c6c31875ed97f0ed6cb1342"
+    },
+    {
+      "batch": "test_cvf_downstream_gate_core_repin.2",
+      "tests": 4,
+      "seconds": 134.887,
+      "result": "OK",
+      "rawLogSha256": "539ba86a1b8ac265af6a228f2fcdde23e155ccfbac4bd9fa83b72e9e1c749c99"
+    },
+    {
+      "batch": "test_cvf_downstream_gate_core_repin.3",
+      "tests": 4,
+      "seconds": 53.418,
+      "result": "OK",
+      "rawLogSha256": "e145edf0546079dbd1349753cf77abe28c613ebd2e560806ab4c765097761785"
+    },
+    {
+      "batch": "test_cvf_downstream_gate_core_repin.4",
+      "tests": 4,
+      "seconds": 154.398,
+      "result": "OK",
+      "rawLogSha256": "b2550a46c24158f82887e534a62bd55263a6474baf9622a2c7ace839aea4628e"
+    },
+    {
+      "batch": "test_cvf_downstream_gate_core_repin.5",
+      "tests": 4,
+      "seconds": 88.335,
+      "result": "OK",
+      "rawLogSha256": "56d983652fc298c3abe15e29f2da2d1b0a88d56dc213c9720bd468a12bd9f8d2"
+    },
+    {
+      "batch": "test_cvf_downstream_gate_law_profile.1",
+      "tests": 6,
+      "seconds": 384.225,
+      "result": "OK",
+      "rawLogSha256": "acb4bdecb555ad6399810f21493832c5875a3617c74d8467bbcaf198678d75e5"
+    },
+    {
+      "batch": "test_cvf_downstream_gate_maintenance.1",
+      "tests": 6,
+      "seconds": 28.636,
+      "result": "OK",
+      "rawLogSha256": "9c2877174771d112265fb7e08071a0a4354660ff1c9f13c1c8216fd697f5c398"
+    },
+    {
+      "batch": "test_cvf_downstream_gate_maintenance.2",
+      "tests": 6,
+      "seconds": 20.894,
+      "result": "OK",
+      "rawLogSha256": "34f9e46e0968f8e0c682df4b99ceec50f6b9ec62e3568d66659e90d847432501"
+    },
+    {
+      "batch": "test_cvf_downstream_gate_profile_compatibility.1",
+      "tests": 46,
+      "seconds": 1.094,
+      "result": "OK",
+      "rawLogSha256": "792b5f79a86c43ad8f09239cbb792ee3e6e4bcbf0b4167834b44b35bfc391fae"
+    }
+  ]
+}

@@ -77,13 +77,15 @@ ALLOW_MARKER = "cvf-allow-secret-fixture"
 #   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0"
 #   "workOrderStatus": <mapped display value>
 # Both must be present together; partial/unknown/unpinned/fenced/duplicate opt-in fails.
-# Only active when a known compatible 1.1.0 or 1.2.0 lock is installed. The work-order
+# Only active when an explicitly compatible profile lock is installed. The work-order
 # Status declaration is classified by the lock-pinned Core classifier (classify_status), loaded only
 # after its bytes match the lock, so fences (backtick and tilde), duplicate/contradictory/malformed
 # declarations and backtick-wrapped values are judged by the same grammar as CVF-DG-APPL-01.
 _WORK_ORDER_GRAMMAR_ID = "cvf.workOrderStatusGrammar@1.0.0"
 _COMPATIBLE_PROFILE_LOCK_IDS = frozenset((
-    "cvf.downstreamGateProfile@1.1.0", "cvf.downstreamGateProfile@1.2.0", "cvf.downstreamGateProfile@1.3.0"))
+    "cvf.downstreamGateProfile@1.1.0", "cvf.downstreamGateProfile@1.2.0",
+    "cvf.downstreamGateProfile@1.3.0", "cvf.downstreamGateProfile@1.4.0",
+))
 _MAINTENANCE_TRANCHE = "CCMAI-RUNTIME-139"
 _MAINTENANCE_BASE = "cdf3554da9e4359488f9f8dd389be9d16d11e302"
 _MAINTENANCE_ADMISSION = (

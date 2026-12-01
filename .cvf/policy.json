@@ -16,5 +16,7 @@
                             "Act outside the workspace isolation boundary",
                             "Ignore CVF policy constraints"
                         ],
+    "workspaceActivationSourcePolicy": "CORE_ONLY",
+    "workspaceActivationExecutableSource": "PINNED_CORE",
     "cvfCoreRef":  "../.Controlled-Vibe-Framework-CVF"
 }

@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_155_WORKSPACE_BASELINE.md",
+    "sha256": "8709bbaaf18bf5e07fbfef71b96a16a8f668a63fb81917e53416af9a5e6abbe0",
+    "criteria": [
+      "WB-01"
+    ]
+  },
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-RANGE-01",
+  "reviewer": "Root independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-155.json",
+  "decision": "ACCEPTED",
+  "observedInvocation": {
+    "path": "docs/reviews/probes/r155_workspace_baseline_20261201/review_pre_receipt_stdout.txt",
+    "sha256": "2ce11dcde042810a94cd16981fcc9e6f8f6702c782e0a3667782b9d6c9a0a369"
+  },
+  "observedOutcome": "PASS"
+}

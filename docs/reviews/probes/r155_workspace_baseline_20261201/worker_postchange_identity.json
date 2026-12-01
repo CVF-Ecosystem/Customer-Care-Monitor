@@ -1,0 +1,15 @@
+{
+  "sha256": {
+    ".cvf/manifest.json": "3f96c33251cfa054d06fbb5d28fdc774b9a6ec78eceecd2caa5d134ae385769b",
+    ".cvf/policy.json": "50de7545834e44bd3ea6b53c80fc60eb853d78cc6793c18f286bd3a78b2578d3",
+    ".cvf/gate-profile.lock.json": "113d319324457d19d6e494ec7b2bdcf103447029daf8ce7c7a393ab108fdbb7e",
+    ".github/workflows/cvf-downstream-gates.yml": "4e849f03f0872d265ec17e5eaafcf91b111a838388eb6f5b3d0118c86e03697b",
+    "AGENTS.md": "7d4591a1e25e6cf94df2a4595f8566efe41a8bec2a59d9c10c8d6d1ed87783ea",
+    "docs\\reviews\\probes\\r155_workspace_baseline_20261201\\run_exact_pre_dispatch.ps1": "bcb611f09f638a4e884753a3864251265fa5c35bf348a874fa644baed5322e02",
+    "docs\\reviews\\probes\\r155_workspace_baseline_20261201\\native_comparison_stdout.txt": "997ee1062df95d54c9ee0df7cc339b078f02fb25bc7e0c8830b4bb11a6c45a9a",
+    "docs\\reviews\\probes\\r155_workspace_baseline_20261201\\active_pre_receipt_corrected_stdout.txt": "44e924422a8b057dae7eb66d506a603c32f761dab9c8105f9e2d6f0195e6de2f"
+  },
+  "installedFileCount": 17,
+  "lockFileMapMatches": true,
+  "bundleSha256": "234e1cccd3a5f69ce2809a515c802c67825cacefe92435290068b343f14901c3"
+}

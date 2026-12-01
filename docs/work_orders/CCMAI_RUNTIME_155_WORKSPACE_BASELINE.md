@@ -1,6 +1,6 @@
 # R155 public CVF workspace baseline
 
-Status: ACTIVE
+Status: COMPLETE_PENDING_REVIEW
 workOrderStatusGrammar: cvf.workOrderStatusGrammar@1.0.0
 Tranche: CCMAI-RUNTIME-155
 Authority: `CVF_SESSION/authority/CCMAI-RUNTIME-155.json`

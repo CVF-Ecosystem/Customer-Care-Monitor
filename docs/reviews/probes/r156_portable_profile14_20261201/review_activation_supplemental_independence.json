@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_156_PORTABLE_PROFILE14_COMPATIBILITY.md",
+    "sha256": "b3a5405c02a109830fee18c3fb37cb67e6c373a5533b5c1119baf1cd65d6ea37",
+    "criteria": [
+      "WB-01"
+    ]
+  },
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reviewer": "Root independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-156.json",
+  "decision": "ACCEPTED",
+  "reason": "WB-01 exact native executable and all six static controls derive only from the authorized public Core and project maintenance inputs. R152 supplemental installation and all other held activity are outside the action and were not used.",
+  "evidence": {
+    "path": "docs/reviews/probes/r156_portable_profile14_20261201/build_core_comparison_stdout.txt",
+    "sha256": "2ffd87aa90905cb7b2f128914bd26038ff8eccfca5f6ec446e99d20c43a89ad8"
+  }
+}

@@ -210,9 +210,15 @@ class UnknownGrammar(unittest.TestCase):
 
 
 class MissingOrWrongLock(unittest.TestCase):
-    def test_future_profile_rejects_opt_in(self):
+    def test_profile_1_4_accepts_exact_pinned_grammar(self):
         with tempfile.TemporaryDirectory() as tmp:
             _make_lock(tmp, profile_id="cvf.downstreamGateProfile@1.4.0")
+            r = _run_opt_in(tmp, "BUILD", "ACTIVE")
+            self.assertFalse(r.problems, r.problems)
+
+    def test_future_profile_rejects_opt_in(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            _make_lock(tmp, profile_id="cvf.downstreamGateProfile@1.5.0")
             r = _run_opt_in(tmp, "BUILD", "ACTIVE")
             self.assertTrue(any("known compatible" in p for p in r.problems))
 

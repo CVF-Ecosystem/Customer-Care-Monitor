@@ -1,0 +1,11 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "../.Controlled-Vibe-Framework-CVF/scripts/lib/downstream_governance/cvf_workspace_activation.py",
+    "--project",
+    ".",
+    "--core-only"
+  ],
+  "exitCode": 2
+}
