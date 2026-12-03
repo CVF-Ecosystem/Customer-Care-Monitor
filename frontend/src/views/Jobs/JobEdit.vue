@@ -48,11 +48,11 @@
         </v-expansion-panel>
       </v-expansion-panels>
 
-      <div v-if="saveError" class="jw-error" role="alert" data-testid="jw-save-error">{{ $t('jw_save_error') }}</div>
+      <div v-if="saveError" class="jw-error" role="alert" data-testid="jw-save-error">{{ $t(saveConflict ? 'jw_output_conflict' : 'jw_save_error') }} <v-btn v-if="saveConflict" variant="text" @click="load">{{ $t('jl_retry') }}</v-btn></div>
 
       <div class="jw-actions">
         <v-btn variant="text" height="44" :to="`/${tenantId}/jobs/${jobId}`">{{ $t('jw_cancel') }}</v-btn>
-        <v-btn color="primary" height="44" :loading="saving" prepend-icon="mdi-content-save-outline" data-testid="jw-save" @click="saveJob">
+        <v-btn color="primary" height="44" :loading="saving" :disabled="form.outputs_dirty && !form.outputs_validated" prepend-icon="mdi-content-save-outline" data-testid="jw-save" @click="saveJob">
           {{ $t('jw_save') }}
         </v-btn>
       </div>
@@ -83,6 +83,7 @@ const loading = ref(true)
 const loadError = ref(false)
 const saving = ref(false)
 const saveError = ref(false)
+const saveConflict = ref(false)
 const showSuccess = ref(false)
 const openPanels = ref(['info'])
 const loadedName = ref('')
@@ -128,6 +129,10 @@ async function load() {
       ai_provider: job.ai_provider || 'claude',
       ai_model: job.ai_model || '',
       outputs: job.outputs || '[]',
+      outputs_version: job.outputs_version || '',
+      outputs_dirty: false,
+      outputs_validated: true,
+      output_edit_mode: true,
       output_schedule: job.output_schedule || 'instant',
       output_cron: job.output_cron || '',
       output_at: job.output_at || '',
@@ -135,6 +140,8 @@ async function load() {
       schedule_cron: job.schedule_cron || '0 7 * * *',
     }
     loadedName.value = job.name || ''
+    saveError.value = false
+    saveConflict.value = false
   } catch {
     loadError.value = true
   } finally {
@@ -147,7 +154,12 @@ onMounted(load)
 async function saveJob() {
   saving.value = true
   saveError.value = false
+  saveConflict.value = false
   try {
+    const outputChange = form.value.outputs_dirty ? {
+      outputs: JSON.parse(form.value.outputs || '[]').map(({ secret_configured, ...output }: Record<string, unknown>) => output),
+      outputs_version: form.value.outputs_version,
+    } : {}
     await jobStore.updateJob(tenantId.value, jobId.value, {
       name: form.value.name,
       description: form.value.description,
@@ -157,9 +169,7 @@ async function saveJob() {
       input_channel_ids: Array.isArray(form.value.input_channel_ids)
         ? form.value.input_channel_ids
         : JSON.parse(form.value.input_channel_ids || '[]'),
-      outputs: typeof form.value.outputs === 'string'
-        ? JSON.parse(form.value.outputs || '[]')
-        : form.value.outputs || [],
+      ...outputChange,
       output_schedule: form.value.output_schedule,
       output_cron: form.value.output_cron,
       output_at: form.value.output_at || null,
@@ -168,7 +178,8 @@ async function saveJob() {
     })
     showSuccess.value = true
     setTimeout(() => router.push(`/${tenantId.value}/jobs/${jobId.value}`), 1500)
-  } catch {
+  } catch (err: any) {
+    saveConflict.value = err?.response?.status === 409
     saveError.value = true
   } finally {
     saving.value = false

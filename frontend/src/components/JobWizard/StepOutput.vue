@@ -10,11 +10,13 @@
       <p class="ws-intro">{{ $t('jw_output_intro') }}</p>
     </div>
 
-    <article v-for="(output, idx) in outputs" :key="idx" class="ws-item" data-testid="jw-output">
+    <article v-for="(output, idx) in outputs" :key="output._uiKey" class="ws-item" data-testid="jw-output">
       <div class="ws-item__head">
         <h3 class="ws-h3">{{ $t('jw_output_n', { n: idx + 1 }) }} · {{ output.type === 'telegram' ? $t('output_telegram') : $t('output_email') }}</h3>
         <span v-if="testPassed[idx]" class="ws-ok" data-testid="jw-output-tested">{{ $t('jw_output_tested') }}</span>
         <v-spacer />
+        <v-btn icon variant="text" size="44" :disabled="idx === 0" :aria-label="$t('jw_output_move_up')" data-testid="output-up" @click="moveOutput(idx, -1)"><v-icon>mdi-arrow-up</v-icon></v-btn>
+        <v-btn icon variant="text" size="44" :disabled="idx === outputs.length - 1" :aria-label="$t('jw_output_move_down')" data-testid="output-down" @click="moveOutput(idx, 1)"><v-icon>mdi-arrow-down</v-icon></v-btn>
         <v-btn icon variant="text" size="44" :aria-label="$t('jw_output_remove', { n: idx + 1 })" @click="removeOutput(idx)">
           <v-icon>mdi-close</v-icon>
         </v-btn>
@@ -27,14 +29,19 @@
         variant="outlined"
         density="comfortable"
         hide-details
-        @update:model-value="resetTest(idx)"
+        @update:model-value="onTypeChange(idx)"
       />
+
+      <p v-if="output.id && output.secret_configured" class="ws-note" data-testid="output-secret-configured">{{ $t('jw_secret_configured') }}</p>
+      <v-select v-if="output.id" v-model="output.secret_action" :items="secretOptions(output)" :label="$t('jw_secret_action')" variant="outlined" density="comfortable" data-testid="output-secret-action" @update:model-value="onSecretAction(idx)" />
 
       <!-- Telegram -->
       <template v-if="output.type === 'telegram'">
         <v-text-field
+          v-if="!output.id || output.secret_action === 'replace'"
           v-model="output.bot_token"
           :label="$t('bot_token')"
+          type="password"
           :rules="[v => !!v || $t('jw_required')]"
           :hint="$t('jw_bot_token_hint')"
           persistent-hint
@@ -60,7 +67,7 @@
           <v-text-field v-model="output.smtp_host" :label="$t('smtp_host')" :rules="[v => !!v || $t('jw_required')]" variant="outlined" density="comfortable" class="ws-grid__wide" @update:model-value="resetTest(idx)" />
           <v-text-field v-model="output.smtp_port" :label="$t('smtp_port')" type="number" :rules="[v => !!v || $t('jw_required')]" variant="outlined" density="comfortable" @update:model-value="resetTest(idx)" />
           <v-text-field v-model="output.smtp_user" :label="$t('smtp_user')" variant="outlined" density="comfortable" />
-          <v-text-field v-model="output.smtp_pass" :label="$t('smtp_pass')" type="password" variant="outlined" density="comfortable" />
+          <v-text-field v-if="!output.id || output.secret_action === 'replace'" v-model="output.smtp_pass" :label="$t('smtp_pass')" type="password" variant="outlined" density="comfortable" />
         </div>
         <v-text-field v-model="output.from" :label="$t('email_from')" :rules="[v => !!v || $t('jw_required')]" variant="outlined" density="comfortable" @update:model-value="resetTest(idx)" />
         <v-text-field v-model="output.to" :label="$t('email_to')" :rules="[v => !!v || $t('jw_required')]" :hint="$t('jw_email_to_hint')" persistent-hint variant="outlined" density="comfortable" @update:model-value="resetTest(idx)" />
@@ -93,7 +100,7 @@
           height="44"
           prepend-icon="mdi-send-check-outline"
           :loading="testingIdx === idx"
-          :disabled="!isOutputValid(output)"
+          :disabled="testingIdx !== null || !isOutputValid(output) || !output.bot_token?.trim() || (!!output.id && output.secret_action !== 'replace')"
           data-testid="jw-output-test"
           @click="testSend(idx)"
         >{{ $t('jw_output_test') }}</v-btn>
@@ -113,14 +120,20 @@
 <script setup lang="ts">
 import { ref, watch, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import api from '../../api'
 
 const route = useRoute()
+const { t } = useI18n()
 const tenantId = computed(() => route.params.tenantId as string)
 const form = defineModel<Record<string, any>>('form', { required: true })
 
 interface OutputItem {
   type: string
+  id?: string
+  _uiKey?: string
+  secret_configured?: boolean
+  secret_action?: 'keep' | 'replace' | 'clear'
   bot_token?: string
   chat_id?: string
   smtp_host?: string
@@ -155,14 +168,50 @@ const outputs = ref<OutputItem[]>([])
 const testingIdx = ref<number | null>(null)
 const testResult = ref<{ idx: number; success: boolean; message: string } | null>(null)
 const testPassed = ref<boolean[]>([])
-const internalUpdate = ref(false)
+
+function secretOptions(output: OutputItem) {
+  const options = [
+    { title: t('jw_secret_keep'), value: 'keep' },
+    { title: t('jw_secret_replace'), value: 'replace' },
+  ]
+  if (output.type === 'email' && !output.smtp_user?.trim()) options.push({ title: t('jw_secret_clear'), value: 'clear' })
+  return options
+}
+
+let nextUiKey = 0
+let outputsRevision = 0
+function onSecretAction(idx: number) {
+  const output = outputs.value[idx]
+  if (output.secret_action !== 'replace') { output.bot_token = ''; output.smtp_pass = '' }
+  resetTest(idx)
+}
+function onTypeChange(idx: number) {
+  const output = outputs.value[idx]
+  output.bot_token = ''; output.smtp_pass = ''; output.secret_action = 'replace'
+  resetTest(idx)
+}
+function moveOutput(idx: number, direction: number) {
+  const target = idx + direction
+  if (target < 0 || target >= outputs.value.length) return
+  testResult.value = null
+  const reordered = [...outputs.value]
+  const reorderedPassed = [...testPassed.value]
+  const item = reordered.splice(idx, 1)[0]
+  const passed = reorderedPassed.splice(idx, 1)[0]
+  reordered.splice(target, 0, item)
+  reorderedPassed.splice(target, 0, passed)
+  testPassed.value = reorderedPassed
+  outputs.value = reordered
+  syncValidation()
+}
 
 function isOutputValid(output: OutputItem): boolean {
-  if (output.type === 'telegram') {
-    return !!(output.bot_token?.trim() && output.chat_id?.trim())
-  }
+  const retained = !!output.id && output.secret_action === 'keep' && !!output.secret_configured
+  if (output.type === 'telegram') return !!output.chat_id?.trim() && (retained || !!output.bot_token?.trim())
   if (output.type === 'email') {
-    return !!(output.smtp_host?.trim() && output.smtp_port && output.from?.trim() && output.to?.trim())
+    const authValid = !output.smtp_user?.trim() || retained || !!output.smtp_pass?.trim()
+    const port = Number(output.smtp_port)
+    return !!(output.smtp_host?.trim() && Number.isInteger(port) && port >= 1 && port <= 65535 && output.from?.trim() && output.to?.trim() && authValid)
   }
   return false
 }
@@ -172,48 +221,61 @@ function resetTest(idx: number) {
   syncValidation()
 }
 
-// Sync validation state to parent form
 function syncValidation() {
-  const allPassed = outputs.value.length === 0 || outputs.value.every((_, i) => testPassed.value[i])
-  form.value.outputs_validated = allPassed
+  const valid = outputs.value.every(isOutputValid)
+  form.value.outputs_validated = valid && (form.value.output_edit_mode || outputs.value.every((_, i) => testPassed.value[i]))
 }
 
-function tryParseOutputs() {
-  if (outputs.value.length > 0) return
-  if (form.value.outputs && form.value.outputs !== '[]') {
-    try {
-      const parsed = JSON.parse(form.value.outputs)
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        internalUpdate.value = true
-        outputs.value = parsed.map((o: any) => ({ ...o, template: o.template || 'default' }))
-        // Mark existing outputs as tested (edit mode — they were saved before)
-        testPassed.value = parsed.map(() => true)
-        syncValidation()
-      }
-    } catch { /* ignore */ }
+function wireOutput(output: OutputItem) {
+  const { bot_token, smtp_pass } = output
+  const common = { ...(output.id ? { id: output.id } : {}), type: output.type, template: output.template, custom_template: output.custom_template, secret_action: output.secret_action }
+  const rest = output.type === 'email'
+    ? { ...common, smtp_host: output.smtp_host, smtp_port: Number(output.smtp_port), smtp_user: output.smtp_user?.trim() ? output.smtp_user : '', from: output.from, to: output.to }
+    : { ...common, chat_id: output.chat_id }
+  if (!output.id && form.value.output_edit_mode && output.type === 'email' && !output.smtp_user?.trim() && !smtp_pass?.trim()) {
+    return { ...rest, secret_action: 'clear' }
   }
+  if (!output.id && !form.value.output_edit_mode) {
+    const { secret_action: _action, ...createOutput } = rest
+    if (output.type === 'telegram' && bot_token) return { ...createOutput, bot_token }
+    if (output.type === 'email' && smtp_pass) return { ...createOutput, smtp_pass }
+    return createOutput
+  }
+  if (output.secret_action === 'replace') {
+    if (output.type === 'telegram' && bot_token) return { ...rest, bot_token }
+    if (output.type === 'email' && smtp_pass) return { ...rest, smtp_pass }
+  }
+  return rest
 }
 
+let hydrating = true
 onMounted(() => {
-  tryParseOutputs()
+  try {
+    const parsed = JSON.parse(form.value.outputs || '[]')
+    if (Array.isArray(parsed)) {
+      outputs.value = parsed.map((o: OutputItem) => ({
+        ...o, _uiKey: `output-${++nextUiKey}`, bot_token: o.bot_token || '', smtp_pass: o.smtp_pass || '', template: o.template || 'default',
+        secret_action: o.secret_action || (o.id ? 'keep' : 'replace'),
+      }))
+      testPassed.value = parsed.map(() => false)
+    }
+  } catch { /* parent handles failed loads */ }
+  hydrating = false
   syncValidation()
-})
-
-watch(() => form.value.outputs, () => {
-  if (!internalUpdate.value) tryParseOutputs()
-  internalUpdate.value = false
 })
 
 watch(outputs, (val) => {
-  internalUpdate.value = true
-  form.value.outputs = JSON.stringify(val)
-  // Ensure testPassed array matches length
+  if (hydrating) return
+  outputsRevision++
+  testResult.value = null
+  form.value.outputs = JSON.stringify(val.map(o => ({ ...wireOutput(o), secret_configured: o.secret_configured })))
+  form.value.outputs_dirty = true
   while (testPassed.value.length < val.length) testPassed.value.push(false)
   syncValidation()
-}, { deep: true })
+}, { deep: true, flush: 'sync' })
 
 function addOutput() {
-  outputs.value.push({ type: 'telegram', bot_token: '', chat_id: '', template: 'default' })
+  outputs.value.push({ _uiKey: `output-${++nextUiKey}`, type: 'telegram', bot_token: '', chat_id: '', template: 'default', secret_action: 'replace' })
   testPassed.value.push(false)
   syncValidation()
 }
@@ -226,26 +288,29 @@ function removeOutput(idx: number) {
 
 async function testSend(idx: number) {
   const output = outputs.value[idx]
+  if (testingIdx.value !== null || !output.bot_token?.trim() || (output.id && output.secret_action !== 'replace')) return
+  const revision = outputsRevision
+  const snapshot = JSON.stringify([output.type, output.bot_token, output.chat_id, output.secret_action])
+  const currentIndex = () => {
+    const i = outputs.value.indexOf(output)
+    return i >= 0 && outputsRevision === revision && JSON.stringify([output.type, output.bot_token, output.chat_id, output.secret_action]) === snapshot ? i : -1
+  }
   testingIdx.value = idx
   testResult.value = null
   try {
     await api.post(`/tenants/${tenantId.value}/test-output`, {
-      type: output.type,
-      bot_token: output.bot_token,
-      chat_id: output.chat_id,
+      type: output.type, bot_token: output.bot_token, chat_id: output.chat_id,
     })
-    testResult.value = { idx, success: true, message: '' }
-    testPassed.value[idx] = true
-    syncValidation()
-  } catch (err: any) {
-    const msg = err.response?.data?.error || ''
-    testResult.value = { idx, success: false, message: msg }
-    testPassed.value[idx] = false
-    syncValidation()
+    const i = currentIndex()
+    if (i >= 0) { testResult.value = { idx: i, success: true, message: '' }; testPassed.value[i] = true; syncValidation() }
+  } catch {
+    const i = currentIndex()
+    if (i >= 0) { testResult.value = { idx: i, success: false, message: '' }; testPassed.value[i] = false; syncValidation() }
   } finally {
     testingIdx.value = null
   }
 }
+
 </script>
 
 <style scoped>

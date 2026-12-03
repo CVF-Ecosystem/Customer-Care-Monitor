@@ -4,11 +4,11 @@ Status: ACTIVE
 
 ## Current State
 
-- Current mode: BUILD
-- Active phase: BUILD
-- Active role: Root ORCHESTRATOR / SESSION_SYNC_STEWARD; independent REVIEWER for causal audit and VERIFY proposal
+- Current mode: REVIEW
+- Active phase: REVIEW
+- Active role: Root ORCHESTRATOR / SESSION_SYNC_STEWARD / COMMIT_STEWARD; Sol 6.2 High independent REVIEWER
 - Active tranche: CCMAI-RUNTIME-161
-- Next allowed move: CCMAI-RUNTIME-161 BUILD: independently review the causal audit, exact VERIFY-only packet and harness; activate and commit dispatch continuity before one finite verification; F01 unaccepted and Facebook/Zalo OA parked.
+- Next allowed move: CCMAI-RUNTIME-161 REVIEW: independently review the repaired F01 source and exact finite VERIFY evidence, cleanup and cumulative costs; Root owns material commit and final disposition; F02-F07 and parked Facebook/Zalo OA remain open.
 - Parked operator checkpoint: OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS
 
 ## Transition acknowledgment
@@ -64,3 +64,13 @@ Independent draft review required a deterministic local Docker endpoint precondi
 First VERIFY preactivation receipt `docs/reviews/probes/r161_f01_20261203/finite_verify_pre_activation_receipt.txt` SHA-256 `940c72f81816fc384bdbaa3b7df53ad576ffda51a7f18ee26de6adae006c7592` retained COV_EVIDENCE_STALE and COV_TEXT_REQUIRED, plus expected old ACT stale. Packet now includes sourceBoundary; new attempt and audit references use Core LF-normalized machine hashes, preserving the prior raw-hash attempt and audit as historical. Exact revised review/activation pending.
 
 Exact VERIFY material-SHA marker: `docs/work_orders/CCMAI_RUNTIME_161_F01_JOB_OUTPUT_CREDENTIALS.md` SHA-256 `06173b45a9fbadac61cf91c82ee9779f9b2a5d6112d123b3f036c8f8170fcdad`. Independent causal/action review `docs/reviews/R161_F01_VERIFY_COV_REBIND_INDEPENDENT_REVIEW_2026-12-03.md` SHA-256 `c93577b4c92543fe237c3afb3b374134e44b80283c4410da616e05b29482cb80`. CR7 diagnostic-only LF-normalized audit `docs/reviews/probes/r161_f01_20261203/repair_chain_assessment_normalized.json` SHA-256 `23de5cc858b66d76d5257fc4ae7df2cd11827f808bf5f03cfb7c633c1c317e17`. Independent post-activation replay `docs/reviews/probes/r161_f01_20261203/finite_verify_cov_rebind_post_activation_receipt.txt` SHA-256 `565216f169be6d43fed921c6668a7df14af7ea04112ffa4ab02b0d64923e74d6`: INST, CONT, RANGE, APPL, COV and ACT PASS; ROUTE explicitly N/A. Governance-only dispatch continuity commit and Root release still required; no fixture/test effects authorized before those steps.
+
+2026-12-03T13:46:05.7609475Z Sol backend VERIFY_WORKER rehydrated the current R161 continuity and acknowledged Root's exact VERIFY-only release at 22141510561f35f894e313145e01df6420c5db2b. Scope: one invocation of the pinned harness, no product edits, compiles, provider calls, or retries. Docker local-endpoint and exact source/binary checks precede fixture effects.
+
+## Finite VERIFY return — independent review pending
+
+Root released the exact VERIFY packet at `22141510561f35f894e313145e01df6420c5db2b`. The worker returned `docs/reviews/R161_F01_VERIFY_WORKER_RETURN_2026-12-03.md` SHA-256 `12298ea6b200f5abd1bbe887a6bf4f1d80cc5203906d6af0494721cb2e215017`: 6/6 top-level package tests, no skips, exact source/binary pins matched, and owned cleanup confirmed in `docs/reviews/probes/r161_f01_20261203/verify_native_receipt.json` SHA-256 `2e087f422e076027c85d1b10490863355274eb80c5c8e76d872884a09af740c2`. These are worker observations, pending independent review. Packet status-only transition produces SHA-256 `407b2d81cdbfee18cdb2515f3c449641257f65798f18c7fc4f005ea1f34ef8c4`; dispatch exact action and old audit are retained, and CR7 audit rebinds the same VERIFY contract for this terminal status. No F01 acceptance or freeze yet.
+
+Independent local candidate review `docs/reviews/R161_F01_INDEPENDENT_VERIFY_OUTCOME_REVIEW_2026-12-03.md` SHA-256 `7e490cd42fb7371c3acfc2096dac05b87f5deb964546e39b4bd936deb4040937` received. Material commit, exact terminal review, buildCommit binding and closure remain pending; no freeze claim. Frontend edit-mode hint remains a separately owned low-severity follow-up.
+
+Independent reviewer-fast replay passed; receipt `docs/reviews/probes/r161_f01_20261203/verify_reviewer_fast_receipt.txt` SHA-256 `81573303a1cc01e70eddf97a367e455e1b23f09ca4fecc1a1fe893799c2fe56f`. Previous reviewer-fast/pre-commit continuity failures remain retained. Legacy local and origin/main-to-HEAD preflight passed 7/7; profile pre-commit passed with APPL not applicable for terminal packet, so closeability was not checked there. Material commit and terminal review still pending.

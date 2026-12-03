@@ -26,7 +26,8 @@ type Job struct {
 	AIModel    string `gorm:"type:varchar(100)" json:"ai_model"`
 
 	// Output
-	Outputs        string     `gorm:"type:json;not null" json:"outputs"`                         // [{type, config...}]
+	Outputs        string     `gorm:"type:json;not null" json:"-"` // contains delivery credentials
+	OutputsVersion string     `gorm:"type:char(36);not null;default:''" json:"-"`
 	OutputSchedule string     `gorm:"type:varchar(20);default:'instant'" json:"output_schedule"` // instant | scheduled | cron
 	OutputCron     string     `gorm:"type:varchar(100)" json:"output_cron"`
 	OutputAt       *time.Time `json:"output_at"`

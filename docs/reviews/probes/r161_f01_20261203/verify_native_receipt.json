@@ -1,0 +1,196 @@
+{
+  "startedUtc": "2026-12-03T13:46:06.828113+00:00",
+  "owner": "f09bc4742c7644cd810a99b110fa9f4f",
+  "compileReceiptSha256": "9498c80620b3a12d79eb20251d23f0dadd10cb903b2c760d7e1a6f6567810dba",
+  "network": "ccma-r161-verify-f09bc4742c76-internal",
+  "database": "ccma-r161-verify-f09bc4742c76-db",
+  "runs": [
+    {
+      "package": "notifications",
+      "argv": [
+        "docker",
+        "run",
+        "--name",
+        "ccma-r161-verify-f09bc4742c76-notifications",
+        "--label",
+        "cvf.r161.verify-owner=f09bc4742c7644cd810a99b110fa9f4f",
+        "--network",
+        "ccma-r161-verify-f09bc4742c76-internal",
+        "--rm",
+        "--pull",
+        "never",
+        "--env",
+        "TEST_DB_DSN",
+        "--mount",
+        "type=bind,source=D:\\UNG DUNG AI\\TOOL AI 2026\\CVF-Workspace\\Customer-Care-Monitor\\.cvf\\runtime\\r161-repair-backend,target=/tests,readonly",
+        "--entrypoint",
+        "/tests/notifications.test",
+        "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "-test.run=^TestR161",
+        "-test.v",
+        "-test.timeout=80s"
+      ],
+      "startedUtc": "2026-12-03T13:46:39.453963+00:00",
+      "exit": 0,
+      "timedOut": false,
+      "seconds": 10.828,
+      "observedPass": [
+        "TestR161OutputProjectionAndMerge",
+        "TestR161LegacyEmptyOutputs",
+        "TestR161ExactSecretsAndTypeSwitch",
+        "TestR161OutputDeliverySMTP"
+      ],
+      "expectedPass": [
+        "TestR161ExactSecretsAndTypeSwitch",
+        "TestR161LegacyEmptyOutputs",
+        "TestR161OutputDeliverySMTP",
+        "TestR161OutputProjectionAndMerge"
+      ],
+      "skips": 0,
+      "failures": 0,
+      "logSha256": "567aadb5eebb43ea5c20c57f1111f54a8345b1dc541524e2a3f43e9bfd1fbb0c",
+      "pass": true
+    },
+    {
+      "package": "handlers",
+      "argv": [
+        "docker",
+        "run",
+        "--name",
+        "ccma-r161-verify-f09bc4742c76-handlers",
+        "--label",
+        "cvf.r161.verify-owner=f09bc4742c7644cd810a99b110fa9f4f",
+        "--network",
+        "ccma-r161-verify-f09bc4742c76-internal",
+        "--rm",
+        "--pull",
+        "never",
+        "--env",
+        "TEST_DB_DSN",
+        "--mount",
+        "type=bind,source=D:\\UNG DUNG AI\\TOOL AI 2026\\CVF-Workspace\\Customer-Care-Monitor\\.cvf\\runtime\\r161-repair-backend,target=/tests,readonly",
+        "--entrypoint",
+        "/tests/handlers.test",
+        "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "-test.run=^TestR161",
+        "-test.v",
+        "-test.timeout=80s"
+      ],
+      "startedUtc": "2026-12-03T13:46:51.260981+00:00",
+      "exit": 0,
+      "timedOut": false,
+      "seconds": 11.891,
+      "observedPass": [
+        "TestR161JobOutputHTTP"
+      ],
+      "expectedPass": [
+        "TestR161JobOutputHTTP"
+      ],
+      "skips": 0,
+      "failures": 0,
+      "logSha256": "d9da0ac9bdcf292c9af5017e5d7dd8c9fdff5fad8ed7e821ce3c377cb65652b2",
+      "pass": true
+    },
+    {
+      "package": "mcp",
+      "argv": [
+        "docker",
+        "run",
+        "--name",
+        "ccma-r161-verify-f09bc4742c76-mcp",
+        "--label",
+        "cvf.r161.verify-owner=f09bc4742c7644cd810a99b110fa9f4f",
+        "--network",
+        "ccma-r161-verify-f09bc4742c76-internal",
+        "--rm",
+        "--pull",
+        "never",
+        "--env",
+        "TEST_DB_DSN",
+        "--mount",
+        "type=bind,source=D:\\UNG DUNG AI\\TOOL AI 2026\\CVF-Workspace\\Customer-Care-Monitor\\.cvf\\runtime\\r161-repair-backend,target=/tests,readonly",
+        "--entrypoint",
+        "/tests/mcp.test",
+        "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "-test.run=^TestR161",
+        "-test.v",
+        "-test.timeout=80s"
+      ],
+      "startedUtc": "2026-12-03T13:47:03.617135+00:00",
+      "exit": 0,
+      "timedOut": false,
+      "seconds": 7.969,
+      "observedPass": [
+        "TestR161MCPJobOutputs"
+      ],
+      "expectedPass": [
+        "TestR161MCPJobOutputs"
+      ],
+      "skips": 0,
+      "failures": 0,
+      "logSha256": "14216267004b93d713e0a5e78dff5b9600e1ad622ee7b9717e7c1c5ae3e1f6ee",
+      "pass": true
+    }
+  ],
+  "cleanup": [
+    {
+      "kind": "container",
+      "name": "ccma-r161-verify-f09bc4742c76-notifications",
+      "removed": false,
+      "absent": true
+    },
+    {
+      "kind": "container",
+      "name": "ccma-r161-verify-f09bc4742c76-handlers",
+      "removed": false,
+      "absent": true
+    },
+    {
+      "kind": "container",
+      "name": "ccma-r161-verify-f09bc4742c76-mcp",
+      "removed": false,
+      "absent": true
+    },
+    {
+      "kind": "container",
+      "name": "ccma-r161-verify-f09bc4742c76-db",
+      "removed": true,
+      "absent": true
+    },
+    {
+      "kind": "network",
+      "name": "ccma-r161-verify-f09bc4742c76-internal",
+      "removed": true,
+      "absent": true
+    }
+  ],
+  "totalSeconds": 600,
+  "cleanupReserveSeconds": 120,
+  "binarySha256": {
+    "notifications": "495fa12f9e452e71f68c4eea81829fc32cfe2b50efde33e95430dce3e1edfd05",
+    "handlers": "4d16184f983877d692a51cbe220b22c94e526187f6c9268b526d9b8ac5c3d22b",
+    "mcp": "9c4da308665714c1d4b0616560261cb91da26c791a495785144d67c96a390d95"
+  },
+  "localDocker": {
+    "context": "desktop-linux",
+    "endpoint": "npipe:////./pipe/dockerDesktopLinuxEngine"
+  },
+  "createdNetworkId": "44c4bed771ec2154c94b63ea77bbcc7fc148929b4f2edb6605482296a59e2379",
+  "createdDatabaseId": "a8e8d76dba80e53dc685365f4bd4adf3c74a22f424ceb297cf5b79821aa21fd6",
+  "fixture": {
+    "networkId": "44c4bed771ec2154c94b63ea77bbcc7fc148929b4f2edb6605482296a59e2379",
+    "databaseId": "a8e8d76dba80e53dc685365f4bd4adf3c74a22f424ceb297cf5b79821aa21fd6",
+    "imageId": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+    "internal": true,
+    "publishedPorts": 0,
+    "tmpfs": "/var/lib/mysql"
+  },
+  "readinessAttempts": 14,
+  "postSourceBinaryCheck": "PASS",
+  "finishedUtc": "2026-12-03T13:47:20.337208+00:00",
+  "seconds": 73.5,
+  "pass": true,
+  "providerCalls": 0,
+  "verifiedCleanup": true,
+  "withinBudget": true
+}

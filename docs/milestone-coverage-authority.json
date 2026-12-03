@@ -54,8 +54,8 @@
         "F01"
       ],
       "audit": {
-        "path": "docs/reviews/probes/r161_f01_20261203/repair_chain_assessment_normalized.json",
-        "sha256": "23de5cc858b66d76d5257fc4ae7df2cd11827f808bf5f03cfb7c633c1c317e17"
+        "path": "docs/reviews/probes/r161_f01_20261203/repair_chain_assessment_review_pending.json",
+        "sha256": "b6d110da7076d9be04ec17af65ab7509b322a88dd44ff3a733f5916c0994f9b5"
       }
     }
   }

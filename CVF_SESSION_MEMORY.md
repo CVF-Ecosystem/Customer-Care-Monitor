@@ -2,15 +2,15 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R161_F01_2026-12-03.md", "activeTranche": "CCMAI-RUNTIME-161", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "REVIEW", "activePhase": "REVIEW", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R161_F01_2026-12-03.md", "activeTranche": "CCMAI-RUNTIME-161", "parked": true} -->
 
-## Current R161 finite VERIFY pending review — 2026-12-03
+## Current R161 finite VERIFY independent review — 2026-12-03
 
-- Current mode: BUILD
-- Active phase: BUILD
+- Current mode: REVIEW
+- Active phase: REVIEW
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R161_F01_2026-12-03.md
 
-CCMAI-RUNTIME-161 BUILD: independently review the causal audit, exact VERIFY-only packet and harness; activate and commit dispatch continuity before one finite verification; F01 unaccepted and Facebook/Zalo OA parked.
+CCMAI-RUNTIME-161 REVIEW: independently review the repaired F01 source and exact finite VERIFY evidence, cleanup and cumulative costs; Root owns material commit and final disposition; F02-F07 and parked Facebook/Zalo OA remain open.
 
 Independent review returned CHANGES_REQUIRED (five findings); cap reached/exceeded. F01 unaccepted. See `docs/reviews/R161_F01_BOUNDED_SUCCESSOR_REPAIR_PROPOSAL_2026-12-03.md`, `docs/reviews/R161_F01_INDEPENDENT_IMPLEMENTATION_REVIEW_2026-12-03.md` and `docs/reviews/R161_JOB_OUTPUT_CREDENTIALS_WORKER_RETURN_2026-12-03.md`.
 
@@ -249,8 +249,8 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: BUILD
-- Active phase: BUILD
+- Current mode: REVIEW
+- Active phase: REVIEW
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R161_F01_2026-12-03.md
 
 CCMAI-RUNTIME-160 FROZEN. Native rerun evidence accepted for the synthetic configuration. Next separately scoped M2-04 work verifies after-sync and resolves explicitly enabled path scope. M3 browser proof and VN-15 owner decision stay open. R139, R151 and R154/RC-01 remain held. Facebook/Zalo OA parked.

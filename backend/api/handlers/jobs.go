@@ -16,6 +16,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
+	"gorm.io/gorm/logger"
 
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/api/middleware"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/config"
@@ -54,19 +55,31 @@ func ListJobs(c *gin.Context) {
 	tenantID := middleware.GetTenantID(c)
 
 	var jobs []models.Job
-	db.DB.Where("tenant_id = ?", tenantID).Order("created_at DESC").Find(&jobs)
-
-	c.JSON(http.StatusOK, jobs)
+	if err := db.DB.Where("tenant_id = ?", tenantID).Order("created_at DESC").Find(&jobs).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "job_outputs_unavailable"})
+		return
+	}
+	public, err := notifications.ProjectJobs(jobs)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "job_outputs_unavailable"})
+		return
+	}
+	c.JSON(http.StatusOK, public)
 }
 
 func CreateJob(c *gin.Context) {
 	var req CreateJobRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid_request", "details": err.Error()})
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid_request"})
 		return
 	}
 
 	tenantID := middleware.GetTenantID(c)
+	outputs, err := notifications.NewJobOutputs(req.Outputs)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid_job_outputs"})
+		return
+	}
 
 	channelIDsJSON, _ := json.Marshal(req.InputChannelIDs)
 	rulesConfig := "{}"
@@ -87,7 +100,8 @@ func CreateJob(c *gin.Context) {
 		SkipConditions:  req.SkipConditions,
 		AIProvider:      req.AIProvider,
 		AIModel:         req.AIModel,
-		Outputs:         string(req.Outputs),
+		Outputs:         outputs,
+		OutputsVersion:  pkg.NewUUID(),
 		OutputSchedule:  req.OutputSchedule,
 		OutputCron:      req.OutputCron,
 		OutputAt:        req.OutputAt,
@@ -98,7 +112,13 @@ func CreateJob(c *gin.Context) {
 		UpdatedAt:       now,
 	}
 
-	if err := db.DB.Create(&job).Error; err != nil {
+	public, err := notifications.ProjectJob(job)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "job_outputs_unavailable"})
+		return
+	}
+	// SQL interpolation must never log the credential-bearing outputs column.
+	if err := db.DB.WithContext(c.Request.Context()).Session(&gorm.Session{Logger: logger.Discard}).Create(&job).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "create_job_failed"})
 		return
 	}
@@ -110,7 +130,10 @@ func CreateJob(c *gin.Context) {
 		}
 	}
 
-	c.JSON(http.StatusCreated, job)
+	// The database can apply defaults to ordinary job fields during insert.
+	job.Outputs = ""
+	public.Job = job
+	c.JSON(http.StatusCreated, public)
 }
 
 func GetJob(c *gin.Context) {
@@ -118,18 +141,27 @@ func GetJob(c *gin.Context) {
 	jobID := c.Param("jobId")
 
 	var job models.Job
-	if err := db.DB.Where("id = ? AND tenant_id = ?", jobID, tenantID).First(&job).Error; err != nil {
+	err := db.DB.Where("id = ? AND tenant_id = ?", jobID, tenantID).First(&job).Error
+	if errors.Is(err, gorm.ErrRecordNotFound) {
 		c.JSON(http.StatusNotFound, gin.H{"error": "job_not_found"})
 		return
 	}
-
-	c.JSON(http.StatusOK, job)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "job_outputs_unavailable"})
+		return
+	}
+	public, err := notifications.ProjectJob(job)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "job_outputs_unavailable"})
+		return
+	}
+	c.JSON(http.StatusOK, public)
 }
 
 // allowedJobUpdateFields is a whitelist of fields that can be updated via the UpdateJob API.
 var allowedJobUpdateFields = map[string]bool{
 	"name": true, "description": true, "type": true, "status": true,
-	"input_channel_ids": true, "outputs": true, "rules_config": true,
+	"input_channel_ids": true, "rules_config": true,
 	"rules_content": true, "skip_conditions": true,
 	"ai_provider": true, "ai_model": true, "ai_system_prompt": true,
 	"schedule_type": true, "schedule_cron": true, "schedule_enabled": true,
@@ -139,18 +171,8 @@ var allowedJobUpdateFields = map[string]bool{
 func UpdateJob(c *gin.Context) {
 	tenantID := middleware.GetTenantID(c)
 	jobID := c.Param("jobId")
-	var selected models.Job
-	if err := db.DB.Where("id = ? AND tenant_id = ?", jobID, tenantID).First(&selected).Error; err != nil {
-		c.JSON(http.StatusNotFound, gin.H{"error": "job_not_found"})
-		return
-	}
-	if selected.JobType == "intervention" {
-		c.JSON(http.StatusForbidden, gin.H{"error": "intervention_fixture_locked"})
-		return
-	}
-
-	var raw map[string]interface{}
-	if err := c.ShouldBindJSON(&raw); err != nil {
+	var raw map[string]json.RawMessage
+	if err := c.ShouldBindJSON(&raw); err != nil || raw == nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid_request"})
 		return
 	}
@@ -159,12 +181,17 @@ func UpdateJob(c *gin.Context) {
 	req := make(map[string]interface{})
 	for key, val := range raw {
 		if allowedJobUpdateFields[key] {
-			req[key] = val
+			var value interface{}
+			if err := json.Unmarshal(val, &value); err != nil {
+				c.JSON(http.StatusBadRequest, gin.H{"error": "invalid_request"})
+				return
+			}
+			req[key] = value
 		}
 	}
 
 	// JSON-encode array/object fields that are stored as strings in DB
-	for _, key := range []string{"outputs", "input_channel_ids", "rules_config"} {
+	for _, key := range []string{"input_channel_ids", "rules_config"} {
 		if v, ok := req[key]; ok {
 			switch v.(type) {
 			case []interface{}, map[string]interface{}:
@@ -174,11 +201,57 @@ func UpdateJob(c *gin.Context) {
 		}
 	}
 
-	req["updated_at"] = time.Now()
-
-	result := db.DB.Model(&models.Job{}).Where("id = ? AND tenant_id = ?", jobID, tenantID).Updates(req)
-	if result.RowsAffected == 0 {
+	outputs, editOutputs := raw["outputs"]
+	var version string
+	if editOutputs && raw["outputs_version"] != nil && json.Unmarshal(raw["outputs_version"], &version) != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid_job_outputs"})
+		return
+	}
+	fixtureLocked := errors.New("intervention_fixture_locked")
+	query := db.DB.WithContext(c.Request.Context()).Session(&gorm.Session{Logger: logger.Discard})
+	err := query.Transaction(func(tx *gorm.DB) error {
+		var current models.Job
+		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).
+			Where("id = ? AND tenant_id = ?", jobID, tenantID).Take(&current).Error; err != nil {
+			return err
+		}
+		if current.JobType == "intervention" {
+			return fixtureLocked
+		}
+		if editOutputs {
+			revised, err := notifications.MergeJobOutputs(current, version, outputs)
+			if err != nil {
+				return err
+			}
+			req["outputs"] = revised
+			req["outputs_version"] = pkg.NewUUID()
+		}
+		req["updated_at"] = time.Now()
+		result := tx.Model(&models.Job{}).Where("id = ? AND tenant_id = ?", jobID, tenantID).Updates(req)
+		if result.Error == nil && editOutputs && result.RowsAffected != 1 {
+			return notifications.ErrJobOutputConflict
+		}
+		return result.Error
+	})
+	switch {
+	case err == nil:
+	case errors.Is(err, gorm.ErrRecordNotFound):
 		c.JSON(http.StatusNotFound, gin.H{"error": "job_not_found"})
+		return
+	case errors.Is(err, fixtureLocked):
+		c.JSON(http.StatusForbidden, gin.H{"error": "intervention_fixture_locked"})
+		return
+	case errors.Is(err, notifications.ErrJobOutputConflict):
+		c.JSON(http.StatusConflict, gin.H{"error": "job_outputs_conflict"})
+		return
+	case errors.Is(err, notifications.ErrInvalidJobOutputs):
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid_job_outputs"})
+		return
+	case errors.Is(err, notifications.ErrJobOutputsUnavailable):
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "job_outputs_unavailable"})
+		return
+	default:
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "update_job_failed"})
 		return
 	}
 
@@ -671,7 +744,7 @@ func TestOutput(c *gin.Context) {
 		// Email fields can be added later
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid_request", "details": err.Error()})
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid_request"})
 		return
 	}
 
@@ -686,7 +759,7 @@ func TestOutput(c *gin.Context) {
 		notifier := notifications.NewTelegramNotifier(req.BotToken, req.ChatID)
 		err := notifier.Send(ctx, "Customer Care Monitor AI - Test", "Đây là tin nhắn thử nghiệm từ Customer Care Monitor AI.\nKết nối Telegram thành công!")
 		if err != nil {
-			c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+			c.JSON(http.StatusBadRequest, gin.H{"error": "output_test_failed"})
 			return
 		}
 		c.JSON(http.StatusOK, gin.H{"status": "ok", "message": "Telegram message sent"})

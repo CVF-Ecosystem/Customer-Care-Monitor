@@ -5,6 +5,34 @@
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
     {
+      "id": "r161-outcome-review-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/R161_F01_INDEPENDENT_VERIFY_OUTCOME_REVIEW_2026-12-03.md",
+      "status": "ACTIVE",
+      "description": "Independent local candidate review; material and terminal closure pending."
+    },
+    {
+      "id": "r161-review-pending-audit-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/probes/r161_f01_20261203/repair_chain_assessment_review_pending.json",
+      "status": "ACTIVE",
+      "description": "Diagnostic repair audit rebound to VERIFY terminal packet status."
+    },
+    {
+      "id": "r161-verify-native-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/probes/r161_f01_20261203/verify_native_receipt.json",
+      "status": "ACTIVE",
+      "description": "Finite VERIFY native application receipt; independent review pending."
+    },
+    {
+      "id": "r161-verify-return-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/R161_F01_VERIFY_WORKER_RETURN_2026-12-03.md",
+      "status": "ACTIVE",
+      "description": "Finite VERIFY worker return; independent review pending."
+    },
+    {
       "id": "r161-normalized-audit-20261203",
       "family": "continuity",
       "path": "docs/reviews/probes/r161_f01_20261203/repair_chain_assessment_normalized.json",

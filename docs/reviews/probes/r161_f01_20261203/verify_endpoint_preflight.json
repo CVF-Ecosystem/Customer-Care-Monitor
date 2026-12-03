@@ -1,0 +1,11 @@
+{
+  "recordedUtc": "2026-12-03T13:46:05.7609475Z",
+  "workOrder": "06173b45a9fbadac61cf91c82ee9779f9b2a5d6112d123b3f036c8f8170fcdad",
+  "harness": "67163327fb2e3a41a4d90abca6b815c0f22015273a869effc877556992a9ef04",
+  "context": "desktop-linux",
+  "endpoint": "npipe:////./pipe/dockerDesktopLinuxEngine",
+  "overrideVarsUnset": true,
+  "sourceCount": 7,
+  "binaryCount": 3,
+  "invocation": "python -B docs/reviews/probes/r161_f01_20261203/verify_backend.py"
+}

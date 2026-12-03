@@ -62,9 +62,10 @@
   "baseCommit": "08158eab75bab0c41a883885ce6e727f45fb2519",
   "buildCommit": null,
   "reviewEvidence": [
-    "docs/reviews/R161_F01_INDEPENDENT_IMPLEMENTATION_REVIEW_2026-12-03.md"
+    "docs/reviews/R161_F01_INDEPENDENT_IMPLEMENTATION_REVIEW_2026-12-03.md",
+    "docs/reviews/R161_F01_INDEPENDENT_VERIFY_OUTCOME_REVIEW_2026-12-03.md"
   ],
-  "disposition": "VERIFY_PACKET_PENDING_REVIEW",
+  "disposition": "VERIFY_RETURNED_PENDING_INDEPENDENT_REVIEW",
   "freeze": "OPEN",
   "history": [
     "WORK_ORDER",
@@ -73,11 +74,12 @@
     "BUILD_BLOCKED",
     "BUILD",
     "BUILD_BLOCKED",
-    "BUILD"
+    "BUILD",
+    "REVIEW_PENDING"
   ],
   "parentTranche": "CCMAI-RUNTIME-160",
-  "status": "BUILD",
-  "phase": "BUILD",
+  "status": "REVIEW_PENDING",
+  "phase": "REVIEW",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "ACTIVE"
+  "workOrderStatus": "COMPLETE_PENDING_REVIEW"
 }

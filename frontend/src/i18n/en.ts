@@ -1,4 +1,12 @@
 export default {
+  jw_output_move_up: 'Move up',
+  jw_output_move_down: 'Move down',
+  jw_secret_configured: 'Credentials are saved',
+  jw_secret_action: 'Credentials',
+  jw_secret_keep: 'Keep saved credentials',
+  jw_secret_replace: 'Enter new credentials',
+  jw_secret_clear: 'Clear saved credentials',
+  jw_output_conflict: 'The configuration changed. Reload before saving.',
   // Common
   app_name: 'Customer Care Monitor AI',
   save: 'Save',

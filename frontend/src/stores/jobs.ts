@@ -15,6 +15,7 @@ export interface Job {
   ai_provider: string
   ai_model: string
   outputs: string
+  outputs_version: string
   output_schedule: string
   output_cron: string
   output_at: string | null

@@ -1,6 +1,6 @@
 # R161 — Job output credentials
 
-Status: ACTIVE
+Status: COMPLETE_PENDING_REVIEW
 Tranche: CCMAI-RUNTIME-161
 Authority: `CVF_SESSION/authority/CCMAI-RUNTIME-161.json` (seed commit `08158eab75bab0c41a883885ce6e727f45fb2519`)
 Risk: R2

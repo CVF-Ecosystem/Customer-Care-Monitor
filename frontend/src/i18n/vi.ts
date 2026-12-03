@@ -1,4 +1,12 @@
 export default {
+  jw_output_move_up: 'Chuyển lên',
+  jw_output_move_down: 'Chuyển xuống',
+  jw_secret_configured: 'Thông tin đã được lưu',
+  jw_secret_action: 'Thông tin xác thực',
+  jw_secret_keep: 'Giữ thông tin đã lưu',
+  jw_secret_replace: 'Nhập thông tin mới',
+  jw_secret_clear: 'Xóa thông tin đã lưu',
+  jw_output_conflict: 'Cấu hình đã thay đổi. Tải lại trước khi lưu.',
   // Common
   app_name: 'Customer Care Monitor AI',
   save: 'Lưu',

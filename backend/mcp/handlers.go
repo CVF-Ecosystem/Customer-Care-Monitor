@@ -7,11 +7,12 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/gin-gonic/gin"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/api/middleware"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db/models"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/jobdispatch"
+	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/notifications"
+	"github.com/gin-gonic/gin"
 )
 
 type ToolCallParams struct {
@@ -258,8 +259,14 @@ func toolSearchMessages(tenantID, query string, args map[string]interface{}) (in
 
 func toolListJobs(tenantID string) (interface{}, *RPCError) {
 	var jobs []models.Job
-	db.DB.Where("tenant_id = ?", tenantID).Order("created_at DESC").Find(&jobs)
-	return jsonResult(jobs)
+	if err := db.DB.Where("tenant_id = ?", tenantID).Order("created_at DESC").Find(&jobs).Error; err != nil {
+		return errResult("job_outputs_unavailable")
+	}
+	public, err := notifications.ProjectJobs(jobs)
+	if err != nil {
+		return errResult("job_outputs_unavailable")
+	}
+	return jsonResult(public)
 }
 
 func toolGetJobResults(tenantID, runID string) (interface{}, *RPCError) {

@@ -81,8 +81,8 @@
   },
   "schemaVersion": "1.0",
   "projectName": "Customer-Care-Monitor-AI",
-  "currentMode": "BUILD",
-  "activePhase": "BUILD",
+  "currentMode": "REVIEW",
+  "activePhase": "REVIEW",
   "phaseModel": [
     "INTAKE",
     "DESIGN",
@@ -94,9 +94,9 @@
   ],
   "activeTranche": "CCMAI-RUNTIME-161",
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R161_F01_2026-12-03.md",
-  "nextAllowedMove": "CCMAI-RUNTIME-161 BUILD: independently review the causal audit, exact VERIFY-only packet and harness; activate and commit dispatch continuity before one finite verification; F01 unaccepted and Facebook/Zalo OA parked.",
+  "nextAllowedMove": "CCMAI-RUNTIME-161 REVIEW: independently review the repaired F01 source and exact finite VERIFY evidence, cleanup and cumulative costs; Root owns material commit and final disposition; F02-F07 and parked Facebook/Zalo OA remain open.",
   "parkedOperatorCheckpoint": "OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS: Facebook account and Zalo OA account setup/credentials/connectivity/live tests parked until owner resumes; prior local acceptance preserved.",
-  "activeRole": "Root ORCHESTRATOR / SESSION_SYNC_STEWARD; independent REVIEWER for causal audit and VERIFY proposal",
+  "activeRole": "Root ORCHESTRATOR / SESSION_SYNC_STEWARD / COMMIT_STEWARD; Sol 6.2 High independent REVIEWER",
   "updatedAt": "2026-12-01",
   "x-resolvedCoreCommit": "15e39450853184eb65dbde73398c69c3171a6241",
   "x-ownerRoadmapDiscipline": {

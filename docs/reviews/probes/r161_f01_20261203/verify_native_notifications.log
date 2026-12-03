@@ -1,0 +1,49 @@
+=== RUN   TestR161OutputProjectionAndMerge
+=== RUN   TestR161OutputProjectionAndMerge/stale
+=== RUN   TestR161OutputProjectionAndMerge/unknown
+=== RUN   TestR161OutputProjectionAndMerge/duplicate
+=== RUN   TestR161OutputProjectionAndMerge/changed_identity
+=== RUN   TestR161OutputProjectionAndMerge/clear_required_password
+=== RUN   TestR161OutputProjectionAndMerge/keep_with_explicit_null_secret
+=== RUN   TestR161OutputProjectionAndMerge/replace_with_mask
+=== RUN   TestR161OutputProjectionAndMerge/malformed_array
+--- PASS: TestR161OutputProjectionAndMerge (0.04s)
+    --- PASS: TestR161OutputProjectionAndMerge/stale (0.00s)
+    --- PASS: TestR161OutputProjectionAndMerge/unknown (0.00s)
+    --- PASS: TestR161OutputProjectionAndMerge/duplicate (0.00s)
+    --- PASS: TestR161OutputProjectionAndMerge/changed_identity (0.00s)
+    --- PASS: TestR161OutputProjectionAndMerge/clear_required_password (0.00s)
+    --- PASS: TestR161OutputProjectionAndMerge/keep_with_explicit_null_secret (0.00s)
+    --- PASS: TestR161OutputProjectionAndMerge/replace_with_mask (0.00s)
+    --- PASS: TestR161OutputProjectionAndMerge/malformed_array (0.00s)
+=== RUN   TestR161LegacyEmptyOutputs
+--- PASS: TestR161LegacyEmptyOutputs (0.00s)
+=== RUN   TestR161ExactSecretsAndTypeSwitch
+=== RUN   TestR161ExactSecretsAndTypeSwitch/telegram
+=== RUN   TestR161ExactSecretsAndTypeSwitch/email
+--- PASS: TestR161ExactSecretsAndTypeSwitch (0.00s)
+    --- PASS: TestR161ExactSecretsAndTypeSwitch/telegram (0.00s)
+    --- PASS: TestR161ExactSecretsAndTypeSwitch/email (0.00s)
+=== RUN   TestR161OutputDeliverySMTP
+
+2026/12/03 13:46:47 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:111 [33mSLOW SQL >= 200ms
+[0m[31;1m[233.518ms] [33m[rows:0][35m ALTER TABLE `channels` ADD UNIQUE INDEX `uq_channel_tenant_type_ext` (tenant_id, channel_type, external_id)[0m
+
+2026/12/03 13:46:47 [31;1mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/notifications/delivery_manifest.go:71 [35;1mrecord not found
+[0m[33m[15.750ms] [34;1m[rows:0][0m SELECT * FROM `notification_delivery_manifests` WHERE job_run_id = 'f89a7623-6ae2-4c63-871e-f633d4b74b66' AND tenant_id = '6d794fbf-cd91-4af8-9e3b-37b5dd03c5b2' AND job_id = '8e43a253-c083-4d6c-bdfc-7c776ffe86dc' ORDER BY `notification_delivery_manifests`.`id` LIMIT 1
+
+2026/12/03 13:46:47 [31;1mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/notifications/dispatcher.go:178 [35;1mrecord not found
+[0m[33m[13.126ms] [34;1m[rows:0][0m SELECT * FROM `app_settings` WHERE tenant_id = '6d794fbf-cd91-4af8-9e3b-37b5dd03c5b2' AND setting_key = 'app_url' ORDER BY `app_settings`.`id` LIMIT 1
+
+2026/12/03 13:46:47 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/notifications/delivery_attempt.go:52 [33mSLOW SQL >= 200ms
+[0m[31;1m[273.968ms] [33m[rows:1][35m UPDATE `notification_delivery_receipts` SET `active_attempt_id`='738c8e21-00d7-4645-9f44-45333d42b919',`attempt_count`=1,`safe_error`='',`status`='sending',`updated_at`='2026-12-03 13:46:47.588' WHERE id = '96bedc33-2cec-4eac-b522-48ab83fd24b0' AND status IN ('pending','failed')[0m
+
+2026/12/03 13:46:49 [31;1mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/notifications/delivery_manifest.go:71 [35;1mrecord not found
+[0m[33m[60.242ms] [34;1m[rows:0][0m SELECT * FROM `notification_delivery_manifests` WHERE job_run_id = '2edf2d06-587a-4efc-95a6-13d2a73e18a4' AND tenant_id = '6d794fbf-cd91-4af8-9e3b-37b5dd03c5b2' AND job_id = '8e43a253-c083-4d6c-bdfc-7c776ffe86dc' ORDER BY `notification_delivery_manifests`.`id` LIMIT 1
+
+2026/12/03 13:46:49 [31;1mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/notifications/dispatcher.go:178 [35;1mrecord not found
+[0m[33m[5.045ms] [34;1m[rows:0][0m SELECT * FROM `app_settings` WHERE tenant_id = '6d794fbf-cd91-4af8-9e3b-37b5dd03c5b2' AND setting_key = 'app_url' ORDER BY `app_settings`.`id` LIMIT 1
+--- PASS: TestR161OutputDeliverySMTP (3.53s)
+PASS
+2026/12/03 13:46:45 Database connected successfully
+2026/12/03 13:46:47 Database migration completed

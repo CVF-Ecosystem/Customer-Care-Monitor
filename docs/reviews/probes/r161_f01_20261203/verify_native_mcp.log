@@ -1,0 +1,1703 @@
+=== RUN   TestR161MCPJobOutputs
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.184ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.706ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[15.462ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'users' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:08 [32m
+[0m[33m[1.214ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.665ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.597ms] [34;1m[rows:-][0m SELECT * FROM `users` LIMIT 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.579ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'users' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:08 [32m
+[0m[33m[2.360ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32m
+[0m[33m[7.637ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32m
+[0m[33m[10.173ms] [34;1m[rows:2][0m 
+SELECT
+	TABLE_NAME,
+	COLUMN_NAME,
+	INDEX_NAME,
+	NON_UNIQUE 
+FROM
+	information_schema.STATISTICS 
+WHERE
+	TABLE_SCHEMA = 'r161' 
+	AND TABLE_NAME = 'users' 
+ORDER BY
+	INDEX_NAME,
+	SEQ_IN_INDEX
+
+2026/12/03 13:47:08 [32m
+[0m[33m[1.528ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32m
+[0m[33m[2.701ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32m
+[0m[33m[6.615ms] [34;1m[rows:-][0m SELECT count(*) FROM INFORMATION_SCHEMA.table_constraints WHERE constraint_schema = 'r161' AND table_name = 'users' AND constraint_name = 'uni_users_email'
+
+2026/12/03 13:47:08 [32m
+[0m[33m[0.845ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32m
+[0m[33m[3.655ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32m
+[0m[33m[3.802ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'users' AND index_name = 'idx_users_email'
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.577ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.747ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.390ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'users' AND index_name = 'idx_users_email'
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.349ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.471ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.254ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'user_tenants' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:08 [32m
+[0m[33m[1.274ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.188ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.119ms] [34;1m[rows:-][0m SELECT * FROM `user_tenants` LIMIT 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[9.459ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'user_tenants' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.967ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.177ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[11.143ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'tenants' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:08 [32m
+[0m[33m[1.938ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.589ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.293ms] [34;1m[rows:-][0m SELECT * FROM `tenants` LIMIT 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.885ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'tenants' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:08 [32m
+[0m[33m[0.724ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32m
+[0m[33m[3.157ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32m
+[0m[33m[7.000ms] [34;1m[rows:2][0m 
+SELECT
+	TABLE_NAME,
+	COLUMN_NAME,
+	INDEX_NAME,
+	NON_UNIQUE 
+FROM
+	information_schema.STATISTICS 
+WHERE
+	TABLE_SCHEMA = 'r161' 
+	AND TABLE_NAME = 'tenants' 
+ORDER BY
+	INDEX_NAME,
+	SEQ_IN_INDEX
+
+2026/12/03 13:47:08 [32m
+[0m[33m[0.885ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32m
+[0m[33m[6.752ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32m
+[0m[33m[9.759ms] [34;1m[rows:-][0m SELECT count(*) FROM INFORMATION_SCHEMA.table_constraints WHERE constraint_schema = 'r161' AND table_name = 'tenants' AND constraint_name = 'uni_tenants_slug'
+
+2026/12/03 13:47:08 [32m
+[0m[33m[1.235ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32m
+[0m[33m[2.554ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32m
+[0m[33m[8.499ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'tenants' AND index_name = 'idx_tenants_slug'
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.117ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[7.820ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.668ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'tenants' AND index_name = 'idx_tenants_slug'
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.768ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.262ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.563ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'channels' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:08 [32m
+[0m[33m[1.575ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.706ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.267ms] [34;1m[rows:-][0m SELECT * FROM `channels` LIMIT 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[10.001ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'channels' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.592ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.450ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.854ms] [34;1m[rows:-][0m SELECT count(*) FROM INFORMATION_SCHEMA.table_constraints WHERE constraint_schema = 'r161' AND table_name = 'channels' AND constraint_name = 'fk_tenants_channels'
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.237ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.043ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.046ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'channels' AND index_name = 'idx_channel_tenant_active'
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.064ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.068ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.159ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'conversations' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:08 [32m
+[0m[33m[1.320ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.088ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.792ms] [34;1m[rows:-][0m SELECT * FROM `conversations` LIMIT 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.947ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'conversations' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.897ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.732ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.352ms] [34;1m[rows:-][0m SELECT count(*) FROM INFORMATION_SCHEMA.table_constraints WHERE constraint_schema = 'r161' AND table_name = 'conversations' AND constraint_name = 'fk_conversations_channel'
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[0.696ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.698ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.017ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'conversations' AND index_name = 'idx_conv_tenant_last_msg'
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.654ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.674ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.691ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'conversations' AND index_name = 'idx_conv_channel'
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.581ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.324ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.150ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'messages' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:08 [32m
+[0m[33m[0.736ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.592ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.443ms] [34;1m[rows:-][0m SELECT * FROM `messages` LIMIT 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.605ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'messages' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.408ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.528ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[7.816ms] [34;1m[rows:-][0m SELECT count(*) FROM INFORMATION_SCHEMA.table_constraints WHERE constraint_schema = 'r161' AND table_name = 'messages' AND constraint_name = 'fk_conversations_messages'
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.300ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.021ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.821ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'messages' AND index_name = 'idx_msg_conv_time'
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.432ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.561ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.837ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'jobs' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:08 [32m
+[0m[33m[0.604ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.287ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.576ms] [34;1m[rows:-][0m SELECT * FROM `jobs` LIMIT 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[8.786ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'jobs' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.561ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[7.438ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[12.089ms] [34;1m[rows:-][0m SELECT count(*) FROM INFORMATION_SCHEMA.table_constraints WHERE constraint_schema = 'r161' AND table_name = 'jobs' AND constraint_name = 'fk_jobs_tenant'
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.458ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.692ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[18.037ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'jobs' AND index_name = 'idx_job_tenant_active'
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[17.777ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.401ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[22.307ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'job_runs' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:08 [32m
+[0m[33m[1.744ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[14.804ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.267ms] [34;1m[rows:-][0m SELECT * FROM `job_runs` LIMIT 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[11.902ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'job_runs' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.403ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.198ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[9.530ms] [34;1m[rows:-][0m SELECT count(*) FROM INFORMATION_SCHEMA.table_constraints WHERE constraint_schema = 'r161' AND table_name = 'job_runs' AND constraint_name = 'fk_job_runs_job'
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.223ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[11.366ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[8.133ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'job_runs' AND index_name = 'idx_jobrun_job_started'
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.325ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.502ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.367ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'job_results' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:08 [32m
+[0m[33m[2.041ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[7.932ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.147ms] [34;1m[rows:-][0m SELECT * FROM `job_results` LIMIT 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.590ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'job_results' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.947ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[8.381ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.114ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'job_results' AND index_name = 'idx_result_run'
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.648ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[7.095ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.016ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'job_results' AND index_name = 'idx_result_tenant_type'
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.412ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:08 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[7.349ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[8.473ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'job_results' AND index_name = 'idx_result_tenant_conv'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[0.880ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.598ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[10.811ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'job_results' AND index_name = 'idx_job_results_analysis_snapshot_id'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.517ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.450ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[8.401ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'analysis_snapshots' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:09 [32m
+[0m[33m[1.791ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.422ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.247ms] [34;1m[rows:-][0m SELECT * FROM `analysis_snapshots` LIMIT 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.337ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'analysis_snapshots' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.792ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[7.364ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.905ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'analysis_snapshots' AND index_name = 'idx_snapshot_tenant_conv'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[0.978ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.890ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.574ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'analysis_snapshots' AND index_name = 'idx_snapshot_run_conv'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.792ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.216ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.457ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'analysis_snapshots' AND index_name = 'idx_analysis_snapshots_digest'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.189ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.749ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[7.728ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'intervention_budgets' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:09 [32m
+[0m[33m[1.969ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.183ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.670ms] [34;1m[rows:-][0m SELECT * FROM `intervention_budgets` LIMIT 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[8.551ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'intervention_budgets' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.871ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.088ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.652ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_budgets' AND index_name = 'uq_intervention_budget'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[0.788ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.223ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[10.208ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'intervention_attempts' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:09 [32m
+[0m[33m[2.186ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[7.465ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.363ms] [34;1m[rows:-][0m SELECT * FROM `intervention_attempts` LIMIT 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[7.551ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'intervention_attempts' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:09 [32m
+[0m[33m[2.090ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32m
+[0m[33m[7.542ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32m
+[0m[33m[6.379ms] [34;1m[rows:4][0m 
+SELECT
+	TABLE_NAME,
+	COLUMN_NAME,
+	INDEX_NAME,
+	NON_UNIQUE 
+FROM
+	information_schema.STATISTICS 
+WHERE
+	TABLE_SCHEMA = 'r161' 
+	AND TABLE_NAME = 'intervention_attempts' 
+ORDER BY
+	INDEX_NAME,
+	SEQ_IN_INDEX
+
+2026/12/03 13:47:09 [32m
+[0m[33m[1.212ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32m
+[0m[33m[8.667ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32m
+[0m[33m[6.561ms] [34;1m[rows:-][0m SELECT count(*) FROM INFORMATION_SCHEMA.table_constraints WHERE constraint_schema = 'r161' AND table_name = 'intervention_attempts' AND constraint_name = 'uni_intervention_attempts_execution_id'
+
+2026/12/03 13:47:09 [32m
+[0m[33m[2.086ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32m
+[0m[33m[6.391ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32m
+[0m[33m[10.356ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_attempts' AND index_name = 'idx_intervention_attempts_execution_id'
+
+2026/12/03 13:47:09 [32m
+[0m[33m[1.218ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32m
+[0m[33m[4.192ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32m
+[0m[33m[4.981ms] [34;1m[rows:4][0m 
+SELECT
+	TABLE_NAME,
+	COLUMN_NAME,
+	INDEX_NAME,
+	NON_UNIQUE 
+FROM
+	information_schema.STATISTICS 
+WHERE
+	TABLE_SCHEMA = 'r161' 
+	AND TABLE_NAME = 'intervention_attempts' 
+ORDER BY
+	INDEX_NAME,
+	SEQ_IN_INDEX
+
+2026/12/03 13:47:09 [32m
+[0m[33m[1.976ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32m
+[0m[33m[6.073ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32m
+[0m[33m[3.524ms] [34;1m[rows:-][0m SELECT count(*) FROM INFORMATION_SCHEMA.table_constraints WHERE constraint_schema = 'r161' AND table_name = 'intervention_attempts' AND constraint_name = 'uni_intervention_attempts_run_id'
+
+2026/12/03 13:47:09 [32m
+[0m[33m[0.734ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32m
+[0m[33m[4.260ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32m
+[0m[33m[4.112ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_attempts' AND index_name = 'idx_intervention_attempts_run_id'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.574ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.465ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.788ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_attempts' AND index_name = 'idx_intervention_attempts_execution_id'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[0.685ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.365ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.894ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_attempts' AND index_name = 'idx_intervention_attempts_tenant_id'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.726ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.325ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.737ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_attempts' AND index_name = 'idx_intervention_attempts_run_id'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.478ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.891ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.301ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'intervention_cases' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:09 [32m
+[0m[33m[1.196ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.841ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.043ms] [34;1m[rows:-][0m SELECT * FROM `intervention_cases` LIMIT 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[7.195ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'intervention_cases' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.005ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.975ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.665ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_cases' AND index_name = 'idx_intervention_queue'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.501ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[7.220ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.669ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_cases' AND index_name = 'uq_intervention_case'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.621ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.464ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[10.825ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'intervention_proposals' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:09 [32m
+[0m[33m[1.684ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.798ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.369ms] [34;1m[rows:-][0m SELECT * FROM `intervention_proposals` LIMIT 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[10.429ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'intervention_proposals' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:09 [32m
+[0m[33m[2.574ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32m
+[0m[33m[7.213ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32m
+[0m[33m[11.510ms] [34;1m[rows:5][0m 
+SELECT
+	TABLE_NAME,
+	COLUMN_NAME,
+	INDEX_NAME,
+	NON_UNIQUE 
+FROM
+	information_schema.STATISTICS 
+WHERE
+	TABLE_SCHEMA = 'r161' 
+	AND TABLE_NAME = 'intervention_proposals' 
+ORDER BY
+	INDEX_NAME,
+	SEQ_IN_INDEX
+
+2026/12/03 13:47:09 [32m
+[0m[33m[2.909ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32m
+[0m[33m[9.170ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32m
+[0m[33m[6.618ms] [34;1m[rows:-][0m SELECT count(*) FROM INFORMATION_SCHEMA.table_constraints WHERE constraint_schema = 'r161' AND table_name = 'intervention_proposals' AND constraint_name = 'uni_intervention_proposals_run_id'
+
+2026/12/03 13:47:09 [32m
+[0m[33m[2.492ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32m
+[0m[33m[4.679ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32m
+[0m[33m[4.611ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_proposals' AND index_name = 'idx_intervention_proposals_run_id'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.966ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.198ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.283ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_proposals' AND index_name = 'idx_intervention_proposals_tenant_id'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.516ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.656ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[9.251ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_proposals' AND index_name = 'uq_intervention_proposal_revision'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[0.781ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.808ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[8.024ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_proposals' AND index_name = 'idx_intervention_proposals_run_id'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.219ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.971ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.112ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'intervention_receipts' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:09 [32m
+[0m[33m[1.741ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.678ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.264ms] [34;1m[rows:-][0m SELECT * FROM `intervention_receipts` LIMIT 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[8.545ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'intervention_receipts' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.120ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.883ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[9.406ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_receipts' AND index_name = 'idx_intervention_receipts_tenant_id'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.914ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[9.008ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.769ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_receipts' AND index_name = 'idx_intervention_receipts_case_id'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.806ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.709ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[8.695ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'intervention_human_events' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:09 [32m
+[0m[33m[1.944ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.865ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.478ms] [34;1m[rows:-][0m SELECT * FROM `intervention_human_events` LIMIT 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[14.337ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'intervention_human_events' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[0.987ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.751ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.316ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_human_events' AND index_name = 'idx_intervention_human_events_tenant_id'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.822ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.480ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.356ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_human_events' AND index_name = 'uq_intervention_human_version'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.082ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.079ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[8.074ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'intervention_data_revisions' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:09 [32m
+[0m[33m[1.461ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.886ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.890ms] [34;1m[rows:-][0m SELECT * FROM `intervention_data_revisions` LIMIT 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.848ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'intervention_data_revisions' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.238ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.469ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.624ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_data_revisions' AND index_name = 'idx_data_revision_case'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.552ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.041ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.155ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'intervention_rerun_requests' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:09 [32m
+[0m[33m[1.100ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.003ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.448ms] [34;1m[rows:-][0m SELECT * FROM `intervention_rerun_requests` LIMIT 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.223ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'intervention_rerun_requests' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.518ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.497ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.994ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_rerun_requests' AND index_name = 'uq_rerun_request_key'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.033ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.890ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[7.126ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_rerun_requests' AND index_name = 'uq_rerun_revision'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[7.654ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.907ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.815ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_rerun_requests' AND index_name = 'idx_rerun_request_case'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.203ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.056ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.538ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'intervention_execution_grants' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:09 [32m
+[0m[33m[1.763ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.854ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.930ms] [34;1m[rows:-][0m SELECT * FROM `intervention_execution_grants` LIMIT 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.570ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'intervention_execution_grants' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.275ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.747ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.674ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_execution_grants' AND index_name = 'uq_intervention_grant_request'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.256ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.059ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.829ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'intervention_executions' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:09 [32m
+[0m[33m[1.568ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.233ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.046ms] [34;1m[rows:-][0m SELECT * FROM `intervention_executions` LIMIT 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.308ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'intervention_executions' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.026ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.795ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.857ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_executions' AND index_name = 'uq_intervention_execution_request'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.417ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.149ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.138ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_executions' AND index_name = 'uq_intervention_execution_run'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.300ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.233ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.649ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'intervention_executions' AND index_name = 'uq_intervention_execution_grant'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.251ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.515ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.992ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'app_settings' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:09 [32m
+[0m[33m[1.281ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.208ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.562ms] [34;1m[rows:-][0m SELECT * FROM `app_settings` LIMIT 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.742ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'app_settings' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.477ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.172ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.131ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'app_settings' AND index_name = 'idx_setting_tenant_key'
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.198ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.624ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.054ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'notification_logs' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:09 [32m
+[0m[33m[0.989ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.631ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:09 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.414ms] [34;1m[rows:-][0m SELECT * FROM `notification_logs` LIMIT 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.635ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'notification_logs' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.178ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.089ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.174ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'notification_logs' AND index_name = 'idx_notiflog_tenant_sent'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.093ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.894ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.524ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'notification_logs' AND index_name = 'idx_notiflog_delivery_output'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.243ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.030ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.336ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'notification_delivery_manifests' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:10 [32m
+[0m[33m[1.607ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.332ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.242ms] [34;1m[rows:-][0m SELECT * FROM `notification_delivery_manifests` LIMIT 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[7.073ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'notification_delivery_manifests' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:10 [32m
+[0m[33m[1.573ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32m
+[0m[33m[3.930ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32m
+[0m[33m[6.656ms] [34;1m[rows:3][0m 
+SELECT
+	TABLE_NAME,
+	COLUMN_NAME,
+	INDEX_NAME,
+	NON_UNIQUE 
+FROM
+	information_schema.STATISTICS 
+WHERE
+	TABLE_SCHEMA = 'r161' 
+	AND TABLE_NAME = 'notification_delivery_manifests' 
+ORDER BY
+	INDEX_NAME,
+	SEQ_IN_INDEX
+
+2026/12/03 13:47:10 [32m
+[0m[33m[1.375ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32m
+[0m[33m[4.480ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32m
+[0m[33m[4.332ms] [34;1m[rows:-][0m SELECT count(*) FROM INFORMATION_SCHEMA.table_constraints WHERE constraint_schema = 'r161' AND table_name = 'notification_delivery_manifests' AND constraint_name = 'uni_notification_delivery_manifests_job_run_id'
+
+2026/12/03 13:47:10 [32m
+[0m[33m[0.908ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32m
+[0m[33m[4.626ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32m
+[0m[33m[4.977ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'notification_delivery_manifests' AND index_name = 'uq_delivery_manifest_run'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.209ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.219ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.048ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'notification_delivery_manifests' AND index_name = 'idx_delivery_manifest_tenant_run'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.084ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.411ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.166ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'notification_delivery_manifests' AND index_name = 'uq_delivery_manifest_run'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.711ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.871ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[7.255ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'notification_delivery_receipts' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:10 [32m
+[0m[33m[1.332ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.460ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.002ms] [34;1m[rows:-][0m SELECT * FROM `notification_delivery_receipts` LIMIT 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[7.509ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'notification_delivery_receipts' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.544ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.317ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.661ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'notification_delivery_receipts' AND index_name = 'idx_delivery_receipt_tenant_run'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.396ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.370ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.577ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'notification_delivery_receipts' AND index_name = 'uq_delivery_receipt_run_output'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.100ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.570ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.801ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'notification_delivery_receipts' AND index_name = 'idx_delivery_receipt_run_status'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.301ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.625ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[7.112ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'ai_usage_logs' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:10 [32m
+[0m[33m[1.331ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.072ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[2.783ms] [34;1m[rows:-][0m SELECT * FROM `ai_usage_logs` LIMIT 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[7.997ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'ai_usage_logs' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.172ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.097ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.290ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'ai_usage_logs' AND index_name = 'idx_aiusage_tenant_created'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[8.383ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.417ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.878ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'o_auth_clients' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:10 [32m
+[0m[33m[1.548ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.341ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.469ms] [34;1m[rows:-][0m SELECT * FROM `o_auth_clients` LIMIT 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[7.259ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'o_auth_clients' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:10 [32m
+[0m[33m[1.708ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32m
+[0m[33m[4.813ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32m
+[0m[33m[6.063ms] [34;1m[rows:2][0m 
+SELECT
+	TABLE_NAME,
+	COLUMN_NAME,
+	INDEX_NAME,
+	NON_UNIQUE 
+FROM
+	information_schema.STATISTICS 
+WHERE
+	TABLE_SCHEMA = 'r161' 
+	AND TABLE_NAME = 'o_auth_clients' 
+ORDER BY
+	INDEX_NAME,
+	SEQ_IN_INDEX
+
+2026/12/03 13:47:10 [32m
+[0m[33m[1.352ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32m
+[0m[33m[3.678ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32m
+[0m[33m[5.447ms] [34;1m[rows:-][0m SELECT count(*) FROM INFORMATION_SCHEMA.table_constraints WHERE constraint_schema = 'r161' AND table_name = 'o_auth_clients' AND constraint_name = 'uni_o_auth_clients_client_id'
+
+2026/12/03 13:47:10 [32m
+[0m[33m[1.245ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32m
+[0m[33m[4.531ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32m
+[0m[33m[6.746ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'o_auth_clients' AND index_name = 'idx_o_auth_clients_client_id'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.265ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.813ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.327ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'o_auth_clients' AND index_name = 'idx_o_auth_clients_client_id'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.572ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.235ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.212ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'o_auth_authorization_codes' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:10 [32m
+[0m[33m[1.347ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.516ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.382ms] [34;1m[rows:-][0m SELECT * FROM `o_auth_authorization_codes` LIMIT 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[7.219ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'o_auth_authorization_codes' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:10 [32m
+[0m[33m[1.094ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32m
+[0m[33m[5.062ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32m
+[0m[33m[7.796ms] [34;1m[rows:4][0m 
+SELECT
+	TABLE_NAME,
+	COLUMN_NAME,
+	INDEX_NAME,
+	NON_UNIQUE 
+FROM
+	information_schema.STATISTICS 
+WHERE
+	TABLE_SCHEMA = 'r161' 
+	AND TABLE_NAME = 'o_auth_authorization_codes' 
+ORDER BY
+	INDEX_NAME,
+	SEQ_IN_INDEX
+
+2026/12/03 13:47:10 [32m
+[0m[33m[1.461ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32m
+[0m[33m[5.214ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32m
+[0m[33m[4.087ms] [34;1m[rows:-][0m SELECT count(*) FROM INFORMATION_SCHEMA.table_constraints WHERE constraint_schema = 'r161' AND table_name = 'o_auth_authorization_codes' AND constraint_name = 'uni_o_auth_authorization_codes_code'
+
+2026/12/03 13:47:10 [32m
+[0m[33m[1.429ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32m
+[0m[33m[4.361ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32m
+[0m[33m[6.526ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'o_auth_authorization_codes' AND index_name = 'idx_o_auth_authorization_codes_code'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.102ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.617ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.990ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'o_auth_authorization_codes' AND index_name = 'idx_o_auth_authorization_codes_code'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.588ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.829ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.546ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'o_auth_authorization_codes' AND index_name = 'idx_o_auth_authorization_codes_client_id'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.146ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.997ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.503ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'o_auth_authorization_codes' AND index_name = 'idx_o_auth_authorization_codes_expires_at'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.344ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.963ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.106ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'o_auth_tokens' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:10 [32m
+[0m[33m[1.481ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.919ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.840ms] [34;1m[rows:-][0m SELECT * FROM `o_auth_tokens` LIMIT 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.351ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'o_auth_tokens' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.688ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.105ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.385ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'o_auth_tokens' AND index_name = 'idx_oauth_access'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.449ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.944ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.003ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.tables WHERE table_schema = 'r161' AND table_name = 'activity_logs' AND table_type = 'BASE TABLE'
+
+2026/12/03 13:47:10 [32m
+[0m[33m[1.348ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.263ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[3.729ms] [34;1m[rows:-][0m SELECT * FROM `activity_logs` LIMIT 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.477ms] [34;1m[rows:-][0m SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'r161' AND table_name = 'activity_logs' ORDER BY ORDINAL_POSITION
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.474ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.374ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[6.344ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'activity_logs' AND index_name = 'idx_activity_tenant_created'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[1.510ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[4.206ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:42
+[0m[33m[5.960ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'activity_logs' AND index_name = 'idx_activity_logs_action'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:103
+[0m[33m[1.201ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:103
+[0m[33m[4.356ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:103
+[0m[33m[6.240ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'channels' AND index_name = 'uq_channel_tenant_type_ext'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:103
+[0m[33m[1.315ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:103
+[0m[33m[4.998ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:103
+[0m[33m[6.784ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'conversations' AND index_name = 'uq_conv_tenant_channel_ext'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:103
+[0m[33m[1.138ms] [34;1m[rows:-][0m SELECT DATABASE()
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:103
+[0m[33m[4.487ms] [34;1m[rows:1][0m SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'r161%' ORDER BY SCHEMA_NAME='r161' DESC,SCHEMA_NAME limit 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:103
+[0m[33m[7.184ms] [34;1m[rows:-][0m SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'r161' AND table_name = 'messages' AND index_name = 'uq_msg_tenant_conv_ext'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:139
+[0m[33m[4.421ms] [34;1m[rows:0][0m UPDATE channels c JOIN tenants t ON t.id = c.tenant_id
+			SET c.is_demo_fixture = TRUE
+			WHERE c.is_demo_fixture = FALSE
+			  AND ((BINARY c.channel_type = 'zalo_oa' AND BINARY c.external_id = 'demo-zalo-oa')
+			    OR (BINARY c.channel_type = 'facebook' AND BINARY c.external_id = 'demo-fb-page'))
+			  AND c.credentials_encrypted = '{"demo":true}'
+			  AND JSON_EXTRACT(t.settings, '$.is_demo_data') = TRUE
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/db/mysql.go:148
+[0m[33m[1.945ms] [34;1m[rows:0][0m UPDATE channels
+			SET last_sync_status = '', last_sync_error = ''
+			WHERE is_demo_fixture = TRUE
+			  AND last_sync_at IS NULL
+			  AND BINARY last_sync_status = 'error'
+			  AND BINARY last_sync_error LIKE 'decrypt failed:%'
+			  AND sync_run_id IS NULL
+			  AND sync_lease_until IS NULL
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[6.848ms] [34;1m[rows:1][0m INSERT INTO users (id, email, password_hash, name, is_admin, token_version, language, created_at, updated_at) VALUES ('f1f02a47-b6ec-43ca-8d04-b9c91ebfdbe3', 'r021-bc2e551c@example.invalid', 'x', 'R021', false, 0, 'vi', NOW(), NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[4.786ms] [34;1m[rows:1][0m INSERT INTO users (id, email, password_hash, name, is_admin, token_version, language, created_at, updated_at) VALUES ('c322cfab-190a-48bc-82eb-ca7872804c1b', 'r021-out-bc2e551c@example.invalid', 'x', 'R021 out', false, 0, 'vi', NOW(), NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[4.934ms] [34;1m[rows:1][0m INSERT INTO tenants (id, name, slug, settings, created_at, updated_at) VALUES ('r021-a-bc2e551c', 'Name-r021-a-bc2e551c', 'r021-a-bc2e551c', '{"settings_marker":"R021-FORBIDDEN-SETTINGS-r021-a-bc2e551c"}', NOW(), NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[4.916ms] [34;1m[rows:1][0m INSERT INTO tenants (id, name, slug, settings, created_at, updated_at) VALUES ('r021-b-bc2e551c', 'Name-r021-b-bc2e551c', 'r021-b-bc2e551c', '{"settings_marker":"R021-FORBIDDEN-SETTINGS-r021-b-bc2e551c"}', NOW(), NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[4.854ms] [34;1m[rows:1][0m INSERT INTO tenants (id, name, slug, settings, created_at, updated_at) VALUES ('r021-c-bc2e551c', 'Name-r021-c-bc2e551c', 'r021-c-bc2e551c', '{"settings_marker":"R021-FORBIDDEN-SETTINGS-r021-c-bc2e551c"}', NOW(), NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[4.238ms] [34;1m[rows:1][0m INSERT INTO user_tenants (user_id, tenant_id, role, permissions) VALUES ('f1f02a47-b6ec-43ca-8d04-b9c91ebfdbe3', 'r021-a-bc2e551c', 'member', '{"channels":"rwd","jobs":"rwd","messages":"rwd","settings":"rwd"}')
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[4.747ms] [34;1m[rows:1][0m INSERT INTO user_tenants (user_id, tenant_id, role, permissions) VALUES ('f1f02a47-b6ec-43ca-8d04-b9c91ebfdbe3', 'r021-c-bc2e551c', 'member', '{"channels":"rwd","jobs":"rwd","messages":"rwd","settings":"rwd"}')
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[4.435ms] [34;1m[rows:1][0m INSERT INTO channels (id, tenant_id, channel_type, name, external_id, credentials_encrypted, is_active, metadata, created_at, updated_at) VALUES ('ch-r021-a-bc2e551c', 'r021-a-bc2e551c', 'pancake', 'CH-R021-FORBIDDEN-r021-a-bc2e551c', 'ext-r021-a-bc2e551c', X'00', true, '{}', NOW(), NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[5.402ms] [34;1m[rows:1][0m INSERT INTO conversations (id, tenant_id, channel_id, external_conversation_id, customer_name, last_message_at, message_count, metadata, created_at, updated_at) VALUES ('conv-r021-a-bc2e551c-0', 'r021-a-bc2e551c', 'ch-r021-a-bc2e551c', 'x-conv-r021-a-bc2e551c-0', 'CUST-R021-FORBIDDEN-r021-a-bc2e551c', NOW(), 1, '{}', NOW(), NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[4.109ms] [34;1m[rows:1][0m INSERT INTO messages (id, tenant_id, conversation_id, external_message_id, sender_type, sender_name, content, content_type, attachments, sent_at, created_at) VALUES ('a48b29c1-1324-4a75-96bf-c2ec9c2e67fc', 'r021-a-bc2e551c', 'conv-r021-a-bc2e551c-0', 'm-conv-r021-a-bc2e551c-0', 'customer', 'K', 'MSG-R021-FORBIDDEN-r021-a-bc2e551c', 'text', '[]', NOW(), NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[5.530ms] [34;1m[rows:1][0m INSERT INTO job_results (id, job_run_id, tenant_id, conversation_id, result_type, severity, rule_name, evidence, detail, confidence, created_at) VALUES ('b8cf61c4-13f0-4abd-9a87-69573c9dde84', 'run-r021-a-bc2e551c', 'r021-a-bc2e551c', 'conv-r021-a-bc2e551c-0', 'qc_violation', 'NGHIEM_TRONG', 'RULE', 'EVID-R021-FORBIDDEN-r021-a-bc2e551c', '{}', 1, NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[5.080ms] [34;1m[rows:1][0m INSERT INTO jobs (id, tenant_id, name, job_type, input_channel_ids, rules_content, rules_config, schedule_type, is_active, outputs, created_at, updated_at) VALUES ('job-r021-a-bc2e551c', 'r021-a-bc2e551c', 'JOB-R021-FORBIDDEN-r021-a-bc2e551c', 'qc_analysis', '[]', '', '[]', 'manual', true, '[]', NOW(), NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[4.751ms] [34;1m[rows:1][0m INSERT INTO notification_logs (id, tenant_id, job_id, job_run_id, channel_type, recipient, subject, body, status, error_message, sent_at, created_at) VALUES ('4f007d13-ab37-487a-aec7-078406dc373e', 'r021-a-bc2e551c', 'job-r021-a-bc2e551c', 'run-r021-a-bc2e551c', 'email', 'a@example.invalid', 's', 'NOTE-R021-FORBIDDEN-r021-a-bc2e551c', 'sent', '', NOW(), NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[4.355ms] [34;1m[rows:1][0m INSERT INTO channels (id, tenant_id, channel_type, name, external_id, credentials_encrypted, is_active, metadata, created_at, updated_at) VALUES ('ch-r021-b-bc2e551c', 'r021-b-bc2e551c', 'pancake', 'CH-R021-FORBIDDEN-r021-b-bc2e551c', 'ext-r021-b-bc2e551c', X'00', true, '{}', NOW(), NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[4.347ms] [34;1m[rows:1][0m INSERT INTO conversations (id, tenant_id, channel_id, external_conversation_id, customer_name, last_message_at, message_count, metadata, created_at, updated_at) VALUES ('conv-r021-b-bc2e551c-0', 'r021-b-bc2e551c', 'ch-r021-b-bc2e551c', 'x-conv-r021-b-bc2e551c-0', 'CUST-R021-FORBIDDEN-r021-b-bc2e551c', NOW(), 1, '{}', NOW(), NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[5.008ms] [34;1m[rows:1][0m INSERT INTO messages (id, tenant_id, conversation_id, external_message_id, sender_type, sender_name, content, content_type, attachments, sent_at, created_at) VALUES ('13e27662-2d5a-477b-ad65-1cc61678372b', 'r021-b-bc2e551c', 'conv-r021-b-bc2e551c-0', 'm-conv-r021-b-bc2e551c-0', 'customer', 'K', 'MSG-R021-FORBIDDEN-r021-b-bc2e551c', 'text', '[]', NOW(), NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[4.922ms] [34;1m[rows:1][0m INSERT INTO job_results (id, job_run_id, tenant_id, conversation_id, result_type, severity, rule_name, evidence, detail, confidence, created_at) VALUES ('bf85b718-aa3c-40a1-8739-87f36687024c', 'run-r021-b-bc2e551c', 'r021-b-bc2e551c', 'conv-r021-b-bc2e551c-0', 'qc_violation', 'NGHIEM_TRONG', 'RULE', 'EVID-R021-FORBIDDEN-r021-b-bc2e551c', '{}', 1, NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[5.101ms] [34;1m[rows:1][0m INSERT INTO conversations (id, tenant_id, channel_id, external_conversation_id, customer_name, last_message_at, message_count, metadata, created_at, updated_at) VALUES ('conv-r021-b-bc2e551c-1', 'r021-b-bc2e551c', 'ch-r021-b-bc2e551c', 'x-conv-r021-b-bc2e551c-1', 'CUST-R021-FORBIDDEN-r021-b-bc2e551c', NOW(), 1, '{}', NOW(), NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[4.937ms] [34;1m[rows:1][0m INSERT INTO messages (id, tenant_id, conversation_id, external_message_id, sender_type, sender_name, content, content_type, attachments, sent_at, created_at) VALUES ('6b48da41-902a-4329-8f0d-ce6edc0db7a8', 'r021-b-bc2e551c', 'conv-r021-b-bc2e551c-1', 'm-conv-r021-b-bc2e551c-1', 'customer', 'K', 'MSG-R021-FORBIDDEN-r021-b-bc2e551c', 'text', '[]', NOW(), NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[5.037ms] [34;1m[rows:1][0m INSERT INTO job_results (id, job_run_id, tenant_id, conversation_id, result_type, severity, rule_name, evidence, detail, confidence, created_at) VALUES ('dfb3b2df-8f74-458e-97e7-d840a74b47bd', 'run-r021-b-bc2e551c', 'r021-b-bc2e551c', 'conv-r021-b-bc2e551c-1', 'qc_violation', 'NGHIEM_TRONG', 'RULE', 'EVID-R021-FORBIDDEN-r021-b-bc2e551c', '{}', 1, NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[5.065ms] [34;1m[rows:1][0m INSERT INTO conversations (id, tenant_id, channel_id, external_conversation_id, customer_name, last_message_at, message_count, metadata, created_at, updated_at) VALUES ('conv-r021-b-bc2e551c-2', 'r021-b-bc2e551c', 'ch-r021-b-bc2e551c', 'x-conv-r021-b-bc2e551c-2', 'CUST-R021-FORBIDDEN-r021-b-bc2e551c', NOW(), 1, '{}', NOW(), NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[5.373ms] [34;1m[rows:1][0m INSERT INTO messages (id, tenant_id, conversation_id, external_message_id, sender_type, sender_name, content, content_type, attachments, sent_at, created_at) VALUES ('d8c998bf-c2b2-4bda-86d9-f6e8e50d25f1', 'r021-b-bc2e551c', 'conv-r021-b-bc2e551c-2', 'm-conv-r021-b-bc2e551c-2', 'customer', 'K', 'MSG-R021-FORBIDDEN-r021-b-bc2e551c', 'text', '[]', NOW(), NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[5.029ms] [34;1m[rows:1][0m INSERT INTO job_results (id, job_run_id, tenant_id, conversation_id, result_type, severity, rule_name, evidence, detail, confidence, created_at) VALUES ('fba2028a-482b-4a6b-b126-a73fb9e91f4c', 'run-r021-b-bc2e551c', 'r021-b-bc2e551c', 'conv-r021-b-bc2e551c-2', 'qc_violation', 'NGHIEM_TRONG', 'RULE', 'EVID-R021-FORBIDDEN-r021-b-bc2e551c', '{}', 1, NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[4.253ms] [34;1m[rows:1][0m INSERT INTO jobs (id, tenant_id, name, job_type, input_channel_ids, rules_content, rules_config, schedule_type, is_active, outputs, created_at, updated_at) VALUES ('job-r021-b-bc2e551c', 'r021-b-bc2e551c', 'JOB-R021-FORBIDDEN-r021-b-bc2e551c', 'qc_analysis', '[]', '', '[]', 'manual', true, '[]', NOW(), NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[5.031ms] [34;1m[rows:1][0m INSERT INTO notification_logs (id, tenant_id, job_id, job_run_id, channel_type, recipient, subject, body, status, error_message, sent_at, created_at) VALUES ('c4dc2198-d89c-42d7-84c0-1247702cb352', 'r021-b-bc2e551c', 'job-r021-b-bc2e551c', 'run-r021-b-bc2e551c', 'email', 'a@example.invalid', 's', 'NOTE-R021-FORBIDDEN-r021-b-bc2e551c', 'sent', '', NOW(), NOW())
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:240
+[0m[33m[9.200ms] [34;1m[rows:1][0m INSERT INTO `o_auth_tokens` (`id`,`client_id`,`user_id`,`access_token_hash`,`refresh_token_hash`,`scopes`,`expires_at`,`created_at`) VALUES ('98dbfd0a-bcd7-49cd-b130-bd21f03476e9','r021-client','f1f02a47-b6ec-43ca-8d04-b9c91ebfdbe3','566cd318a57b569f4d9b844b1e98c59f44ae479fbc36329b057b525eff2e3287','','[]','2026-12-03 14:47:10.753','2026-12-03 13:47:10.753')
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:240
+[0m[33m[8.236ms] [34;1m[rows:1][0m INSERT INTO `o_auth_tokens` (`id`,`client_id`,`user_id`,`access_token_hash`,`refresh_token_hash`,`scopes`,`expires_at`,`created_at`) VALUES ('ffe3672c-4e1c-443a-a51c-d5c9d58880c0','r021-client','f1f02a47-b6ec-43ca-8d04-b9c91ebfdbe3','bebad700e9b6ed3f9f79f02c11983391c11a13ff5345f5ef32f617e9a82ad620','','[]','2026-12-03 12:47:10.763','2026-12-03 13:47:10.763')
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[5.848ms] [34;1m[rows:1][0m UPDATE user_tenants SET role = 'member', permissions = '{"jobs":"r"}' WHERE user_id = 'f1f02a47-b6ec-43ca-8d04-b9c91ebfdbe3' AND tenant_id = 'r021-a-bc2e551c'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/server.go:66
+[0m[33m[3.998ms] [34;1m[rows:1][0m SELECT * FROM `o_auth_tokens` WHERE access_token_hash = '566cd318a57b569f4d9b844b1e98c59f44ae479fbc36329b057b525eff2e3287' ORDER BY `o_auth_tokens`.`id` LIMIT 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/handlers.go:140
+[0m[33m[12.391ms] [34;1m[rows:1][0m SELECT * FROM `user_tenants` WHERE user_id = 'f1f02a47-b6ec-43ca-8d04-b9c91ebfdbe3' AND tenant_id = 'r021-a-bc2e551c' LIMIT 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/handlers.go:262
+[0m[33m[4.817ms] [34;1m[rows:1][0m SELECT * FROM `jobs` WHERE tenant_id = 'r021-a-bc2e551c' ORDER BY created_at DESC
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:265
+[0m[33m[5.243ms] [34;1m[rows:1][0m UPDATE user_tenants SET role = 'owner', permissions = '{"jobs":"r"}' WHERE user_id = 'f1f02a47-b6ec-43ca-8d04-b9c91ebfdbe3' AND tenant_id = 'r021-a-bc2e551c'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/server.go:66
+[0m[33m[4.036ms] [34;1m[rows:1][0m SELECT * FROM `o_auth_tokens` WHERE access_token_hash = '566cd318a57b569f4d9b844b1e98c59f44ae479fbc36329b057b525eff2e3287' ORDER BY `o_auth_tokens`.`id` LIMIT 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/handlers.go:140
+[0m[33m[2.932ms] [34;1m[rows:1][0m SELECT * FROM `user_tenants` WHERE user_id = 'f1f02a47-b6ec-43ca-8d04-b9c91ebfdbe3' AND tenant_id = 'r021-a-bc2e551c' LIMIT 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/handlers.go:262
+[0m[33m[3.937ms] [34;1m[rows:1][0m SELECT * FROM `jobs` WHERE tenant_id = 'r021-a-bc2e551c' ORDER BY created_at DESC
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/server.go:66
+[0m[33m[5.022ms] [34;1m[rows:1][0m SELECT * FROM `o_auth_tokens` WHERE access_token_hash = '566cd318a57b569f4d9b844b1e98c59f44ae479fbc36329b057b525eff2e3287' ORDER BY `o_auth_tokens`.`id` LIMIT 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/handlers.go:140
+[0m[33m[3.489ms] [34;1m[rows:0][0m SELECT * FROM `user_tenants` WHERE user_id = 'f1f02a47-b6ec-43ca-8d04-b9c91ebfdbe3' AND tenant_id = 'r021-b-bc2e551c' LIMIT 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/server.go:66
+[0m[33m[5.175ms] [34;1m[rows:1][0m SELECT * FROM `o_auth_tokens` WHERE access_token_hash = '566cd318a57b569f4d9b844b1e98c59f44ae479fbc36329b057b525eff2e3287' ORDER BY `o_auth_tokens`.`id` LIMIT 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/handlers.go:140
+[0m[33m[4.234ms] [34;1m[rows:1][0m SELECT * FROM `user_tenants` WHERE user_id = 'f1f02a47-b6ec-43ca-8d04-b9c91ebfdbe3' AND tenant_id = 'r021-a-bc2e551c' LIMIT 1
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/handlers.go:262
+[0m[33m[4.644ms] [34;1m[rows:1][0m SELECT * FROM `jobs` WHERE tenant_id = 'r021-a-bc2e551c' ORDER BY created_at DESC
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[6.756ms] [34;1m[rows:1][0m DELETE FROM notification_logs WHERE tenant_id = 'r021-a-bc2e551c'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[5.156ms] [34;1m[rows:1][0m DELETE FROM job_results WHERE tenant_id = 'r021-a-bc2e551c'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[3.381ms] [34;1m[rows:0][0m DELETE FROM job_runs WHERE tenant_id = 'r021-a-bc2e551c'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[6.072ms] [34;1m[rows:1][0m DELETE FROM messages WHERE tenant_id = 'r021-a-bc2e551c'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[4.822ms] [34;1m[rows:1][0m DELETE FROM conversations WHERE tenant_id = 'r021-a-bc2e551c'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[5.247ms] [34;1m[rows:1][0m DELETE FROM channels WHERE tenant_id = 'r021-a-bc2e551c'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[5.444ms] [34;1m[rows:1][0m DELETE FROM jobs WHERE tenant_id = 'r021-a-bc2e551c'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[5.718ms] [34;1m[rows:1][0m DELETE FROM user_tenants WHERE tenant_id = 'r021-a-bc2e551c'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[4.365ms] [34;1m[rows:1][0m DELETE FROM tenants WHERE id = 'r021-a-bc2e551c'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[4.863ms] [34;1m[rows:1][0m DELETE FROM notification_logs WHERE tenant_id = 'r021-b-bc2e551c'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[5.137ms] [34;1m[rows:3][0m DELETE FROM job_results WHERE tenant_id = 'r021-b-bc2e551c'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[3.314ms] [34;1m[rows:0][0m DELETE FROM job_runs WHERE tenant_id = 'r021-b-bc2e551c'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[5.226ms] [34;1m[rows:3][0m DELETE FROM messages WHERE tenant_id = 'r021-b-bc2e551c'
+
+2026/12/03 13:47:10 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[6.624ms] [34;1m[rows:3][0m DELETE FROM conversations WHERE tenant_id = 'r021-b-bc2e551c'
+
+2026/12/03 13:47:11 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[4.818ms] [34;1m[rows:1][0m DELETE FROM channels WHERE tenant_id = 'r021-b-bc2e551c'
+
+2026/12/03 13:47:11 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[5.357ms] [34;1m[rows:1][0m DELETE FROM jobs WHERE tenant_id = 'r021-b-bc2e551c'
+
+2026/12/03 13:47:11 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[3.441ms] [34;1m[rows:0][0m DELETE FROM user_tenants WHERE tenant_id = 'r021-b-bc2e551c'
+
+2026/12/03 13:47:11 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[5.112ms] [34;1m[rows:1][0m DELETE FROM tenants WHERE id = 'r021-b-bc2e551c'
+
+2026/12/03 13:47:11 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[2.963ms] [34;1m[rows:0][0m DELETE FROM notification_logs WHERE tenant_id = 'r021-c-bc2e551c'
+
+2026/12/03 13:47:11 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[2.561ms] [34;1m[rows:0][0m DELETE FROM job_results WHERE tenant_id = 'r021-c-bc2e551c'
+
+2026/12/03 13:47:11 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[2.994ms] [34;1m[rows:0][0m DELETE FROM job_runs WHERE tenant_id = 'r021-c-bc2e551c'
+
+2026/12/03 13:47:11 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[2.080ms] [34;1m[rows:0][0m DELETE FROM messages WHERE tenant_id = 'r021-c-bc2e551c'
+
+2026/12/03 13:47:11 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[2.739ms] [34;1m[rows:0][0m DELETE FROM conversations WHERE tenant_id = 'r021-c-bc2e551c'
+
+2026/12/03 13:47:11 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[2.597ms] [34;1m[rows:0][0m DELETE FROM channels WHERE tenant_id = 'r021-c-bc2e551c'
+
+2026/12/03 13:47:11 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[2.987ms] [34;1m[rows:0][0m DELETE FROM jobs WHERE tenant_id = 'r021-c-bc2e551c'
+
+2026/12/03 13:47:11 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[3.371ms] [34;1m[rows:1][0m DELETE FROM user_tenants WHERE tenant_id = 'r021-c-bc2e551c'
+
+2026/12/03 13:47:11 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:251
+[0m[33m[5.746ms] [34;1m[rows:1][0m DELETE FROM tenants WHERE id = 'r021-c-bc2e551c'
+
+2026/12/03 13:47:11 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:254
+[0m[33m[9.100ms] [34;1m[rows:2][0m DELETE FROM `o_auth_tokens` WHERE user_id = 'f1f02a47-b6ec-43ca-8d04-b9c91ebfdbe3'
+
+2026/12/03 13:47:11 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:255
+[0m[33m[4.664ms] [34;1m[rows:0][0m DELETE FROM user_tenants WHERE user_id IN ('f1f02a47-b6ec-43ca-8d04-b9c91ebfdbe3', 'c322cfab-190a-48bc-82eb-ca7872804c1b')
+
+2026/12/03 13:47:11 [32mD:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/backend/mcp/permission_admission_test.go:256
+[0m[33m[4.881ms] [34;1m[rows:2][0m DELETE FROM users WHERE id IN ('f1f02a47-b6ec-43ca-8d04-b9c91ebfdbe3', 'c322cfab-190a-48bc-82eb-ca7872804c1b')
+--- PASS: TestR161MCPJobOutputs (2.98s)
+PASS
+2026/12/03 13:47:08 Database connected successfully
+2026/12/03 13:47:10 Database migration completed
