@@ -64,17 +64,15 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   },
   "phase": "DISPATCH",
   "action": {
-    "kind": "VERIFY",
+    "kind": "IMPLEMENT",
     "selected": [
       "F02"
     ],
-    "owner": "Sol 6.2 Medium VERIFY_WORKER",
-    "output": "docs/reviews/R162_F02_DIAGNOSTIC_WORKER_RETURN_2026-12-03.md",
-    "budgetMinutes": 5,
-    "stop": "Stop on unsafe local fixture identity, pin drift, unexpected errors, time or cleanup limits; no retry or product change.",
-    "next": "Independent review classifies observed cause and remaining unknowns before any repair decision.",
-    "question": "Which bounded native metadata or JSON predicate stage explains the F02 reset 500, and can the independent child insert failure be classified?",
-    "sourceBoundary": "Exact retained R162 candidate and previously compiled handlers binary; locally isolated synthetic MySQL and bounded SQL diagnostics only, no product edits or Go compilation."
+    "owner": "Sol 6.2 Medium backend IMPLEMENTATION_WORKER",
+    "output": "docs/reviews/R162_F02_FINAL_CONDITIONAL_WORKER_RETURN_2026-12-03.md",
+    "budgetMinutes": 15,
+    "stop": "Stop on unclassified or non-reproducing original error, unsupported or multiple branches, unsafe fixture, failed control, pin drift, failed checks, time/cleanup limit or scope drift; no retry.",
+    "next": "Independent review of exact final candidate, full results and cleanup before any F02 acceptance."
   },
   "rows": [
     {
@@ -93,13 +91,13 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
     {
       "id": "F02",
       "state": "IMPLEMENTED_UNPROVED",
-      "gap": "Initial candidate reset returned 500 before deletion; six native handler groups failed, exact cause unknown.",
+      "gap": "Initial reset 500 remains unclassified; diagnostic fixture schema seed failed before product stages.",
       "owner": "Root ORCHESTRATOR",
-      "destination": "Finite same-fixture diagnostic and independent causal review before separately bounded repair.",
+      "destination": "One pre-reviewed conditional final fixture attempt and independently assessed full application regression.",
       "evidence": [
         {
-          "path": "docs/reviews/R162_F02_DEMO_RESET_WORKER_RETURN_2026-12-03.md",
-          "sha256": "125e83d87b88d0d6dfc048309e9c064f6caa571ec93f300197c42135a2017bb9"
+          "path": "docs/reviews/R162_F02_DIAGNOSTIC_WORKER_RETURN_2026-12-03.md",
+          "sha256": "c1dd24ff8b8d4cf0decca611fe369160d91a2dbc98d1f2ec42b35be8960e5bac"
         }
       ]
     },
@@ -147,7 +145,7 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   "supportingWork": [],
   "conclusions": {
     "tranche": "PENDING",
-    "trancheSummary": "Initial native campaign failed; bounded VERIFY diagnostic pending independent review and activation",
+    "trancheSummary": "Last bounded conditional F02 attempt pending independent exact review and activation",
     "trancheEvidence": [],
     "product": "PENDING",
     "productSummary": "F02–F07 remain open; F01 accepted only within scoped evidence.",
@@ -169,6 +167,22 @@ Original worker return archived byte-identically as `docs/reviews/probes/r162_f0
 
 This is a separate VERIFY diagnostic, not a repair or F02 acceptance. No fixture or test starts before independent exact packet/harness review, action activation, gates, dispatch continuity commit and Root release. Preserve initial return, one backend compile, first fixture 1/3, frontend 30/31 failure followed by one frontend grouped repair 34/34 and one typecheck. Backend repair rounds remain zero; if later repair conflicts with the original one-consolidated-round wording, review an explicit cumulative amendment first. No Go compile, product/test source change, provider or external effect in this diagnostic.
 
-Use exactly one new owned local internal MySQL fixture, pinned image and local endpoint as above; second of three cumulative fixture attempts. Exact independently reviewed runtime harness `.cvf/runtime/r162-f02-prepare/diagnose_native.py` SHA-256 `3bff4cf8f1f5e693dc8d1ab2f6d5ba85b8a03aafd912ba0f7874599c83d7326d`, byte-identical archived copy `docs/reviews/probes/r162_f02_20261203/diagnose_native_reviewed.py.txt`; pin and compare prior source/binary/fixture harness, and invoke once via `python -B .cvf/runtime/r162-f02-prepare/diagnose_native.py` only after explicit release. Monotonic ceiling 300 seconds including 90 seconds cleanup reserve, readiness <=60 seconds, up to 11 synthetic SQL CLI stages plus 2 conditional Performance Schema stages; no retry, no raw SQL arguments, database messages, SQL_TEXT, credentials or package streams in retained evidence. Capture only fixed stage, numeric errno, SQLSTATE and counts.
+Use exactly one new owned local internal MySQL fixture, pinned image and local endpoint as above; second of three cumulative fixture attempts. Exact independently reviewed runtime harness `.cvf/runtime/r162-f02-prepare/diagnose_native.py` SHA-256 `3bff4cf8f1f5e693dc8d1ab2f6d5ba85b8a03aafd912ba0f7874599c83d7326d`, byte-identical archived copy `docs/reviews/probes/r162_f02_20261203/diagnose_native_reviewed.py.txt`; pin and compare prior source/binary/fixture harness, and invoke once via `python -B .cvf/runtime/r162-f02-prepare/diagnose_native.py` only after explicit release. Monotonic ceiling 300 seconds including 90 seconds cleanup reserve, readiness <=60 seconds, up to 11 synthetic SQL CLI stages plus 2 conditional Performance Schema stages; no retry, no raw SQL arguments, database messages, SQL_TEXT, credentials or package streams in retained evidence. Capture only fixed stage, numeric errno, SQLSTATE and counts; retain at most 128 allowlisted RUN/PASS/FAIL/SKIP package verdict lines, and stop on overflow.
 
 If the direct probes do not reproduce a deterministic metadata or exact job locking error with a positive control, one conditional invocation of the original unchanged handlers binary `8ff3470bfba09815f26c3669e04215699b61cd40763d4837bf3ab4d74477811a`, anchored exactly to `TestR162DemoMixedPreservesRowsAndIdempotence`, may run in a fresh empty logical schema on the same owned daemon, only after verifying Performance Schema and all pin/identity/time controls. It executes the original synthetic test setup and may delete owned synthetic records if the 500 does not recur; it cannot touch external or real data. If safe instrumentation cannot be verified, skip fallback and return BLOCKED/UNKNOWN. Only fixed query-stage signatures and errno/SQLSTATE/count are retained; no raw statement text. Stop on any unexpected error, identity drift, time limit, unsafe environment or cleanup uncertainty; confirm exact owned resources absent. A successful SQL control alone proves neither actual app behavior nor concurrency safety. Independent review decides the evidence and a separately bounded cumulative repair plan; no automatic repair follows.
+
+## Diagnostic outcome hold
+
+Finite diagnostic return `docs/reviews/R162_F02_DIAGNOSTIC_WORKER_RETURN_2026-12-03.md` SHA-256 `c1dd24ff8b8d4cf0decca611fe369160d91a2dbc98d1f2ec42b35be8960e5bac`: schema_seed failed errno 3064 / HY000 after 9.953s, before metadata, product predicate, fallback or handler case. Exact cause of original reset 500 remains UNKNOWN; no specific schema-seed failing statement is proven. Owned cleanup and exact post-pins passed. Two of three fixture attempts, one of two backend compiles and one frontend grouped repair consumed; no backend repair yet. Remaining attempt cannot automatically fund separate diagnosis and final regression; Root and independent reviewer own any cumulative successor amendment. No F02 acceptance.
+
+## Cumulative final conditional attempt — pending review and activation
+
+Root authorizes preparation only. Independent exact packet, harness, manifest, both branch diffs and fixture review, action activation, passing gates, committed dispatch continuity and Root release precede every effect. This supersedes only the earlier diagnostic's no-repair/no-compile terms for this one combined action. Preserve initial backend failure, diagnostic schema_seed errno 3064 without attributing it to product, all evidence, frontend repair round 1/backend repair round 0, and all prior overages and UNKNOWNs. One additional backend conditional correction is permitted only under the observed exact branch predicates below; it is a second distinct repair activity and no round or budget is reset.
+
+One owned local internal MySQL fixture, third and final original attempt (3/3 cumulative); no host ports, external data/provider/network, browser, deployment or publication. One additional offline compile at most (2/2 cumulative); no retry. The exact runtime orchestrator `.cvf/runtime/r162-f02-final/conditional_final.py` SHA-256 `73743529bd8998441fbbaf916d0c09a25f5a363c7e5c3a36a214a4c583a4649e`; branch manifest `.cvf/runtime/r162-f02-final/branches.json` SHA-256 `62f39bcadaec2405f30fbe30810819a1dd376b1dbf7a1e3ae8cb6b144e5e0d42`. Corrected harness archived at `docs/reviews/probes/r162_f02_20261203/final_conditional/conditional_final_v2.py.txt`; the earlier held harness remains archived. Manifest bytes, both branch diffs and full replacement bytes are archived under the same directory. Verify all pins and committed packet/release SHA before effect. Run only `python -B .cvf/runtime/r162-f02-final/conditional_final.py --packet-sha256 <exact-reviewed-raw-sha> --dispatch-commit <Root-release-commit>`. Monotonic total <=900 seconds including >=120 seconds cleanup reserve, one compile <=180 seconds; stop if fewer than 450 seconds remain after final schema/identity and before source replacement, or if remaining time cannot cover compile and all final checks. Up to nine SQL CLI commands after readiness; zero raw SQL, server errors, credential material or package streams in retained telemetry.
+
+Preenable and verify MySQL 8 Performance Schema statement history capacity 20,000, both history consumers, SELECT and prepared-statement instrumentation on the owned fixture, including verified safe-error errno 1054/42S22 positive control and cleared history. FIRST run unchanged original pinned handlers binary on exactly `TestR162DemoMixedPreservesRowsAndIdempotence` in an empty synthetic app DB. Classify only approved fixed statement stage and errno/SQLSTATE without persisting query text. If initial error is absent, multiple/ambiguous, any positive unclassified `other_error` exists, or any positive errno lies outside the one exact branch tuple, stop inconclusive and clean up; no product edit or compile.
+
+Conditional branches require independent review of exact diff and matching source hashes before release. `metadata_alias_1064`: observed `metadata_json_target` / errno 1064 / SQLSTATE 42000 with paired aliased failure and unaliased positional metadata success including channel/reference collation equality; apply only manifest-pinned replacements. `json_lock_1235`: observed `jobs_json_lock` / errno 1235 / SQLSTATE 42000 with valid metadata, successful nonlocking JSON projection, failing exact general lock and successful `FOR UPDATE OF src` control; apply only manifest-pinned replacements. Both require stage, errno and positive control; no substitution or second branch. Exact candidate corrections touch only manifest-listed files inside committed seed. Then compile both API and handler binaries exactly once offline, run full scoped API and handler suites including F02, R018 and F01 in a second empty schema on the same continuously owned fixture, preserve raw sanitized test results/source/binary pins and require zero skips, failures or cleanup uncertainty. Failing final verification stops and records actual repair outcome and triggers repairControls causal audit before any dependent implementation. Conditional cleanup/deletion is confined to owned synthetic fixture resources and records.
+
+Original measured active time and billing are UNKNOWN. Conservative backend observed windows are <=30m30s from original release through first diagnostic draft handoff, <=3m diagnostic execution and worker return, and approximately 6m through final preparation; independently reviewed waiting interval excluded. Adding the proposed 15-minute process gives approximately 54m30s upper envelope before final return administration, subject to independently verified clocks and additional worker time. Diagnostic process alone was 9.953s; frontend worker wall bounds <=419.332s. Exact active and reviewer intervals remain UNKNOWN. New 15-minute ceiling is an incremental monotonic cap, not a claim of cumulative measured total or permission to exceed original role budgets. Frontend batches 2/3, frontend typechecks 1/3; no frontend test or typecheck here. Reviewer has separately bounded 45 minutes across the tranche and must retain sufficient time for terminal evidence review; stop if remaining review capacity cannot be evidenced. All existing F03–F07 and parked/held checkpoints remain open.

@@ -1,0 +1,433 @@
+"""One conditional R162 final campaign. Requires exact independent review and release."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import uuid
+from pathlib import Path
+
+
+HERE = Path(__file__).resolve().parent
+RUNTIME = HERE.parent
+ROOT = HERE.parents[2]
+PREPARE = RUNTIME / "r162-f02-prepare"
+BRANCH_SHA = "62f39bcadaec2405f30fbe30810819a1dd376b1dbf7a1e3ae8cb6b144e5e0d42"
+DIAGNOSTIC_SHA = "3bff4cf8f1f5e693dc8d1ab2f6d5ba85b8a03aafd912ba0f7874599c83d7326d"
+FAILED_DIAGNOSTIC_SHA = "7361ead7940616c8e20cd0a48a380b1f5f729a5e119e0f1c90cfbcad06a73649"
+APP_TEST = "TestR162DemoMixedPreservesRowsAndIdempotence"
+OWNER_KEY = "cvf.r162.f02-final-owner"
+ORIGINAL_SCHEMA = "r162"
+FINAL_SCHEMA = "r162_final"
+TOTAL_SECONDS = 900
+CLEANUP_RESERVE_SECONDS = 120
+COMPILE_SECONDS = 180
+NATIVE_SECONDS = 170
+API_SECONDS = 25
+MAX_SQL = 9
+# Two 12-second fixture inspections before each final package, plus local
+# file replacement, hashing and receipt overhead.
+REQUIRED_REPAIR_REMAINING = COMPILE_SECONDS + NATIVE_SECONDS + API_SECONDS + 4 * 12 + 27
+MAX_RESULT_LINES = 128
+SQL_STAGES = (
+    "enable_history", "positive_error", "positive_capture_and_clear", "original_classification",
+    "metadata_aliased_control", "metadata_positional_control", "jobs_projection_control",
+    "jobs_original_lock_control", "jobs_source_lock_control", "create_final_schema",
+)
+CLASSIFIED = {"metadata_json_target", "jobs_json_lock", "delivery_json_lock", "product_delete", "other_error"}
+RESULT_SUBCASES = {
+    "TestR162DemoLegacyAndCorruptManifest": {"manifest_shape"},
+    "TestR162DemoInboundAndChangedRows": {
+        "changed-message", "missing-result", "unverified-channel", "foreign-child", "busy-channel", "busy-run", "input",
+        "collation-equivalent-input", "new-message", "result", "snapshot", "case", "delivery-set", "execution",
+    },
+    "TestR162DemoImportRaceAndStaleWitness": {"channel-before-import", "import-before-channel"},
+    "TestR162DemoWriterLockOrder": {
+        "create", "edit", "reset-before-create", "reset-before-edit", "reset-before-admission",
+        "admission-before-reset", "child-before-reset", "reset-before-import", "import-before-reset",
+    },
+    "TestR162DemoNativeRollback": {"last-import-insert", "mid-reset-delete", "last-reset-settings", "last-import-settings"},
+}
+GO_RUN_LINE = re.compile(r"=== RUN[ \t]+(Test[A-Za-z0-9_]+(?:/[A-Za-z0-9_-]+)?)")
+GO_RESULT_LINE = re.compile(
+    r"[ \t]{0,16}--- (?:PASS|FAIL|SKIP): (Test[A-Za-z0-9_]+(?:/[A-Za-z0-9_-]+)?) \([0-9]{1,6}(?:\.[0-9]{1,6})?s\)"
+)
+
+
+def sha(path: Path) -> str:
+    with path.open("rb") as contents:
+        return hashlib.file_digest(contents, "sha256").hexdigest()
+
+
+def load_delegates():
+    path = PREPARE / "diagnose_native.py"
+    if sha(path) != DIAGNOSTIC_SHA:
+        raise RuntimeError("Exact diagnostic dependency changed")
+    sys.dont_write_bytecode = True
+    spec = importlib.util.spec_from_file_location("r162_native_primitives", path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError("Diagnostic dependency unavailable")
+    native = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(native)
+    native.MAX_SQL_INVOCATIONS = MAX_SQL
+    native.STAGE_NAMES = SQL_STAGES
+    fixture = native.load_harness()
+    fixture.OWNERSHIP = OWNER_KEY
+    return native, fixture
+
+
+def source_matches(source: dict[str, str]) -> bool:
+    return all(sha(ROOT / file) == digest for file, digest in source.items())
+
+
+def setup_history(native, fixture, database, evidence):
+    sql = f"""
+SELECT @@performance_schema, @@performance_schema_events_statements_history_long_size;
+UPDATE performance_schema.setup_consumers SET ENABLED='YES'
+WHERE NAME IN ('events_statements_current','events_statements_history_long');
+SELECT COUNT(*) FROM performance_schema.setup_consumers WHERE ENABLED='YES'
+AND NAME IN ('events_statements_current','events_statements_history_long');
+SELECT COUNT(*) FROM performance_schema.setup_instruments WHERE ENABLED='YES'
+AND NAME IN ('statement/sql/select','statement/com/Prepare','statement/com/Execute');
+"""
+    rows, error = native.run_sql(fixture, database, evidence, "enable_history", sql, admin=True)
+    fixture.check(error is None and rows == ["1\t20000", "2", "3"], "Statement history is unavailable")
+    _, error = native.run_sql(fixture, database, evidence, "positive_error", "SELECT r162_positive_control FROM DUAL")
+    fixture.check(error == 1054 and evidence["sql"][-1]["sqlState"] == "42S22", "Known native error did not match")
+    confirmation = f"""
+SELECT COUNT(*) FROM performance_schema.events_statements_history_long
+WHERE CURRENT_SCHEMA='{ORIGINAL_SCHEMA}' AND MYSQL_ERRNO=1054 AND RETURNED_SQLSTATE='42S22'
+AND SQL_TEXT LIKE '%SELECT r162_positive_control FROM DUAL%';
+TRUNCATE TABLE performance_schema.events_statements_history_long;
+"""
+    rows, error = native.run_sql(fixture, database, evidence, "positive_capture_and_clear", confirmation, admin=True)
+    fixture.check(error is None and rows == ["1"], "Performance Schema did not capture the known positive control")
+
+
+def retain_test_result_lines(text: str, expected: set[str]) -> tuple[list[str], bool]:
+    names = expected | {f"{test}/{case}" for test in expected for case in RESULT_SUBCASES.get(test, ())}
+    retained = []
+    for line in text.splitlines():
+        safe = line.rstrip(" \t")
+        match = GO_RUN_LINE.fullmatch(safe) or GO_RESULT_LINE.fullmatch(safe)
+        if match is not None and match.group(1) in names:
+            if len(retained) == MAX_RESULT_LINES:
+                return retained, True
+            retained.append(safe)
+    return retained, False
+
+
+def run_package(fixture, network, name, owner, package, binaries, dsn, expected, timeout, test_timeout, evidence):
+    argv = [
+        "run", "--name", name, "--label", f"{OWNER_KEY}={owner}", "--network", network, "--rm", "--pull", "never",
+        "--env", "TEST_DB_DSN", "--mount", f"type=bind,source={binaries},target=/tests,readonly",
+        "--entrypoint", f"/tests/{package}.test", fixture.RUNNER,
+        "-test.run=^(" + "|".join(sorted(expected)) + ")$", "-test.v", "-test.count=1",
+        f"-test.timeout={test_timeout}s",
+    ]
+    record = {"package": package, "argv": ["docker", "--context", fixture.CONTEXT, *argv],
+              "expected": sorted(expected), "exit": None, "timedOut": False}
+    evidence["packageRuns"].append(record)
+    started = time.monotonic()
+    try:
+        result = fixture.docker(*argv, env=dict(os.environ, TEST_DB_DSN=dsn), timeout=timeout)
+        record["exit"] = result.returncode
+        text = result.stdout + result.stderr
+    except subprocess.TimeoutExpired as error:
+        record["timedOut"] = True
+        text = "".join(stream.decode("utf-8", errors="replace") if isinstance(stream, bytes) else stream or ""
+                       for stream in (error.stdout, error.stderr))
+    started_cases = re.findall(r"^=== RUN\s+(Test\w+)\s*$", text, re.MULTILINE)
+    passes = re.findall(r"^--- PASS: (Test\w+)\b", text, re.MULTILINE)
+    fails = re.findall(r"^--- FAIL: (Test\w+)\b", text, re.MULTILINE)
+    lock_order = re.findall(r"^\s+--- PASS: TestR162DemoWriterLockOrder/([A-Za-z-]+)\s", text, re.MULTILINE)
+    result_lines, result_lines_truncated = retain_test_result_lines(text, expected)
+    record.update(
+        started=started_cases, passed=passes, failed=fails,
+        skips=len(re.findall(r"^\s*--- SKIP:", text, re.MULTILINE)),
+        allFailedLines=len(re.findall(r"^\s*--- FAIL:", text, re.MULTILINE)),
+        exactStarted=(len(started_cases) == len(expected) and set(started_cases) == expected),
+        product500='HTTP 500 status="" error="reset_demo_data_failed", expected HTTP 200 "reset"' in text,
+        outputDigest=hashlib.sha256(text.encode("utf-8")).hexdigest(),
+        seconds=round(time.monotonic() - started, 3),
+        passedLockOrder=sorted(set(lock_order)),
+        testResultLines=result_lines,
+        testResultLinesTruncated=result_lines_truncated,
+    )
+    return record
+
+
+def classify_original(native, fixture, database, evidence):
+    sql = f"""
+SELECT stage, errno, sql_state, COUNT(*) FROM (
+    SELECT CASE
+        WHEN SQL_TEXT LIKE '%CHARACTER_SET_NAME AS charset%' AND SQL_TEXT LIKE '%COLLATION_NAME AS collation%'
+            THEN 'metadata_json_target'
+        WHEN SQL_TEXT LIKE '%JOIN JSON_TABLE%' AND SQL_TEXT LIKE '%input_channel_ids%' THEN 'jobs_json_lock'
+        WHEN SQL_TEXT LIKE '%JOIN JSON_TABLE%' AND SQL_TEXT LIKE '%captured_result_ids%' THEN 'delivery_json_lock'
+        WHEN SQL_TEXT LIKE 'DELETE FROM %tenant_id = % AND id IN %' THEN 'product_delete'
+        ELSE 'other_error'
+    END AS stage, COALESCE(MYSQL_ERRNO, 0) AS errno, COALESCE(RETURNED_SQLSTATE, '00000') AS sql_state
+    FROM performance_schema.events_statements_history_long
+    WHERE CURRENT_SCHEMA='{ORIGINAL_SCHEMA}'
+      AND (MYSQL_ERRNO>0 OR SQL_TEXT LIKE '%CHARACTER_SET_NAME AS charset%'
+          OR SQL_TEXT LIKE '%JOIN JSON_TABLE%' OR SQL_TEXT LIKE 'DELETE FROM %tenant_id = % AND id IN %')
+) events GROUP BY stage,errno,sql_state ORDER BY stage,errno,sql_state;
+"""
+    rows, error = native.run_sql(fixture, database, evidence, "original_classification", sql, admin=True)
+    fixture.check(error is None, "Safe statement classification failed")
+    classified = []
+    for row in rows:
+        fields = row.split("\t")
+        fixture.check(len(fields) == 4 and fields[0] in CLASSIFIED and fields[1].isdigit()
+                      and re.fullmatch(r"[A-Z0-9]{5}", fields[2]) and fields[3].isdigit(),
+                      "Unexpected statement evidence shape")
+        stage, errno, state, count = fields
+        classified.append({"stage": stage, "mysqlErrno": int(errno), "sqlState": state, "count": int(count)})
+    evidence["originalStatementEvidence"] = classified
+    fixture.check(not any(row["stage"] == "product_delete" for row in classified), "Original case reached the product DELETE")
+    fixture.check(not any(row["stage"] == "other_error" and row["mysqlErrno"] > 0 for row in classified),
+                  "Original case recorded an unclassified native error")
+    failure = {(row["stage"], row["mysqlErrno"], row["sqlState"]) for row in classified
+               if row["mysqlErrno"] > 0}
+    allowed = {
+        frozenset({("metadata_json_target", 1064, "42000")}): "metadata_alias_1064",
+        frozenset({("jobs_json_lock", 1235, "42000")}): "json_lock_1235",
+    }
+    branch = allowed.get(frozenset(failure))
+    fixture.check(branch is not None, "No unique reviewed stage and errno combination")
+    return branch
+
+
+def control_branch(native, fixture, database, evidence, branch):
+    if branch == "metadata_alias_1064":
+        _, error = native.run_sql(fixture, database, evidence, "metadata_aliased_control", native.metadata_sql(True))
+        fixture.check(error == 1064 and evidence["sql"][-1]["sqlState"] == "42000",
+                      "Aliased metadata control did not match the original native error")
+    rows, error = native.run_sql(fixture, database, evidence, "metadata_positional_control", native.metadata_sql(False))
+    tokens = [tuple(row.split("\t")) for row in rows]
+    fixture.check(error is None and len(tokens) == 3 and tokens[0] == tokens[2] and
+                  all(len(pair) == 2 and all(native.IDENTIFIER.fullmatch(token) for token in pair) for pair in tokens),
+                  "Valid positional metadata and native FK collation control failed")
+    evidence["nativeTargetCharsetsAndCollations"] = dict(zip(("channels", "job_results", "conversations.channel_id"), tokens))
+    if branch != "json_lock_1235":
+        return
+    charset, collation = tokens[0]
+    for stage, locking, expected in (
+        ("jobs_projection_control", "", None),
+        ("jobs_original_lock_control", "FOR UPDATE", 1235),
+        ("jobs_source_lock_control", "FOR UPDATE OF src", None),
+    ):
+        sql = native.projection_sql("jobs", charset, collation, locking)
+        control_rows, error = native.run_sql(fixture, database, evidence, stage, sql)
+        fixture.check(error == expected and not control_rows
+                      and (error is None or evidence["sql"][-1]["sqlState"] == "42000"),
+                      f"Native empty-schema comparison failed at {stage}")
+
+
+def pinned_artifacts(fixture, args):
+    fixture.check(sha(HERE / "branches.json") == BRANCH_SHA, "Conditional replacement manifest changed")
+    document = json.loads((HERE / "branches.json").read_text(encoding="utf-8"))
+    fixture.check(sha(ROOT / "docs/reviews/probes/r162_f02_20261203/diagnostic_worker_native_receipt.json")
+                  == FAILED_DIAGNOSTIC_SHA, "Prior failed diagnostic receipt changed")
+    fixture.check(sha(ROOT / "docs/work_orders/CCMAI_RUNTIME_162_F02_DEMO_RESET.md") == args.packet_sha256,
+                  "Work order bytes changed")
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, check=True, text=True, timeout=7).stdout.strip()
+    fixture.check(head == args.dispatch_commit, "Dispatch commit pin changed")
+    fixture.check(source_matches(document["source"]), "Current source differs from prior compiled source")
+    original_binary = fixture.verify_bytes(PREPARE / "bin", PREPARE / "compile_receipt.json", document["originalCompileSha256"])
+    go = RUNTIME / "toolchain/go/bin/go.exe"
+    fixture.check(sha(go) == document["goToolSha256"], "Offline Go executable changed")
+    for branch in document["branches"].values():
+        fixture.check(sha(HERE / branch["diff"]) == branch["diffSha256"], "Reviewed patch bytes changed")
+        for path, item in branch["files"].items():
+            fixture.check(path in document["source"] and item["old"] == document["source"][path]
+                          and sha(HERE / item["replacement"]) == item["new"], "Conditional source bytes changed")
+    return document, original_binary, go
+
+
+def apply_reviewed_bytes(fixture, document, branch, output, evidence):
+    selected = document["branches"][branch]["files"]
+    fixture.check(set(selected) == {"backend/api/handlers/demo_provenance.go", "backend/api/handlers/demo_reset_contract_test.go"}
+                  and source_matches(document["source"]), "Before-write product file scope or source drift")
+    pending = []
+    for file, meta in selected.items():
+        target = ROOT / file
+        fixture.check(target.resolve() == target and (HERE / meta["replacement"]).is_file()
+                      and sha(HERE / meta["replacement"]) == meta["new"], "Unsafe replacement path")
+        scratch = output / target.name
+        scratch.write_bytes((HERE / meta["replacement"]).read_bytes())
+        pending.append((target, scratch, target.read_bytes(), meta))
+    replaced = []
+    try:
+        for target, scratch, old, meta in pending:
+            fixture.check(sha(target) == meta["old"], "Source changed during replacement")
+            os.replace(scratch, target)
+            replaced.append((target, old, meta["new"]))
+    except (OSError, fixture.VerifyError):
+        for target, old, digest in reversed(replaced):
+            if sha(target) == digest:
+                target.write_bytes(old)
+        raise
+    pins = dict(document["source"])
+    pins.update({file: meta["new"] for file, meta in selected.items()})
+    evidence["appliedBranch"] = branch
+    evidence["candidateSourceSha256"] = pins
+    fixture.check(source_matches(pins), "Repaired source mismatched its preapproved digests")
+    return pins
+
+
+def compile_once(fixture, go, pins, output, evidence):
+    binaries = output / "bin"
+    binaries.mkdir()
+    argv = [str(go), "test", "-c", "-o", str(binaries), "./api", "./api/handlers"]
+    env = {"GOPROXY": "off", "GOSUMDB": "off", "GOTOOLCHAIN": "local", "GOOS": "linux", "GOARCH": "amd64", "CGO_ENABLED": "0"}
+    evidence["compile"] = {"argv": argv, "env": env, "exit": None, "invocations": 1}
+    started = time.monotonic()
+    result = subprocess.run(argv, cwd=ROOT / "backend", env=dict(os.environ, **env), capture_output=True,
+                            timeout=COMPILE_SECONDS, check=False)
+    evidence["compile"].update(exit=result.returncode, seconds=round(time.monotonic() - started, 3),
+                               outputDigest=hashlib.sha256(result.stdout + result.stderr).hexdigest())
+    fixture.check(result.returncode == 0 and source_matches(pins), "Offline build failed or source pins drifted")
+    files = set(binaries.iterdir())
+    fixture.check(files == {binaries / "api.test", binaries / "handlers.test"}
+                  and all(path.is_file() and not path.is_symlink() for path in files), "Unexpected compile output")
+    evidence["repairedBinarySha256"] = {path.stem: sha(path) for path in files}
+    return binaries
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--packet-sha256", required=True)
+    parser.add_argument("--dispatch-commit", required=True)
+    args = parser.parse_args()
+    if Path.cwd().resolve() != ROOT:
+        raise RuntimeError("Run only from project root")
+    native, fixture = load_delegates()
+    fixture.check(not any(key in os.environ for key in ("DOCKER_HOST", "DOCKER_CONTEXT")), "Docker override present")
+    owner = uuid.uuid4().hex
+    prefix = f"ccma-r162-f02-final-{owner[:12]}"
+    network, database = prefix + "-net", prefix + "-db"
+    app_names = {name: prefix + "-" + name for name in ("original", "api", "handlers")}
+    output = RUNTIME / prefix
+    output.mkdir()
+    evidence = {"startedUtc": fixture.stamp(), "dispatchCommit": args.dispatch_commit, "packetSha256": args.packet_sha256,
+                "harnessSha256": sha(Path(__file__)), "branchManifestSha256": BRANCH_SHA, "diagnosticDependencySha256": DIAGNOSTIC_SHA,
+                "owner": owner, "network": network, "database": database, "fixtureAttempt": 3,
+                "packageRuns": [], "sql": [], "cleanup": [], "providerCalls": 0,
+                "totalSeconds": TOTAL_SECONDS, "cleanupReserveSeconds": CLEANUP_RESERVE_SECONDS}
+    started = time.monotonic()
+    end = started + TOTAL_SECONDS
+    fixture.docker_deadline = end - CLEANUP_RESERVE_SECONDS
+    launched = False
+    pins = None
+    binaries = None
+    try:
+        document, original_binary, go = pinned_artifacts(fixture, args)
+        pins = document["source"]
+        evidence["originalSourceSha256"] = pins
+        evidence["originalBinarySha256"] = original_binary
+        evidence["localDocker"] = fixture.verify_local_docker()
+        image_id = fixture.inspect("image", fixture.MYSQL)["Id"]
+        fixture.check(image_id == fixture.MYSQL.split("@")[1] and fixture.inspect("image", fixture.RUNNER)["Id"] == fixture.RUNNER,
+                      "Exact locally cached fixture images unavailable")
+        fixture.check(network not in fixture.names("network")
+                      and not ({database, *app_names.values()} & fixture.names("container")), "Fixture name collision")
+        launched = True
+        net_argv = ["network", "create", "--driver", "bridge", "--internal", "--label", f"{OWNER_KEY}={owner}", network]
+        evidence["networkCreateArgv"] = ["docker", "--context", fixture.CONTEXT, *net_argv]
+        evidence["createdNetworkId"] = fixture.checked_docker(*net_argv)
+        net = fixture.inspect("network", network)
+        fixture.require_owned(net, "network", network, owner)
+        fixture.check(net["Id"] == evidence["createdNetworkId"] and net["Internal"] is True and net["Driver"] == "bridge"
+                      and not net.get("Containers"), "Fresh owned internal bridge requirement failed")
+        password = uuid.uuid4().hex
+        env = dict(os.environ, MYSQL_ROOT_PASSWORD=uuid.uuid4().hex, MYSQL_PASSWORD=password,
+                   MYSQL_USER="r162worker", MYSQL_DATABASE=ORIGINAL_SCHEMA)
+        db_argv = ["run", "--detach", "--name", database, "--label", f"{OWNER_KEY}={owner}", "--network", network,
+                   "--pull", "never", "--tmpfs", "/var/lib/mysql", "-e", "MYSQL_ROOT_PASSWORD", "-e", "MYSQL_PASSWORD",
+                   "-e", "MYSQL_USER", "-e", "MYSQL_DATABASE", fixture.MYSQL, "--skip-log-bin",
+                   "--performance-schema=ON", "--performance-schema-events-statements-history-long-size=20000",
+                   "--performance-schema-max-sql-text-length=2048"]
+        evidence["dbRunArgv"] = ["docker", "--context", fixture.CONTEXT, *db_argv]
+        evidence["createdDatabaseId"] = fixture.checked_docker(*db_argv, env=env)
+        ids = (evidence["createdNetworkId"], evidence["createdDatabaseId"])
+        evidence["fixture"] = fixture.fixture_identity(network, database, owner, ids, image_id)
+        evidence["readinessAttempts"] = fixture.wait_ready(database)
+        setup_history(native, fixture, database, evidence)
+        dsn = f"r162worker:{password}@tcp({database}:3306)/{{}}?charset=utf8mb4&parseTime=true&loc=UTC"
+        original = run_package(fixture, network, app_names["original"], owner, "handlers", PREPARE / "bin",
+                               dsn.format(ORIGINAL_SCHEMA), {APP_TEST}, 75, 60, evidence)
+        fixture.check(original["exactStarted"] and original["exit"] == 1 and original["product500"] and
+                      original["failed"] == [APP_TEST] and not original["skips"] and not original["testResultLinesTruncated"],
+                      "Original exact case did not reproduce the known failure")
+        branch = classify_original(native, fixture, database, evidence)
+        control_branch(native, fixture, database, evidence, branch)
+        _, error = native.run_sql(fixture, database, evidence, "create_final_schema",
+                                 f"CREATE DATABASE {FINAL_SCHEMA}; GRANT ALL ON {FINAL_SCHEMA}.* TO 'r162worker'@'%';", admin=True)
+        fixture.check(error is None, "Fresh separate final schema unavailable")
+        fixture.fixture_identity(network, database, owner, ids, image_id)
+        fixture.check(fixture.docker_deadline - time.monotonic() >= REQUIRED_REPAIR_REMAINING, "Insufficient time for scoped repair and replay")
+        pins = apply_reviewed_bytes(fixture, document, branch, output, evidence)
+        binaries = compile_once(fixture, go, pins, output, evidence)
+        for package, seconds, test_seconds in (("api", API_SECONDS, 15), ("handlers", NATIVE_SECONDS, 150)):
+            fixture.fixture_identity(network, database, owner, ids, image_id)
+            expected = fixture.EXPECTED[package]
+            record = run_package(fixture, network, app_names[package], owner, package, binaries,
+                                 dsn.format(FINAL_SCHEMA), expected, seconds, test_seconds, evidence)
+            fixture.check(record["exit"] == 0 and record["exactStarted"] and set(record["passed"]) == expected
+                          and len(record["passed"]) == len(expected) and not record["skips"] and not record["allFailedLines"]
+                          and not record["testResultLinesTruncated"],
+                          f"Final {package} native matrix failed")
+            if package == "handlers":
+                fixture.check({"admission-before-reset", "reset-before-admission", "child-before-reset"} <= set(record["passedLockOrder"]),
+                              "Final lock-order regressions not all observed")
+        evidence["matrixPassed"] = True
+    except fixture.VerifyError as error:
+        evidence["stop"] = str(error)
+    except (OSError, KeyError, ValueError, subprocess.SubprocessError, KeyboardInterrupt) as error:
+        evidence["stop"] = type(error).__name__
+    finally:
+        fixture.docker_deadline = end
+        if launched:
+            targets = [*(("container", name, None) for name in app_names.values()),
+                       ("container", database, evidence.get("createdDatabaseId")),
+                       ("network", network, evidence.get("createdNetworkId"))]
+            evidence["cleanup"] = [fixture.cleanup(kind, name, owner, identity) for kind, name, identity in targets]
+            try:
+                fixture.check(not any(fixture.listing(kind, f"label={OWNER_KEY}={owner}") for kind in ("container", "network")),
+                              "Owned fixture residual detected")
+                evidence["ownershipResiduals"] = "PASS"
+            except (fixture.VerifyError, OSError, ValueError, KeyError, subprocess.TimeoutExpired):
+                evidence["ownershipResiduals"] = "FAIL"
+        try:
+            fixture.check(pins is not None and source_matches(pins), "Post-run source hashes changed")
+            fixture.check(all(sha(PREPARE / "bin" / f"{package}.test") == digest
+                              for package, digest in evidence["originalBinarySha256"].items()), "Post-run original binary changed")
+            if binaries is not None:
+                fixture.check(all(sha(binaries / f"{package}.test") == digest
+                                  for package, digest in evidence["repairedBinarySha256"].items()), "Post-run candidate binary changed")
+            evidence["postSourceBinaryCheck"] = "PASS"
+        except (fixture.VerifyError, OSError, KeyError):
+            evidence["postSourceBinaryCheck"] = "FAIL"
+        evidence.update(finishedUtc=fixture.stamp(), seconds=round(time.monotonic() - started, 3),
+                        withinBudget=time.monotonic() <= end)
+        finished = (evidence.get("matrixPassed") is True and evidence.get("ownershipResiduals") == "PASS"
+                    and all(item["absent"] for item in evidence["cleanup"]) and evidence["withinBudget"]
+                    and evidence["postSourceBinaryCheck"] == "PASS")
+        evidence["verified"] = finished
+        path = output / "receipt.json"
+        path.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
+        print(f"R162 final conditional {'PASS' if finished else 'BLOCKED'}: {path.relative_to(ROOT)}")
+    return 0 if finished else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

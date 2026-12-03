@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-03T15:16:45.8533900Z",
+  "head": "bd08331b784e21386b087337be7ed51cf817afa9",
+  "packet": "fa64b2ae5fa813320a6d9cd040d8c093ecdc1c3f687c608607b09cf0b949100c",
+  "script": "3bff4cf8f1f5e693dc8d1ab2f6d5ba85b8a03aafd912ba0f7874599c83d7326d",
+  "context": "desktop-linux",
+  "endpoint": "npipe:////./pipe/dockerDesktopLinuxEngine",
+  "bothOverridesUnset": true,
+  "sourceCount": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "binaryCount": [
+    1,
+    1
+  ],
+  "invocation": "python -B .cvf/runtime/r162-f02-prepare/diagnose_native.py"
+}

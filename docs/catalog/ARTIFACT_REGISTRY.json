@@ -5,6 +5,55 @@
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
     {
+      "id": "r162-final-conditional-replay-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/probes/r162_f02_20261203/final_v2_post_activation_receipt.txt",
+      "status": "ACTIVE",
+      "description": "Independent final conditional activation replay; static scope only."
+    },
+    {
+      "id": "r162-final-conditional-review-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/R162_F02_FINAL_CONDITIONAL_INDEPENDENT_ACTION_REVIEW_2026-12-03.md",
+      "status": "ACTIVE",
+      "description": "Independent final conditional action review."
+    },
+    {
+      "id": "r162-conditional-harness-v2-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/probes/r162_f02_20261203/final_conditional/conditional_final_v2.py.txt",
+      "status": "ACTIVE",
+      "description": "Corrected prospective final conditional harness pending independent review."
+    },
+    {
+      "id": "r162-conditional-branches-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/probes/r162_f02_20261203/final_conditional/branches.json.txt",
+      "status": "ACTIVE",
+      "description": "Prospective conditional branch manifest and exact replacement pins."
+    },
+    {
+      "id": "r162-conditional-harness-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/probes/r162_f02_20261203/final_conditional/conditional_final.py.txt",
+      "status": "ACTIVE",
+      "description": "Prospective last-fixture conditional harness bytes pending exact review."
+    },
+    {
+      "id": "r162-diagnostic-native-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/probes/r162_f02_20261203/diagnostic_worker_native_receipt.json",
+      "status": "ACTIVE",
+      "description": "Diagnostic fixture schema failure and verified cleanup receipt."
+    },
+    {
+      "id": "r162-diagnostic-return-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/R162_F02_DIAGNOSTIC_WORKER_RETURN_2026-12-03.md",
+      "status": "ACTIVE",
+      "description": "Finite native diagnostic blocked before product stages; fixture attempt spent."
+    },
+    {
       "id": "r162-diagnostic-rebind-replay-20261203",
       "family": "continuity",
       "path": "docs/reviews/probes/r162_f02_20261203/diagnostic_rebound_post_activation_receipt.txt",

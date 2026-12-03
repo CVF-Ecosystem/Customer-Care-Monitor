@@ -1,0 +1,129 @@
+--- a/backend/api/handlers/demo_provenance.go
++++ b/backend/api/handlers/demo_provenance.go
+@@ -536,8 +536,10 @@
+ 		JOIN %s parent ON parent.id = (CONVERT(refs.reference_id USING %s) COLLATE %s)`,
+ 		column, column, column, column, target, encoding.Charset, encoding.Collation)
+ 	for chunk := range slices.Chunk(ids, demoChunkSize) {
+-		query := demoCurrent(tx.Table(source+" AS src")).Select("src.id").
+-			Joins(join).Where("parent.id IN ?", chunk)
++		// Target parent rows were already locked by the reset. Lock the source
++		// rows explicitly so the JSON table function is not a lock target.
++		query := tx.Table(source+" AS src").Clauses(clause.Locking{Strength: "UPDATE", Table: clause.Table{Name: "src"}}).
++			Select("src.id").Joins(join).Where("parent.id IN ?", chunk)
+ 		if len(allowed) != 0 {
+ 			query = query.Where("src.id NOT IN ?", allowed)
+ 		}
+--- a/backend/api/handlers/demo_reset_contract_test.go
++++ b/backend/api/handlers/demo_reset_contract_test.go
+@@ -17,6 +17,7 @@
+ 	"time"
+ 
+ 	"github.com/gin-gonic/gin"
++	"github.com/go-sql-driver/mysql"
+ 	"gorm.io/gorm"
+ 	"gorm.io/gorm/logger"
+ 
+@@ -679,7 +680,7 @@
+ 
+ func TestR162DemoWriterLockOrder(t *testing.T) {
+ 	for _, lead := range []string{"create", "edit", "reset-before-create", "reset-before-edit",
+-		"reset-before-admission", "child-before-reset", "reset-before-import", "import-before-reset"} {
++		"reset-before-admission", "admission-before-reset", "child-before-reset", "reset-before-import", "import-before-reset"} {
+ 		t.Run(lead, func(t *testing.T) {
+ 			r := newDemoRig(t, "{}")
+ 			witness, manifest := r.imported(t)
+@@ -714,7 +715,14 @@
+ 			if err := query.Before("gorm:query").Register("r162:arrival", func(tx *gorm.DB) {
+ 				tag := tx.Statement.Context.Value(demoBarrierRole{})
+ 				table := tx.Statement.Table
+-				if (tag == "follow" && (table == "tenants" && lead != "child-before-reset" || table == "channels" && lead == "child-before-reset")) ||
++				followerTable := "tenants"
++				switch lead {
++				case "child-before-reset":
++					followerTable = "channels"
++				case "admission-before-reset":
++					followerTable = "jobs"
++				}
++				if (tag == "follow" && table == followerTable) ||
+ 					(lead == "reset-before-admission" && tag == nil && table == "jobs") {
+ 					attemptOnce.Do(func() { close(attempted) })
+ 				}
+@@ -738,6 +746,16 @@
+ 				callbacks := r.db.Callback().Update()
+ 				if err := callbacks.Before("gorm:update").Register("r162:hold", stopLead); err != nil {
+ 					t.Fatal("could not hold job edit at write")
++				}
++				t.Cleanup(func() { _ = callbacks.Remove("r162:hold") })
++			case "admission-before-reset":
++				callbacks := r.db.Callback().Create()
++				if err := callbacks.Before("gorm:create").Register("r162:hold", func(tx *gorm.DB) {
++					if run, ok := tx.Statement.Dest.(*models.JobRun); ok && run.JobID == ids.jobs[0] && run.TenantID == r.tenant {
++						hold()
++					}
++				}); err != nil {
++					t.Fatal("could not hold normal admission while it owns the job parent")
+ 				}
+ 				t.Cleanup(func() { _ = callbacks.Remove("r162:hold") })
+ 			case "child-before-reset":
+@@ -775,7 +793,7 @@
+ 						}
+ 						hold()
+ 						return tx.Create(&models.Message{ID: pkg.NewUUID(), TenantID: r.tenant, ConversationID: parent.ID,
+-							ExternalMessageID: "held-synthetic-child", SenderType: "customer", Attachments: "[]", SentAt: time.Now()}).Error
++							ExternalMessageID: "held-synthetic-child", SenderType: "customer", Attachments: "[]", RawData: "{}", SentAt: time.Now()}).Error
+ 					})
+ 				}()
+ 				expectDemoBarrier(t, reached, "child channel ownership")
+@@ -784,9 +802,51 @@
+ 				expectDemoBarrier(t, attempted, "reset channel lock")
+ 				unblock()
+ 				if err := <-child; err != nil {
+-					t.Fatal("child writer failed before reset")
++					var server *mysql.MySQLError
++					if errors.As(err, &server) {
++						t.Fatalf("child writer failed before reset (MySQL errno %d, SQLSTATE %s)", server.Number, server.SQLState)
++					}
++					t.Fatalf("child writer failed before reset (%T)", err)
+ 				}
+ 				checkDemoReply(t, <-reply, http.StatusConflict, "demo_reset_conflict")
++				var surviving int64
++				if err := r.db.Model(&models.Message{}).Where("tenant_id = ? AND external_message_id = ?", r.tenant, "held-synthetic-child").
++					Count(&surviving).Error; err != nil || surviving != 1 {
++					t.Fatal("reset did not preserve the separately committed child")
++				}
++				return
++			}
++			if lead == "admission-before-reset" {
++				type admissionOutcome struct {
++					reservation *engine.JobRunReservation
++					err         error
++				}
++				job := models.Job{ID: ids.jobs[0], TenantID: r.tenant}
++				admission := make(chan admissionOutcome, 1)
++				go func() {
++					reservation, err := engine.ReserveJobRun(ctx, job, 18*time.Second)
++					admission <- admissionOutcome{reservation: reservation, err: err}
++				}()
++				expectDemoBarrier(t, reached, "admission job ownership")
++				reply := make(chan *httptest.ResponseRecorder, 1)
++				go func() { reply <- reset(follower) }()
++				expectDemoBarrier(t, attempted, "reset job lock")
++				unblock()
++				outcome := <-admission
++				if outcome.err != nil || outcome.reservation == nil {
++					t.Fatal("normal admission failed to commit while reset waited")
++				}
++				t.Cleanup(func() {
++					if err := outcome.reservation.Abort(job, "synthetic admission barrier finished"); err != nil {
++						t.Error("could not release synthetic job reservation")
++					}
++				})
++				checkDemoReply(t, <-reply, http.StatusConflict, "demo_reset_conflict")
++				var running int64
++				if err := r.db.Model(&models.JobRun{}).Where("id = ? AND status = ?", outcome.reservation.RunID(), "running").
++					Count(&running).Error; err != nil || running != 1 {
++					t.Fatal("reset did not preserve the admitted run")
++				}
+ 				return
+ 			}
+ 			first, second := make(chan *httptest.ResponseRecorder, 1), make(chan *httptest.ResponseRecorder, 1)

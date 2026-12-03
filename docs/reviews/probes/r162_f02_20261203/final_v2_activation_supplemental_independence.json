@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_162_F02_DEMO_RESET.md",
+    "sha256": "631773b0d28528d78609c8bb550ef5fc3afffef42e6595c7d81033918447f188",
+    "criteria": [
+      "F02"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-162.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "The local synthetic F02 conditional action is exact and independently reviewed. The held R152 pack supplies no acceptance dependency.",
+  "evidence": {
+    "path": "docs/reviews/R162_F02_FINAL_CONDITIONAL_INDEPENDENT_ACTION_REVIEW_2026-12-03.md",
+    "sha256": "df3dcdcd0f748179cdc387fdd2208f6716de2571f89160cc89f9fa60e483c626"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "startedUtc": "2026-12-03T15:16:45.976265+00:00",
+  "harnessSha256": "3bff4cf8f1f5e693dc8d1ab2f6d5ba85b8a03aafd912ba0f7874599c83d7326d",
+  "fixtureHarnessSha256": "acfc1dfa3edf26a2a3a5091c5d6e220ccca0548389280a189553fd5c3a7b6139",
+  "initialNativeSha256": "f7c9adbd174657fb24922f428c0f3de644dbaa2c8c6c56defff0fab8a49404ca",
+  "compileReceiptSha256": "09ac4f5eceac32bbb9f258e944011d1559f6457e5ef444fa5f39a2e85206b5ae",
+  "owner": "a57749ff4834419e8a5de05a81e99764",
+  "network": "ccma-r162-f02-diag-a57749ff4834-net",
+  "database": "ccma-r162-f02-diag-a57749ff4834-db",
+  "runner": "ccma-r162-f02-diag-a57749ff4834-runner",
+  "sql": [
+    {
+      "stage": "schema_seed",
+      "exit": 1,
+      "statementSha256": "2519e942847b139fd3d5c069e6f4277c0dbc03fc2132cb44fe57c5784ac4e802",
+      "rowCount": 0,
+      "seconds": 0.156,
+      "mysqlErrno": 3064,
+      "sqlState": "HY000"
+    }
+  ],
+  "cleanup": [
+    {
+      "kind": "container",
+      "name": "ccma-r162-f02-diag-a57749ff4834-runner",
+      "removed": false,
+      "absent": true
+    },
+    {
+      "kind": "container",
+      "name": "ccma-r162-f02-diag-a57749ff4834-db",
+      "removed": true,
+      "absent": true
+    },
+    {
+      "kind": "network",
+      "name": "ccma-r162-f02-diag-a57749ff4834-net",
+      "removed": true,
+      "absent": true
+    }
+  ],
+  "goCompiles": 0,
+  "packageRuns": 0,
+  "providerCalls": 0,
+  "fixtureAttempt": 2,
+  "binarySha256": {
+    "api": "a451b02c29ea35eadbbbc232e10d8134c3d76c4ee9afce2c938253842241fe81",
+    "handlers": "8ff3470bfba09815f26c3669e04215699b61cd40763d4837bf3ab4d74477811a"
+  },
+  "localDocker": {
+    "context": "desktop-linux",
+    "endpoint": "npipe:////./pipe/dockerDesktopLinuxEngine",
+    "overridesUnset": true
+  },
+  "networkCreateArgv": [
+    "docker",
+    "--context",
+    "desktop-linux",
+    "network",
+    "create",
+    "--driver",
+    "bridge",
+    "--internal",
+    "--label",
+    "cvf.r162.f02-diagnostic-owner=a57749ff4834419e8a5de05a81e99764",
+    "ccma-r162-f02-diag-a57749ff4834-net"
+  ],
+  "createdNetworkId": "b55d3e4e5e8e11a9f0f7b1e3e63e2f5bb212af0d9d3eb21caf1dd13387c255c4",
+  "dbRunArgv": [
+    "docker",
+    "--context",
+    "desktop-linux",
+    "run",
+    "--detach",
+    "--name",
+    "ccma-r162-f02-diag-a57749ff4834-db",
+    "--label",
+    "cvf.r162.f02-diagnostic-owner=a57749ff4834419e8a5de05a81e99764",
+    "--network",
+    "ccma-r162-f02-diag-a57749ff4834-net",
+    "--pull",
+    "never",
+    "--tmpfs",
+    "/var/lib/mysql",
+    "-e",
+    "MYSQL_ROOT_PASSWORD",
+    "-e",
+    "MYSQL_PASSWORD",
+    "-e",
+    "MYSQL_USER",
+    "-e",
+    "MYSQL_DATABASE",
+    "mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+    "--skip-log-bin"
+  ],
+  "createdDatabaseId": "3a06875b00a3bd04627eafec79e80d29b49955559a63bfd9370da4ec3daa6d66",
+  "fixture": {
+    "networkId": "b55d3e4e5e8e11a9f0f7b1e3e63e2f5bb212af0d9d3eb21caf1dd13387c255c4",
+    "databaseId": "3a06875b00a3bd04627eafec79e80d29b49955559a63bfd9370da4ec3daa6d66",
+    "imageId": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+    "internal": true,
+    "publishedPorts": 0,
+    "tmpfs": "/var/lib/mysql"
+  },
+  "readinessAttempts": 7,
+  "stop": "Synthetic schema or restrictive FK identity drift",
+  "ownershipResiduals": "PASS",
+  "postSourceBinaryCheck": "PASS",
+  "finishedUtc": "2026-12-03T15:16:55.931464+00:00",
+  "seconds": 9.953,
+  "sqlInvocations": 1,
+  "withinBudget": true,
+  "verified": false
+}

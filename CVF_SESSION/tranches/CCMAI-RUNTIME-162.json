@@ -62,11 +62,13 @@
   "reviewEvidence": [
     "docs/reviews/R162_F02_SPEC_AND_SEED_REVIEW_2026-12-03.md"
   ],
-  "disposition": "DIAGNOSTIC_PENDING_REVIEW",
+  "disposition": "FINAL_CONDITIONAL_PENDING_REVIEW",
   "freeze": "OPEN",
   "history": [
     "WORK_ORDER",
     "DISPATCH_READY",
+    "BUILD",
+    "BUILD_BLOCKED",
     "BUILD",
     "BUILD_BLOCKED",
     "BUILD"
