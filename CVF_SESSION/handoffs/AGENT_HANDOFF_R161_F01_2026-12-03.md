@@ -6,9 +6,9 @@ Status: ACTIVE
 
 - Current mode: BUILD
 - Active phase: BUILD
-- Active role: Root ORCHESTRATOR / WORK_ORDER_AUTHOR / SESSION_SYNC_STEWARD; independent REVIEWER for amended packet
+- Active role: Root ORCHESTRATOR / SESSION_SYNC_STEWARD; independent REVIEWER for causal audit and VERIFY proposal
 - Active tranche: CCMAI-RUNTIME-161
-- Next allowed move: CCMAI-RUNTIME-161 BUILD: independently review and activate the exact amended ACTIVE packet before the single bounded F01 repair; preserve F02-F07, M2-04, M3, VN-15, R139, R151, R154/RC-01 and parked Facebook/Zalo OA.
+- Next allowed move: CCMAI-RUNTIME-161 BUILD: independently review the causal audit, exact VERIFY-only packet and harness; activate and commit dispatch continuity before one finite verification; F01 unaccepted and Facebook/Zalo OA parked.
 - Parked operator checkpoint: OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS
 
 ## Transition acknowledgment
@@ -46,3 +46,21 @@ Pre-commit role schema rejected the earlier proposal without explicit Worker/Rev
 Independent action review `docs/reviews/R161_F01_REPAIR_ROLE_REBIND_ACTION_REVIEW_2026-12-03.md` SHA-256 `7472f436a9969ba4241caf923de757360b102f16b96b38d62ffb5272d20f9d05` accepted revised packet SHA-256 `7d5f59d3817cf28a9559844a11c05c892d4ff4dc15c69b09cb87106b9b0af6ad`. Owner-side activation rebound; independent native replay and governance-only dispatch continuity commit pending.
 
 Independent exact rebound post-activation replay `docs/reviews/probes/r161_f01_20261203/repair_role_rebind_post_activation_receipt.txt` SHA-256 `582d08782820e26662a7d22779df3585ef480c758e0ad0ee4355526b6728c774` passed INST, CONT, RANGE, APPL, COV and ACT; ROUTE N/A. Installed pinned pre-dispatch also passed, ROUTE N/A. Packet material-SHA marker: `docs/work_orders/CCMAI_RUNTIME_161_F01_JOB_OUTPUT_CREDENTIALS.md` SHA-256 `7d5f59d3817cf28a9559844a11c05c892d4ff4dc15c69b09cb87106b9b0af6ad`. Governance-only dispatch continuity commit and Root release remain required.
+
+2026-12-03T13:26:23.5227881Z Terra frontend REPAIR_WORKER rehydrated current state and accepted Root release at 0d3f22b2ff1df69bad57551e577c90819831119a. Scope: R4/R5 and rendered reorder/conflict regressions; at most one frontend suite invocation and one typecheck; 18 active minutes allocated within shared 45-minute increment. No edits before this acknowledgment.
+
+2026-12-03T13:26:52.3624440Z Sol backend REPAIR_WORKER rehydrated R161, transitioned from F02 intake SPEC_AUTHOR, and acknowledged Root release at 0d3f22b2ff1df69bad57551e577c90819831119a. Scope: R1-R3 and exactly two invented-fixture annotations; 27 allocated measured active minutes, one combined offline compile, one grouped isolated MySQL campaign and no retries. No source or fixture effects before this acknowledgment.
+
+## Consolidated repair hold
+
+Repair return `docs/reviews/R161_F01_REPAIR_WORKER_RETURN_2026-12-03.md` SHA-256 `179fb580c9b9e2d82d0becf1248735353875ca212ed3953f4dbfb1768ce02e29` is BLOCKED_WITH_REASON. Backend identity inspection failed on quoting before package execution; cleanup succeeded. Frontend 14/14 and typecheck passed; F01 overall remains UNMET/UNPROVED. Attempt enrolled in existing CR7 repairControls, audit pending independent review. No source failure is inferred from unrun backend tests.
+
+WORK_ORDER_AUTHOR transition acknowledgment: SESSION_SYNC_STEWARD rehydrated the blocked R161 continuity, enrolled the UNMET/UNPROVED repair and is preparing a VERIFY-only amendment and causal assessment for independent review. No fixture or test execution is released.
+
+VERIFY-only draft material-SHA marker: `docs/work_orders/CCMAI_RUNTIME_161_F01_JOB_OUTPUT_CREDENTIALS.md` SHA-256 `30f3ad7be50c892a094131c1f41ddaf2c72649674975098efee34c4d77a10b30`. Prior repair remains BLOCKED/UNMET. This ACTIVE packet is preparation only; independent audit/action review, activation and dispatch commit precede any VERIFY effects.
+
+Independent draft review required a deterministic local Docker endpoint precondition. Added unset `DOCKER_HOST`/`DOCKER_CONTEXT` and local `desktop-linux` named-pipe verification; revised exact packet SHA-256 `69942d11ee266bd3ff73bbd4009275e9563e6b06e156ae62d320b8635c48ac17` pending new action review and activation. Prior draft remains historical.
+
+First VERIFY preactivation receipt `docs/reviews/probes/r161_f01_20261203/finite_verify_pre_activation_receipt.txt` SHA-256 `940c72f81816fc384bdbaa3b7df53ad576ffda51a7f18ee26de6adae006c7592` retained COV_EVIDENCE_STALE and COV_TEXT_REQUIRED, plus expected old ACT stale. Packet now includes sourceBoundary; new attempt and audit references use Core LF-normalized machine hashes, preserving the prior raw-hash attempt and audit as historical. Exact revised review/activation pending.
+
+Exact VERIFY material-SHA marker: `docs/work_orders/CCMAI_RUNTIME_161_F01_JOB_OUTPUT_CREDENTIALS.md` SHA-256 `06173b45a9fbadac61cf91c82ee9779f9b2a5d6112d123b3f036c8f8170fcdad`. Independent causal/action review `docs/reviews/R161_F01_VERIFY_COV_REBIND_INDEPENDENT_REVIEW_2026-12-03.md` SHA-256 `c93577b4c92543fe237c3afb3b374134e44b80283c4410da616e05b29482cb80`. CR7 diagnostic-only LF-normalized audit `docs/reviews/probes/r161_f01_20261203/repair_chain_assessment_normalized.json` SHA-256 `23de5cc858b66d76d5257fc4ae7df2cd11827f808bf5f03cfb7c633c1c317e17`. Independent post-activation replay `docs/reviews/probes/r161_f01_20261203/finite_verify_cov_rebind_post_activation_receipt.txt` SHA-256 `565216f169be6d43fed921c6668a7df14af7ea04112ffa4ab02b0d64923e74d6`: INST, CONT, RANGE, APPL, COV and ACT PASS; ROUTE explicitly N/A. Governance-only dispatch continuity commit and Root release still required; no fixture/test effects authorized before those steps.

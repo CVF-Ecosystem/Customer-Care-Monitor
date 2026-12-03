@@ -1,0 +1,20 @@
+# R161 F01 repair causal audit and finite verification design
+
+Status: DRAFT_PENDING_INDEPENDENT_REVIEW
+Risk: R2
+Worker: Root SESSION_SYNC_STEWARD / audit author.
+Reviewer: Independent R2 REVIEWER, separate from source repair workers.
+
+## Outcome and evidence
+
+The one consolidated repair returned BLOCKED_WITH_REASON; backend focused package binaries never ran, so the F01 repair outcome remains UNMET/UNPROVED. This is not evidence that the source failed. The existing `docs/milestone-coverage-authority.json` CR7 repairControls enrolls `docs/reviews/probes/r161_f01_20261203/repair_attempt_unmet.json`; that record pins the blocked return and both worker receipts. Frontend 14/14 focused tests and one typecheck passed. Backend compiled once; the final three binaries and source hashes are pinned in the backend receipt. The first fixture identity inspection failed because the Docker Go-template operands contained literal backslashes; the identity gate stopped before any package tests. Cleanup-only inspection verified the exact owned container and network IDs, then removed them. Independent review `docs/reviews/R161_F01_INDEPENDENT_POST_REPAIR_REVIEW_2026-12-03.md` SHA-256 `7b60b7c392b5ffbae9f0fe515c0cb45e201f645d7e309b36871ceb3ca103d814` reproduced the parser failure read-only. Its discriminator `docs/reviews/probes/r161_f01_20261203/repair_fixture_identity_discriminator.json` SHA-256 `576a7eb94b3ad8f3bd9f65bc349404732a73742481a798a4a6b64589f7a55279` records Docker JSON `Id` (not `ID`). The parser issue is proven; whether the repaired backend passes remains UNKNOWN.
+
+## Causal chain and discriminator
+
+A failed inspection command prevented mandatory identity admission -> zero backend package executions -> final three-package evidence missing -> F01 cannot be accepted. The remedy hypothesis is to parse plain Docker inspect JSON in Python, check exact image digest/owned labels/internal network/tmpfs/no published ports and fail closed. A finite discriminating verification checks those predicates, invokes the exact three previously compiled binary hashes sequentially against the synthetic local MySQL and loopback SMTP fixture, then records exits, no skips, and exact cleanup readback. Source changes and recompilation are prohibited. This verifies only the reviewed source/binaries and synthetic paths; independent source review and product acceptance remain separate.
+
+## Cumulative cost and stop
+
+Retain original four focused batches and one earlier completed integration campaign; repair added one frontend batch, three backend compilation invocations total, four frontend typecheck starts total, and one further attempted fixture campaign with zero package runs. Earlier backend compile and frontend typecheck overages remain historical. Current cumulative active minutes and billing UNKNOWN. First fixture and failed repair fixture were removed. The proposed increment is one bounded fixture attempt, one focused backend batch, zero compiles, zero typechecks, zero source changes and no retry. Cumulative maximum becomes three fixture attempts (including failed identity attempt), two completed integration test campaigns if this verification runs, six focused batches, three backend compile invocations and four frontend typechecks. Two repair rounds are consumed. The precise active-time ceiling, harness identity/pins, owner and action are to be bound in the reviewed VERIFY packet. The reviewer identifies misleading edit-mode helper copy as a separate low-severity frontend-owned follow-up; it is not repaired in VERIFY.
+
+Stop on missing or changed source/binary hashes, any unexpected fixture identity, outside network or published port, missing isolation, unexpected command failure, failed test, skip, cleanup uncertainty, scope drift or time cap. Never silently retry. An independent reviewer must accept the exact packet and audit before action; Root must activate and release it. Another failed completed repair outcome requires preserved history and a new causal assessment; this finite VERIFY does not reset repair count or confer permission to implement. F02–F07 and all previous holds remain owned and open.

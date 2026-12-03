@@ -1,0 +1,25 @@
+{
+  "reviewer": "Sol 6.2 High independent REVIEWER",
+  "baseline": "0d3f22b2ff1df69bad57551e577c90819831119a",
+  "scope": "Read-only Docker metadata on existing local bridge and cached pinned MySQL image",
+  "escapedTemplate": {
+    "exitCode": 64,
+    "stderr": "template parsing error: template: :1: unexpected \"\\\\\" in operand",
+    "literalBackslashReachedTemplateParser": true
+  },
+  "unformattedNetworkInspect": {
+    "exitCode": 0,
+    "name": "bridge",
+    "driver": "bridge",
+    "firstCheck": "Expected ID key absent; Docker uses Id",
+    "correctedKeysObserved": ["Id", "Internal", "Driver", "Labels"]
+  },
+  "unformattedPinnedImageInspect": {
+    "exitCode": 0,
+    "expectedRepoDigestPresent": true
+  },
+  "freshFixtureStarts": 0,
+  "testPackageRuns": 0,
+  "providerCalls": 0,
+  "claimBoundary": "Reproduces the template parser stop and verifies JSON metadata shape only. The attempted fixture has been removed; the predicates for any future owned fixture remain to be checked. No raw inspect payload or credential values retained."
+}

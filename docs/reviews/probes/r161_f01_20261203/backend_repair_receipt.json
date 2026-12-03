@@ -1,0 +1,105 @@
+{
+  "baseline": "0d3f22b2ff1df69bad57551e577c90819831119a",
+  "scope": "R161 consolidated repair F01-R1 through F01-R3 and two synthetic fixture annotations",
+  "compile": {
+    "invocations": 1,
+    "exitCode": 0,
+    "environment": "GOPROXY=off GOSUMDB=off GOTOOLCHAIN=local GOOS=linux GOARCH=amd64 CGO_ENABLED=0",
+    "command": "go -C backend test -c -o .cvf/runtime/r161-repair-backend ./notifications ./api/handlers ./mcp",
+    "binaries": [
+      {
+        "package": "notifications",
+        "sha256": "495fa12f9e452e71f68c4eea81829fc32cfe2b50efde33e95430dce3e1edfd05"
+      },
+      {
+        "package": "handlers",
+        "sha256": "4d16184f983877d692a51cbe220b22c94e526187f6c9268b526d9b8ac5c3d22b"
+      },
+      {
+        "package": "mcp",
+        "sha256": "9c4da308665714c1d4b0616560261cb91da26c791a495785144d67c96a390d95"
+      }
+    ]
+  },
+  "source": [
+    {
+      "path": "backend/api/handlers/jobs.go",
+      "beforeCompileSha256": "34d78a7a1aa20ba7b8ada88304c11d56ac59e277450b0eb96104dace7986774b",
+      "afterCleanupSha256": "34d78a7a1aa20ba7b8ada88304c11d56ac59e277450b0eb96104dace7986774b",
+      "match": true
+    },
+    {
+      "path": "backend/api/handlers/job_outputs_test.go",
+      "beforeCompileSha256": "0c2324c0317ab16ca191ffe9267c72f6b38deec2975a0aa4e3f30228942f1ca2",
+      "afterCleanupSha256": "0c2324c0317ab16ca191ffe9267c72f6b38deec2975a0aa4e3f30228942f1ca2",
+      "match": true
+    },
+    {
+      "path": "backend/db/models/job.go",
+      "beforeCompileSha256": "7bd1c569a524580c128375dcc982f05f68fc9fc99deb2d03523122569f5e3be6",
+      "afterCleanupSha256": "7bd1c569a524580c128375dcc982f05f68fc9fc99deb2d03523122569f5e3be6",
+      "match": true
+    },
+    {
+      "path": "backend/mcp/handlers.go",
+      "beforeCompileSha256": "8b0e68d35b713fc15a6f47546702df7bfae7cbbdd7a3c284da80df1ba1e8e138",
+      "afterCleanupSha256": "8b0e68d35b713fc15a6f47546702df7bfae7cbbdd7a3c284da80df1ba1e8e138",
+      "match": true
+    },
+    {
+      "path": "backend/mcp/job_outputs_test.go",
+      "beforeCompileSha256": "d63875ab011afa09e6435fa24060f9cd162954a3ae80f20c2b7ffae4a38a01d1",
+      "afterCleanupSha256": "d63875ab011afa09e6435fa24060f9cd162954a3ae80f20c2b7ffae4a38a01d1",
+      "match": true
+    },
+    {
+      "path": "backend/notifications/job_outputs.go",
+      "beforeCompileSha256": "5d59425b62ea4200c6a4240e815d893c4a00911bf775a1573ea58dd4479ef1cc",
+      "afterCleanupSha256": "5d59425b62ea4200c6a4240e815d893c4a00911bf775a1573ea58dd4479ef1cc",
+      "match": true
+    },
+    {
+      "path": "backend/notifications/job_outputs_test.go",
+      "beforeCompileSha256": "44790c712a6ec40f4e41bf097e7b57bc32701b3a86f71bea1d13a86c8cf2758a",
+      "afterCleanupSha256": "44790c712a6ec40f4e41bf097e7b57bc32701b3a86f71bea1d13a86c8cf2758a",
+      "match": true
+    }
+  ],
+  "integratedOutcome": {
+    "attemptedFixtureCampaigns": 1,
+    "executedPackageRuns": 0,
+    "packageResults": "NOT_RUN",
+    "rootCause": "Docker Go-template label operands had literal backslashes from PowerShell command formatting, rejected by the template parser. The fixture was created at the pinned image and configured on a fresh internal bridge with no published ports and tmpfs, but required identity observations could not be verified before test admission.",
+    "fixtureResult": {
+      "network": "ccma-r161-repair-internal",
+      "container": "ccma-r161-local-20261203",
+      "image": "mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+      "runnerImageId": "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+      "startup": "NOT_STARTED",
+      "error": "Fixture identity mismatch",
+      "cleanupDatabase": false,
+      "cleanupNetwork": false,
+      "testContainerResidual": []
+    },
+    "cleanupOnly": {
+      "cleanupOnly": true,
+      "databaseContainerId": "715215b359afa5129a31e96c250d3a95d9010efada981db5062f27334ff69ef4",
+      "networkId": "336b67d340b4ccc89910110d337156d9ee3b6542026da45af3dfc1246b5f0a3f",
+      "databaseRemoved": true,
+      "networkRemoved": true,
+      "runnerContainers": [],
+      "providerCalls": 0,
+      "packageRuns": 0
+    }
+  },
+  "clock": {
+    "workerStartUtc": "2026-12-03T13:26:52.3624440+00:00",
+    "fixtureAttemptEndUtc": "2026-12-03T13:30:48.6293792Z",
+    "receiptCapturedUtc": "2026-12-03T13:31:46.5016755+00:00",
+    "elapsedWallUpperBoundSeconds": 294.1392315,
+    "priorMeasuredActiveTime": "UNKNOWN"
+  },
+  "caseStatus": "BLOCKED_WITH_REASON",
+  "noRerun": true,
+  "externalEffectCount": 0
+}

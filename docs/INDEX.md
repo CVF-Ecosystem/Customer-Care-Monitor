@@ -5418,15 +5418,24 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - R160 work order.: `docs/work_orders/CCMAI_RUNTIME_160_M2_OPENAI_RERUN_VERIFY.md`
 - Independent R161 ACTIVE action review and fixture verification.: `docs/reviews/R161_F01_ACTIVE_REVIEW.md`
 - R161 immutable dispatcher authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-161.json`
+- Proposed finite VERIFY harness; not released.: `docs/reviews/probes/r161_f01_20261203/verify_backend.py`
 - Independent review CHANGES_REQUIRED on five F01 findings.: `docs/reviews/R161_F01_INDEPENDENT_IMPLEMENTATION_REVIEW_2026-12-03.md`
+- CR7 F01 repair UNMET/UNPROVED, normalized machine evidence.: `docs/reviews/probes/r161_f01_20261203/repair_attempt_unmet_normalized.json`
+- Reviewed diagnostic-only repair audit and exact VERIFY binding.: `docs/reviews/probes/r161_f01_20261203/repair_chain_assessment_normalized.json`
+- Independent post-repair review: backend verification blocked.: `docs/reviews/R161_F01_INDEPENDENT_POST_REPAIR_REVIEW_2026-12-03.md`
 - Independent R161 pre-dispatch review and fixture hold.: `docs/reviews/R161_F01_PREDISPATCH_REVIEW.md`
 - R160 frozen predecessor handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R160_M2_OPENAI_RERUN_2026-12-01.md`
 - Independent trusted rebound activation replay; static scope only.: `docs/reviews/probes/r161_f01_20261203/repair_role_rebind_post_activation_receipt.txt`
 - Independent preparation and pending exact R161 repair action review.: `docs/reviews/R161_F01_REPAIR_ACTION_REVIEW_2026-12-03.md`
+- Enrolled F01 repair attempt UNMET/UNPROVED.: `docs/reviews/probes/r161_f01_20261203/repair_attempt_unmet.json`
+- Causal audit and finite VERIFY design pending independent review.: `docs/reviews/R161_F01_REPAIR_CAUSAL_AUDIT_2026-12-03.md`
+- Blocked consolidated repair return and retained costs.: `docs/reviews/R161_F01_REPAIR_WORKER_RETURN_2026-12-03.md`
 - Independent action review of role-field packet rebind.: `docs/reviews/R161_F01_REPAIR_ROLE_REBIND_ACTION_REVIEW_2026-12-03.md`
 - Independent F01 specification review.: `docs/reviews/R161_F01_SPEC_REVIEW.md`
 - Draft bounded successor proposal; no execution authority.: `docs/reviews/R161_F01_BOUNDED_SUCCESSOR_REPAIR_PROPOSAL_2026-12-03.md`
 - R161 BUILD record, amended packet pending action review and activation; F01 unaccepted.: `CVF_SESSION/tranches/CCMAI-RUNTIME-161.json`
+- Independent causal audit and original VERIFY packet review.: `docs/reviews/R161_F01_VERIFY_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-03.md`
+- Independent exact VERIFY audit and packet review.: `docs/reviews/R161_F01_VERIFY_COV_REBIND_INDEPENDENT_REVIEW_2026-12-03.md`
 - R161 amended ACTIVE packet pending action review and activation; historical cap overrun retained.: `docs/work_orders/CCMAI_RUNTIME_161_F01_JOB_OUTPUT_CREDENTIALS.md`
 - Blocked worker return and retained evidence and budget accounting.: `docs/reviews/R161_JOB_OUTPUT_CREDENTIALS_WORKER_RETURN_2026-12-03.md`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.json`

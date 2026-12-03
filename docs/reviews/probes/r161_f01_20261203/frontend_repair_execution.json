@@ -1,0 +1,55 @@
+{
+  "results": [
+    {
+      "name": "frontend_repair_vitest",
+      "command": [
+        "node",
+        "frontend/node_modules/vitest/vitest.mjs",
+        "run",
+        "--root",
+        "frontend",
+        "src/__tests__/job-outputs.spec.ts",
+        "src/__tests__/jobs-screens.spec.ts",
+        "--reporter=json"
+      ],
+      "startUTC": "2026-12-03T13:27:41.499130+00:00",
+      "seconds": 22.735,
+      "exit": 0,
+      "log": "docs/reviews/probes/r161_f01_20261203/frontend_repair_vitest.log",
+      "sha256": "a95f3323178bc822b820ef7923403e3fc8a889034cf277389d5a648ae1e05699"
+    },
+    {
+      "name": "frontend_repair_typecheck",
+      "command": [
+        "node",
+        "frontend/node_modules/vue-tsc/bin/vue-tsc.js",
+        "-b",
+        "frontend/tsconfig.json",
+        "--force"
+      ],
+      "startUTC": "2026-12-03T13:28:04.229461+00:00",
+      "seconds": 31.297,
+      "exit": 0,
+      "log": "docs/reviews/probes/r161_f01_20261203/frontend_repair_typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "files": [
+    {
+      "path": "frontend/src/components/JobWizard/StepOutput.vue",
+      "sha256": "463855563fa738e3044b74e5cf43dbb487a3a5de02d84f9f72c28ab50c775cd6"
+    },
+    {
+      "path": "frontend/src/views/Jobs/JobEdit.vue",
+      "sha256": "e8bb2a16c2fa2fc624f90c5e946b5a0d0c09f2ff4b10028c40edf8f2a3cc9ae8"
+    },
+    {
+      "path": "frontend/src/__tests__/job-outputs.spec.ts",
+      "sha256": "56e7354e40f47e7dcf8b1354d9b878813c7b53b2eb3c4c4b498118056ba09522"
+    },
+    {
+      "path": "frontend/src/__tests__/jobs-screens.spec.ts",
+      "sha256": "445266deeb24bc1e9b8058ca57895d1ee4f473fa4a65bffa56009c088a9ce7a9"
+    }
+  ]
+}

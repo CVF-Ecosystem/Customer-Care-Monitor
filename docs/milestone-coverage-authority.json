@@ -42,6 +42,21 @@
         "path": "docs/reviews/probes/r139_integrated_20261021/causal_assessment_20261105/repair_chain_assessment_r151_evidence_capture.json",
         "sha256": "9aea1ffae13107e69e0edd6d3ca22fa3fcf1ad29b1dcdb8d1ec0454f63cfd5ef"
       }
+    },
+    "CR7": {
+      "history": [
+        {
+          "path": "docs/reviews/probes/r161_f01_20261203/repair_attempt_unmet_normalized.json",
+          "sha256": "51a0957444b1c81da542607e5ec86900cfff505bac7bb05f6a7a812aec6352b1"
+        }
+      ],
+      "affectedCriteria": [
+        "F01"
+      ],
+      "audit": {
+        "path": "docs/reviews/probes/r161_f01_20261203/repair_chain_assessment_normalized.json",
+        "sha256": "23de5cc858b66d76d5257fc4ae7df2cd11827f808bf5f03cfb7c633c1c317e17"
+      }
     }
   }
 }

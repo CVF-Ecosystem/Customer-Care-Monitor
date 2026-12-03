@@ -64,27 +64,29 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   },
   "phase": "DISPATCH",
   "action": {
-    "kind": "IMPLEMENT",
+    "kind": "VERIFY",
     "selected": [
       "F01"
     ],
-    "owner": "Sol 6.2 Medium backend and Terra 6.1 High frontend IMPLEMENTATION_WORKER",
-    "output": "docs/reviews/R161_F01_REPAIR_WORKER_RETURN_2026-12-03.md",
-    "budgetMinutes": 45,
-    "stop": "Stop on failed final check, exhausted increment, unexpected fixture identity, scope drift or failed isolation; no retries.",
-    "next": "Independent exact-source repair review and retained evidence; no acceptance until all findings and closeability are resolved."
+    "owner": "Sol 6.2 Medium VERIFY_WORKER",
+    "output": "docs/reviews/R161_F01_VERIFY_WORKER_RETURN_2026-12-03.md",
+    "budgetMinutes": 10,
+    "stop": "Stop on any unexpected identity, hash drift, failed or skipped test, timeout, cleanup uncertainty or scope drift; no retry.",
+    "next": "Return exact retained evidence for independent R2 review; F01 acceptance remains open.",
+    "question": "Can the exact retained repaired backend binaries pass all three focused package tests on a verified owned isolated fixture with complete cleanup?",
+    "sourceBoundary": "Exact source and three binaries pinned by backend repair receipt; owned local MySQL on an internal bridge and loopback SMTP only; no production data, provider, rebuild or product edits."
   },
   "rows": [
     {
       "id": "F01",
       "state": "IMPLEMENTED_UNPROVED",
-      "gap": "Initial candidate has five independent CHANGES_REQUIRED findings; consolidated bounded repair and final verification remain open.",
+      "gap": "Repair candidate compiled but backend package campaign stopped before execution on fixture identity quoting; independent acceptance remains blocked.",
       "owner": "ORCHESTRATOR",
-      "destination": "R161 combined repair after exact action review and activation; then independent review.",
+      "destination": "Finite VERIFY-only action with exact retained binaries, then independent evidence review.",
       "evidence": [
         {
-          "path": "docs/reviews/R161_F01_INDEPENDENT_IMPLEMENTATION_REVIEW_2026-12-03.md",
-          "sha256": "f7e5339646ef6d8bb772a57c7caf311acb509d400d1c10b057c85e45987c5395"
+          "path": "docs/reviews/R161_F01_INDEPENDENT_POST_REPAIR_REVIEW_2026-12-03.md",
+          "sha256": "7b60b7c392b5ffbae9f0fe515c0cb45e201f645d7e309b36871ceb3ca103d814"
         }
       ]
     },
@@ -140,7 +142,7 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   "supportingWork": [],
   "conclusions": {
     "tranche": "PENDING",
-    "trancheSummary": "Initial candidate CHANGES_REQUIRED; amended repair packet awaits independent action review and activation",
+    "trancheSummary": "Repair BLOCKED; one finite VERIFY-only packet pending audit review, exact activation and release",
     "trancheEvidence": [],
     "product": "PENDING",
     "productSummary": "All seven findings require implementation and acceptance",
@@ -165,3 +167,15 @@ One combined repair addresses the review's legacy null compatibility, Unicode wh
 Prior use: four identifiable focused batches, one integration campaign, two backend binary compilations, three frontend typecheck starts (two confirmed exit 0, one exit UNKNOWN), one narrow backend correction and a frontend adjustment; worker active minutes and billing UNKNOWN. Original one build/typecheck per layer exceeded; do not erase. Cumulative ceilings, inclusive of all prior attempts: six focused batches, two integration campaigns, three backend binary compilation invocations, four frontend typecheck starts and two repair rounds. Maximum 45 independently measured additional worker minutes; unknown previous active minutes mean cumulative time UNKNOWN. One offline backend compile invocation builds all three test binaries; one backend batch runs those binaries sequentially in a single integration campaign; one frontend batch runs both focused suites; one frontend typecheck. Stop immediately on failed final check, exhausted increment, unexpected identity, scope drift or failed isolation and return evidence for independent review. No retries or budget reset. A completed repair that misses its declared outcome requires pinned repairControls history and independent causal audit before dependent IMPLEMENT.
 
 The initial fixture was removed; it cannot be treated as still running. A fresh owned fixture may use name `ccma-r161-local-20261203`, new internal-only Docker network `ccma-r161-repair-internal`, no published ports, tmpfs database `r161`, image `mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b`, and synthetic local credentials only. Verify exact identity and internal isolation before use, record startup and cleanup, and remove only these owned resources afterward. No real provider, external recipient, browser, production data, deployment or publication. Independent reviewer verifies final source, regressions, receipts, cleanup and scope; F01 and product acceptance remain open until reviewed.
+
+## Repair outcome hold
+
+Consolidated repair returned BLOCKED_WITH_REASON: the exact compiled backend candidate was not executed because fixture identity inspection failed; owned resources were cleaned. F01 outcome is UNMET/UNPROVED, not a proven source failure. The first repair attempt and cumulative UNKNOWNs are enrolled in existing CR7 repairControls. No dependent implementation; a separately reviewed finite VERIFY-only amendment may be prepared.
+
+## Finite VERIFY-only amendment — pending audit review and activation
+
+This action supersedes earlier execution instructions only for the next finite verification. It grants no effect until the causal audit and exact action packet are independently reviewed, action-specific activation passes, dispatch continuity is committed and Root releases. No product source edits, recompiles, frontend tests, provider calls, browser, production data, external delivery, deployment or publication. Preserve all historical attempts, results, overages and UNKNOWNs.
+
+Question: Can the exact retained repaired backend binaries pass all three focused package tests on a verified owned isolated fixture with complete cleanup? Owner: Sol 6.2 Medium VERIFY_WORKER. Output: `docs/reviews/R161_F01_VERIFY_WORKER_RETURN_2026-12-03.md`. One invocation, at most 600 seconds wall/monotonic, with 120 seconds reserved for cleanup. Exact command: `python -B docs/reviews/probes/r161_f01_20261203/verify_backend.py`; SHA-256 `67163327fb2e3a41a4d90abca6b815c0f22015273a869effc877556992a9ef04`. Verify the pinned harness and reviewed unchanged source and binary hashes before invocation. Before harness launch, confirm `DOCKER_HOST` and `DOCKER_CONTEXT` are both unset and the selected Docker context is `desktop-linux` with its local named-pipe endpoint; stop without creating resources otherwise. Only that verified local Docker endpoint may be used. The harness must use one owned internal-only bridge, one exact pinned MySQL image and isolated local credentials, no published ports, and loopback SMTP. Verify JSON metadata and exact returned IDs against inspected IDs before use. Run each of the three pinned compiled binaries once sequentially, with no skips; retain raw redacted logs, request-free metadata, original exits, pre/post source and binary hashes including on failures, exact resource cleanup and absence readback. Stop on first failed check, test, timeout, hash mismatch, unsafe endpoint, unexpected identity, or cleanup uncertainty; no retry.
+
+Cumulative ceilings: three fixture attempts including original campaign and stopped repair fixture; at most two campaigns with tests executed; six focused test batches (five executed before this action); three backend compile invocations and four frontend typecheck starts (none added); two consumed repair rounds, no further repair admitted. Original active assessment minutes and billing UNKNOWN; previous typecheck exit UNKNOWN; measured wall upper bounds and earlier overages remain retained. Initial return, blocked repair return, independent post-repair review and receipts remain immutable. The test fixture and internal loopback traffic are synthetic application evidence and never evidence of runtime CVF governance. The edit-mode misleading hint is separately owned, outside VERIFY.

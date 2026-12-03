@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "cvf.repairChainAssessment@1.0.0",
+  "milestoneId": "CR7",
+  "history": [
+    {
+      "path": "docs/reviews/probes/r161_f01_20261203/repair_attempt_unmet_normalized.json",
+      "sha256": "51a0957444b1c81da542607e5ec86900cfff505bac7bb05f6a7a812aec6352b1"
+    }
+  ],
+  "affectedCriteria": [
+    "F01"
+  ],
+  "failureBoundary": "The combined repair is UNMET/UNPROVED: its backend package campaign never executed because fixture identity inspection stopped on Docker Go-template quoting. Cleanup succeeded. No source failure is inferred.",
+  "observedEvidence": [
+    {
+      "path": "docs/reviews/R161_F01_REPAIR_CAUSAL_AUDIT_2026-12-03.md",
+      "sha256": "0c549b4aa01c7105d3a2481c77479a21ef19440c260693261e23dbbbab940a27"
+    },
+    {
+      "path": "docs/reviews/R161_F01_INDEPENDENT_POST_REPAIR_REVIEW_2026-12-03.md",
+      "sha256": "7b60b7c392b5ffbae9f0fe515c0cb45e201f645d7e309b36871ceb3ca103d814"
+    },
+    {
+      "path": "docs/reviews/probes/r161_f01_20261203/repair_fixture_identity_discriminator.json",
+      "sha256": "576a7eb94b3ad8f3bd9f65bc349404732a73742481a798a4a6b64589f7a55279"
+    },
+    {
+      "path": "docs/reviews/probes/r161_f01_20261203/backend_repair_receipt.json",
+      "sha256": "c5835ed0f23819173b5345e5eddf7ee7b92354e71e92ca80ffc081a014af95ab"
+    },
+    {
+      "path": "docs/reviews/probes/r161_f01_20261203/frontend_repair_execution.json",
+      "sha256": "ec3e88f859aca9456d363a089b45c3ca9ffa5e395f2311c840d5244373ca73d7"
+    }
+  ],
+  "causeStatus": "PROVEN",
+  "causeOrHypothesis": "Read-only independent reproduction proved the Docker Go-template quoting rejection. Whether the repaired backend passes is UNKNOWN. Plain Docker JSON inspection is a proposed discriminating route, not product proof.",
+  "remainingChain": [
+    "Review and activate exact VERIFY packet with original candidate source and binary hashes.",
+    "Verify local owned fixture identity, run each unchanged compiled package once, and independently assess test and cleanup evidence.",
+    "Separately decide any frontend copy follow-up and F01 product acceptance; keep all other CR7 and product holds owned."
+  ],
+  "discriminator": {
+    "question": "Can the exact retained repaired backend binaries pass all three focused package tests on a verified owned isolated fixture with complete cleanup?",
+    "expected": "All three retained package binaries pass once with zero skips against the verified isolated fixture; pre/post hashes match and exact owned resources are removed. Any missing evidence returns BLOCKED.",
+    "budgetMinutes": 10
+  },
+  "correctiveAction": "Finite VERIFY only: one 600-second overall attempt including a 120-second cleanup reserve; plain Docker JSON identity verification, three retained binaries once sequentially, no product edits or rebuild.",
+  "owner": "Root ORCHESTRATOR; Sol 6.2 Medium VERIFY_WORKER; Sol 6.2 High independent R2 REVIEWER.",
+  "cumulativeMinutes": "UNKNOWN",
+  "additionalCeilingMinutes": 10,
+  "stopCondition": "Stop on any unexpected identity, hash drift, failed or skipped test, timeout, cleanup uncertainty, unsafe Docker endpoint or scope drift; no retry.",
+  "reopenCondition": "Independent review of complete unchanged-source package and cleanup evidence may inform F01 disposition; no automatic product acceptance or independent frontend copy repair.",
+  "disposition": "DIAGNOSTIC_ONLY",
+  "admittedAction": {
+    "kind": "VERIFY",
+    "selected": [
+      "F01"
+    ],
+    "owner": "Sol 6.2 Medium VERIFY_WORKER",
+    "output": "docs/reviews/R161_F01_VERIFY_WORKER_RETURN_2026-12-03.md",
+    "packet": {
+      "path": "docs/work_orders/CCMAI_RUNTIME_161_F01_JOB_OUTPUT_CREDENTIALS.md",
+      "sha256": "82e610f7f6718f52ab4aad86ede6c2cfced2bd36b9eee1b094f2e3d087c8bc84"
+    }
+  },
+  "review": {
+    "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+    "decision": "ACCEPTED",
+    "evidence": [
+      {
+        "path": "docs/reviews/R161_F01_VERIFY_COV_REBIND_INDEPENDENT_REVIEW_2026-12-03.md",
+        "sha256": "c93577b4c92543fe237c3afb3b374134e44b80283c4410da616e05b29482cb80"
+      }
+    ]
+  }
+}
