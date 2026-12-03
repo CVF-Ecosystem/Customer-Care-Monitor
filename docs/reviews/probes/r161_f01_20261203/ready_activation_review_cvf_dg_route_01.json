@@ -1,0 +1,20 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_161_F01_JOB_OUTPUT_CREDENTIALS.md",
+    "sha256": "4e88b563cc4486cb2c7b08ce9d17c69da9251e7fb9f6b5c6683d5fa59d593a84",
+    "criteria": [
+      "F01"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-161.json",
+  "decision": "ACCEPTED",
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-ROUTE-01",
+  "observedInvocation": {
+    "path": "docs/reviews/probes/r161_f01_20261203/pre_activation_review_receipt.txt",
+    "sha256": "fa62428410d1b34c5121740a401eaea43f523aece0e9fe11ce5031fbb87ef547"
+  },
+  "observedOutcome": "NOT_APPLICABLE_WITH_REASON",
+  "reason": "no dispatch packet declares dispatchKind in scope"
+}

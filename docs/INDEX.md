@@ -13,10 +13,11 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - M1-M5 product delivery roadmap; current R139 Chrome HOLD and canonical M3 coverage pointer, historical R137 evidence retained.: `docs/reviews/planning/CCMA_PRODUCT_DELIVERY_ROADMAP_2026-10-13.md`
 - Local-admitted M3 criterion pointer to approved roadmap section; not product acceptance or execution authority.: `docs/milestone-coverage-authority.json`
 - All seven selected inheritance findings independently accepted bounded and material exported atd121c9e; full product exits remain open.: `docs/reviews/planning/CCMA_RUNTIME_CVF_INHERITANCE_ROADMAP_2026-10-12.md`
+- Owner-approved remediation plan covering seven source-review findings.: `docs/roadmaps/CCMA_CODE_REVIEW_REMEDIATION_2026-12-03.md`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Historical pre-message F02 evidence/FREEZE assessment; next-step recommendation superseded by the post-R032 assessment.: `docs/reviews/F02_REMAINING_EVIDENCE_AND_FREEZE_ASSESSMENT_2026-10-02.md`
 - Historical post-R032 assessment/proposal; owner delegates local closure decisions, now executed under R033; live remains OPEN.: `docs/reviews/F02_POST_R032_EVIDENCE_AND_LOCAL_FREEZE_PROPOSAL_2026-10-03.md`
-- Current R160 M2 single OpenAI rerun verification handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R160_M2_OPENAI_RERUN_2026-12-01.md`
+- Current R161 F01 pre-dispatch handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R161_F01_2026-12-03.md`
 - Downstream gate learning intake for CVF parent assessment and transfer; source evidence and deferred disposition.: `docs/reviews/learnings/CCMAI_TO_CVF_DOWNSTREAM_GATE_LEARNING_INTAKE_2026-10-01.md`
 - Owner-agreed shared finding/learning folder convention: immediate project learning and CVF parent intake.: `docs/reviews/learnings/README.md`
 - Shared learning: repair acknowledgment, continuity synchronization, mutation validity and evidence honesty; read before BUILD/REPAIR.: `docs/reviews/learnings/feedback_cvf_repair_workflow.md`
@@ -36,6 +37,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - Historical R042 independent acceptance/dead-link correction and R043 local closure intake.: `CVF_SESSION/handoffs/AGENT_HANDOFF_OFFLINE_PROOF_USAGE_2026-10-03.md`
 - Historical R043 offline-contract FREEZE and R044 seed preparation; original closure evidence unchanged.: `CVF_SESSION/handoffs/AGENT_HANDOFF_LOCAL_OFFLINE_PROOF_FREEZE_2026-10-03.md`
 - Project continuity front door.: `CVF_SESSION_MEMORY.md`
+- F01 job output credential protection specification reviewed for pre-dispatch.: `docs/specs/CR7_F01_JOB_OUTPUT_CREDENTIALS_2026-12-03.md`
 - Root-owned pre-dispatch checks; applied to draft, effectiveness OPEN.: `docs/reviews/learnings/feedback_dispatch_readiness_and_browser_evidence.md`
 - Independent bounded exact-source four-Go runner; synthetic application observation only.: `docs/reviews/probes/r060_independent_campaign.py`
 - Actual failed independent exact-source raw evidence; no suite or mutation acceptance.: `docs/reviews/probes/r060_independent_manifest.json`
@@ -5414,6 +5416,12 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - R160 receipt a34a0a47fd.: `docs/reviews/R160_M2_OPENAI_RERUN_INDEPENDENT_REVIEW_2026-12-01.md`
 - R160 tranche.: `CVF_SESSION/tranches/CCMAI-RUNTIME-160.json`
 - R160 work order.: `docs/work_orders/CCMAI_RUNTIME_160_M2_OPENAI_RERUN_VERIFY.md`
+- R161 immutable dispatcher authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-161.json`
+- Independent R161 pre-dispatch review and fixture hold.: `docs/reviews/R161_F01_PREDISPATCH_REVIEW.md`
+- R160 frozen predecessor handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R160_M2_OPENAI_RERUN_2026-12-01.md`
+- Independent F01 specification review.: `docs/reviews/R161_F01_SPEC_REVIEW.md`
+- R161 tranche pre-dispatch record.: `CVF_SESSION/tranches/CCMAI-RUNTIME-161.json`
+- R161 bounded F01 work order, pre-dispatch.: `docs/work_orders/CCMAI_RUNTIME_161_F01_JOB_OUTPUT_CREDENTIALS.md`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.json`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/manifest.json`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.stdout.bin`

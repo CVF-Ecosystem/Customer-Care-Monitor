@@ -1,0 +1,119 @@
+PACKET: docs/work_orders/CCMAI_RUNTIME_161_F01_JOB_OUTPUT_CREDENTIALS.md
+PACKET_SHA256_BEFORE: 4e88b563cc4486cb2c7b08ce9d17c69da9251e7fb9f6b5c6683d5fa59d593a84
+RUNNER_STDOUT_BEGIN
+{
+  "exitCode": 2,
+  "phase": "pre-dispatch",
+  "range": "WORKTREE_SCOPE mode=WORKTREE_SCOPE base=None head=08158eab75bab0c41a883885ce6e727f45fb2519 candidates=16 deleted=0",
+  "results": [
+    {
+      "checkedControlIds": [],
+      "controlId": "CVF-DG-INST-01",
+      "findings": [],
+      "notes": [],
+      "ok": true,
+      "outcome": "PASS",
+      "reason": ""
+    },
+    {
+      "checkedControlIds": [],
+      "controlId": "CVF-DG-CONT-01",
+      "findings": [
+        {
+          "code": "SURFACE_MISMATCH",
+          "locator": "CVF_SESSION/ACTIVE_SESSION_STATE.json#/activeHandoff",
+          "message": "activeHandoff differs across surfaces: CVF_SESSION/ACTIVE_SESSION_STATE.json#/activeHandoff='CVF_SESSION/handoffs/AGENT_HANDOFF_R161_F01_2026-12-03.md'; CVF_SESSION_MEMORY.md#Active handoff='CVF_SESSION/handoffs/AGENT_HANDOFF_R160_M2_OPENAI_RERUN_2026-12-01.md'"
+        },
+        {
+          "code": "SURFACE_MISMATCH",
+          "locator": "CVF_SESSION/ACTIVE_SESSION_STATE.json#/activePhase",
+          "message": "activePhase differs across surfaces: CVF_SESSION/ACTIVE_SESSION_STATE.json#/activePhase='WORK_ORDER'; CVF_SESSION/handoffs/AGENT_HANDOFF_R161_F01_2026-12-03.md#Active phase='WORK_ORDER'; CVF_SESSION_MEMORY.md#Active phase='FREEZE'; IMPLEMENTATION_STATUS.json#/currentPhase='WORK_ORDER'"
+        },
+        {
+          "code": "SURFACE_MISMATCH",
+          "locator": "CVF_SESSION/ACTIVE_SESSION_STATE.json#/currentMode",
+          "message": "currentMode differs across surfaces: CVF_SESSION/ACTIVE_SESSION_STATE.json#/currentMode='WORK_ORDER'; CVF_SESSION/handoffs/AGENT_HANDOFF_R161_F01_2026-12-03.md#Current mode='WORK_ORDER'; CVF_SESSION_MEMORY.md#Current mode='FREEZE'"
+        }
+      ],
+      "notes": [],
+      "ok": false,
+      "outcome": "FAIL",
+      "reason": ""
+    },
+    {
+      "checkedControlIds": [],
+      "controlId": "CVF-DG-RANGE-01",
+      "findings": [],
+      "notes": [
+        "WORKTREE_SCOPE mode=WORKTREE_SCOPE base=None head=08158eab75bab0c41a883885ce6e727f45fb2519 candidates=16 deleted=0"
+      ],
+      "ok": true,
+      "outcome": "PASS",
+      "reason": ""
+    },
+    {
+      "checkedControlIds": [
+        "work_order_status_grammar",
+        "closeability_contract"
+      ],
+      "controlId": "CVF-DG-APPL-01",
+      "findings": [],
+      "notes": [
+        "checked: docs/work_orders/CCMAI_RUNTIME_161_F01_JOB_OUTPUT_CREDENTIALS.md"
+      ],
+      "ok": true,
+      "outcome": "PASS",
+      "reason": ""
+    },
+    {
+      "checkedControlIds": [
+        "CVF-DG-ROUTE-01"
+      ],
+      "controlId": "CVF-DG-ROUTE-01",
+      "findings": [],
+      "notes": [],
+      "ok": true,
+      "outcome": "NOT_APPLICABLE_WITH_REASON",
+      "reason": "no dispatch packet declares dispatchKind in scope"
+    },
+    {
+      "checkedControlIds": [
+        "milestone_coverage"
+      ],
+      "controlId": "CVF-DG-COV-01",
+      "findings": [],
+      "notes": [
+        "checked: docs/roadmaps/CCMA_CODE_REVIEW_REMEDIATION_2026-12-03.md, docs/work_orders/CCMAI_RUNTIME_161_F01_JOB_OUTPUT_CREDENTIALS.md",
+        "mechanical joins only; Local owns semantic acceptance"
+      ],
+      "ok": true,
+      "outcome": "PASS",
+      "reason": ""
+    },
+    {
+      "checkedControlIds": [],
+      "controlId": "CVF-DG-ACT-01",
+      "findings": [
+        {
+          "code": "ACT_ACTION_MISSING",
+          "locator": ".cvf/workspace-activation.json",
+          "message": "ACT_ACTION_MISSING: current action bindings required"
+        }
+      ],
+      "notes": [
+        "Mechanical evidence bindings; Local reviews semantic authority and invocation truth."
+      ],
+      "ok": false,
+      "outcome": "FAIL",
+      "reason": ""
+    }
+  ]
+}
+RUNNER_STDOUT_END
+RUNNER_STDERR_BEGIN
+
+RUNNER_STDERR_END
+RUNNER_EXIT_CODE: 2
+PACKET_SHA256_AFTER: 4e88b563cc4486cb2c7b08ce9d17c69da9251e7fb9f6b5c6683d5fa59d593a84
+
+STDERR:

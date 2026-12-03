@@ -16,6 +16,10 @@
     "RC": {
       "path": "docs/reviews/planning/CCMA_REPOSITORY_CONTINUITY_2026-11-06.md",
       "heading": "## Repository continuity criterion"
+    },
+    "CR7": {
+      "path": "docs/roadmaps/CCMA_CODE_REVIEW_REMEDIATION_2026-12-03.md",
+      "heading": "## Tiêu chí nghiệm thu đề xuất"
     }
   },
   "repairControls": {
