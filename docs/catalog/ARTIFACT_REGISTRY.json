@@ -5,6 +5,69 @@
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
     {
+      "id": "r162-dispatch-ready-replay-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/probes/r162_f02_20261203/dispatch_ready_post_activation_receipt.txt",
+      "status": "ACTIVE",
+      "description": "Independent R162 DISPATCH_READY activation replay; static scope only."
+    },
+    {
+      "id": "r162-dispatch-ready-review-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/R162_F02_DISPATCH_READY_INDEPENDENT_REVIEW_2026-12-03.md",
+      "status": "ACTIVE",
+      "description": "Independent exact DISPATCH_READY action review and activation preparation."
+    },
+    {
+      "id": "r161-frozen-handoff-20261203",
+      "family": "continuity",
+      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R161_F01_2026-12-03.md",
+      "status": "ACTIVE",
+      "description": "R161 scoped F01 frozen handoff."
+    },
+    {
+      "id": "r162-spec-review-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/R162_F02_SPEC_AND_SEED_REVIEW_2026-12-03.md",
+      "status": "ACTIVE",
+      "description": "Independent F02 SPEC and seed preparation review."
+    },
+    {
+      "id": "r162-tranche-20261203",
+      "family": "continuity",
+      "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-162.json",
+      "status": "ACTIVE",
+      "description": "F02 tranche DISPATCH_READY pending independent action review."
+    },
+    {
+      "id": "r162-authority-20261203",
+      "family": "continuity",
+      "path": "CVF_SESSION/authority/CCMAI-RUNTIME-162.json",
+      "status": "ACTIVE",
+      "description": "Immutable F02 dispatcher authority."
+    },
+    {
+      "id": "r162-f02-work-order-20261203",
+      "family": "continuity",
+      "path": "docs/work_orders/CCMAI_RUNTIME_162_F02_DEMO_RESET.md",
+      "status": "ACTIVE",
+      "description": "F02 DISPATCH_READY packet pending independent action review and activation."
+    },
+    {
+      "id": "r162-f02-spec-20261203",
+      "family": "continuity",
+      "path": "docs/specs/CR7_F02_DEMO_RESET_2026-12-03.md",
+      "status": "ACTIVE",
+      "description": "Draft F02 safe demo-reset SPEC pending independent review."
+    },
+    {
+      "id": "r161-closure-readback-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/R161_F01_COMMITTED_CLOSURE_READBACK_2026-12-03.md",
+      "status": "ACTIVE",
+      "description": "Independent R161 committed closure range readback; broader historical R150 issue remains."
+    },
+    {
       "id": "r161-review-pending-action-review-20261203",
       "family": "continuity",
       "path": "docs/reviews/R161_F01_VERIFY_REVIEW_PENDING_ACTION_REVIEW_2026-12-03.md",
@@ -6783,9 +6846,9 @@
     {
       "id": "continuity-initial-handoff",
       "family": "continuity",
-      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R161_F01_2026-12-03.md",
+      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R162_F02_2026-12-03.md",
       "status": "ACTIVE",
-      "description": "Current R161 F01 pre-dispatch handoff."
+      "description": "Current R162 F02 dispatch preparation handoff."
     },
     {
       "id": "r060-work-order",

@@ -2,7 +2,15 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "FREEZE", "activePhase": "FREEZE", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R161_F01_2026-12-03.md", "activeTranche": "CCMAI-RUNTIME-161", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "WORK_ORDER", "activePhase": "WORK_ORDER", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R162_F02_2026-12-03.md", "activeTranche": "CCMAI-RUNTIME-162", "parked": true} -->
+
+## Current R162 F02 dispatch preparation — 2026-12-03
+
+- Current mode: WORK_ORDER
+- Active phase: WORK_ORDER
+- Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R162_F02_2026-12-03.md
+
+CCMAI-RUNTIME-162 WORK_ORDER: independently review the committed seed and exact DISPATCH_READY F02 packet and action-specific activation before any BUILD or isolated fixture effect; preserve F03-F07, M2-04, M3, VN-15, R139, R151, R154/RC-01 and parked Facebook/Zalo OA.
 
 ## Current R161 scoped F01 closure — 2026-12-03
 
@@ -12,7 +20,7 @@ Memory class: POINTER_RECORD
 
 CCMAI-RUNTIME-161 FREEZE: finalize reviewed CLOSED activation and committed-range continuity; then prepare a separately governed F02 SPEC and work order covering exact-ID manifest, compatibility and concurrency. F02-F07, M2-04, M3, VN-15, R139, R151, R154/RC-01 and parked Facebook/Zalo OA remain open.
 
-Independent review returned CHANGES_REQUIRED (five findings); cap reached/exceeded. F01 unaccepted. See `docs/reviews/R161_F01_BOUNDED_SUCCESSOR_REPAIR_PROPOSAL_2026-12-03.md`, `docs/reviews/R161_F01_INDEPENDENT_IMPLEMENTATION_REVIEW_2026-12-03.md` and `docs/reviews/R161_JOB_OUTPUT_CREDENTIALS_WORKER_RETURN_2026-12-03.md`.
+Scoped F01 material `59ab03fad8e72a0db65a93861bcbb1a996e73dff` was independently accepted; final continuity commit and range review remain pending. Earlier CHANGES_REQUIRED, budget overruns and UNMET repair remain in history. F02–F07 remain open; the misleading edit helper is a separate frontend follow-up.
 
 ## Current R160 M2 single OpenAI rerun verification — 2026-12-01
 
@@ -249,11 +257,11 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: FREEZE
-- Active phase: FREEZE
-- Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R161_F01_2026-12-03.md
+- Current mode: WORK_ORDER
+- Active phase: WORK_ORDER
+- Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R162_F02_2026-12-03.md
 
-CCMAI-RUNTIME-160 FROZEN. Native rerun evidence accepted for the synthetic configuration. Next separately scoped M2-04 work verifies after-sync and resolves explicitly enabled path scope. M3 browser proof and VN-15 owner decision stay open. R139, R151 and R154/RC-01 remain held. Facebook/Zalo OA parked.
+CCMAI-RUNTIME-162 WORK_ORDER: independently review the committed seed and exact DISPATCH_READY F02 packet and action-specific activation before any BUILD or isolated fixture effect; preserve F03-F07, M2-04, M3, VN-15, R139, R151, R154/RC-01 and parked Facebook/Zalo OA.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 

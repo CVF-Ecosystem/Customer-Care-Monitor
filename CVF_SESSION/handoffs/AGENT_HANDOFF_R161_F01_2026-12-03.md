@@ -1,6 +1,6 @@
 # R161 F01 job output credentials
 
-Status: ACTIVE
+Status: CLOSED
 
 ## Current State
 
@@ -86,3 +86,5 @@ Final CLOSED packet SHA-256 `da4a9707cdf4fb48467749053399d5cfbd2529d77a7ae91e82e
 Final continuity first legacy preflight 6/7: tranche required exact REVIEW_PASS disposition and recorded closer. Corrected these record fields; this failed check is retained.
 
 Final workspace doctor PASS 29/29 on listed static checks, not live enforcement or hosted CI. After correcting the exact tranche fields, refreshed local and origin/main-to-HEAD legacy preflight each PASS 7/7. Root owns final continuity commit; independent committed-range verification remains pending.
+
+Superseded as active handoff by R162 F02 WORK_ORDER; R161 scoped closure and historical evidence remain unchanged.

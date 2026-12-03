@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_162_F02_DEMO_RESET.md",
+    "sha256": "5f81c6cac04bfbf28c9b497fc455890620e282c939d0d8fc6592a249fd173421",
+    "criteria": [
+      "F02"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-162.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "Only CR7 F02 is selected. The pinned Core checks and exact project SPEC and work order govern this action. Native fixture prerequisites remain independently controlled. The separately held R152 pack contributes no acceptance or verification dependency.",
+  "evidence": {
+    "path": "docs/reviews/R162_F02_DISPATCH_READY_INDEPENDENT_REVIEW_2026-12-03.md",
+    "sha256": "5748d9f853807ad148f19bdd1b7200b13f7170494464dc90e450e32990c8b6b6"
+  }
+}

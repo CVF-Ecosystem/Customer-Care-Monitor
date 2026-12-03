@@ -81,8 +81,8 @@
   },
   "schemaVersion": "1.0",
   "projectName": "Customer-Care-Monitor-AI",
-  "currentMode": "FREEZE",
-  "activePhase": "FREEZE",
+  "currentMode": "WORK_ORDER",
+  "activePhase": "WORK_ORDER",
   "phaseModel": [
     "INTAKE",
     "DESIGN",
@@ -92,11 +92,11 @@
     "REVIEW",
     "FREEZE"
   ],
-  "activeTranche": "CCMAI-RUNTIME-161",
-  "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R161_F01_2026-12-03.md",
-  "nextAllowedMove": "CCMAI-RUNTIME-161 FREEZE: finalize reviewed CLOSED activation and committed-range continuity; then prepare a separately governed F02 SPEC and work order covering exact-ID manifest, compatibility and concurrency. F02-F07, M2-04, M3, VN-15, R139, R151, R154/RC-01 and parked Facebook/Zalo OA remain open.",
+  "activeTranche": "CCMAI-RUNTIME-162",
+  "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R162_F02_2026-12-03.md",
+  "nextAllowedMove": "CCMAI-RUNTIME-162 WORK_ORDER: independently review the committed seed and exact DISPATCH_READY F02 packet and action-specific activation before any BUILD or isolated fixture effect; preserve F03-F07, M2-04, M3, VN-15, R139, R151, R154/RC-01 and parked Facebook/Zalo OA.",
   "parkedOperatorCheckpoint": "OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS: Facebook account and Zalo OA account setup/credentials/connectivity/live tests parked until owner resumes; prior local acceptance preserved.",
-  "activeRole": "Root CLOSER / ORCHESTRATOR / SESSION_SYNC_STEWARD / COMMIT_STEWARD; Sol 6.2 High independent REVIEWER",
+  "activeRole": "Root ORCHESTRATOR / Terra 6.1 High WORK_ORDER_AUTHOR / SESSION_SYNC_STEWARD; Sol 6.2 High independent REVIEWER",
   "updatedAt": "2026-12-01",
   "x-resolvedCoreCommit": "15e39450853184eb65dbde73398c69c3171a6241",
   "x-ownerRoadmapDiscipline": {

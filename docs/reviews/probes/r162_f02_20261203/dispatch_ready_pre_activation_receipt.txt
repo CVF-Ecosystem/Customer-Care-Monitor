@@ -1,0 +1,112 @@
+PACKET: docs/work_orders/CCMAI_RUNTIME_162_F02_DEMO_RESET.md
+PACKET_SHA256_BEFORE: 5f81c6cac04bfbf28c9b497fc455890620e282c939d0d8fc6592a249fd173421
+RUNNER_STDOUT_BEGIN
+{
+  "exitCode": 2,
+  "phase": "pre-dispatch",
+  "range": "WORKTREE_SCOPE mode=WORKTREE_SCOPE base=None head=1370970073d98b1d23b449b46fdc885d16a34ce0 candidates=13 deleted=0",
+  "results": [
+    {
+      "checkedControlIds": [],
+      "controlId": "CVF-DG-INST-01",
+      "findings": [],
+      "notes": [],
+      "ok": true,
+      "outcome": "PASS",
+      "reason": ""
+    },
+    {
+      "checkedControlIds": [],
+      "controlId": "CVF-DG-CONT-01",
+      "findings": [
+        {
+          "code": "SURFACE_MISMATCH",
+          "locator": "CVF_SESSION/ACTIVE_SESSION_STATE.json#/activeTranche",
+          "message": "activeTranche differs across surfaces: CVF_SESSION/ACTIVE_SESSION_STATE.json#/activeTranche='CCMAI-RUNTIME-162'; IMPLEMENTATION_STATUS.json#/activeTranche='CCMAI-RUNTIME-161'; CVF_SESSION/handoffs/AGENT_HANDOFF_R162_F02_2026-12-03.md#Active tranche='CCMAI-RUNTIME-162'"
+        },
+        {
+          "code": "CONFLICTING_ACTIVE_HANDOFF",
+          "locator": "CVF_SESSION/handoffs/AGENT_HANDOFF_R161_F01_2026-12-03.md",
+          "message": "a second handoff also declares an ACTIVE status"
+        }
+      ],
+      "notes": [],
+      "ok": false,
+      "outcome": "FAIL",
+      "reason": ""
+    },
+    {
+      "checkedControlIds": [],
+      "controlId": "CVF-DG-RANGE-01",
+      "findings": [],
+      "notes": [
+        "WORKTREE_SCOPE mode=WORKTREE_SCOPE base=None head=1370970073d98b1d23b449b46fdc885d16a34ce0 candidates=13 deleted=0"
+      ],
+      "ok": true,
+      "outcome": "PASS",
+      "reason": ""
+    },
+    {
+      "checkedControlIds": [
+        "work_order_status_grammar",
+        "closeability_contract"
+      ],
+      "controlId": "CVF-DG-APPL-01",
+      "findings": [],
+      "notes": [
+        "checked: docs/work_orders/CCMAI_RUNTIME_162_F02_DEMO_RESET.md"
+      ],
+      "ok": true,
+      "outcome": "PASS",
+      "reason": ""
+    },
+    {
+      "checkedControlIds": [
+        "CVF-DG-ROUTE-01"
+      ],
+      "controlId": "CVF-DG-ROUTE-01",
+      "findings": [],
+      "notes": [],
+      "ok": true,
+      "outcome": "NOT_APPLICABLE_WITH_REASON",
+      "reason": "no dispatch packet declares dispatchKind in scope"
+    },
+    {
+      "checkedControlIds": [
+        "milestone_coverage"
+      ],
+      "controlId": "CVF-DG-COV-01",
+      "findings": [],
+      "notes": [
+        "checked: docs/work_orders/CCMAI_RUNTIME_162_F02_DEMO_RESET.md",
+        "mechanical joins only; Local owns semantic acceptance"
+      ],
+      "ok": true,
+      "outcome": "PASS",
+      "reason": ""
+    },
+    {
+      "checkedControlIds": [],
+      "controlId": "CVF-DG-ACT-01",
+      "findings": [
+        {
+          "code": "ACT_ACTION_MISSING",
+          "locator": ".cvf/workspace-activation.json",
+          "message": "ACT_ACTION_MISSING: current action bindings required"
+        }
+      ],
+      "notes": [
+        "Mechanical evidence bindings; Local reviews semantic authority and invocation truth."
+      ],
+      "ok": false,
+      "outcome": "FAIL",
+      "reason": ""
+    }
+  ]
+}
+RUNNER_STDOUT_END
+RUNNER_STDERR_BEGIN
+
+RUNNER_STDERR_END
+RUNNER_EXIT_CODE: 2
+PACKET_SHA256_AFTER: 5f81c6cac04bfbf28c9b497fc455890620e282c939d0d8fc6592a249fd173421
