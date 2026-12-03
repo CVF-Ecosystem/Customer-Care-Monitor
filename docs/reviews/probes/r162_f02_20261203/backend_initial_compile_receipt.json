@@ -1,0 +1,41 @@
+{
+  "releaseBase": "a4a3bf776b8943da748b77e2ff7d8e9c71e51009",
+  "argv": [
+    "D:\\UNG DUNG AI\\TOOL AI 2026\\CVF-Workspace\\Customer-Care-Monitor\\.cvf\\runtime\\toolchain\\go\\bin\\go.exe",
+    "test",
+    "-c",
+    "-o",
+    "D:\\UNG DUNG AI\\TOOL AI 2026\\CVF-Workspace\\Customer-Care-Monitor\\.cvf\\runtime\\r162-f02-prepare\\bin",
+    "./api",
+    "./api/handlers"
+  ],
+  "settings": {
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOTOOLCHAIN": "local",
+    "GOOS": "linux",
+    "GOARCH": "amd64",
+    "CGO_ENABLED": "0"
+  },
+  "source": {
+    "backend/api/handlers/demo.go": "d72f856eb49ea32cc47aa9cf965aec83378fcbeb4e3f73c6ac77b61c0b511b64",
+    "backend/api/handlers/demo_provenance.go": "53c4b48529ed2255ceb332f6d8028676d72833145337a14aa918a3d1ff5b61a8",
+    "backend/api/handlers/demo_test.go": "e9d0e6fda4720186054cae11f16bc0a7a3d1fcd9f144de0255298c0ae0c89e27",
+    "backend/api/handlers/demo_reset_contract_test.go": "636566f1ec5bd6e162b2c8e7a659c4deaf5747c0ca320dbcd71b735b63f4942c",
+    "backend/api/handlers/jobs.go": "15f7703049cec371f75b39c651e6a2c84d137147ae1b67f3507e22abb6e47f0c",
+    "backend/api/handlers/job_outputs_test.go": "dc8f83161551c779949c81fcb72cad21e35ff1d7f3a8ffcabf444a3e7dab097b",
+    "backend/api/router.go": "30e93102668b27d66be6efe7d24c9c7ae24331aa420c51c86dbb88b6190277da",
+    "backend/api/router_cors_test.go": "ded1c37e07b306ec7c8eb074b4d1819531f278b24bd30c24c2dead98089869d4"
+  },
+  "startedUtc": "2026-12-03T14:56:39.037784+00:00",
+  "exit": 0,
+  "invocations": 1,
+  "seconds": 57.485,
+  "binaries": {
+    "api": "a451b02c29ea35eadbbbc232e10d8134c3d76c4ee9afce2c938253842241fe81",
+    "handlers": "8ff3470bfba09815f26c3669e04215699b61cd40763d4837bf3ab4d74477811a"
+  },
+  "postSourceMatch": true,
+  "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "finishedUtc": "2026-12-03T14:57:36.624257+00:00"
+}

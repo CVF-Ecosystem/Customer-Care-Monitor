@@ -64,15 +64,17 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   },
   "phase": "DISPATCH",
   "action": {
-    "kind": "IMPLEMENT",
+    "kind": "VERIFY",
     "selected": [
       "F02"
     ],
-    "owner": "Sol 6.2 Medium backend and Terra 6.1 High frontend IMPLEMENTATION_WORKER",
-    "output": "docs/reviews/R162_F02_DEMO_RESET_WORKER_RETURN_2026-12-03.md",
-    "budgetMinutes": 100,
-    "stop": "Stop on unresolved lock or DDL assumption, scope drift, fixture mismatch, ambiguous deletion, failed tests, exhausted budget or unsafe cleanup.",
-    "next": "Independent SPEC and exact work-order review, immutable seed commit and exact activation precede BUILD."
+    "owner": "Sol 6.2 Medium VERIFY_WORKER",
+    "output": "docs/reviews/R162_F02_DIAGNOSTIC_WORKER_RETURN_2026-12-03.md",
+    "budgetMinutes": 5,
+    "stop": "Stop on unsafe local fixture identity, pin drift, unexpected errors, time or cleanup limits; no retry or product change.",
+    "next": "Independent review classifies observed cause and remaining unknowns before any repair decision.",
+    "question": "Which bounded native metadata or JSON predicate stage explains the F02 reset 500, and can the independent child insert failure be classified?",
+    "sourceBoundary": "Exact retained R162 candidate and previously compiled handlers binary; locally isolated synthetic MySQL and bounded SQL diagnostics only, no product edits or Go compilation."
   },
   "rows": [
     {
@@ -90,11 +92,16 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
     },
     {
       "id": "F02",
-      "state": "NOT_STARTED",
-      "gap": "Exact demo import provenance, safe reset, compatibility, and concurrent writer safety are not implemented or verified.",
+      "state": "IMPLEMENTED_UNPROVED",
+      "gap": "Initial candidate reset returned 500 before deletion; six native handler groups failed, exact cause unknown.",
       "owner": "Root ORCHESTRATOR",
-      "destination": "R162 independently reviewed SPEC and bounded work order.",
-      "evidence": []
+      "destination": "Finite same-fixture diagnostic and independent causal review before separately bounded repair.",
+      "evidence": [
+        {
+          "path": "docs/reviews/R162_F02_DEMO_RESET_WORKER_RETURN_2026-12-03.md",
+          "sha256": "125e83d87b88d0d6dfc048309e9c064f6caa571ec93f300197c42135a2017bb9"
+        }
+      ]
     },
     {
       "id": "F03",
@@ -140,7 +147,7 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   "supportingWork": [],
   "conclusions": {
     "tranche": "PENDING",
-    "trancheSummary": "R162 F02 draft awaiting independent SPEC, immutable seed and exact dispatch review.",
+    "trancheSummary": "Initial native campaign failed; bounded VERIFY diagnostic pending independent review and activation",
     "trancheEvidence": [],
     "product": "PENDING",
     "productSummary": "F02–F07 remain open; F01 accepted only within scoped evidence.",
@@ -153,3 +160,15 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
 ## Fixture prerequisite — subject to exact action review
 
 Before any worker fixture effect confirm `DOCKER_HOST` and `DOCKER_CONTEXT` unset, selected Docker context `desktop-linux` at the local named-pipe endpoint, and exact owned-resource identity. Use separate R162-owned names and labels for an internal-only network and MySQL container, tmpfs database with synthetic credentials, no published ports, no egress, and image `mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b`. Verify image, IDs, network isolation, ports, tmpfs, ownership and current native InnoDB/DDL before deletion tests. Reuse the verified JSON-inspection approach, record exact commands, monotonic budget and cleanup reserve, fail closed on ambiguity and clean only matching owned IDs with final readback. This paragraph is preparation, not a release.
+
+## Initial backend campaign hold
+
+Original worker return archived byte-identically as `docs/reviews/probes/r162_f02_20261203/initial_worker_return_original.txt` SHA-256 `39f6e764a1684ac4716cd29455223a1c4e8a1f898c48f4c9d0f23d306f4a41e4`; corrected role-field-only return `docs/reviews/R162_F02_DEMO_RESET_WORKER_RETURN_2026-12-03.md` SHA-256 `55724610e760d86c0ca64c06b1c018b885821e768e7c2ea102178d7f03ed2652` records one compile exit 0 and one native fixture campaign: API 1/1 passed; handlers 8/14 passed, six groups failed, zero skips, cleanup verified. Valid reset returned HTTP 500 before deletion; SQL/collation cause remains hypothesis, not established. Stop dependent implementation; a separately reviewed finite diagnostic may use existing remaining fixture budget. Frontend first batch 30/31 and grouped repair 34/34/typecheck pass are retained; no failed completed frontend repair outcome is established. No F02 acceptance.
+
+## Finite native diagnostic amendment — pending review and activation
+
+This is a separate VERIFY diagnostic, not a repair or F02 acceptance. No fixture or test starts before independent exact packet/harness review, action activation, gates, dispatch continuity commit and Root release. Preserve initial return, one backend compile, first fixture 1/3, frontend 30/31 failure followed by one frontend grouped repair 34/34 and one typecheck. Backend repair rounds remain zero; if later repair conflicts with the original one-consolidated-round wording, review an explicit cumulative amendment first. No Go compile, product/test source change, provider or external effect in this diagnostic.
+
+Use exactly one new owned local internal MySQL fixture, pinned image and local endpoint as above; second of three cumulative fixture attempts. Exact independently reviewed runtime harness `.cvf/runtime/r162-f02-prepare/diagnose_native.py` SHA-256 `3bff4cf8f1f5e693dc8d1ab2f6d5ba85b8a03aafd912ba0f7874599c83d7326d`, byte-identical archived copy `docs/reviews/probes/r162_f02_20261203/diagnose_native_reviewed.py.txt`; pin and compare prior source/binary/fixture harness, and invoke once via `python -B .cvf/runtime/r162-f02-prepare/diagnose_native.py` only after explicit release. Monotonic ceiling 300 seconds including 90 seconds cleanup reserve, readiness <=60 seconds, up to 11 synthetic SQL CLI stages plus 2 conditional Performance Schema stages; no retry, no raw SQL arguments, database messages, SQL_TEXT, credentials or package streams in retained evidence. Capture only fixed stage, numeric errno, SQLSTATE and counts.
+
+If the direct probes do not reproduce a deterministic metadata or exact job locking error with a positive control, one conditional invocation of the original unchanged handlers binary `8ff3470bfba09815f26c3669e04215699b61cd40763d4837bf3ab4d74477811a`, anchored exactly to `TestR162DemoMixedPreservesRowsAndIdempotence`, may run in a fresh empty logical schema on the same owned daemon, only after verifying Performance Schema and all pin/identity/time controls. It executes the original synthetic test setup and may delete owned synthetic records if the 500 does not recur; it cannot touch external or real data. If safe instrumentation cannot be verified, skip fallback and return BLOCKED/UNKNOWN. Only fixed query-stage signatures and errno/SQLSTATE/count are retained; no raw statement text. Stop on any unexpected error, identity drift, time limit, unsafe environment or cleanup uncertainty; confirm exact owned resources absent. A successful SQL control alone proves neither actual app behavior nor concurrency safety. Independent review decides the evidence and a separately bounded cumulative repair plan; no automatic repair follows.

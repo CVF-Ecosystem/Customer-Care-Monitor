@@ -5451,10 +5451,16 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - Independent exact R162 ACTIVE post-activation replay; static scope only.: `docs/reviews/probes/r162_f02_20261203/active_post_activation_receipt.txt`
 - Independent exact R162 ACTIVE action review.: `docs/reviews/R162_F02_ACTIVE_ACTION_INDEPENDENT_REVIEW_2026-12-03.md`
 - Immutable F02 dispatcher authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-162.json`
+- Independent R162 diagnostic activation replay; static only.: `docs/reviews/probes/r162_f02_20261203/diagnostic_post_activation_receipt.txt`
+- Independent exact R162 finite diagnostic action review.: `docs/reviews/R162_F02_DIAGNOSTIC_ACTION_INDEPENDENT_REVIEW_2026-12-03.md`
+- Reviewed exact diagnostic harness bytes; separate release required.: `docs/reviews/probes/r162_f02_20261203/diagnose_native_reviewed.py.txt`
+- Independent diagnostic rebind post-activation replay, static scope.: `docs/reviews/probes/r162_f02_20261203/diagnostic_rebound_post_activation_receipt.txt`
+- Independent exact diagnostic role-field rebind review.: `docs/reviews/R162_F02_DIAGNOSTIC_REBIND_INDEPENDENT_REVIEW_2026-12-03.md`
 - Independent R162 DISPATCH_READY activation replay; static scope only.: `docs/reviews/probes/r162_f02_20261203/dispatch_ready_post_activation_receipt.txt`
 - Independent exact DISPATCH_READY action review and activation preparation.: `docs/reviews/R162_F02_DISPATCH_READY_INDEPENDENT_REVIEW_2026-12-03.md`
 - Draft F02 safe demo-reset SPEC pending independent review.: `docs/specs/CR7_F02_DEMO_RESET_2026-12-03.md`
 - F02 ACTIVE packet pending independent action review and activation.: `docs/work_orders/CCMAI_RUNTIME_162_F02_DEMO_RESET.md`
+- Initial F02 worker return blocked after native backend campaign failures.: `docs/reviews/R162_F02_DEMO_RESET_WORKER_RETURN_2026-12-03.md`
 - Independent F02 SPEC and seed preparation review.: `docs/reviews/R162_F02_SPEC_AND_SEED_REVIEW_2026-12-03.md`
 - F02 BUILD preparation pending independent action review and activation.: `CVF_SESSION/tranches/CCMAI-RUNTIME-162.json`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.json`

@@ -4,13 +4,13 @@ Memory class: POINTER_RECORD
 
 <!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R162_F02_2026-12-03.md", "activeTranche": "CCMAI-RUNTIME-162", "parked": true} -->
 
-## Current R162 F02 ACTIVE preparation — 2026-12-03
+## Current R162 finite diagnostic preparation — 2026-12-03
 
 - Current mode: BUILD
 - Active phase: BUILD
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R162_F02_2026-12-03.md
 
-CCMAI-RUNTIME-162 BUILD: obtain independent review and action-specific activation for the exact ACTIVE F02 packet before bounded implementation or isolated fixture effects; preserve F03-F07, M2-04, M3, VN-15, R139, R151, R154/RC-01 and parked Facebook/Zalo OA.
+CCMAI-RUNTIME-162 BUILD: independently review and activate the exact finite native diagnostic packet before any fixture effect; no repair or product acceptance is released; preserve F03-F07, M2-04, M3, VN-15, R139, R151, R154/RC-01 and parked Facebook/Zalo OA.
 
 ## Current R161 scoped F01 closure — 2026-12-03
 
@@ -261,7 +261,7 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 - Active phase: BUILD
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R162_F02_2026-12-03.md
 
-CCMAI-RUNTIME-162 BUILD: obtain independent review and action-specific activation for the exact ACTIVE F02 packet before bounded implementation or isolated fixture effects; preserve F03-F07, M2-04, M3, VN-15, R139, R151, R154/RC-01 and parked Facebook/Zalo OA.
+CCMAI-RUNTIME-162 BUILD: independently review and activate the exact finite native diagnostic packet before any fixture effect; no repair or product acceptance is released; preserve F03-F07, M2-04, M3, VN-15, R139, R151, R154/RC-01 and parked Facebook/Zalo OA.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 

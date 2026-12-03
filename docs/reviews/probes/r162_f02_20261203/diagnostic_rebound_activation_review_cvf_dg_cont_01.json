@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_162_F02_DEMO_RESET.md",
+    "sha256": "fa64b2ae5fa813320a6d9cd040d8c093ecdc1c3f687c608607b09cf0b949100c",
+    "criteria": [
+      "F02"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-162.json",
+  "decision": "ACCEPTED",
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-CONT-01",
+  "observedInvocation": {
+    "path": "docs/reviews/probes/r162_f02_20261203/diagnostic_rebound_pre_activation_receipt.txt",
+    "sha256": "396b9d895fd5a4beb5734b54932e50d29e61a36043763c108b82d346bbbc4623"
+  },
+  "observedOutcome": "PASS"
+}

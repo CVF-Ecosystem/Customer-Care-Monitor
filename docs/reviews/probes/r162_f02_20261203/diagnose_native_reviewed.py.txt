@@ -1,0 +1,394 @@
+"""R162 finite native SQL discriminator. Requires a separate approved VERIFY action."""
+
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import uuid
+from pathlib import Path
+
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+RUNTIME = HERE.parent
+HARNESS_SHA = "acfc1dfa3edf26a2a3a5091c5d6e220ccca0548389280a189553fd5c3a7b6139"
+COMPILE_SHA = "09ac4f5eceac32bbb9f258e944011d1559f6457e5ef444fa5f39a2e85206b5ae"
+INITIAL_NATIVE_SHA = "f7c9adbd174657fb24922f428c0f3de644dbaa2c8c6c56defff0fab8a49404ca"
+TOTAL_SECONDS = 300
+CLEANUP_SECONDS = 90
+MAX_SQL_INVOCATIONS = 13
+OWNER_LABEL = "cvf.r162.f02-diagnostic-owner"
+STAGE_NAMES = (
+    "schema_seed", "metadata_current", "metadata_unaliased_control",
+    "json_jobs_projection", "json_delivery_projection",
+    "json_jobs_current_lock", "json_delivery_current_lock",
+    "json_jobs_source_lock_control", "json_delivery_source_lock_control",
+    "child_insert_original", "child_insert_valid_json",
+    "performance_schema_setup", "performance_schema_classification",
+)
+
+CHANNEL = "f02abcd1-0000-4000-8000-000000000001"
+RESULT = "f02abcd1-0000-4000-8000-000000000002"
+CONVERSATION = "f02abcd1-0000-4000-8000-000000000003"
+UNRELATED = "f02abcd1-0000-4000-8000-000000000004"
+MESSAGE = "f02abcd1-0000-4000-8000-000000000005"
+LABELS = {"exact", "upper", "wrapped", "unrelated", "malformed", "owned"}
+EXPECTED_LABELS = {"exact", "upper", "wrapped"}
+SQL_ERROR = re.compile(r"^ERROR (\d+) \(([0-9A-Z]{5})\)", re.MULTILINE)
+IDENTIFIER = re.compile(r"^[a-zA-Z0-9_]+$")
+DETERMINISTIC_SQL_ERRNOS = {1054, 1060, 1064, 1066, 1109, 1253, 1267, 1305, 3141, 3143, 3854}
+FALLBACK_TEST = "TestR162DemoMixedPreservesRowsAndIdempotence"
+FALLBACK_SCHEMA = "r162_candidate"
+ALLOWED_FALLBACK_STAGES = {
+    "metadata_json_target", "jobs_json_lock", "delivery_json_lock", "first_delete",
+    "unlocated_prepare", "unlocated_execute", "other_statement",
+}
+
+
+def sha(path: Path) -> str:
+    with path.open("rb") as contents:
+        return hashlib.file_digest(contents, "sha256").hexdigest()
+
+
+def load_harness():
+    path = HERE / "verify_backend.py"
+    if sha(path) != HARNESS_SHA:
+        raise RuntimeError("Initial harness bytes changed")
+    sys.dont_write_bytecode = True
+    spec = importlib.util.spec_from_file_location("r162_reviewed_fixture", path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError("Initial harness import unavailable")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.OWNERSHIP = OWNER_LABEL
+    return module
+
+
+def seed_sql() -> str:
+    rows = (
+        ("exact", CHANNEL), ("upper", CHANNEL.upper()),
+        ("wrapped", CHANNEL), ("unrelated", UNRELATED), ("malformed", UNRELATED),
+    )
+    jobs, deliveries = [], []
+    for label, target in rows:
+        job = f"JSON_ARRAY('{target}')"
+        result = f"JSON_ARRAY('{target.replace(CHANNEL, RESULT).replace(CHANNEL.upper(), RESULT.upper())}')"
+        if label == "wrapped":
+            job, result = f"JSON_QUOTE({job})", f"JSON_QUOTE({result})"
+        elif label == "malformed":
+            job = result = "JSON_QUOTE('malformed unrelated synthetic content')"
+        jobs.append(f"('{label}', {job})")
+        deliveries.append(f"('{label}', {result})")
+    jobs.append(f"('owned', JSON_ARRAY('{CHANNEL}'))")
+    return f"""
+CREATE TABLE channels (id CHAR(36) PRIMARY KEY) ENGINE=InnoDB;
+CREATE TABLE job_results (id CHAR(36) PRIMARY KEY) ENGINE=InnoDB;
+CREATE TABLE conversations (
+    id CHAR(36) PRIMARY KEY, channel_id CHAR(36) NOT NULL,
+    CONSTRAINT causal_channel_fk FOREIGN KEY (channel_id) REFERENCES channels(id)
+) ENGINE=InnoDB;
+CREATE TABLE messages (
+    id CHAR(36) PRIMARY KEY, conversation_id CHAR(36) NOT NULL, raw_data JSON,
+    CONSTRAINT causal_conversation_fk FOREIGN KEY (conversation_id) REFERENCES conversations(id)
+) ENGINE=InnoDB;
+CREATE TABLE jobs (id CHAR(36) PRIMARY KEY, input_channel_ids JSON NOT NULL) ENGINE=InnoDB;
+CREATE TABLE notification_delivery_manifests (id CHAR(36) PRIMARY KEY, captured_result_ids JSON NOT NULL) ENGINE=InnoDB;
+INSERT INTO channels VALUES ('{CHANNEL}'), ('{UNRELATED}');
+INSERT INTO job_results VALUES ('{RESULT}'), ('{UNRELATED}');
+INSERT INTO conversations VALUES ('{CONVERSATION}', '{CHANNEL}');
+INSERT INTO jobs VALUES {', '.join(jobs)};
+INSERT INTO notification_delivery_manifests VALUES {', '.join(deliveries)};
+SELECT COUNT(*) FROM information_schema.REFERENTIAL_CONSTRAINTS
+    WHERE CONSTRAINT_SCHEMA=DATABASE()
+      AND CONSTRAINT_NAME IN ('causal_channel_fk','causal_conversation_fk')
+      AND DELETE_RULE IN ('NO ACTION','RESTRICT');
+SELECT VERSION(), @@session.transaction_isolation, @@session.collation_database;
+"""
+
+
+def metadata_sql(aliased: bool) -> str:
+    if aliased:
+        field_list = "CHARACTER_SET_NAME AS charset, COLLATION_NAME AS collation"
+    else:
+        field_list = "CHARACTER_SET_NAME, COLLATION_NAME"
+    return ";\n".join(
+        f"SELECT {field_list} FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() "
+        f"AND TABLE_NAME = '{table}' AND COLUMN_NAME = '{column}'"
+        for table, column in (("channels", "id"), ("job_results", "id"), ("conversations", "channel_id"))
+    )
+
+
+def projection_sql(kind: str, charset: str, collation: str, locking: str = "") -> str:
+    source, column, target, value = (
+        ("jobs", "input_channel_ids", "channels", CHANNEL) if kind == "jobs"
+        else ("notification_delivery_manifests", "captured_result_ids", "job_results", RESULT)
+    )
+    sql = f"""SELECT src.id FROM {source} AS src
+JOIN JSON_TABLE(
+    CASE WHEN JSON_TYPE(src.{column}) = 'STRING'
+        AND JSON_VALID(JSON_UNQUOTE(src.{column})) THEN CAST(JSON_UNQUOTE(src.{column}) AS JSON)
+        ELSE src.{column} END,
+    '$[*]' COLUMNS (reference_id VARCHAR(512) PATH '$' NULL ON ERROR)) refs
+JOIN {target} parent ON parent.id = (CONVERT(refs.reference_id USING {charset}) COLLATE {collation})
+WHERE parent.id IN ('{value}')"""
+    if kind == "jobs":
+        sql += " AND src.id NOT IN ('owned')"
+    return f"START TRANSACTION; {sql} LIMIT 1 {locking}; ROLLBACK;" if locking else sql
+
+
+def child_sql(raw_data: str) -> str:
+    return (
+        "START TRANSACTION; "
+        f"INSERT INTO messages (id,conversation_id,raw_data) VALUES ('{MESSAGE}','{CONVERSATION}','{raw_data}'); "
+        "SELECT ROW_COUNT(); ROLLBACK;"
+    )
+
+
+def run_sql(harness, database: str, evidence: dict, stage: str, statements: str, *,
+            admin: bool = False) -> tuple[list[str], int | None]:
+    history = evidence["sql"]
+    harness.check(stage in STAGE_NAMES and len(history) < MAX_SQL_INVOCATIONS, "Unexpected SQL stage or count")
+    worker = (
+        'exec env MYSQL_PWD="$MYSQL_PASSWORD" mysql --protocol=tcp -h 127.0.0.1 '
+        '--user=r162worker --database=r162 --batch --skip-column-names --execute="$1"'
+    )
+    root = ('exec env MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql --protocol=socket '
+            '--user=root --batch --skip-column-names --execute="$1"')
+    started = time.monotonic()
+    record = {"stage": stage, "exit": None, "statementSha256": hashlib.sha256(statements.encode("utf-8")).hexdigest()}
+    history.append(record)
+    # SQL statements are fixed synthetic inputs. Raw client streams stay in memory.
+    result = harness.docker("exec", database, "sh", "-c", root if admin else worker, "r162-probe", statements, timeout=12)
+    rows = result.stdout.splitlines()
+    record.update(exit=result.returncode, rowCount=len(rows), seconds=round(time.monotonic() - started, 3))
+    native = SQL_ERROR.search(result.stderr)
+    if result.returncode:
+        harness.check(result.returncode == 1 and native is not None, f"{stage} did not return a classified native SQL error")
+        code, state = native.groups()
+        record.update(mysqlErrno=int(code), sqlState=state)
+        return [], int(code)
+    harness.check(native is None and not result.stderr.strip(), f"{stage} returned unclassified native client output")
+    return rows, None
+
+
+def diagnostic_checks(harness, database: str, evidence: dict) -> dict:
+    seed, seed_error = run_sql(harness, database, evidence, "schema_seed", seed_sql())
+    harness.check(seed_error is None and len(seed) == 2 and seed[0] == "2", "Synthetic schema or restrictive FK identity drift")
+    native = seed[1].split("\t")
+    harness.check(len(native) == 3 and re.fullmatch(r"[0-9A-Za-z.-]+", native[0])
+                  and re.fullmatch(r"[A-Z-]+", native[1]) and IDENTIFIER.fullmatch(native[2]),
+                  "Unexpected MySQL version, collation or isolation metadata")
+    evidence["server"] = dict(zip(("version", "sessionIsolation", "defaultCollation"), native))
+    current, metadata_error = run_sql(harness, database, evidence, "metadata_current", metadata_sql(True))
+    control, control_error = run_sql(harness, database, evidence, "metadata_unaliased_control", metadata_sql(False))
+    harness.check(control_error is None and len(control) == 3, "Native metadata control is unavailable")
+    encodings = [tuple(row.split("\t")) for row in control]
+    harness.check(all(len(pair) == 2 and all(IDENTIFIER.fullmatch(token) for token in pair) for pair in encodings),
+                  "Unexpected native metadata encoding")
+    harness.check(encodings[0] == encodings[2], "Channel reference uses a different native collation")
+    harness.check(metadata_error is not None or current == control, "Metadata aliases changed the native result")
+    evidence["nativeEncodings"] = dict(zip(("channel", "result", "channelReference"), encodings))
+
+    errors = {}
+    for kind, (charset, collation) in zip(("jobs", "delivery"), encodings):
+        for stage, locking in (("projection", ""), ("current_lock", "FOR UPDATE"), ("source_lock_control", "FOR UPDATE OF src")):
+            name = f"json_{kind}_{stage}"
+            rows, error = run_sql(harness, database, evidence, name, projection_sql(kind, charset, collation, locking))
+            errors[name] = error
+            if error is None:
+                expected = (len(rows) == 1 and rows[0] in EXPECTED_LABELS) if locking else (len(rows) == 3 and set(rows) == EXPECTED_LABELS)
+                harness.check(expected and set(rows).issubset(LABELS), f"{name} did not produce the expected synthetic match classes")
+                evidence["sql"][-1]["matches"] = sorted(rows)
+
+    original, child_error = run_sql(harness, database, evidence, "child_insert_original", child_sql(""))
+    valid, child_control = run_sql(harness, database, evidence, "child_insert_valid_json", child_sql("{}"))
+    harness.check(child_control is None and valid == ["1"], "Valid synthetic child control failed")
+    harness.check(child_error is not None or original == ["1"], "Unexpected malformed-child behavior")
+    candidates = {"metadata_current": metadata_error, "json_jobs_current_lock": errors["json_jobs_current_lock"]}
+    observed = {stage: code for stage, code in candidates.items() if code in DETERMINISTIC_SQL_ERRNOS}
+    return {"metadataErrno": metadata_error, "jsonStageErrnos": errors, "childErrno": child_error,
+            "beforeDeleteStageReproduced": bool(observed), "deterministicBeforeDeleteErrors": observed}
+
+
+def run_fallback(harness, database: str, network: str, name: str, owner: str, evidence: dict, password: str) -> None:
+    check = harness.check
+    fallback = {"status": "PRECHECK", "test": FALLBACK_TEST}
+    evidence["fallback"] = fallback
+    check(harness.docker_deadline - time.monotonic() > 92, "Insufficient time for separate Performance Schema fallback")
+    setup = f"""
+SELECT @@performance_schema;
+UPDATE performance_schema.setup_consumers SET ENABLED='YES'
+    WHERE NAME IN ('events_statements_current','events_statements_history_long');
+SELECT COUNT(*) FROM performance_schema.setup_consumers
+    WHERE ENABLED='YES' AND NAME IN ('events_statements_current','events_statements_history_long');
+SELECT COUNT(*) FROM performance_schema.setup_instruments
+    WHERE ENABLED='YES' AND NAME IN ('statement/sql/select','statement/com/Prepare','statement/com/Execute');
+CREATE DATABASE {FALLBACK_SCHEMA};
+GRANT ALL ON {FALLBACK_SCHEMA}.* TO 'r162worker'@'%';
+TRUNCATE TABLE performance_schema.events_statements_history_long;
+"""
+    readiness, error = run_sql(harness, database, evidence, "performance_schema_setup", setup, admin=True)
+    if error is not None or readiness != ["1", "2", "3"]:
+        fallback["status"] = "NOT_RUN_PERFORMANCE_SCHEMA_UNAVAILABLE"
+        raise harness.VerifyError("Performance Schema preconditions did not pass; no app test launched")
+    check(harness.inspect("image", harness.RUNNER)["Id"] == harness.RUNNER, "Exact pinned runner image unavailable")
+    check(harness.verify_bytes(HERE / "bin", HERE / "compile_receipt.json", COMPILE_SHA) == evidence["binarySha256"],
+          "Source or binary pin changed before fallback")
+    dsn = f"r162worker:{password}@tcp({database}:3306)/{FALLBACK_SCHEMA}?charset=utf8mb4&parseTime=true&loc=UTC"
+    argv = [
+        "run", "--name", name, "--label", f"{OWNER_LABEL}={owner}", "--network", network, "--rm", "--pull", "never",
+        "--env", "TEST_DB_DSN", "--mount", f"type=bind,source={HERE / 'bin'},target=/tests,readonly",
+        "--entrypoint", "/tests/handlers.test", harness.RUNNER, f"-test.run=^{FALLBACK_TEST}$",
+        "-test.v", "-test.count=1", "-test.timeout=60s",
+    ]
+    fallback.update(status="STARTED", argv=["docker", "--context", harness.CONTEXT, *argv], runnerImageId=harness.RUNNER)
+    evidence["packageRuns"] = 1
+    app = harness.docker(*argv, env=dict(os.environ, TEST_DB_DSN=dsn), timeout=72)
+    streams = app.stdout + app.stderr
+    started = re.findall(r"^=== RUN\s+(Test\w+)\s*$", streams, re.MULTILINE)
+    healthy_failure = bool(re.search(
+        r'HTTP 500 status="" error="reset_demo_data_failed", expected HTTP 200 "reset"', streams,
+    ))
+    fallback.update(exit=app.returncode, exactCase=started == [FALLBACK_TEST], observedResetHTTP500=healthy_failure,
+                    skipped=bool(re.search(r"^\s*--- SKIP:", streams, re.MULTILINE)))
+    # There is one test process and no other connections to the fresh candidate
+    # schema. SQL_TEXT is only a server-side selector, never an output column.
+    history = f"""
+SELECT stage, errno, sql_state, COUNT(*)
+FROM (
+    SELECT CASE
+        WHEN SQL_TEXT LIKE '%CHARACTER_SET_NAME AS charset%' AND SQL_TEXT LIKE '%COLLATION_NAME AS collation%'
+            THEN 'metadata_json_target'
+        WHEN SQL_TEXT LIKE '%JOIN JSON_TABLE%' AND SQL_TEXT LIKE '%input_channel_ids%'
+            THEN 'jobs_json_lock'
+        WHEN SQL_TEXT LIKE '%JOIN JSON_TABLE%' AND SQL_TEXT LIKE '%captured_result_ids%'
+            THEN 'delivery_json_lock'
+        WHEN SQL_TEXT LIKE 'DELETE FROM %tenant_id = % AND id IN %' THEN 'first_delete'
+        WHEN EVENT_NAME='statement/com/Prepare' THEN 'unlocated_prepare'
+        WHEN EVENT_NAME='statement/com/Execute' THEN 'unlocated_execute'
+        ELSE 'other_statement'
+    END AS stage, COALESCE(MYSQL_ERRNO, 0) AS errno, COALESCE(RETURNED_SQLSTATE, '00000') AS sql_state
+    FROM performance_schema.events_statements_history_long
+    WHERE CURRENT_SCHEMA='{FALLBACK_SCHEMA}'
+      AND (MYSQL_ERRNO > 0 OR SQL_TEXT LIKE '%CHARACTER_SET_NAME AS charset%'
+           OR SQL_TEXT LIKE '%JOIN JSON_TABLE%' OR SQL_TEXT LIKE 'DELETE FROM %tenant_id = % AND id IN %')
+) summary
+GROUP BY stage, errno, sql_state
+ORDER BY stage, errno, sql_state;
+"""
+    results, row_error = run_sql(harness, database, evidence, "performance_schema_classification", history, admin=True)
+    check(row_error is None, "Performance Schema diagnostic read failed")
+    sanitized = []
+    for row in results:
+        fields = row.split("\t")
+        check(len(fields) == 4 and fields[0] in ALLOWED_FALLBACK_STAGES and fields[1].isdigit()
+              and re.fullmatch(r"[A-Z0-9]{5}", fields[2]) and fields[3].isdigit(),
+              "Unclassified Performance Schema result")
+        stage, errno, state, count = fields
+        sanitized.append({"stage": stage, "mysqlErrno": int(errno), "sqlState": state, "count": int(count)})
+    fallback["stmtEvidence"] = sanitized
+    check(fallback["exactCase"] and not fallback["skipped"] and app.returncode == 1 and healthy_failure,
+          "Pinned original case did not reproduce expected pre-delete HTTP failure")
+    fallback["status"] = "OBSERVED"
+    fallback["exactStageObserved"] = any(row["mysqlErrno"] and row["stage"] in {
+        "metadata_json_target", "jobs_json_lock", "delivery_json_lock",
+    } for row in sanitized)
+
+
+def main() -> int:
+    if Path.cwd().resolve() != ROOT:
+        raise RuntimeError("Run only from the project root")
+    harness = load_harness()
+    check = harness.check
+    owner = uuid.uuid4().hex
+    prefix = f"ccma-r162-f02-diag-{owner[:12]}"
+    network, database = prefix + "-net", prefix + "-db"
+    runner = prefix + "-runner"
+    output = RUNTIME / prefix
+    output.mkdir(exist_ok=False)
+    evidence = {"startedUtc": harness.stamp(), "harnessSha256": sha(Path(__file__)), "fixtureHarnessSha256": HARNESS_SHA,
+                "initialNativeSha256": INITIAL_NATIVE_SHA, "compileReceiptSha256": COMPILE_SHA, "owner": owner,
+                "network": network, "database": database, "runner": runner, "sql": [], "cleanup": [], "goCompiles": 0,
+                "packageRuns": 0, "providerCalls": 0, "fixtureAttempt": 2}
+    started = time.monotonic()
+    end = started + TOTAL_SECONDS
+    harness.docker_deadline = end - CLEANUP_SECONDS
+    launched = False
+    archive = ROOT / "docs/reviews/probes/r162_f02_20261203/backend_initial_native_receipt.json"
+    try:
+        check(sha(archive) == INITIAL_NATIVE_SHA, "Initial failed native evidence changed")
+        evidence["binarySha256"] = harness.verify_bytes(HERE / "bin", HERE / "compile_receipt.json", COMPILE_SHA)
+        evidence["localDocker"] = harness.verify_local_docker()
+        mysql_id = harness.inspect("image", harness.MYSQL)["Id"]
+        check(mysql_id == harness.MYSQL.split("@")[1], "Pinned MySQL image unavailable")
+        check(network not in harness.names("network") and not ({database, runner} & harness.names("container")),
+              "Fixture name collision")
+        launched = True
+        net_argv = ["network", "create", "--driver", "bridge", "--internal", "--label", f"{OWNER_LABEL}={owner}", network]
+        evidence["networkCreateArgv"] = ["docker", "--context", harness.CONTEXT, *net_argv]
+        evidence["createdNetworkId"] = harness.checked_docker(*net_argv)
+        net = harness.inspect("network", network)
+        harness.require_owned(net, "network", network, owner)
+        check(net["Id"] == evidence["createdNetworkId"] and net["Internal"] is True and net["Driver"] == "bridge"
+              and not net.get("Containers"), "New owned internal bridge verification failed")
+        passwords = dict(os.environ, MYSQL_ROOT_PASSWORD=uuid.uuid4().hex, MYSQL_PASSWORD=uuid.uuid4().hex,
+                         MYSQL_USER="r162worker", MYSQL_DATABASE="r162")
+        db_argv = ["run", "--detach", "--name", database, "--label", f"{OWNER_LABEL}={owner}", "--network", network,
+                   "--pull", "never", "--tmpfs", "/var/lib/mysql", "-e", "MYSQL_ROOT_PASSWORD", "-e", "MYSQL_PASSWORD",
+                   "-e", "MYSQL_USER", "-e", "MYSQL_DATABASE", harness.MYSQL, "--skip-log-bin"]
+        evidence["dbRunArgv"] = ["docker", "--context", harness.CONTEXT, *db_argv]
+        evidence["createdDatabaseId"] = harness.checked_docker(*db_argv, env=passwords)
+        ids = (evidence["createdNetworkId"], evidence["createdDatabaseId"])
+        evidence["fixture"] = harness.fixture_identity(network, database, owner, ids, mysql_id)
+        evidence["readinessAttempts"] = harness.wait_ready(database)
+        evidence["discriminator"] = diagnostic_checks(harness, database, evidence)
+        if not evidence["discriminator"]["beforeDeleteStageReproduced"]:
+            harness.fixture_identity(network, database, owner, ids, mysql_id)
+            run_fallback(harness, database, network, runner, owner, evidence, passwords["MYSQL_PASSWORD"])
+        direct = evidence["discriminator"]["beforeDeleteStageReproduced"]
+        fallback = evidence.get("fallback", {}).get("exactStageObserved", False)
+        evidence["diagnosticDisposition"] = "STAGE_OBSERVED" if direct or fallback else "INCONCLUSIVE"
+        evidence["complete"] = True
+    except harness.VerifyError as error:
+        evidence["stop"] = str(error)
+    except (OSError, ValueError, KeyError, subprocess.TimeoutExpired, KeyboardInterrupt) as error:
+        evidence["stop"] = type(error).__name__
+    finally:
+        harness.docker_deadline = end
+        if launched:
+            for kind, name, field in (("container", runner, "createdRunnerId"), ("container", database, "createdDatabaseId"),
+                                      ("network", network, "createdNetworkId")):
+                evidence["cleanup"].append(harness.cleanup(kind, name, owner, evidence.get(field)))
+            try:
+                check(not any(harness.listing(kind, f"label={OWNER_LABEL}={owner}") for kind in ("container", "network")),
+                      "Owner-labelled remnants remain")
+                evidence["ownershipResiduals"] = "PASS"
+            except (harness.VerifyError, OSError, ValueError, KeyError, subprocess.TimeoutExpired):
+                evidence["ownershipResiduals"] = "FAIL"
+        try:
+            check(harness.verify_bytes(HERE / "bin", HERE / "compile_receipt.json", COMPILE_SHA) == evidence.get("binarySha256"),
+                  "Post-run candidate bytes drift")
+            evidence["postSourceBinaryCheck"] = "PASS"
+        except (harness.VerifyError, OSError, ValueError, KeyError):
+            evidence["postSourceBinaryCheck"] = "FAIL"
+        elapsed = time.monotonic() - started
+        evidence.update(finishedUtc=harness.stamp(), seconds=round(elapsed, 3), sqlInvocations=len(evidence["sql"]),
+                        withinBudget=time.monotonic() <= end)
+        complete = (evidence.get("complete") is True and evidence.get("ownershipResiduals") == "PASS"
+                    and all(item["absent"] for item in evidence["cleanup"]) and evidence["withinBudget"]
+                    and evidence["postSourceBinaryCheck"] == "PASS")
+        evidence["verified"] = complete
+        path = output / "receipt.json"
+        path.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
+        print(f"R162 native discriminator {'RECORDED' if complete else 'BLOCKED'}: {path.relative_to(ROOT)}")
+    return 0 if complete else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

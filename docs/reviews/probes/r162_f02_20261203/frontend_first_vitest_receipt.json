@@ -1,0 +1,42 @@
+{
+  "command": [
+    "node",
+    "frontend/node_modules/vitest/vitest.mjs",
+    "run",
+    "--root",
+    "frontend",
+    "src/__tests__/dashboard-demo-reset.spec.ts",
+    "src/__tests__/dashboard-permissions.spec.ts",
+    "src/__tests__/dashboard-business-day.spec.ts",
+    "src/__tests__/dashboard-qc-card.spec.ts",
+    "src/__tests__/dashboard-service-status.spec.ts",
+    "--reporter=json"
+  ],
+  "startUTC": "2026-12-03T14:41:28.681203+00:00",
+  "elapsedSeconds": 105.469,
+  "exitCode": 1,
+  "log": "docs/reviews/probes/r162_f02_20261203/frontend_first_vitest.log",
+  "logSha256": "675f6da8636c08e71997a1c96c0af048b72882dfbf8ff4bdddf22b1bef9872f7",
+  "source": [
+    {
+      "path": "frontend/src/views/Dashboard.vue",
+      "sha256": "35b10bdbea7bc9c8ceeeb3dbc7e0bccfffdd04292f84d40b61d94a1a8f27f55f"
+    },
+    {
+      "path": "frontend/src/i18n/vi.ts",
+      "sha256": "f72d0446c1083e5cf9053389ff2640dabe02de03794a078c752c6516d9c15cab"
+    },
+    {
+      "path": "frontend/src/i18n/en.ts",
+      "sha256": "90d47a6ade3d4e4b5bca642e7a1d31d75b9671ea106fef6e2e0fbed5a7a989ae"
+    },
+    {
+      "path": "frontend/src/__tests__/dashboard-demo-reset.spec.ts",
+      "sha256": "78344fef6ea102d529b57ec39b5fd9692f89e4d7cbad113ca2b314b75a74700d"
+    },
+    {
+      "path": "docs/admin/demo-data.md",
+      "sha256": "cb11ff707cf1255c35f46b9faa4cd1bdeae43fcee5ef6a271c8925c6ab38ef4f"
+    }
+  ]
+}

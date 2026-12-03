@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_162_F02_DEMO_RESET.md",
+    "sha256": "38f5914d3098a3fabd9f6cbfecb261927ec2576bbf965cad2d0f6b55a12ef7a4",
+    "criteria": [
+      "F02"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-162.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "The action is limited to a local synthetic F02 diagnostic using exact archived candidate bytes. The held R152 pack is independent of this action and supplies no implementation or acceptance evidence.",
+  "evidence": {
+    "path": "docs/reviews/R162_F02_DIAGNOSTIC_ACTION_INDEPENDENT_REVIEW_2026-12-03.md",
+    "sha256": "77a291a51b5c21666a00223aa3dfaec6376c54e29dc0f83e55c418ee4d10bf93"
+  }
+}

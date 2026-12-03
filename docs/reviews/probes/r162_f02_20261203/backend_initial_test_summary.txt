@@ -1,0 +1,140 @@
+R162 grouped backend native execution. Sanitized assertion and result excerpts.
+Harness process exit: 1.
+
+api exit 0, 1 top-level pass, 0 skip, 0 FAIL lines
+Raw sanitized runtime log SHA-256 584708b984720cec94130af78ad5c091fdd67323107fd64df3667000fc8b81ca
+1: === RUN   TestR162DemoResetCORS
+114: --- PASS: TestR162DemoResetCORS (0.02s)
+
+handlers exit 1, 8 top-level pass, 0 skip, 19 FAIL lines
+Raw sanitized runtime log SHA-256 e5990bab714073a8bc0783468966d2722003f87497f72ab796d1ffec2d08b811
+1: === RUN   TestFreshDemoImportMarksBothFixturesAndTheMarkerIsNotExposedOrForgeable
+465: --- PASS: TestFreshDemoImportMarksBothFixturesAndTheMarkerIsNotExposedOrForgeable (0.51s)
+466: === RUN   TestManualSyncRefusesMarkedFixtureBeforeConfigAndDispatch
+2012: --- PASS: TestManualSyncRefusesMarkedFixtureBeforeConfigAndDispatch (0.50s)
+2013: === RUN   TestManualSyncRejectsMarkerSetBetweenReadAndReservation
+3550: --- PASS: TestManualSyncRejectsMarkerSetBetweenReadAndReservation (0.34s)
+3551: === RUN   TestR162DemoMixedPreservesRowsAndIdempotence
+5040:     demo_reset_contract_test.go:325: native DDL confirmed InnoDB and five expected restrictive foreign keys
+5041:     demo_reset_contract_test.go:365: HTTP 500 status="" error="reset_demo_data_failed", expected HTTP 200 "reset"
+5042: --- FAIL: TestR162DemoMixedPreservesRowsAndIdempotence (1.05s)
+5043: === RUN   TestR162DemoLegacyAndCorruptManifest
+6532:     demo_reset_contract_test.go:391: native DDL confirmed InnoDB and five expected restrictive foreign keys
+6542: === RUN   TestR162DemoLegacyAndCorruptManifest/manifest_shape
+8031:     demo_reset_contract_test.go:407: native DDL confirmed InnoDB and five expected restrictive foreign keys
+8050: --- PASS: TestR162DemoLegacyAndCorruptManifest (1.29s)
+8051:     --- PASS: TestR162DemoLegacyAndCorruptManifest/manifest_shape (0.94s)
+8052: === RUN   TestR162DemoInboundAndChangedRows
+8053: === RUN   TestR162DemoInboundAndChangedRows/changed-message
+9542:     demo_reset_contract_test.go:432: native DDL confirmed InnoDB and five expected restrictive foreign keys
+9552: === RUN   TestR162DemoInboundAndChangedRows/missing-result
+11041:     demo_reset_contract_test.go:432: native DDL confirmed InnoDB and five expected restrictive foreign keys
+11051: === RUN   TestR162DemoInboundAndChangedRows/unverified-channel
+12540:     demo_reset_contract_test.go:432: native DDL confirmed InnoDB and five expected restrictive foreign keys
+12550: === RUN   TestR162DemoInboundAndChangedRows/foreign-child
+14039:     demo_reset_contract_test.go:432: native DDL confirmed InnoDB and five expected restrictive foreign keys
+14049: === RUN   TestR162DemoInboundAndChangedRows/busy-channel
+15538:     demo_reset_contract_test.go:432: native DDL confirmed InnoDB and five expected restrictive foreign keys
+15548: === RUN   TestR162DemoInboundAndChangedRows/busy-run
+17037:     demo_reset_contract_test.go:432: native DDL confirmed InnoDB and five expected restrictive foreign keys
+17047: === RUN   TestR162DemoInboundAndChangedRows/input
+18536:     demo_reset_contract_test.go:432: native DDL confirmed InnoDB and five expected restrictive foreign keys
+18546:     demo_reset_contract_test.go:479: HTTP 500 status="" error="reset_demo_data_failed", expected HTTP 409 "demo_reset_conflict"
+18547: === RUN   TestR162DemoInboundAndChangedRows/collation-equivalent-input
+20036:     demo_reset_contract_test.go:432: native DDL confirmed InnoDB and five expected restrictive foreign keys
+20046:     demo_reset_contract_test.go:479: HTTP 500 status="" error="reset_demo_data_failed", expected HTTP 409 "demo_reset_conflict"
+20047: === RUN   TestR162DemoInboundAndChangedRows/new-message
+21536:     demo_reset_contract_test.go:432: native DDL confirmed InnoDB and five expected restrictive foreign keys
+21546: === RUN   TestR162DemoInboundAndChangedRows/result
+23035:     demo_reset_contract_test.go:432: native DDL confirmed InnoDB and five expected restrictive foreign keys
+23045: === RUN   TestR162DemoInboundAndChangedRows/snapshot
+24534:     demo_reset_contract_test.go:432: native DDL confirmed InnoDB and five expected restrictive foreign keys
+24544: === RUN   TestR162DemoInboundAndChangedRows/case
+26033:     demo_reset_contract_test.go:432: native DDL confirmed InnoDB and five expected restrictive foreign keys
+26043: === RUN   TestR162DemoInboundAndChangedRows/delivery-set
+27532:     demo_reset_contract_test.go:432: native DDL confirmed InnoDB and five expected restrictive foreign keys
+27542:     demo_reset_contract_test.go:479: HTTP 500 status="" error="reset_demo_data_failed", expected HTTP 409 "demo_reset_conflict"
+27543: === RUN   TestR162DemoInboundAndChangedRows/execution
+29032:     demo_reset_contract_test.go:432: native DDL confirmed InnoDB and five expected restrictive foreign keys
+29042: --- FAIL: TestR162DemoInboundAndChangedRows (11.80s)
+29043:     --- PASS: TestR162DemoInboundAndChangedRows/changed-message (0.63s)
+29044:     --- PASS: TestR162DemoInboundAndChangedRows/missing-result (0.64s)
+29045:     --- PASS: TestR162DemoInboundAndChangedRows/unverified-channel (0.67s)
+29046:     --- PASS: TestR162DemoInboundAndChangedRows/foreign-child (0.63s)
+29047:     --- PASS: TestR162DemoInboundAndChangedRows/busy-channel (0.61s)
+29048:     --- PASS: TestR162DemoInboundAndChangedRows/busy-run (0.70s)
+29049:     --- FAIL: TestR162DemoInboundAndChangedRows/input (1.13s)
+29050:     --- FAIL: TestR162DemoInboundAndChangedRows/collation-equivalent-input (1.05s)
+29051:     --- PASS: TestR162DemoInboundAndChangedRows/new-message (0.71s)
+29052:     --- PASS: TestR162DemoInboundAndChangedRows/result (1.21s)
+29053:     --- PASS: TestR162DemoInboundAndChangedRows/snapshot (1.13s)
+29054:     --- PASS: TestR162DemoInboundAndChangedRows/case (1.05s)
+29055:     --- FAIL: TestR162DemoInboundAndChangedRows/delivery-set (1.00s)
+29056:     --- PASS: TestR162DemoInboundAndChangedRows/execution (0.64s)
+29057: === RUN   TestR162DemoImportRaceAndStaleWitness
+30546:     demo_reset_contract_test.go:488: native DDL confirmed InnoDB and five expected restrictive foreign keys
+30559:     demo_reset_contract_test.go:505: HTTP 500 status="" error="reset_demo_data_failed", expected HTTP 200 "reset"
+30560: --- FAIL: TestR162DemoImportRaceAndStaleWitness (0.98s)
+30561: === RUN   TestR162DemoJobInputLegacyAndReservations
+32050:     demo_reset_contract_test.go:618: native DDL confirmed InnoDB and five expected restrictive foreign keys
+32102:     demo_reset_contract_test.go:659: HTTP 500 status="" error="reset_demo_data_failed", expected HTTP 200 "reset"
+32103: --- FAIL: TestR162DemoJobInputLegacyAndReservations (1.04s)
+32104: === RUN   TestR162DemoWriterLockOrder
+32105: === RUN   TestR162DemoWriterLockOrder/create
+33594:     demo_reset_contract_test.go:684: native DDL confirmed InnoDB and five expected restrictive foreign keys
+33607:     demo_reset_contract_test.go:845: HTTP 500 status="" error="reset_demo_data_failed", expected HTTP 409 "demo_reset_conflict"
+33614: === RUN   TestR162DemoWriterLockOrder/edit
+35103:     demo_reset_contract_test.go:684: native DDL confirmed InnoDB and five expected restrictive foreign keys
+35116:     demo_reset_contract_test.go:845: HTTP 500 status="" error="reset_demo_data_failed", expected HTTP 409 "demo_reset_conflict"
+35123: === RUN   TestR162DemoWriterLockOrder/reset-before-create
+36612:     demo_reset_contract_test.go:684: native DDL confirmed InnoDB and five expected restrictive foreign keys
+36622:     demo_reset_contract_test.go:829: native lock barrier did not reach first writer under tenant lock
+36629: === RUN   TestR162DemoWriterLockOrder/reset-before-edit
+38118:     demo_reset_contract_test.go:684: native DDL confirmed InnoDB and five expected restrictive foreign keys
+38128:     demo_reset_contract_test.go:829: native lock barrier did not reach first writer under tenant lock
+38135: === RUN   TestR162DemoWriterLockOrder/reset-before-admission
+39624:     demo_reset_contract_test.go:684: native DDL confirmed InnoDB and five expected restrictive foreign keys
+39634:     demo_reset_contract_test.go:795: native lock barrier did not reach reset first delete
+39641: === RUN   TestR162DemoWriterLockOrder/child-before-reset
+41130:     demo_reset_contract_test.go:684: native DDL confirmed InnoDB and five expected restrictive foreign keys
+41140:     demo_reset_contract_test.go:787: child writer failed before reset
+41144: === RUN   TestR162DemoWriterLockOrder/reset-before-import
+42633:     demo_reset_contract_test.go:684: native DDL confirmed InnoDB and five expected restrictive foreign keys
+42643:     demo_reset_contract_test.go:829: native lock barrier did not reach first writer under tenant lock
+42650: === RUN   TestR162DemoWriterLockOrder/import-before-reset
+44139:     demo_reset_contract_test.go:684: native DDL confirmed InnoDB and five expected restrictive foreign keys
+44149:     demo_reset_contract_test.go:693: HTTP 500 status="" error="reset_demo_data_failed", expected HTTP 200 "reset"
+44150: --- FAIL: TestR162DemoWriterLockOrder (37.49s)
+44151:     --- FAIL: TestR162DemoWriterLockOrder/create (0.96s)
+44152:     --- FAIL: TestR162DemoWriterLockOrder/edit (1.00s)
+44153:     --- FAIL: TestR162DemoWriterLockOrder/reset-before-create (8.53s)
+44154:     --- FAIL: TestR162DemoWriterLockOrder/reset-before-edit (8.54s)
+44155:     --- FAIL: TestR162DemoWriterLockOrder/reset-before-admission (8.54s)
+44156:     --- FAIL: TestR162DemoWriterLockOrder/child-before-reset (0.52s)
+44157:     --- FAIL: TestR162DemoWriterLockOrder/reset-before-import (8.50s)
+44158:     --- FAIL: TestR162DemoWriterLockOrder/import-before-reset (0.91s)
+44159: === RUN   TestR162CanonicalDemoJSON
+45648:     demo_reset_contract_test.go:858: native DDL confirmed InnoDB and five expected restrictive foreign keys
+45655: --- PASS: TestR162CanonicalDemoJSON (0.49s)
+45656: === RUN   TestR162DemoNativeRollback
+45657: === RUN   TestR162DemoNativeRollback/last-import-insert
+47146:     demo_test.go:34: native DDL confirmed InnoDB and five expected restrictive foreign keys
+47159: === RUN   TestR162DemoNativeRollback/mid-reset-delete
+48648:     demo_test.go:34: native DDL confirmed InnoDB and five expected restrictive foreign keys
+48658:     demo_test.go:79: the request did not reach the injected SQL failure
+48662: === RUN   TestR162DemoNativeRollback/last-reset-settings
+50151:     demo_test.go:34: native DDL confirmed InnoDB and five expected restrictive foreign keys
+50161:     demo_test.go:79: the request did not reach the injected SQL failure
+50165: === RUN   TestR162DemoNativeRollback/last-import-settings
+51654:     demo_test.go:34: native DDL confirmed InnoDB and five expected restrictive foreign keys
+51667: --- FAIL: TestR162DemoNativeRollback (3.55s)
+51668:     --- PASS: TestR162DemoNativeRollback/last-import-insert (0.65s)
+51669:     --- FAIL: TestR162DemoNativeRollback/mid-reset-delete (1.21s)
+51670:     --- FAIL: TestR162DemoNativeRollback/last-reset-settings (1.00s)
+51671:     --- PASS: TestR162DemoNativeRollback/last-import-settings (0.69s)
+51672: === RUN   TestImportDemoDataStoresNoInventedConfidence
+53200: --- PASS: TestImportDemoDataStoresNoInventedConfidence (0.50s)
+53201: === RUN   TestImportDemoDataPlacesNothingInTheFuture
+54735: --- PASS: TestImportDemoDataPlacesNothingInTheFuture (0.47s)
+54736: === RUN   TestR161JobOutputHTTP
+56330: --- PASS: TestR161JobOutputHTTP (0.35s)

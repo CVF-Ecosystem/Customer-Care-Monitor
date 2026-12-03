@@ -1,0 +1,62 @@
+{
+  "results": [
+    {
+      "name": "frontend_repair_vitest",
+      "command": [
+        "node",
+        "frontend/node_modules/vitest/vitest.mjs",
+        "run",
+        "--root",
+        "frontend",
+        "src/__tests__/dashboard-demo-reset.spec.ts",
+        "src/__tests__/dashboard-permissions.spec.ts",
+        "src/__tests__/dashboard-business-day.spec.ts",
+        "src/__tests__/dashboard-qc-card.spec.ts",
+        "src/__tests__/dashboard-service-status.spec.ts",
+        "--reporter=json"
+      ],
+      "startUTC": "2026-12-03T14:49:52.064423+00:00",
+      "elapsedSeconds": 18.61,
+      "exitCode": 0,
+      "log": "docs/reviews/probes/r162_f02_20261203/frontend_repair_vitest.log",
+      "logSha256": "0949aa5f142f698d603e73481db59dab15b14d73eeb352bbcc13f2b5d7a138cc"
+    },
+    {
+      "name": "frontend_repair_typecheck",
+      "command": [
+        "node",
+        "frontend/node_modules/vue-tsc/bin/vue-tsc.js",
+        "-b",
+        "frontend/tsconfig.json",
+        "--force"
+      ],
+      "startUTC": "2026-12-03T14:50:10.686348+00:00",
+      "elapsedSeconds": 48.234,
+      "exitCode": 0,
+      "log": "docs/reviews/probes/r162_f02_20261203/frontend_repair_typecheck.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source": [
+    {
+      "path": "frontend/src/views/Dashboard.vue",
+      "sha256": "06e30eee50a21b3f18de19066ff2530760b35589ea44464bd87f84d2de0b3d46"
+    },
+    {
+      "path": "frontend/src/i18n/vi.ts",
+      "sha256": "f72d0446c1083e5cf9053389ff2640dabe02de03794a078c752c6516d9c15cab"
+    },
+    {
+      "path": "frontend/src/i18n/en.ts",
+      "sha256": "90d47a6ade3d4e4b5bca642e7a1d31d75b9671ea106fef6e2e0fbed5a7a989ae"
+    },
+    {
+      "path": "frontend/src/__tests__/dashboard-demo-reset.spec.ts",
+      "sha256": "d3dec83f1716852087b647db7f2deb03c8362ae406b3161c8b8c5dc905601354"
+    },
+    {
+      "path": "docs/admin/demo-data.md",
+      "sha256": "cb11ff707cf1255c35f46b9faa4cd1bdeae43fcee5ef6a271c8925c6ab38ef4f"
+    }
+  ]
+}
