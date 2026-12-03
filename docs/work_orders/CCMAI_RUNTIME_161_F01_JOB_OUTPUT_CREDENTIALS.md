@@ -69,19 +69,24 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
       "F01"
     ],
     "owner": "Sol 6.2 Medium backend and Terra 6.1 High frontend IMPLEMENTATION_WORKER",
-    "output": "docs/reviews/R161_JOB_OUTPUT_CREDENTIALS_WORKER_RETURN_2026-12-03.md",
-    "budgetMinutes": 120,
-    "stop": "Stop on scope drift or unresolved SPEC and authority",
-    "next": "Independent pre-dispatch review and action-specific activation, then bounded BUILD"
+    "output": "docs/reviews/R161_F01_REPAIR_WORKER_RETURN_2026-12-03.md",
+    "budgetMinutes": 45,
+    "stop": "Stop on failed final check, exhausted increment, unexpected fixture identity, scope drift or failed isolation; no retries.",
+    "next": "Independent exact-source repair review and retained evidence; no acceptance until all findings and closeability are resolved."
   },
   "rows": [
     {
       "id": "F01",
-      "state": "NOT_STARTED",
-      "gap": "F01 implementation and acceptance evidence remain open",
+      "state": "IMPLEMENTED_UNPROVED",
+      "gap": "Initial candidate has five independent CHANGES_REQUIRED findings; consolidated bounded repair and final verification remain open.",
       "owner": "ORCHESTRATOR",
-      "destination": "Separate governed F01 work order and independent review",
-      "evidence": []
+      "destination": "R161 combined repair after exact action review and activation; then independent review.",
+      "evidence": [
+        {
+          "path": "docs/reviews/R161_F01_INDEPENDENT_IMPLEMENTATION_REVIEW_2026-12-03.md",
+          "sha256": "f7e5339646ef6d8bb772a57c7caf311acb509d400d1c10b057c85e45987c5395"
+        }
+      ]
     },
     {
       "id": "F02",
@@ -135,7 +140,7 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   "supportingWork": [],
   "conclusions": {
     "tranche": "PENDING",
-    "trancheSummary": "F01 prepared for independent pre-dispatch review",
+    "trancheSummary": "Initial candidate CHANGES_REQUIRED; amended repair packet awaits independent action review and activation",
     "trancheEvidence": [],
     "product": "PENDING",
     "productSummary": "All seven findings require implementation and acceptance",
@@ -144,3 +149,19 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   }
 }
 ```
+
+## Blocked disposition
+
+Independent implementation review returned CHANGES_REQUIRED; the verification hard cap was reached and exceeded. No further implementation or tests are authorized by this packet. Actual counts, unknowns and a proposed cumulative successor ceiling are retained in `docs/reviews/R161_F01_BOUNDED_SUCCESSOR_REPAIR_PROPOSAL_2026-12-03.md`. Immutable seed remains unchanged.
+
+## Consolidated R161 repair amendment — pending action review and activation
+
+This amendment supersedes only the original numerical limits and stop condition for the one combined F01-R1–R5 repair below. It retains R161, the original immutable seed, exact allowed worker paths, risk R2, prohibited effects, previous results, costs and UNKNOWNs. It does not release BUILD until independent review of these exact packet bytes, action-specific activation and the exact gate pass. The original blocked disposition and failed preflight remain historical evidence.
+
+Reviewed source candidate and findings: independent review `docs/reviews/R161_F01_INDEPENDENT_IMPLEMENTATION_REVIEW_2026-12-03.md` SHA-256 `f7e5339646ef6d8bb772a57c7caf311acb509d400d1c10b057c85e45987c5395` binds exact candidate source hashes and five findings. Worker return `docs/reviews/R161_JOB_OUTPUT_CREDENTIALS_WORKER_RETURN_2026-12-03.md` SHA-256 `87333553ab3e3a148e30be4954c858b1a2fa85c63d9fe84bd246ee29e2cb2e09`; backend receipt `docs/reviews/probes/r161_f01_20261203/backend_test_receipt.json` SHA-256 `a6e6c562caffc9f4c324c2a614a5e87ebe01b15e4c274fa1b9be1a4a58b599b8`; frontend receipt `docs/reviews/probes/r161_f01_20261203/frontend_test_receipt.json` SHA-256 `233d0888a8ccfaeba82690da05c2726e52ea9d1673e09939515a583a296d2b40`. Accepted preparation proposal `docs/reviews/R161_F01_BOUNDED_SUCCESSOR_REPAIR_PROPOSAL_2026-12-03.md` SHA-256 `2ab0ccfb39fd25c77b524a77b740a6c89eaa31bd66700698886f7ad79d95962f`.
+
+One combined repair addresses the review's legacy null compatibility, Unicode whitespace/mask validation, type-specific storage key removal, saved-versus-tested frontend state and conflict reload state. Add meaningful focused regressions including rendered move controls and refreshed-version save. Also mark only the two independently confirmed invented fixture literals at lines 18–19 of `backend/mcp/job_outputs_test.go` with the line-local `cvf-allow-secret-fixture` marker; retain the initial scan failure. Never mark actual secrets as fixtures.
+
+Prior use: four identifiable focused batches, one integration campaign, two backend binary compilations, three frontend typecheck starts (two confirmed exit 0, one exit UNKNOWN), one narrow backend correction and a frontend adjustment; worker active minutes and billing UNKNOWN. Original one build/typecheck per layer exceeded; do not erase. Cumulative ceilings, inclusive of all prior attempts: six focused batches, two integration campaigns, three backend binary compilation invocations, four frontend typecheck starts and two repair rounds. Maximum 45 independently measured additional worker minutes; unknown previous active minutes mean cumulative time UNKNOWN. One offline backend compile invocation builds all three test binaries; one backend batch runs those binaries sequentially in a single integration campaign; one frontend batch runs both focused suites; one frontend typecheck. Stop immediately on failed final check, exhausted increment, unexpected identity, scope drift or failed isolation and return evidence for independent review. No retries or budget reset. A completed repair that misses its declared outcome requires pinned repairControls history and independent causal audit before dependent IMPLEMENT.
+
+The initial fixture was removed; it cannot be treated as still running. A fresh owned fixture may use name `ccma-r161-local-20261203`, new internal-only Docker network `ccma-r161-repair-internal`, no published ports, tmpfs database `r161`, image `mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b`, and synthetic local credentials only. Verify exact identity and internal isolation before use, record startup and cleanup, and remove only these owned resources afterward. No real provider, external recipient, browser, production data, deployment or publication. Independent reviewer verifies final source, regressions, receipts, cleanup and scope; F01 and product acceptance remain open until reviewed.

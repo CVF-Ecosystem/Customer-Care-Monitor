@@ -1,0 +1,107 @@
+{
+  "baseline": "4d1ba54292ad8d1f40f6e4572bb0165bd7f9d869",
+  "scope": "R161 F01 backend",
+  "goVersion": "go version go1.26.0 windows/amd64",
+  "compile": "GOPROXY=off GOSUMDB=off GOTOOLCHAIN=local GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go -C backend test -c -o .cvf/runtime/r161-backend-tests ./notifications ./api/handlers ./mcp",
+  "compileInvocations": 2,
+  "compileExitCodes": [
+    0,
+    0
+  ],
+  "integrationCampaigns": 1,
+  "containerRuns": [
+    {
+      "package": "notifications",
+      "binarySha256": "aa6b4409cfd0533f1f523d769bfadbf8c899e7d6980d74fb6418716f1b0a286e",
+      "binaryLastWriteUtc": "2026-12-03T12:34:51.6308420Z",
+      "logSha256": "92a859c6a4cffb7a8d2496116fd7e66fdaefc93d2759583bd966396b16b8f955",
+      "emittedPass": [
+        "TestR161OutputProjectionAndMerge",
+        "TestR161OutputProjectionAndMerge/stale",
+        "TestR161OutputProjectionAndMerge/unknown",
+        "TestR161OutputProjectionAndMerge/duplicate",
+        "TestR161OutputProjectionAndMerge/changed_identity",
+        "TestR161OutputProjectionAndMerge/clear_required_password",
+        "TestR161OutputProjectionAndMerge/keep_with_explicit_null_secret",
+        "TestR161OutputProjectionAndMerge/replace_with_mask",
+        "TestR161OutputProjectionAndMerge/malformed_array",
+        "TestR161OutputDeliverySMTP"
+      ],
+      "failLines": 0,
+      "skipLines": 0,
+      "finalPass": true,
+      "exitCode": 0
+    },
+    {
+      "package": "handlers",
+      "binarySha256": "9696e6be26365f1fcfc88205c6730c9891aec88187833483cc6f6d8d34cc1bc0",
+      "binaryLastWriteUtc": "2026-12-03T12:34:58.7556931Z",
+      "logSha256": "bece84405367d1f7a88d3d0e88ad8f39e6f8da9b958e019d5bcad5c2ec8d5aba",
+      "emittedPass": [
+        "TestR161JobOutputHTTP"
+      ],
+      "failLines": 0,
+      "skipLines": 0,
+      "finalPass": true,
+      "exitCode": 0
+    },
+    {
+      "package": "mcp",
+      "binarySha256": "d67afea774209c99c21abef6c17ea315256f89e7d001f6d721beb7f2975c0b6d",
+      "binaryLastWriteUtc": "2026-12-03T12:34:53.2828328Z",
+      "logSha256": "a9419bc007953d554d0e25d56890364f045d1d7ec6675a2aa0dbc5b0dfac377a",
+      "emittedPass": [
+        "TestR161MCPJobOutputs"
+      ],
+      "failLines": 0,
+      "skipLines": 0,
+      "finalPass": true,
+      "exitCode": 0
+    }
+  ],
+  "runnerImage": "ccm-r159-mcp-tests:local sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+  "fixtureImage": "mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+  "fixtureNetwork": "ccma-r161-local-20261203 internal bridge",
+  "fixtureEndpoint": "ccma-r161-local-20261203:3306/r161",
+  "isolation": "tmpfs DB data, host binding loopback only, runner read-only binary mount, pull never, no provider calls",
+  "credentials": "inherited isolated fixture DSN omitted",
+  "source": [
+    {
+      "path": "backend/api/handlers/jobs.go",
+      "sha256": "34d78a7a1aa20ba7b8ada88304c11d56ac59e277450b0eb96104dace7986774b",
+      "lastWriteUtc": "2026-12-03T12:33:13.2119611Z"
+    },
+    {
+      "path": "backend/api/handlers/job_outputs_test.go",
+      "sha256": "0c2324c0317ab16ca191ffe9267c72f6b38deec2975a0aa4e3f30228942f1ca2",
+      "lastWriteUtc": "2026-12-03T12:34:27.0070703Z"
+    },
+    {
+      "path": "backend/db/models/job.go",
+      "sha256": "7bd1c569a524580c128375dcc982f05f68fc9fc99deb2d03523122569f5e3be6",
+      "lastWriteUtc": "2026-12-03T12:28:08.0296862Z"
+    },
+    {
+      "path": "backend/mcp/handlers.go",
+      "sha256": "8b0e68d35b713fc15a6f47546702df7bfae7cbbdd7a3c284da80df1ba1e8e138",
+      "lastWriteUtc": "2026-12-03T12:29:02.5952011Z"
+    },
+    {
+      "path": "backend/mcp/job_outputs_test.go",
+      "sha256": "1e80436ee30f76f4ab760913f409d24581817a1697cc4132e6d387fe8ceb0f44",
+      "lastWriteUtc": "2026-12-03T12:31:35.0431008Z"
+    },
+    {
+      "path": "backend/notifications/job_outputs.go",
+      "sha256": "aa100e4af65aa7db4aef13b046582e4162617aa7a2ed24cc2bb943d8ee321940",
+      "lastWriteUtc": "2026-12-03T12:33:13.2099611Z"
+    },
+    {
+      "path": "backend/notifications/job_outputs_test.go",
+      "sha256": "6cb2b06f75b74f850c6eb110d1d4167e11d1e2515775a0a6c7abb741a7e1606e",
+      "lastWriteUtc": "2026-12-03T12:34:27.0090643Z"
+    }
+  ],
+  "testContainerResidual": [],
+  "fixtureCleanupCustody": "Root retained the shared owned MySQL/network for independent review and will clean after use"
+}

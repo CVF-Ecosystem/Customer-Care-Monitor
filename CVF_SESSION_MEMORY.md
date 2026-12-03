@@ -4,13 +4,15 @@ Memory class: POINTER_RECORD
 
 <!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R161_F01_2026-12-03.md", "activeTranche": "CCMAI-RUNTIME-161", "parked": true} -->
 
-## Current R161 F01 pre-dispatch — 2026-12-03
+## Current R161 F01 amendment pending action review — 2026-12-03
 
 - Current mode: BUILD
 - Active phase: BUILD
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R161_F01_2026-12-03.md
 
-CCMAI-RUNTIME-161 BUILD: obtain independent review and action-specific activation for ACTIVE packet before bounded F01 implementation. Use the owned isolated MySQL fixture only after identity verification; preserve F02-F07, M2-04, M3, VN-15, R139, R151, R154/RC-01 and parked Facebook/Zalo OA.
+CCMAI-RUNTIME-161 BUILD: independently review and activate the exact amended ACTIVE packet before the single bounded F01 repair; preserve F02-F07, M2-04, M3, VN-15, R139, R151, R154/RC-01 and parked Facebook/Zalo OA.
+
+Independent review returned CHANGES_REQUIRED (five findings); cap reached/exceeded. F01 unaccepted. See `docs/reviews/R161_F01_BOUNDED_SUCCESSOR_REPAIR_PROPOSAL_2026-12-03.md`, `docs/reviews/R161_F01_INDEPENDENT_IMPLEMENTATION_REVIEW_2026-12-03.md` and `docs/reviews/R161_JOB_OUTPUT_CREDENTIALS_WORKER_RETURN_2026-12-03.md`.
 
 ## Current R160 M2 single OpenAI rerun verification — 2026-12-01
 

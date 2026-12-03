@@ -1,0 +1,69 @@
+{
+  "baseline": "4d1ba54292ad8d1f40f6e4572bb0165bd7f9d869",
+  "source": [
+    {
+      "path": "frontend/src/components/JobWizard/StepOutput.vue",
+      "sha256": "7ec6ac1a5370f3fb2431b3cae3ab31b2c0e235ec30441f709f44173c2ffa523e"
+    },
+    {
+      "path": "frontend/src/i18n/en.ts",
+      "sha256": "f532326d94e323827fe5e0e819da6419aec52d76596583837565f6a1b3215740"
+    },
+    {
+      "path": "frontend/src/i18n/vi.ts",
+      "sha256": "f36b28db5ad412b59315c5bca6dc5269e3082c2115d7b30d8228ea790ea3ad11"
+    },
+    {
+      "path": "frontend/src/stores/jobs.ts",
+      "sha256": "3ec630313c848c10f96da1f52105a6ca2243faf4316698aebba17a47286ba176"
+    },
+    {
+      "path": "frontend/src/views/Jobs/JobEdit.vue",
+      "sha256": "b0d90cd201f99268fbb25a6cee1ea4298726e1d87c729a0eb04bf7d0fb918d55"
+    },
+    {
+      "path": "frontend/src/__tests__/job-outputs.spec.ts",
+      "sha256": "9f4af04ef2efd8fa33c1f55c081d52f767d7642858d6b701399f1a9e4ced3e6d"
+    },
+    {
+      "path": "frontend/src/__tests__/jobs-screens.spec.ts",
+      "sha256": "445266deeb24bc1e9b8058ca57895d1ee4f473fa4a65bffa56009c088a9ce7a9"
+    }
+  ],
+  "rootVerification": {
+    "vitestJsonSha256": "5f672b522041ca696cd2a84f4c17c542c63213eb1b7debe74027022aa2bd91fe",
+    "focusedRunExit": 0,
+    "tests": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "files": [
+      {
+        "name": "job-outputs.spec.ts",
+        "status": "passed",
+        "passed": [
+          "loads saved outputs without filling credential fields and retains IDs while editing",
+          "normalizes SMTP port and permits an unauthenticated new email output",
+          "ignores a delayed send result when the target has changed",
+          "omits outputs when saving other fields and sends IDs and version for an output change"
+        ]
+      },
+      {
+        "name": "jobs-screens.spec.ts",
+        "status": "passed",
+        "passed": [
+          "reads the three CronPicker shapes and never guesses others",
+          "counts channels, unknown when malformed (never 0)",
+          "list shows type, schedule in words, channel count, Vietnamese run labels and dd/mm/yyyy (UX-12/13/14)",
+          "delete asks first, names the cascade, and only deletes on confirm",
+          "list load error shows an alert and retries",
+          "edit: a failed load shows no form and no Save, so defaults can never overwrite the job",
+          "email output explains the missing test support and keeps the gate closed",
+          "create: the disabled Next says why, and revisiting the output step keeps an untested output untested"
+        ]
+      }
+    ],
+    "typecheckCommand": "vue-tsc -b frontend/tsconfig.json --force",
+    "typecheckExit": 0
+  }
+}

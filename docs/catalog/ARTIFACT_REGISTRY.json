@@ -5,6 +5,48 @@
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
     {
+      "id": "r161-rebind-replay-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/probes/r161_f01_20261203/repair_role_rebind_post_activation_receipt.txt",
+      "status": "ACTIVE",
+      "description": "Independent trusted rebound activation replay; static scope only."
+    },
+    {
+      "id": "r161-role-rebind-action-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/R161_F01_REPAIR_ROLE_REBIND_ACTION_REVIEW_2026-12-03.md",
+      "status": "ACTIVE",
+      "description": "Independent action review of role-field packet rebind."
+    },
+    {
+      "id": "r161-repair-action-review-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/R161_F01_REPAIR_ACTION_REVIEW_2026-12-03.md",
+      "status": "ACTIVE",
+      "description": "Independent preparation and pending exact R161 repair action review."
+    },
+    {
+      "id": "r161-successor-proposal-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/R161_F01_BOUNDED_SUCCESSOR_REPAIR_PROPOSAL_2026-12-03.md",
+      "status": "ACTIVE",
+      "description": "Draft bounded successor proposal; no execution authority."
+    },
+    {
+      "id": "r161-worker-return-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/R161_JOB_OUTPUT_CREDENTIALS_WORKER_RETURN_2026-12-03.md",
+      "status": "ACTIVE",
+      "description": "Blocked worker return and retained evidence and budget accounting."
+    },
+    {
+      "id": "r161-candidate-review-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/R161_F01_INDEPENDENT_IMPLEMENTATION_REVIEW_2026-12-03.md",
+      "status": "ACTIVE",
+      "description": "Independent review CHANGES_REQUIRED on five F01 findings."
+    },
+    {
       "id": "r161-active-review-20261203",
       "family": "continuity",
       "path": "docs/reviews/R161_F01_ACTIVE_REVIEW.md",
@@ -30,14 +72,14 @@
       "family": "continuity",
       "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-161.json",
       "status": "ACTIVE",
-      "description": "R161 tranche pre-dispatch record."
+      "description": "R161 BUILD record, amended packet pending action review and activation; F01 unaccepted."
     },
     {
       "id": "r161-work-order-20261203",
       "family": "continuity",
       "path": "docs/work_orders/CCMAI_RUNTIME_161_F01_JOB_OUTPUT_CREDENTIALS.md",
       "status": "ACTIVE",
-      "description": "R161 bounded F01 work order, pre-dispatch."
+      "description": "R161 amended ACTIVE packet pending action review and activation; historical cap overrun retained."
     },
     {
       "id": "r161-spec-review-20261203",

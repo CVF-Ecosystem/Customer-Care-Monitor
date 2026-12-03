@@ -61,12 +61,16 @@
   ],
   "baseCommit": "08158eab75bab0c41a883885ce6e727f45fb2519",
   "buildCommit": null,
-  "reviewEvidence": [],
-  "disposition": "PENDING",
+  "reviewEvidence": [
+    "docs/reviews/R161_F01_INDEPENDENT_IMPLEMENTATION_REVIEW_2026-12-03.md"
+  ],
+  "disposition": "AMENDMENT_PENDING_ACTION_REVIEW",
   "freeze": "OPEN",
   "history": [
     "WORK_ORDER",
     "DISPATCH_READY",
+    "BUILD",
+    "BUILD_BLOCKED",
     "BUILD"
   ],
   "parentTranche": "CCMAI-RUNTIME-160",
