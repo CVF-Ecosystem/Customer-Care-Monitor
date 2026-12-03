@@ -60,9 +60,10 @@
   "baseCommit": "1370970073d98b1d23b449b46fdc885d16a34ce0",
   "buildCommit": null,
   "reviewEvidence": [
-    "docs/reviews/R162_F02_SPEC_AND_SEED_REVIEW_2026-12-03.md"
+    "docs/reviews/R162_F02_SPEC_AND_SEED_REVIEW_2026-12-03.md",
+    "docs/reviews/R162_F02_FINAL_CONDITIONAL_BLOCKED_INDEPENDENT_REVIEW_2026-12-03.md"
   ],
-  "disposition": "FINAL_CONDITIONAL_PENDING_REVIEW",
+  "disposition": "F02_FINAL_ATTEMPT_UNCLASSIFIED_FIXTURE_CAP_EXHAUSTED",
   "freeze": "OPEN",
   "history": [
     "WORK_ORDER",
@@ -71,11 +72,12 @@
     "BUILD_BLOCKED",
     "BUILD",
     "BUILD_BLOCKED",
-    "BUILD"
+    "BUILD",
+    "BUILD_BLOCKED"
   ],
   "parentTranche": "CCMAI-RUNTIME-161",
-  "status": "BUILD",
+  "status": "BUILD_BLOCKED",
   "phase": "BUILD",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "ACTIVE"
+  "workOrderStatus": "BLOCKED_WITH_REASON"
 }

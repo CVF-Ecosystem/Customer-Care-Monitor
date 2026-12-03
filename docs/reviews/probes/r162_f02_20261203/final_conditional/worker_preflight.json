@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-03T15:34:51.6463165Z",
+  "head": "7be8e435590f688e3f83d6fa10936a30acfa6bed",
+  "packet": "631773b0d28528d78609c8bb550ef5fc3afffef42e6595c7d81033918447f188",
+  "harness": "73743529bd8998441fbbaf916d0c09a25f5a363c7e5c3a36a214a4c583a4649e",
+  "context": "desktop-linux",
+  "endpoint": "npipe:////./pipe/dockerDesktopLinuxEngine",
+  "overridesUnset": true,
+  "priorCleanupReceipts": "PASS",
+  "priorFixtureNamesAbsent": true,
+  "sourceCount": 8,
+  "binaryCount": 2
+}

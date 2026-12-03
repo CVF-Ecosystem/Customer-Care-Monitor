@@ -5,6 +5,27 @@
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
     {
+      "id": "r162-final-blocked-review-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/R162_F02_FINAL_CONDITIONAL_BLOCKED_INDEPENDENT_REVIEW_2026-12-03.md",
+      "status": "ACTIVE",
+      "description": "Independent final F02 hard hold review; fixture cap exhausted."
+    },
+    {
+      "id": "r162-final-conditional-native-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/probes/r162_f02_20261203/final_conditional/worker_native_receipt.json",
+      "status": "ACTIVE",
+      "description": "Final fixture attempt and cleanup evidence; no product cause established."
+    },
+    {
+      "id": "r162-final-conditional-return-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/R162_F02_FINAL_CONDITIONAL_WORKER_RETURN_2026-12-03.md",
+      "status": "ACTIVE",
+      "description": "Final fixture attempt blocked; original product failure unclassified, cap exhausted."
+    },
+    {
       "id": "r162-final-conditional-replay-20261203",
       "family": "continuity",
       "path": "docs/reviews/probes/r162_f02_20261203/final_v2_post_activation_receipt.txt",

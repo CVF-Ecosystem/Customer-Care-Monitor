@@ -5465,7 +5465,10 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - Independent exact DISPATCH_READY action review and activation preparation.: `docs/reviews/R162_F02_DISPATCH_READY_INDEPENDENT_REVIEW_2026-12-03.md`
 - Draft F02 safe demo-reset SPEC pending independent review.: `docs/specs/CR7_F02_DEMO_RESET_2026-12-03.md`
 - F02 ACTIVE packet pending independent action review and activation.: `docs/work_orders/CCMAI_RUNTIME_162_F02_DEMO_RESET.md`
+- Independent final F02 hard hold review; fixture cap exhausted.: `docs/reviews/R162_F02_FINAL_CONDITIONAL_BLOCKED_INDEPENDENT_REVIEW_2026-12-03.md`
+- Final fixture attempt and cleanup evidence; no product cause established.: `docs/reviews/probes/r162_f02_20261203/final_conditional/worker_native_receipt.json`
 - Independent final conditional activation replay; static scope only.: `docs/reviews/probes/r162_f02_20261203/final_v2_post_activation_receipt.txt`
+- Final fixture attempt blocked; original product failure unclassified, cap exhausted.: `docs/reviews/R162_F02_FINAL_CONDITIONAL_WORKER_RETURN_2026-12-03.md`
 - Independent final conditional action review.: `docs/reviews/R162_F02_FINAL_CONDITIONAL_INDEPENDENT_ACTION_REVIEW_2026-12-03.md`
 - Initial F02 worker return blocked after native backend campaign failures.: `docs/reviews/R162_F02_DEMO_RESET_WORKER_RETURN_2026-12-03.md`
 - Independent F02 SPEC and seed preparation review.: `docs/reviews/R162_F02_SPEC_AND_SEED_REVIEW_2026-12-03.md`

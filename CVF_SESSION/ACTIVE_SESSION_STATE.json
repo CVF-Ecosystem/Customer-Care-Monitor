@@ -94,9 +94,9 @@
   ],
   "activeTranche": "CCMAI-RUNTIME-162",
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R162_F02_2026-12-03.md",
-  "nextAllowedMove": "CCMAI-RUNTIME-162 BUILD: independently review exact conditional final packet, both branches and action activation before any fixture or repair; F02 remains unaccepted; preserve F03-F07, M2-04, M3, VN-15, R139, R151, R154/RC-01 and parked Facebook/Zalo OA.",
+  "nextAllowedMove": "CCMAI-RUNTIME-162 BUILD_BLOCKED: preserve the 3/3 fixture hard hold; before dependent F02 work obtain static diagnosis of the duplicate-locking-clause hypothesis, independent repair review and owner-approved additional fixture/reviewer budget. Prepare independently scoped F03-F07 designs under the approved roadmap; preserve all prior holds and parked Facebook/Zalo OA.",
   "parkedOperatorCheckpoint": "OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS: Facebook account and Zalo OA account setup/credentials/connectivity/live tests parked until owner resumes; prior local acceptance preserved.",
-  "activeRole": "Root ORCHESTRATOR / SESSION_SYNC_STEWARD; Sol 6.2 Medium backend IMPLEMENTATION_WORKER; Sol 6.2 High independent REVIEWER",
+  "activeRole": "Root ORCHESTRATOR / SESSION_SYNC_STEWARD; Sol 6.2 High independent REVIEWER",
   "updatedAt": "2026-12-01",
   "x-resolvedCoreCommit": "15e39450853184eb65dbde73398c69c3171a6241",
   "x-ownerRoadmapDiscipline": {
