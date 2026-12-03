@@ -5,6 +5,34 @@
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
     {
+      "id": "r161-review-pending-action-review-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/R161_F01_VERIFY_REVIEW_PENDING_ACTION_REVIEW_2026-12-03.md",
+      "status": "ACTIVE",
+      "description": "Historical independent review of interim REVIEW_PENDING packet."
+    },
+    {
+      "id": "r161-closed-action-review-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/R161_F01_CLOSED_ACTION_INDEPENDENT_REVIEW_2026-12-03.md",
+      "status": "ACTIVE",
+      "description": "Independent final CLOSED action review."
+    },
+    {
+      "id": "r161-repair-scoped-resolution-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/probes/r161_f01_20261203/repair_attempt_resolved_scoped.json",
+      "status": "ACTIVE",
+      "description": "F01 scoped full-flow verified; earlier unmet attempt retained."
+    },
+    {
+      "id": "r161-terminal-material-review-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/R161_F01_TERMINAL_MATERIAL_REVIEW_2026-12-03.md",
+      "status": "ACTIVE",
+      "description": "Independent scoped F01 committed material acceptance."
+    },
+    {
       "id": "r161-outcome-review-20261203",
       "family": "continuity",
       "path": "docs/reviews/R161_F01_INDEPENDENT_VERIFY_OUTCOME_REVIEW_2026-12-03.md",

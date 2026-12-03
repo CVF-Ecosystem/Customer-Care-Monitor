@@ -1,0 +1,18 @@
+[PASS] CVF-DG-INST-01 PASS
+[PASS] CVF-DG-CONT-01 PASS
+[PASS] CVF-DG-RANGE-01 PASS
+       note: RANGE_RESOLVED mode=RANGE base=08158eab75bab0c41a883885ce6e727f45fb2519 head=59ab03fad8e72a0db65a93861bcbb1a996e73dff candidates=118 deleted=0
+[PASS] CVF-DG-APPL-01 NOT_APPLICABLE_WITH_REASON - every candidate is explicitly not active; closeability contract was not checked
+       note: docs/work_orders/CCMAI_RUNTIME_161_F01_JOB_OUTPUT_CREDENTIALS.md: status COMPLETE_PENDING_REVIEW is explicitly not an active dispatch state; closeability contract was NOT checked; unchecked=closeability_contract
+[PASS] CVF-DG-ROUTE-01 NOT_APPLICABLE_WITH_REASON - no dispatch packet declares dispatchKind in scope
+[PASS] CVF-DG-ROLE-01 PASS
+       note: checked: docs/reviews/R161_F01_BOUNDED_SUCCESSOR_REPAIR_PROPOSAL_2026-12-03.md, docs/reviews/R161_F01_INDEPENDENT_IMPLEMENTATION_REVIEW_2026-12-03.md, docs/reviews/R161_F01_INDEPENDENT_POST_REPAIR_REVIEW_2026-12-03.md, docs/reviews/R161_F01_INDEPENDENT_VERIFY_OUTCOME_REVIEW_2026-12-03.md, docs/reviews/R161_F01_REPAIR_ACTION_REVIEW_2026-12-03.md, docs/reviews/R161_F01_REPAIR_CAUSAL_AUDIT_2026-12-03.md, docs/reviews/R161_F01_REPAIR_ROLE_REBIND_ACTION_REVIEW_2026-12-03.md, docs/reviews/R161_F01_REPAIR_WORKER_RETURN_2026-12-03.md, docs/reviews/R161_F01_VERIFY_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-03.md, docs/reviews/R161_F01_VERIFY_COV_REBIND_INDEPENDENT_REVIEW_2026-12-03.md, docs/reviews/R161_F01_VERIFY_REVIEW_PENDING_ACTION_REVIEW_2026-12-03.md, docs/reviews/R161_F01_VERIFY_WORKER_RETURN_2026-12-03.md, docs/reviews/R161_JOB_OUTPUT_CREDENTIALS_WORKER_RETURN_2026-12-03.md
+       note: docs/reviews/R161_F01_ACTIVE_REVIEW.md: no Risk, Worker or Reviewer declaration (not a role-bearing review)
+       note: docs/reviews/R161_F01_PREDISPATCH_REVIEW.md: no Risk, Worker or Reviewer declaration (not a role-bearing review)
+       note: docs/reviews/R161_F01_SPEC_REVIEW.md: no Risk, Worker or Reviewer declaration (not a role-bearing review)
+[PASS] CVF-DG-CLAIM-01 PASS
+       note: 0 explicit claim line(s) and 17 document(s) scanned
+[PASS] CVF-DG-COV-01 PASS
+       note: checked: docs/roadmaps/CCMA_CODE_REVIEW_REMEDIATION_2026-12-03.md, docs/work_orders/CCMAI_RUNTIME_161_F01_JOB_OUTPUT_CREDENTIALS.md
+       note: mechanical joins only; Local owns semantic acceptance
+RESULT: PASS phase=pr-ci mandatoryControls=8 failed=0

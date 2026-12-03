@@ -5420,6 +5420,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - R161 immutable dispatcher authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-161.json`
 - Proposed finite VERIFY harness; not released.: `docs/reviews/probes/r161_f01_20261203/verify_backend.py`
 - Independent review CHANGES_REQUIRED on five F01 findings.: `docs/reviews/R161_F01_INDEPENDENT_IMPLEMENTATION_REVIEW_2026-12-03.md`
+- Independent final CLOSED action review.: `docs/reviews/R161_F01_CLOSED_ACTION_INDEPENDENT_REVIEW_2026-12-03.md`
 - CR7 F01 repair UNMET/UNPROVED, normalized machine evidence.: `docs/reviews/probes/r161_f01_20261203/repair_attempt_unmet_normalized.json`
 - Reviewed diagnostic-only repair audit and exact VERIFY binding.: `docs/reviews/probes/r161_f01_20261203/repair_chain_assessment_normalized.json`
 - Independent local candidate review; material and terminal closure pending.: `docs/reviews/R161_F01_INDEPENDENT_VERIFY_OUTCOME_REVIEW_2026-12-03.md`
@@ -5431,10 +5432,13 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - Enrolled F01 repair attempt UNMET/UNPROVED.: `docs/reviews/probes/r161_f01_20261203/repair_attempt_unmet.json`
 - Causal audit and finite VERIFY design pending independent review.: `docs/reviews/R161_F01_REPAIR_CAUSAL_AUDIT_2026-12-03.md`
 - Blocked consolidated repair return and retained costs.: `docs/reviews/R161_F01_REPAIR_WORKER_RETURN_2026-12-03.md`
+- F01 scoped full-flow verified; earlier unmet attempt retained.: `docs/reviews/probes/r161_f01_20261203/repair_attempt_resolved_scoped.json`
+- Historical independent review of interim REVIEW_PENDING packet.: `docs/reviews/R161_F01_VERIFY_REVIEW_PENDING_ACTION_REVIEW_2026-12-03.md`
 - Diagnostic repair audit rebound to VERIFY terminal packet status.: `docs/reviews/probes/r161_f01_20261203/repair_chain_assessment_review_pending.json`
 - Independent action review of role-field packet rebind.: `docs/reviews/R161_F01_REPAIR_ROLE_REBIND_ACTION_REVIEW_2026-12-03.md`
 - Independent F01 specification review.: `docs/reviews/R161_F01_SPEC_REVIEW.md`
 - Draft bounded successor proposal; no execution authority.: `docs/reviews/R161_F01_BOUNDED_SUCCESSOR_REPAIR_PROPOSAL_2026-12-03.md`
+- Independent scoped F01 committed material acceptance.: `docs/reviews/R161_F01_TERMINAL_MATERIAL_REVIEW_2026-12-03.md`
 - R161 BUILD record, amended packet pending action review and activation; F01 unaccepted.: `CVF_SESSION/tranches/CCMAI-RUNTIME-161.json`
 - Independent causal audit and original VERIFY packet review.: `docs/reviews/R161_F01_VERIFY_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-03.md`
 - Independent exact VERIFY audit and packet review.: `docs/reviews/R161_F01_VERIFY_COV_REBIND_INDEPENDENT_REVIEW_2026-12-03.md`

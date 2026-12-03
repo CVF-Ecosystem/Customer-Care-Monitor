@@ -48,15 +48,16 @@
         {
           "path": "docs/reviews/probes/r161_f01_20261203/repair_attempt_unmet_normalized.json",
           "sha256": "51a0957444b1c81da542607e5ec86900cfff505bac7bb05f6a7a812aec6352b1"
+        },
+        {
+          "path": "docs/reviews/probes/r161_f01_20261203/repair_attempt_resolved_scoped.json",
+          "sha256": "aad2cb646fb25131f3d1847801fd1e3260d2b88ab1d747ec3ab25b18f5ff4c26"
         }
       ],
       "affectedCriteria": [
         "F01"
       ],
-      "audit": {
-        "path": "docs/reviews/probes/r161_f01_20261203/repair_chain_assessment_review_pending.json",
-        "sha256": "b6d110da7076d9be04ec17af65ab7509b322a88dd44ff3a733f5916c0994f9b5"
-      }
+      "audit": null
     }
   }
 }

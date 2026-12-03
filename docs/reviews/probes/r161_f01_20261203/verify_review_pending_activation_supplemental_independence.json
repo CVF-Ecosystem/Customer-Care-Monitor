@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_161_F01_JOB_OUTPUT_CREDENTIALS.md",
+    "sha256": "407b2d81cdbfee18cdb2515f3c449641257f65798f18c7fc4f005ea1f34ef8c4",
+    "criteria": [
+      "F01"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-161.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "Only CR7 F01 is selected. Reviewed workspace Core checks, exact project SPEC and test sources, and a verified disposable internal fixture suffice for the action. The separately held R152 pack contributes no acceptance or verification dependency.",
+  "evidence": {
+    "path": "docs/reviews/R161_F01_VERIFY_REVIEW_PENDING_ACTION_REVIEW_2026-12-03.md",
+    "sha256": "42e7bb9fdadd98f08756b734314f9de6370eaab41d158a3176a7426969660b48"
+  }
+}

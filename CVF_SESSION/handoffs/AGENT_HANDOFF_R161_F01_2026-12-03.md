@@ -4,11 +4,11 @@ Status: ACTIVE
 
 ## Current State
 
-- Current mode: REVIEW
-- Active phase: REVIEW
-- Active role: Root ORCHESTRATOR / SESSION_SYNC_STEWARD / COMMIT_STEWARD; Sol 6.2 High independent REVIEWER
+- Current mode: FREEZE
+- Active phase: FREEZE
+- Active role: Root CLOSER / ORCHESTRATOR / SESSION_SYNC_STEWARD / COMMIT_STEWARD; Sol 6.2 High independent REVIEWER
 - Active tranche: CCMAI-RUNTIME-161
-- Next allowed move: CCMAI-RUNTIME-161 REVIEW: independently review the repaired F01 source and exact finite VERIFY evidence, cleanup and cumulative costs; Root owns material commit and final disposition; F02-F07 and parked Facebook/Zalo OA remain open.
+- Next allowed move: CCMAI-RUNTIME-161 FREEZE: finalize reviewed CLOSED activation and committed-range continuity; then prepare a separately governed F02 SPEC and work order covering exact-ID manifest, compatibility and concurrency. F02-F07, M2-04, M3, VN-15, R139, R151, R154/RC-01 and parked Facebook/Zalo OA remain open.
 - Parked operator checkpoint: OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS
 
 ## Transition acknowledgment
@@ -74,3 +74,15 @@ Root released the exact VERIFY packet at `22141510561f35f894e313145e01df6420c5db
 Independent local candidate review `docs/reviews/R161_F01_INDEPENDENT_VERIFY_OUTCOME_REVIEW_2026-12-03.md` SHA-256 `7e490cd42fb7371c3acfc2096dac05b87f5deb964546e39b4bd936deb4040937` received. Material commit, exact terminal review, buildCommit binding and closure remain pending; no freeze claim. Frontend edit-mode hint remains a separately owned low-severity follow-up.
 
 Independent reviewer-fast replay passed; receipt `docs/reviews/probes/r161_f01_20261203/verify_reviewer_fast_receipt.txt` SHA-256 `81573303a1cc01e70eddf97a367e455e1b23f09ca4fecc1a1fe893799c2fe56f`. Previous reviewer-fast/pre-commit continuity failures remain retained. Legacy local and origin/main-to-HEAD preflight passed 7/7; profile pre-commit passed with APPL not applicable for terminal packet, so closeability was not checked there. Material commit and terminal review still pending.
+
+Material commit `59ab03fad8e72a0db65a93861bcbb1a996e73dff` recorded; buildCommit bound in tranche pending independent terminal and committed-range review. Doctor observed 28/29 with ACT_ACTION_STALE on the status-only packet; historical failure retained, no doctor pass claimed.
+
+## Scoped F01 closure preparation
+
+Independent terminal material review `docs/reviews/R161_F01_TERMINAL_MATERIAL_REVIEW_2026-12-03.md` SHA-256 `6bcb348ab4b3a360fa032dfdf2206c02ada893d918543154d9026b0b83fc1443` accepted material `59ab03fad8e72a0db65a93861bcbb1a996e73dff` for scoped local F01 closure. Earlier UNMET repair retained; scoped verified result appended and audit cleared only for F01. The misleading edit helper remains separately owned. CLOSED packet SHA-256 `535f552bb932e4f3b5133538818d0b1e6c2ec5a1da506d94ebe539203ca468a8` awaits final action-specific activation and final continuity commit/committed-range checks; no full product, hosted CI, live CVF governance, deployment or historical redelivery claim.
+
+Final CLOSED packet SHA-256 `da4a9707cdf4fb48467749053399d5cfbd2529d77a7ae91e82e5c55e4572d0c4`; independent action review `docs/reviews/R161_F01_CLOSED_ACTION_INDEPENDENT_REVIEW_2026-12-03.md` SHA-256 `64ad3592eb880e165719ae465df7c8facefecd71e48de95f1c2a9309277ab344`. Final independent post-activation replay `docs/reviews/probes/r161_f01_20261203/f01_closed_coverage_post_activation_receipt.txt` SHA-256 `4f8c7e8d7516e829ec3fcd26fdfc937457b35c4c415ef1005ee3978037f5cd4e` passed INST, CONT, RANGE, COV and ACT; APPL/ROUTE explicitly N/A. Final continuity commit and committed-range review still pending.
+
+Final continuity first legacy preflight 6/7: tranche required exact REVIEW_PASS disposition and recorded closer. Corrected these record fields; this failed check is retained.
+
+Final workspace doctor PASS 29/29 on listed static checks, not live enforcement or hosted CI. After correcting the exact tranche fields, refreshed local and origin/main-to-HEAD legacy preflight each PASS 7/7. Root owns final continuity commit; independent committed-range verification remains pending.

@@ -1,6 +1,6 @@
 # R161 — Job output credentials
 
-Status: COMPLETE_PENDING_REVIEW
+Status: CLOSED
 Tranche: CCMAI-RUNTIME-161
 Authority: `CVF_SESSION/authority/CCMAI-RUNTIME-161.json` (seed commit `08158eab75bab0c41a883885ce6e727f45fb2519`)
 Risk: R2
@@ -62,31 +62,31 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
       "decision": "Admit bounded scope and retain ownership of remaining criteria"
     }
   },
-  "phase": "DISPATCH",
+  "phase": "REVIEW",
   "action": {
-    "kind": "VERIFY",
+    "kind": "REVIEW",
     "selected": [
       "F01"
     ],
-    "owner": "Sol 6.2 Medium VERIFY_WORKER",
-    "output": "docs/reviews/R161_F01_VERIFY_WORKER_RETURN_2026-12-03.md",
+    "owner": "Sol 6.2 High independent REVIEWER",
+    "output": "docs/reviews/R161_F01_TERMINAL_MATERIAL_REVIEW_2026-12-03.md",
     "budgetMinutes": 10,
-    "stop": "Stop on any unexpected identity, hash drift, failed or skipped test, timeout, cleanup uncertainty or scope drift; no retry.",
-    "next": "Return exact retained evidence for independent R2 review; F01 acceptance remains open.",
+    "stop": "Preserve scoped limits and stop on missing committed material or review evidence.",
+    "next": "Close scoped F01 continuity; separately govern remaining CR7 criteria.",
     "question": "Can the exact retained repaired backend binaries pass all three focused package tests on a verified owned isolated fixture with complete cleanup?",
     "sourceBoundary": "Exact source and three binaries pinned by backend repair receipt; owned local MySQL on an internal bridge and loopback SMTP only; no production data, provider, rebuild or product edits."
   },
   "rows": [
     {
       "id": "F01",
-      "state": "IMPLEMENTED_UNPROVED",
-      "gap": "Repair candidate compiled but backend package campaign stopped before execution on fixture identity quoting; independent acceptance remains blocked.",
-      "owner": "ORCHESTRATOR",
-      "destination": "Finite VERIFY-only action with exact retained binaries, then independent evidence review.",
+      "state": "VERIFIED",
+      "gap": "Scoped local F01 criteria accepted; historical manifest re-delivery remains outside acceptance.",
+      "owner": "Root ORCHESTRATOR",
+      "destination": "Preserve committed material, review and separately owned frontend copy follow-up.",
       "evidence": [
         {
-          "path": "docs/reviews/R161_F01_INDEPENDENT_POST_REPAIR_REVIEW_2026-12-03.md",
-          "sha256": "7b60b7c392b5ffbae9f0fe515c0cb45e201f645d7e309b36871ceb3ca103d814"
+          "path": "docs/reviews/R161_F01_TERMINAL_MATERIAL_REVIEW_2026-12-03.md",
+          "sha256": "6bcb348ab4b3a360fa032dfdf2206c02ada893d918543154d9026b0b83fc1443"
         }
       ]
     },
@@ -141,11 +141,16 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   ],
   "supportingWork": [],
   "conclusions": {
-    "tranche": "PENDING",
-    "trancheSummary": "Repair BLOCKED; one finite VERIFY-only packet pending audit review, exact activation and release",
-    "trancheEvidence": [],
+    "tranche": "COMPLETE",
+    "trancheSummary": "Scoped local F01 repaired, verified and independently reviewed at material commit 59ab03fa.",
+    "trancheEvidence": [
+      {
+        "path": "docs/reviews/R161_F01_TERMINAL_MATERIAL_REVIEW_2026-12-03.md",
+        "sha256": "6bcb348ab4b3a360fa032dfdf2206c02ada893d918543154d9026b0b83fc1443"
+      }
+    ],
     "product": "PENDING",
-    "productSummary": "All seven findings require implementation and acceptance",
+    "productSummary": "F02 through F07 remain separately owned and open; CR7 product completion is not claimed.",
     "acceptance": [],
     "owner": "ORCHESTRATOR"
   }
