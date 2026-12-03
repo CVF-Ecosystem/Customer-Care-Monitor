@@ -2,15 +2,15 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "WORK_ORDER", "activePhase": "WORK_ORDER", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R162_F02_2026-12-03.md", "activeTranche": "CCMAI-RUNTIME-162", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R162_F02_2026-12-03.md", "activeTranche": "CCMAI-RUNTIME-162", "parked": true} -->
 
-## Current R162 F02 dispatch preparation — 2026-12-03
+## Current R162 F02 ACTIVE preparation — 2026-12-03
 
-- Current mode: WORK_ORDER
-- Active phase: WORK_ORDER
+- Current mode: BUILD
+- Active phase: BUILD
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R162_F02_2026-12-03.md
 
-CCMAI-RUNTIME-162 WORK_ORDER: independently review the committed seed and exact DISPATCH_READY F02 packet and action-specific activation before any BUILD or isolated fixture effect; preserve F03-F07, M2-04, M3, VN-15, R139, R151, R154/RC-01 and parked Facebook/Zalo OA.
+CCMAI-RUNTIME-162 BUILD: obtain independent review and action-specific activation for the exact ACTIVE F02 packet before bounded implementation or isolated fixture effects; preserve F03-F07, M2-04, M3, VN-15, R139, R151, R154/RC-01 and parked Facebook/Zalo OA.
 
 ## Current R161 scoped F01 closure — 2026-12-03
 
@@ -257,11 +257,11 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: WORK_ORDER
-- Active phase: WORK_ORDER
+- Current mode: BUILD
+- Active phase: BUILD
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R162_F02_2026-12-03.md
 
-CCMAI-RUNTIME-162 WORK_ORDER: independently review the committed seed and exact DISPATCH_READY F02 packet and action-specific activation before any BUILD or isolated fixture effect; preserve F03-F07, M2-04, M3, VN-15, R139, R151, R154/RC-01 and parked Facebook/Zalo OA.
+CCMAI-RUNTIME-162 BUILD: obtain independent review and action-specific activation for the exact ACTIVE F02 packet before bounded implementation or isolated fixture effects; preserve F03-F07, M2-04, M3, VN-15, R139, R151, R154/RC-01 and parked Facebook/Zalo OA.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 

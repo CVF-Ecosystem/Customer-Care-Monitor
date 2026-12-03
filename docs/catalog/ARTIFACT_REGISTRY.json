@@ -5,6 +5,20 @@
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
     {
+      "id": "r162-active-action-replay-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/probes/r162_f02_20261203/active_post_activation_receipt.txt",
+      "status": "ACTIVE",
+      "description": "Independent exact R162 ACTIVE post-activation replay; static scope only."
+    },
+    {
+      "id": "r162-active-action-review-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/R162_F02_ACTIVE_ACTION_INDEPENDENT_REVIEW_2026-12-03.md",
+      "status": "ACTIVE",
+      "description": "Independent exact R162 ACTIVE action review."
+    },
+    {
       "id": "r162-dispatch-ready-replay-20261203",
       "family": "continuity",
       "path": "docs/reviews/probes/r162_f02_20261203/dispatch_ready_post_activation_receipt.txt",
@@ -37,7 +51,7 @@
       "family": "continuity",
       "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-162.json",
       "status": "ACTIVE",
-      "description": "F02 tranche DISPATCH_READY pending independent action review."
+      "description": "F02 BUILD preparation pending independent action review and activation."
     },
     {
       "id": "r162-authority-20261203",
@@ -51,7 +65,7 @@
       "family": "continuity",
       "path": "docs/work_orders/CCMAI_RUNTIME_162_F02_DEMO_RESET.md",
       "status": "ACTIVE",
-      "description": "F02 DISPATCH_READY packet pending independent action review and activation."
+      "description": "F02 ACTIVE packet pending independent action review and activation."
     },
     {
       "id": "r162-f02-spec-20261203",

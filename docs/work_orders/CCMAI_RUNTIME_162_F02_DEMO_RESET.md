@@ -1,6 +1,6 @@
 # R162 — F02 safe demo reset
 
-Status: DISPATCH_READY
+Status: ACTIVE
 Tranche: CCMAI-RUNTIME-162
 Authority: dispatcher seed `CVF_SESSION/authority/CCMAI-RUNTIME-162.json` committed at `1370970073d98b1d23b449b46fdc885d16a34ce0`
 Risk: R2

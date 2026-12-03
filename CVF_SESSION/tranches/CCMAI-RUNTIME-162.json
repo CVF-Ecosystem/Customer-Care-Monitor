@@ -62,15 +62,16 @@
   "reviewEvidence": [
     "docs/reviews/R162_F02_SPEC_AND_SEED_REVIEW_2026-12-03.md"
   ],
-  "disposition": "PENDING",
+  "disposition": "ACTIVE_PACKET_PENDING_REVIEW",
   "freeze": "OPEN",
   "history": [
     "WORK_ORDER",
-    "DISPATCH_READY"
+    "DISPATCH_READY",
+    "BUILD"
   ],
   "parentTranche": "CCMAI-RUNTIME-161",
-  "status": "DISPATCH_READY",
-  "phase": "WORK_ORDER",
+  "status": "BUILD",
+  "phase": "BUILD",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "DISPATCH_READY"
+  "workOrderStatus": "ACTIVE"
 }

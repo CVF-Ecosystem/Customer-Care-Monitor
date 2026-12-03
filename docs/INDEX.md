@@ -5448,13 +5448,15 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - Finite VERIFY worker return; independent review pending.: `docs/reviews/R161_F01_VERIFY_WORKER_RETURN_2026-12-03.md`
 - R161 amended ACTIVE packet pending action review and activation; historical cap overrun retained.: `docs/work_orders/CCMAI_RUNTIME_161_F01_JOB_OUTPUT_CREDENTIALS.md`
 - Blocked worker return and retained evidence and budget accounting.: `docs/reviews/R161_JOB_OUTPUT_CREDENTIALS_WORKER_RETURN_2026-12-03.md`
+- Independent exact R162 ACTIVE post-activation replay; static scope only.: `docs/reviews/probes/r162_f02_20261203/active_post_activation_receipt.txt`
+- Independent exact R162 ACTIVE action review.: `docs/reviews/R162_F02_ACTIVE_ACTION_INDEPENDENT_REVIEW_2026-12-03.md`
 - Immutable F02 dispatcher authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-162.json`
 - Independent R162 DISPATCH_READY activation replay; static scope only.: `docs/reviews/probes/r162_f02_20261203/dispatch_ready_post_activation_receipt.txt`
 - Independent exact DISPATCH_READY action review and activation preparation.: `docs/reviews/R162_F02_DISPATCH_READY_INDEPENDENT_REVIEW_2026-12-03.md`
 - Draft F02 safe demo-reset SPEC pending independent review.: `docs/specs/CR7_F02_DEMO_RESET_2026-12-03.md`
-- F02 DISPATCH_READY packet pending independent action review and activation.: `docs/work_orders/CCMAI_RUNTIME_162_F02_DEMO_RESET.md`
+- F02 ACTIVE packet pending independent action review and activation.: `docs/work_orders/CCMAI_RUNTIME_162_F02_DEMO_RESET.md`
 - Independent F02 SPEC and seed preparation review.: `docs/reviews/R162_F02_SPEC_AND_SEED_REVIEW_2026-12-03.md`
-- F02 tranche DISPATCH_READY pending independent action review.: `CVF_SESSION/tranches/CCMAI-RUNTIME-162.json`
+- F02 BUILD preparation pending independent action review and activation.: `CVF_SESSION/tranches/CCMAI-RUNTIME-162.json`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.json`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/manifest.json`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.stdout.bin`
