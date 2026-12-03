@@ -2,15 +2,15 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "WORK_ORDER", "activePhase": "WORK_ORDER", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R161_F01_2026-12-03.md", "activeTranche": "CCMAI-RUNTIME-161", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R161_F01_2026-12-03.md", "activeTranche": "CCMAI-RUNTIME-161", "parked": true} -->
 
 ## Current R161 F01 pre-dispatch — 2026-12-03
 
-- Current mode: WORK_ORDER
-- Active phase: WORK_ORDER
+- Current mode: BUILD
+- Active phase: BUILD
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R161_F01_2026-12-03.md
 
-CCMAI-RUNTIME-161 DISPATCH_READY: independent pre-dispatch review and action-specific activation required before scoped F01 BUILD. MySQL integration remains HELD until an owned isolated fixture is verified. F02-F07, M2-04, M3, VN-15, R139, R151, R154/RC-01 and Facebook/Zalo OA remain open or held.
+CCMAI-RUNTIME-161 BUILD: obtain independent review and action-specific activation for ACTIVE packet before bounded F01 implementation. Use the owned isolated MySQL fixture only after identity verification; preserve F02-F07, M2-04, M3, VN-15, R139, R151, R154/RC-01 and parked Facebook/Zalo OA.
 
 ## Current R160 M2 single OpenAI rerun verification — 2026-12-01
 
@@ -247,8 +247,8 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: WORK_ORDER
-- Active phase: WORK_ORDER
+- Current mode: BUILD
+- Active phase: BUILD
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R161_F01_2026-12-03.md
 
 CCMAI-RUNTIME-160 FROZEN. Native rerun evidence accepted for the synthetic configuration. Next separately scoped M2-04 work verifies after-sync and resolves explicitly enabled path scope. M3 browser proof and VN-15 owner decision stay open. R139, R151 and R154/RC-01 remain held. Facebook/Zalo OA parked.

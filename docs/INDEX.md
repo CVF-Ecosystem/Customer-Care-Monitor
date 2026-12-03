@@ -5416,6 +5416,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - R160 receipt a34a0a47fd.: `docs/reviews/R160_M2_OPENAI_RERUN_INDEPENDENT_REVIEW_2026-12-01.md`
 - R160 tranche.: `CVF_SESSION/tranches/CCMAI-RUNTIME-160.json`
 - R160 work order.: `docs/work_orders/CCMAI_RUNTIME_160_M2_OPENAI_RERUN_VERIFY.md`
+- Independent R161 ACTIVE action review and fixture verification.: `docs/reviews/R161_F01_ACTIVE_REVIEW.md`
 - R161 immutable dispatcher authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-161.json`
 - Independent R161 pre-dispatch review and fixture hold.: `docs/reviews/R161_F01_PREDISPATCH_REVIEW.md`
 - R160 frozen predecessor handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R160_M2_OPENAI_RERUN_2026-12-01.md`

@@ -81,8 +81,8 @@
   },
   "schemaVersion": "1.0",
   "projectName": "Customer-Care-Monitor-AI",
-  "currentMode": "WORK_ORDER",
-  "activePhase": "WORK_ORDER",
+  "currentMode": "BUILD",
+  "activePhase": "BUILD",
   "phaseModel": [
     "INTAKE",
     "DESIGN",
@@ -94,9 +94,9 @@
   ],
   "activeTranche": "CCMAI-RUNTIME-161",
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R161_F01_2026-12-03.md",
-  "nextAllowedMove": "CCMAI-RUNTIME-161 DISPATCH_READY: independent pre-dispatch review and action-specific activation required before scoped F01 BUILD. MySQL integration remains HELD until an owned isolated fixture is verified. F02-F07, M2-04, M3, VN-15, R139, R151, R154/RC-01 and Facebook/Zalo OA remain open or held.",
+  "nextAllowedMove": "CCMAI-RUNTIME-161 BUILD: obtain independent review and action-specific activation for ACTIVE packet before bounded F01 implementation. Use the owned isolated MySQL fixture only after identity verification; preserve F02-F07, M2-04, M3, VN-15, R139, R151, R154/RC-01 and parked Facebook/Zalo OA.",
   "parkedOperatorCheckpoint": "OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS: Facebook account and Zalo OA account setup/credentials/connectivity/live tests parked until owner resumes; prior local acceptance preserved.",
-  "activeRole": "Root ORCHESTRATOR / Terra 6.1 High WORK_ORDER_AUTHOR / SESSION_SYNC_STEWARD",
+  "activeRole": "Root ORCHESTRATOR / Sol 6.2 Medium backend IMPLEMENTATION_WORKER / Terra 6.1 High frontend IMPLEMENTATION_WORKER / SESSION_SYNC_STEWARD",
   "updatedAt": "2026-12-01",
   "x-resolvedCoreCommit": "15e39450853184eb65dbde73398c69c3171a6241",
   "x-ownerRoadmapDiscipline": {

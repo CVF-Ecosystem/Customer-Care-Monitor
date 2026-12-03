@@ -5,6 +5,13 @@
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
     {
+      "id": "r161-active-review-20261203",
+      "family": "continuity",
+      "path": "docs/reviews/R161_F01_ACTIVE_REVIEW.md",
+      "status": "ACTIVE",
+      "description": "Independent R161 ACTIVE action review and fixture verification."
+    },
+    {
       "id": "r161-predispatch-review-20261203",
       "family": "continuity",
       "path": "docs/reviews/R161_F01_PREDISPATCH_REVIEW.md",
