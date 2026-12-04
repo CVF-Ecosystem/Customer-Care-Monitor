@@ -1,0 +1,344 @@
+"""One released F03 compile and synthetic verification campaign."""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+import uuid
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+RUNTIME = HERE.parent
+DELEGATE = RUNTIME / "r162-dec4-repair/verify_combined.py"
+DELEGATE_SHA = "f9a428aa6ae4ca845bdda3a62eb699cf4ca268e936072fe21e690a1e0ef93ce8"
+GO = RUNTIME / "toolchain/go/bin/go.exe"
+GO_SHA = "c2f0bc63168a96e854e6e5dd32493cc00a415ddcd4bf94580e302c103b23adfe"
+SPEC = ROOT / "docs/specs/CR7_F03_AI_DESTINATION_BINDING_2026-12-04.md"
+SPEC_SHA = "8333cad9d6ed3adc5b3e35d47777e012024452442280060f758da2044bb568da"
+PACKET = ROOT / "docs/work_orders/CCMAI_RUNTIME_164_F03_AI_DESTINATION_BINDING.md"
+OWNER_LABEL = "cvf.r164.f03-owner"
+SCHEMA = "r164"
+USER = "r164worker"
+COMPILE_SECONDS = 240
+FIXTURE_SECONDS = 1200
+CLEANUP_RESERVE = 300
+REGISTRY = {
+    "ai": (45, {
+        "TestBoundProviderTransport", "TestNormalizeDestination", "TestValidateModel", "TestBoundProviderResponsePrivacy",
+        "TestR094AnalyzeChatOnceNeverRetriesOrRedirects", "TestR094AnalyzeChatOnceResponseModelBinding",
+        "TestR094AnalyzeChatOnceBoundsResponseBytes", "TestOpenAICompatibleGoiVaDocPhanHoi",
+        "TestXAIDungTenThamSoCu", "TestOpenAICompatibleBaoLoiRoRang",
+    }),
+    "catalog": (45, {
+        "TestFetchBoundCatalog", "TestFetchBoundCatalogPrivacy", "TestEnsureContainsGiuModelDangDung",
+        "TestFetchClaudeLocVaXepTheoNgay", "TestFetchGeminiChiGiuModelSinhNoiDung", "TestFetchBaoLoiKhiNhaCungCapTuChoi",
+    }),
+    "aisettings": (100, {"TestR164ConfigurationAtomicBinding"}),
+    "api": (75, {
+        "TestR090DashboardProjectsOnlyAuthorizedResourcesAndQueries", "TestR090NotificationLogsRequireSettingsReadAtRegisteredRoute",
+    }),
+    "handlers": (180, {
+        "TestR164SettingsDestinationBinding", "TestR164SavedKeyTestUsesStartingSnapshot",
+        "TestR164ModelCatalogRevisionFence", "TestAnalysisAgentAggregatesSharedAdmission",
+    }),
+    "engine": (270, {
+        "TestR164AnalyzerUsesOneBoundSnapshotAcrossSave", "TestLP01NoWorkSkipsProviderInitialization",
+        "TestLP02CandidateAndPreparationFailuresDoNotInitializeProvider",
+        "TestLP03EligibleWorkInitializesProviderOnceAndRespectsPrecedence", "TestLP04SemanticsAcrossModesAndEntryPoints",
+        "TestLP05CancellationPreventsProviderInitialization", "TestLP06EagerInitializationDetectorNegativeAndPositive",
+        "TestEarlyFailureClassesNeverLogOrStoreTheUnderlyingCause",
+    }),
+}
+REQUIRED_SUBCASES = {
+    "TestR164ConfigurationAtomicBinding": {
+        "same_destination_preserves_ciphertext", "stale_save", "rollback", "corrupt_binding", "legacy_reentry",
+    },
+    "TestR164SettingsDestinationBinding": {
+        "same_destination_model_only", "changed_destination_requires_explicit_key", "reserved_generic_settings",
+        "legacy_key_is_masked", "read_failure",
+    },
+    "TestR164ModelCatalogRevisionFence": {
+        "miss", "stale_background", "manual_refresh", "matching_cache_hit", "reflection_before_cache",
+    },
+}
+# Static source-reviewed caps: 12 retained, 6 new transport, 8 new persistence.
+LOOPBACK_LISTENER_CAP = 26
+LEGACY_LISTENER_CAP = 12
+LEGACY_LISTENER_SOURCE = {
+    "backend/ai/openai_compatible_test.go": "d9899c5073b7fc9d26d5eee44e6e8cdb79cce0103b80b2fd437472a6be44149f",
+    "backend/ai/catalog/catalog_test.go": "91a63b09698cba7d3e0f87d79952c22e60714f5d57fff23b6cec04dda6f8d9ce",
+}
+LISTENER_CASES = {
+    "ai": {"bound_transport": (2, 2), "bound_privacy": (1, 1)},
+    "catalog": {"bound_catalog": (2, 2), "catalog_privacy": (1, 1)},
+    "handlers": {"settings_destination": (2, 2), "saved_key_snapshot": (2, 2), "catalog_revision": (2, 2)},
+    "engine": {"analyzer_snapshot": (2, 2)},
+}
+LISTENER_LINE = re.compile(r"^R164-LISTENERS ([a-z_]+) ([0-9]{1,3}) ([0-9]{1,3})$", re.MULTILINE)
+WITNESSES = {
+    "ai": {"sdk_request_destinations", "sdk_ambient_auth_and_redirect", "sdk_response_privacy"},
+    "catalog": {"catalog_wire_destinations", "catalog_response_privacy"},
+    "handlers": {"saved_key_snapshot_overlap", "catalog_cache_revision_overlap", "catalog_cache_privacy"},
+    "engine": {"eligible_analyzer_snapshot_overlap"},
+}
+WITNESS_LINE = re.compile(r"^R164-WITNESS ([a-z_]+)$", re.MULTILINE)
+PACKAGE_PATHS = ("./ai", "./ai/catalog", "./aisettings", "./api", "./api/handlers", "./engine")
+RUN_LINE = re.compile(r"^=== RUN[ \t]+(Test[A-Za-z0-9_]+(?:/[^\r\n]+)?)$", re.MULTILINE)
+RESULT_LINE = re.compile(r"^[ \t]*--- (PASS|FAIL|SKIP): (Test[A-Za-z0-9_]+(?:/[^\r\n]+)?) \([0-9.]+s\)$", re.MULTILINE)
+SHA64 = re.compile(r"[a-f0-9]{64}")
+
+
+def sha(path: Path) -> str:
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def load_fixture():
+    if sha(DELEGATE) != DELEGATE_SHA:
+        raise RuntimeError("Reviewed R163 helper changed")
+    sys.dont_write_bytecode = True
+    spec = importlib.util.spec_from_file_location("r163_helpers", DELEGATE)
+    if spec is None or spec.loader is None:
+        raise RuntimeError("Reviewed R163 helpers unavailable")
+    previous = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(previous)
+    fixture = previous.load_fixture()
+    fixture.OWNERSHIP = OWNER_LABEL
+    previous.OWNER_LABEL = OWNER_LABEL
+    return previous, fixture
+
+
+def verify_release(previous, fixture, args):
+    expected = {
+        SPEC: SPEC_SHA, PACKET: args.packet_sha256,
+        HERE / "source_pins.json": args.source_sha256, Path(__file__): args.harness_sha256, GO: GO_SHA,
+    }
+    fixture.check(previous.git("rev-parse", "HEAD").strip() == args.dispatch_commit, "Dispatch HEAD drift")
+    fixture.check(all(sha(path) == digest for path, digest in expected.items()), "Release pin drift")
+    fixture.check(all(sha(ROOT / path) == digest for path, digest in LEGACY_LISTENER_SOURCE.items()),
+                  "Retained loopback listener source drift")
+    before = json.loads((HERE / "source_pins.json").read_text(encoding="utf-8"))
+    fixture.check(all(path in before for path in ("backend/go.mod", "backend/go.sum", "backend/aisettings/configuration.go")),
+                  "Incomplete approved backend manifest")
+    fixture.check(previous.source_inventory() == before, "Backend source inventory drift")
+    return before
+
+
+def compile_once(fixture, output, evidence):
+    binaries = output / "bin"
+    binaries.mkdir()
+    argv = [str(GO), "test", "-mod=readonly", "-c", "-o", str(binaries), *PACKAGE_PATHS]
+    offline = {"GOPROXY": "off", "GOSUMDB": "off", "GOTOOLCHAIN": "local", "GOENV": "off", "GOWORK": "off",
+               "GOFLAGS": "", "GONOPROXY": "none", "GOVCS": "*:off", "GOOS": "linux", "GOARCH": "amd64", "CGO_ENABLED": "0"}
+    started = time.monotonic()
+    record = {"argv": argv, "offline": offline, "exit": None, "invocations": 1, "timedOut": False}
+    evidence["compile"] = record
+    try:
+        result = subprocess.run(argv, cwd=ROOT / "backend", env=dict(os.environ, **offline), capture_output=True,
+                                timeout=COMPILE_SECONDS, check=False)
+    except subprocess.TimeoutExpired:
+        record.update(timedOut=True, seconds=round(time.monotonic() - started, 3))
+        raise
+    record.update(exit=result.returncode, seconds=round(time.monotonic() - started, 3),
+                  outputSha256=hashlib.sha256(result.stdout + result.stderr).hexdigest())
+    fixture.check(result.returncode == 0, "Offline compile batch failed")
+    fixture.check({p.name for p in binaries.iterdir()} == {f"{key}.test" for key in REGISTRY}
+                  and all(p.is_file() and not p.is_symlink() for p in binaries.iterdir()), "Unexpected compiler output")
+    evidence["binaries"] = {path.name: sha(path) for path in binaries.iterdir()}
+    return binaries
+
+
+def wait_ready(fixture, database):
+    command = ('exec env MYSQL_PWD="$MYSQL_PASSWORD" mysql --protocol=tcp --host=127.0.0.1 '
+               '--user=r164worker --database=r164 --batch --skip-column-names --execute="SELECT DATABASE(), VERSION()"')
+    end = time.monotonic() + 60
+    attempts = 0
+    while time.monotonic() < end:
+        result = fixture.docker("exec", database, "sh", "-c", command, timeout=5)
+        attempts += 1
+        if result.returncode == 0:
+            fixture.check(result.stdout.strip() == "r164\t8.0.46", "Unexpected schema or pinned MySQL version")
+            return attempts
+        fixture.check(result.returncode == 1, "Synthetic MySQL readiness command failed")
+        time.sleep(1)
+    raise fixture.VerifyError("Synthetic MySQL unavailable within readiness cap")
+
+
+def test_matrix(output_text, expected):
+    starts = RUN_LINE.findall(output_text)
+    results = RESULT_LINE.findall(output_text)
+    passes = [name for result, name in results if result == "PASS"]
+    named_subcases = {name + "/" + child for name in expected for child in REQUIRED_SUBCASES.get(name, ())}
+    top_starts = [name for name in starts if "/" not in name]
+    top_passes = [name for name in passes if "/" not in name]
+    counts = Counter(starts)
+    exact = (Counter(top_starts) == Counter(top_passes) == Counter(expected) and set(starts) == set(passes)
+             and all(count == 1 for count in counts.values()) and len(starts) == len(passes) == len(results)
+             and named_subcases <= set(passes) and all(name.split("/", 1)[0] in expected for name in starts)
+             and "PASS" in output_text.splitlines())
+    return {"observedTopLevel": sorted(set(top_starts) & expected), "passedTopLevel": sorted(set(top_passes) & expected),
+            "requiredSubcasesPassed": sorted(set(passes) & named_subcases), "subcaseCount": len(starts) - len(top_starts),
+            "failedCount": sum(status == "FAIL" for status, _ in results),
+            "skippedCount": sum(status == "SKIP" for status, _ in results), "exact": exact}
+
+
+def run_package(previous, fixture, package, name, owner, db_id, binaries, env, evidence, created):
+    duration, expected = REGISTRY[package]
+    test_argv = [f"/tests/{package}.test", "-test.run=^(" + "|".join(sorted(expected)) + ")$", "-test.v",
+                 "-test.count=1", "-test.parallel=1", f"-test.timeout={duration - 10}s"]
+    argv = ["create", "--name", name, "--label", f"{OWNER_LABEL}={owner}", "--network", "container:" + db_id,
+            "--pull", "never", "--workdir", "/", "--mount", f"type=bind,source={binaries},target=/tests,readonly"]
+    for key in env:
+        argv.extend(("--env", key))
+    argv += ["--entrypoint", test_argv[0], fixture.RUNNER, *test_argv[1:]]
+    record = {"package": package, "argv": argv, "expectedTopLevel": sorted(expected), "exit": None, "timedOut": False}
+    evidence["runs"].append(record)
+    identifier = fixture.checked_docker(*argv, env=dict(os.environ, **env))
+    created[name] = identifier
+    record["identity"] = previous.inspect_runner(fixture, name, owner, identifier, db_id, binaries, env, test_argv)
+    fixture.check(sha(binaries / f"{package}.test") == evidence["binaries"][f"{package}.test"], "Binary drift before start")
+    started = time.monotonic()
+    try:
+        result = fixture.docker("start", "--attach", identifier, timeout=duration)
+    except subprocess.TimeoutExpired:
+        record.update(timedOut=True, seconds=round(time.monotonic() - started, 3))
+        raise
+    output_text = result.stdout + result.stderr
+    record.update(exit=result.returncode, seconds=round(time.monotonic() - started, 3),
+                  outputSha256=hashlib.sha256(output_text.encode()).hexdigest(), **test_matrix(output_text, expected))
+    witnesses = WITNESS_LINE.findall(output_text)
+    required_witnesses = WITNESSES.get(package, set())
+    fixture.check(Counter(witnesses) == Counter(required_witnesses), f"{package} witness set differs")
+    record["checkedWitnesses"] = sorted(required_witnesses)
+    listener_reports = [(name, int(starts), int(peak)) for name, starts, peak in LISTENER_LINE.findall(output_text)]
+    expected_listeners = [(name, *counts) for name, counts in LISTENER_CASES.get(package, {}).items()]
+    fixture.check(Counter(listener_reports) == Counter(expected_listeners), f"{package} listener count or peak differs")
+    record["loopbackListenerReports"] = sorted(listener_reports)
+    state = fixture.inspect("container", identifier)["State"]
+    record["containerExit"] = state["ExitCode"]
+    fixture.check(not state["Running"] and state["Status"] == "exited" and not state["OOMKilled"],
+                  "Runner terminal state drift")
+    fixture.check(record["exit"] == record["containerExit"] == 0 and record["exact"],
+                  f"{package} failed its exact no-skip matrix")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dispatch-commit", required=True)
+    for option in ("packet-sha256", "harness-sha256", "source-sha256"):
+        parser.add_argument("--" + option, required=True)
+    args = parser.parse_args()
+    previous, fixture = load_fixture()
+    fixture.check(ROOT == Path.cwd().resolve() and "," not in str(RUNTIME), "Invalid execution workspace")
+    fixture.check(re.fullmatch(r"[a-f0-9]{40}", args.dispatch_commit) is not None
+                  and all(SHA64.fullmatch(value) for value in (args.packet_sha256, args.harness_sha256, args.source_sha256)),
+                  "Invalid release pin")
+    output = RUNTIME / ("ccma-r164-release-" + args.dispatch_commit)
+    output.mkdir()
+    owner = uuid.uuid4().hex
+    prefix = "ccma-r164-" + owner[:12]
+    network, database = prefix + "-net", prefix + "-db"
+    names = {key: prefix + "-" + key for key in REGISTRY}
+    evidence = {"dispatchCommit": args.dispatch_commit, "packetSha256": args.packet_sha256, "specSha256": SPEC_SHA,
+                "sourceSha256": args.source_sha256, "harnessSha256": args.harness_sha256, "start": fixture.stamp(),
+                "ownedFixtureAttempts": 0, "providerCalls": 0, "reviewedListenerStartCap": LOOPBACK_LISTENER_CAP, "owner": owner, "runs": [], "cleanup": []}
+    created = {}
+    fixture_start = None
+    try:
+        before = verify_release(previous, fixture, args)
+        evidence["sourceCount"] = len(before)
+        evidence["context"] = fixture.verify_local_docker()
+        mysql_id = fixture.inspect("image", fixture.MYSQL)["Id"]
+        fixture.check(mysql_id == fixture.MYSQL.split("@")[1] and fixture.inspect("image", fixture.RUNNER)["Id"] == fixture.RUNNER,
+                      "Pinned MySQL or runner image unavailable")
+        binaries = compile_once(fixture, output, evidence)
+        fixture.check(verify_release(previous, fixture, args) == before, "Post-compile sources drifted")
+        fixture.check(network not in fixture.names("network") and not ({database, *names.values()} & fixture.names("container")),
+                      "Fixture name collision")
+        fixture_start = time.monotonic()
+        fixture.docker_deadline = fixture_start + FIXTURE_SECONDS - CLEANUP_RESERVE
+        evidence["ownedFixtureAttempts"] = 1
+        net_argv = ["network", "create", "--driver", "bridge", "--internal", "--label", f"{OWNER_LABEL}={owner}", network]
+        evidence["networkCreateArgv"] = net_argv
+        created[network] = fixture.checked_docker(*net_argv)
+        net = fixture.inspect("network", created[network])
+        fixture.require_owned(net, "network", network, owner)
+        fixture.check(net["Id"] == created[network] and net["Internal"] and net["Driver"] == "bridge"
+                      and not net.get("Containers"), "Internal bridge drift")
+        password = uuid.uuid4().hex
+        env = {"MYSQL_ROOT_PASSWORD": uuid.uuid4().hex, "MYSQL_PASSWORD": password, "MYSQL_USER": USER,
+               "MYSQL_DATABASE": SCHEMA}
+        db_argv = ["run", "--detach", "--name", database, "--label", f"{OWNER_LABEL}={owner}", "--network", network,
+                   "--pull", "never", "--tmpfs", "/var/lib/mysql"]
+        for key in env:
+            db_argv.extend(("--env", key))
+        db_argv += [fixture.MYSQL, "--skip-log-bin"]
+        evidence["databaseRunArgv"] = db_argv
+        created[database] = fixture.checked_docker(*db_argv, env=dict(os.environ, **env))
+        ids = (created[network], created[database])
+        evidence["fixture"] = fixture.fixture_identity(network, database, owner, ids, mysql_id)
+        evidence["readyAttempts"] = wait_ready(fixture, database)
+        env = {
+            "TEST_DB_DSN": f"{USER}:{password}@tcp(127.0.0.1:3306)/{SCHEMA}?charset=utf8mb4&parseTime=true&loc=UTC",
+            "JWT_SECRET": uuid.uuid4().hex, "ENCRYPTION_KEY": uuid.uuid4().hex,
+            "DB_HOST": "127.0.0.1", "DB_PORT": "3306", "DB_USER": USER, "DB_NAME": SCHEMA, "DB_PASSWORD": password,
+        }
+        for package, name in names.items():
+            fixture.fixture_identity(network, database, owner, ids, mysql_id)
+            run_package(previous, fixture, package, name, owner, ids[1], binaries, env, evidence, created)
+    except fixture.VerifyError as error:
+        evidence["error"] = str(error)
+    except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt) as error:
+        evidence["errorType"] = type(error).__name__
+    finally:
+        if fixture_start is not None:
+            fixture.docker_deadline = fixture_start + FIXTURE_SECONDS
+            for kind, name in [*(("container", name) for name in reversed(names.values())),
+                               ("container", database), ("network", network)]:
+                evidence["cleanup"].append(fixture.cleanup(kind, name, owner, created.get(name)))
+            try:
+                evidence["ownedResidualsAbsent"] = not any(
+                    fixture.listing(kind, f"label={OWNER_LABEL}={owner}") for kind in ("container", "network")
+                )
+            except (fixture.VerifyError, OSError, ValueError, KeyError, subprocess.SubprocessError):
+                evidence["ownedResidualsAbsent"] = False
+            evidence["fixtureSeconds"] = round(time.monotonic() - fixture_start, 3)
+        if "binaries" in evidence:
+            try:
+                evidence["postPinsMatch"] = verify_release(previous, fixture, args) == before and all(
+                    sha(binaries / name) == digest for name, digest in evidence["binaries"].items()
+                )
+            except (fixture.VerifyError, OSError, ValueError, KeyError, subprocess.SubprocessError):
+                evidence["postPinsMatch"] = False
+        listener_reports = [report for run in evidence["runs"] for report in run.get("loopbackListenerReports", ())]
+        evidence["loopbackStarts"] = {
+            "retainedReviewedUpperBound": LEGACY_LISTENER_CAP,
+            "observedNew": sum(starts for _, starts, _ in listener_reports),
+            "observedNewPeak": max((peak for _, _, peak in listener_reports), default=0),
+        }
+        fixture_bound = (evidence["loopbackStarts"]["observedNew"] + LEGACY_LISTENER_CAP == LOOPBACK_LISTENER_CAP
+                         and evidence["loopbackStarts"]["observedNewPeak"] == 2)
+        evidence["finish"] = fixture.stamp()
+        evidence["pass"] = ("error" not in evidence and "errorType" not in evidence and
+                            len(evidence["runs"]) == len(REGISTRY) and all(run.get("exact") for run in evidence["runs"]) and fixture_bound and
+                            evidence.get("postPinsMatch") is True and evidence.get("ownedResidualsAbsent") is True and
+                            len(evidence["cleanup"]) == len(REGISTRY) + 2 and
+                            all(entry["absent"] for entry in evidence["cleanup"]) and
+                            evidence.get("fixtureSeconds", float("inf")) <= FIXTURE_SECONDS)
+        path = output / "receipt.json"
+        path.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
+        print(f"R164 F03 {'PASS' if evidence['pass'] else 'BLOCKED'} {path.relative_to(ROOT)}")
+    return 0 if evidence["pass"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

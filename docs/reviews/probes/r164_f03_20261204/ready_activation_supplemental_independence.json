@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_164_F03_AI_DESTINATION_BINDING.md",
+    "sha256": "45ddd7ccdbf1d7aa69163044f5f291d02d36c620dbe2dbee16857a54c9205e95",
+    "criteria": [
+      "F03"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-164.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "The exact F03 local synthetic action is independently reviewed. The held R152 pack supplies no acceptance dependency.",
+  "evidence": {
+    "path": "docs/reviews/R164_F03_DISPATCH_READY_INDEPENDENT_REVIEW_2026-12-04.md",
+    "sha256": "72d38bf9e45d1569bb7e7172dead2a455a9c0376f65863106548429e730f9764"
+  }
+}

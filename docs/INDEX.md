@@ -17,7 +17,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Historical pre-message F02 evidence/FREEZE assessment; next-step recommendation superseded by the post-R032 assessment.: `docs/reviews/F02_REMAINING_EVIDENCE_AND_FREEZE_ASSESSMENT_2026-10-02.md`
 - Historical post-R032 assessment/proposal; owner delegates local closure decisions, now executed under R033; live remains OPEN.: `docs/reviews/F02_POST_R032_EVIDENCE_AND_LOCAL_FREEZE_PROPOSAL_2026-10-03.md`
-- Current R163 bounded successor work-order handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R163_F02_R116_2026-12-04.md`
+- Current R164 F03 work-order handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R164_F03_2026-12-04.md`
 - Downstream gate learning intake for CVF parent assessment and transfer; source evidence and deferred disposition.: `docs/reviews/learnings/CCMAI_TO_CVF_DOWNSTREAM_GATE_LEARNING_INTAKE_2026-10-01.md`
 - Owner-agreed shared finding/learning folder convention: immediate project learning and CVF parent intake.: `docs/reviews/learnings/README.md`
 - Shared learning: repair acknowledgment, continuity synchronization, mutation validity and evidence honesty; read before BUILD/REPAIR.: `docs/reviews/learnings/feedback_cvf_repair_workflow.md`
@@ -5481,6 +5481,11 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - Draft bounded F02 repair and R116 test-only successor; no execution admitted.: `docs/work_orders/CCMAI_RUNTIME_163_F02_R116_SUCCESSOR.md`
 - R163 governed successor tranche in WORK_ORDER.: `CVF_SESSION/tranches/CCMAI-RUNTIME-163.json`
 - R163 source and synthetic native verification worker return; independent review required.: `docs/reviews/R163_F02_R116_WORKER_RETURN_2026-12-04.md`
+- F03 bounded work order pending exact action and fixture review.: `docs/work_orders/CCMAI_RUNTIME_164_F03_AI_DESTINATION_BINDING.md`
+- Committed bounded F03 authority seed.: `CVF_SESSION/authority/CCMAI-RUNTIME-164.json`
+- F03 destination-bound AI settings SPEC, independently reviewed.: `docs/specs/CR7_F03_AI_DESTINATION_BINDING_2026-12-04.md`
+- Independent F03 SPEC and seed review.: `docs/reviews/R164_F03_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md`
+- F03 tranche work-order state.: `CVF_SESSION/tranches/CCMAI-RUNTIME-164.json`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.json`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/manifest.json`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.stdout.bin`
