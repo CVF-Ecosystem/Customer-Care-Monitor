@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_170_F07_INVITE_ATOMICITY.md",
+    "sha256": "3d669780b60781b748d8446aede8825346cf5b58d5d5051219e0d2429e952393",
+    "criteria": [
+      "F07"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-170.json",
+  "decision": "ACCEPTED",
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-INST-01",
+  "observedInvocation": {
+    "path": "docs/reviews/probes/r170_f07_20261204/active_pre_activation_receipt.txt",
+    "sha256": "f1cb745215d3dad8aa36301693651acb6763264604a27da5dd67f2fc2b7894ea"
+  },
+  "observedOutcome": "PASS"
+}

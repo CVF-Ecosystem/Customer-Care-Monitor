@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "trancheId": "CCMAI-RUNTIME-170",
+  "authorityKind": "DISPATCHER_OWNED_F07_INVITE_ATOMICITY",
+  "riskCeiling": "R2",
+  "roles": {
+    "workOrderAuthor": "Root ORCHESTRATOR / WORK_ORDER_AUTHOR",
+    "implementationWorker": "Assigned R170 invite and password IMPLEMENTATION_WORKER",
+    "reviewer": "Independent R170 R2 REVIEWER",
+    "commitSteward": "Root COMMIT_STEWARD",
+    "closer": "Root CLOSER / SESSION_SYNC_STEWARD"
+  },
+  "workerAllowedPaths": [
+    "backend/api/handlers/users.go",
+    "backend/pkg/password/password.go",
+    "backend/pkg/password/password_test.go",
+    "backend/api/users_invite_atomicity_test.go"
+  ],
+  "prohibitedEffects": [
+    "No schema, dependency, router, frontend, auth-flow or permission interpretation changes.",
+    "No real accounts, credential material, customer data, outbound invitation, provider, production DB, remote Docker, deployment, publication or changes to parked work.",
+    "One fresh owned synthetic DB campaign only after exact independent action review and Root release. No prior-tranche fixture inheritance or automatic retry.",
+    "Existing shared helpers and R090 fixtures reused under current scope. Worker does not modify dispatcher authority or commit artifacts.",
+    "Retained artifacts contain no passwords, hashes, raw SQL, auth tokens or fixture secrets."
+  ],
+  "workOrder": "docs/work_orders/CCMAI_RUNTIME_170_F07_INVITE_ATOMICITY.md",
+  "ownerAuthorization": "Approved CR7 F07 roadmap criterion; pending independently reviewed exact execution authority.",
+  "scope": "Shared bcrypt byte limit, existing mounted invite transaction, bounded errors, native MySQL response and persistence validation.",
+  "claimBoundary": "Local auth/invite application behavior only; no external invite delivery, live CVF governance or product-wide completion.",
+  "bootstrapException": false,
+  "allowedPaths": [
+    "backend/api/handlers/users.go",
+    "backend/pkg/password/password.go",
+    "backend/pkg/password/password_test.go",
+    "backend/api/users_invite_atomicity_test.go",
+    ".cvf/workspace-activation.json",
+    "CVF_SESSION/**",
+    "CVF_SESSION_MEMORY.md",
+    "IMPLEMENTATION_STATUS.json",
+    "docs/INDEX.md",
+    "docs/catalog/ARTIFACT_REGISTRY.json",
+    "docs/milestone-coverage-authority.json",
+    "docs/specs/CR7_F07_INVITE_ATOMICITY_2026-12-04.md",
+    "docs/work_orders/CCMAI_RUNTIME_170_F07_INVITE_ATOMICITY.md",
+    "docs/reviews/R170_F07_*.md",
+    "docs/reviews/probes/r170_f07_20261204/**"
+  ],
+  "baseCommit": "2aaccb189ba8e44f60a790e8c4d57c90e18cf92b",
+  "buildCommit": null,
+  "reviewEvidence": [],
+  "disposition": "PENDING",
+  "freeze": "OPEN",
+  "history": [
+    "WORK_ORDER",
+    "BUILD"
+  ],
+  "status": "BUILD",
+  "phase": "BUILD",
+  "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
+  "workOrderStatus": "ACTIVE"
+}

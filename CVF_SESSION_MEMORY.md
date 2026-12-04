@@ -2,7 +2,15 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "FREEZE", "activePhase": "FREEZE", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R172_F06_UTC_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-172", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R170_F07_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-170", "parked": true} -->
+
+## Current R170 F07 — 2026-12-04
+
+- Current mode: BUILD
+- Active phase: BUILD
+- Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R170_F07_2026-12-04.md
+
+CCMAI-RUNTIME-170 BUILD: independently review and bind the exact F07 action, then Root may release source-only implementation.
 
 ## Current R172 F06 UTC — 2026-12-04
 
@@ -345,11 +353,11 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: FREEZE
-- Active phase: FREEZE
-- Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R172_F06_UTC_2026-12-04.md
+- Current mode: BUILD
+- Active phase: BUILD
+- Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R170_F07_2026-12-04.md
 
-CCMAI-RUNTIME-165 FREEZE: retain the independently reviewed local F04 outcome and prepare separate R171 fixture-only verification; F03 and other holds remain.
+CCMAI-RUNTIME-170 BUILD: independently review and bind the exact F07 action, then Root may release source-only implementation.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 

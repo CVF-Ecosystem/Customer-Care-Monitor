@@ -7322,9 +7322,9 @@
     {
       "id": "continuity-initial-handoff",
       "family": "continuity",
-      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R172_F06_UTC_2026-12-04.md",
+      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R170_F07_2026-12-04.md",
       "status": "ACTIVE",
-      "description": "Current R172 F06 UTC target handoff."
+      "description": "Current R170 F07 invitation atomicity handoff."
     },
     {
       "id": "r060-work-order",
@@ -42885,6 +42885,41 @@
       "path": "docs/work_orders/CCMAI_RUNTIME_172_F06_UTC_MILLIS.md",
       "status": "ACTIVE",
       "description": "R172 exact UTC target action."
+    },
+    {
+      "id": "r170-seed-20261204",
+      "family": "continuity",
+      "path": "CVF_SESSION/authority/CCMAI-RUNTIME-170.json",
+      "status": "ACTIVE",
+      "description": "R170 invitation authority."
+    },
+    {
+      "id": "r170-tranche-20261204",
+      "family": "continuity",
+      "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-170.json",
+      "status": "ACTIVE",
+      "description": "R170 invitation tranche state."
+    },
+    {
+      "id": "r170-spec-20261204",
+      "family": "continuity",
+      "path": "docs/specs/CR7_F07_INVITE_ATOMICITY_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "F07 invitation atomicity SPEC."
+    },
+    {
+      "id": "r170-review-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R170_F07_REPAIR_CRITERIA_INDEPENDENCE_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent F07 affected criteria review."
+    },
+    {
+      "id": "r170-action-20261204",
+      "family": "continuity",
+      "path": "docs/work_orders/CCMAI_RUNTIME_170_F07_INVITE_ATOMICITY.md",
+      "status": "ACTIVE",
+      "description": "R170 exact invitation action."
     }
   ]
 }

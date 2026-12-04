@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_170_F07_INVITE_ATOMICITY.md",
+    "sha256": "3d669780b60781b748d8446aede8825346cf5b58d5d5051219e0d2429e952393",
+    "criteria": [
+      "F07"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-170.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "Independent of the F07 worker. Reviewed exact invitation/password action, current inherited F01/F03/F06 criterion boundaries, source and fixture authority, and corrected continuity. No reviewer runtime or material edits.",
+  "evidence": {
+    "path": "docs/reviews/R170_F07_ACTIVE_INDEPENDENT_ACTION_REVIEW_2026-12-04.md",
+    "sha256": "ad1c06866aa10cf85a39d42aefd4d74166b862238ce56fac3461289ca1e2e931"
+  }
+}

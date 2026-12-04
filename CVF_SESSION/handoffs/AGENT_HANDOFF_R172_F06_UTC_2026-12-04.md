@@ -1,6 +1,6 @@
 # R172 F06 absolute target UTC persistence
 
-Status: ACTIVE
+Status: CLOSED
 
 ## Current State
 
