@@ -1,6 +1,6 @@
 # R173 F03 exact saved destination repair
 
-Status: COMPLETE_PENDING_REVIEW
+Status: CLOSED
 Tranche: CCMAI-RUNTIME-173
 Risk: R2
 Worker: Assigned F03 frontend REPAIR_WORKER
@@ -64,17 +64,17 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
       "decision": "Admit only the reviewed R173 F03 repair and preserve every other criterion."
     }
   },
-  "phase": "DISPATCH",
+  "phase": "REVIEW",
   "action": {
-    "kind": "IMPLEMENT",
+    "kind": "REVIEW",
     "selected": [
       "F03"
     ],
-    "owner": "Assigned F03 frontend REPAIR_WORKER",
-    "output": "docs/reviews/R173_F03_EXACT_SAVED_IDENTITY_WORKER_RETURN_2026-12-04.md",
+    "owner": "Independent R2 REVIEWER",
+    "output": "docs/reviews/R173_F03_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
     "budgetMinutes": 8,
-    "stop": "Stop on source or baseline drift, unauthorized effect, selected test failure, ambiguity or eight-minute cap.",
-    "next": "Independent exact F03 source and two-case outcome review."
+    "stop": "Stop on exact material, scoped evidence or historical mismatch.",
+    "next": "Preserve scoped F03 result and address independently held F06."
   },
   "rows": [
     {
@@ -123,38 +123,18 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
     },
     {
       "id": "F03",
-      "state": "BLOCKED",
-      "gap": "Three prior repairs remain UNMET; R171 fixed the separate mock. Exact saved svc.123 product identity remains open.",
+      "state": "VERIFIED",
+      "gap": "Scoped F03 exact saved identity repair accepted with retained backend evidence; no full present-tree suite or live provider claim.",
       "owner": "Root ORCHESTRATOR",
-      "destination": "Review bounded R173 repair and retain all prior evidence.",
+      "destination": "Preserve committed scoped F03 result and historical attempts.",
       "evidence": [
         {
-          "path": "docs/reviews/R164_F03_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
-          "sha256": "b4174f6bc481dcd6bb62c8527bb035a4c6437fccc7010552dd8d98ee69961330"
+          "path": "docs/reviews/R173_F03_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+          "sha256": "2411daa8821526b5a59fbc0bffd3ce4be2eaa5942fb6a49154dbd89a1ead1284"
         },
         {
-          "path": "docs/reviews/R166_F03_UI_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
-          "sha256": "d8c9a0951822771b1fb9e2de994a535f673663d6af2651afe85a7db35ea606dd"
-        },
-        {
-          "path": "docs/reviews/R167_F03_ACTIVE_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md",
-          "sha256": "80559df2b1e33abd1b89f2a2bdd7ee829c7d64d6439dde897fca543921358e2a"
-        },
-        {
-          "path": "docs/reviews/R167_F03_RAW_IDENTITY_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
-          "sha256": "75db4f282222cd8990f13cb82f975c581d739fc70ee8747de0157968662f4bbd"
-        },
-        {
-          "path": "docs/reviews/R167_F03_EXACT_SAVED_URL_STATIC_FINDING_2026-12-04.md",
-          "sha256": "a8c3ab4ebede83a19a3300e31cf98b929fe82864a445e51a2ebba56b8a786f30"
-        },
-        {
-          "path": "docs/reviews/R171_F03_TEST_FIXTURE_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
-          "sha256": "492f786511208640cff85e2a09b283556c62706944fca33bb6ec5c2b25e0510b"
-        },
-        {
-          "path": "docs/reviews/R171_F03_CLOSED_TERMINAL_INDEPENDENT_REVIEW_2026-12-04.md",
-          "sha256": "4dd61f0aa484c6f3c851beb5d3150e1a665427ddbab446b2f1096869da977dd2"
+          "path": "docs/reviews/R173_F03_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+          "sha256": "a1b35b46817a5c0ebfaed74b72535b8d4832840a836dfa0640d4b9758c0ca41f"
         }
       ]
     },
@@ -226,11 +206,20 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   ],
   "supportingWork": [],
   "conclusions": {
-    "tranche": "PENDING",
-    "trancheSummary": "R173 repair and two-case check await reviewed release.",
-    "trancheEvidence": [],
-    "product": "PENDING",
-    "productSummary": "F03 remains blocked pending outcome; preserve other current criterion states.",
+    "tranche": "COMPLETE",
+    "trancheSummary": "Scoped F03 exact saved identity repair and two-case result independently accepted and committed.",
+    "trancheEvidence": [
+      {
+        "path": "docs/reviews/R173_F03_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+        "sha256": "2411daa8821526b5a59fbc0bffd3ce4be2eaa5942fb6a49154dbd89a1ead1284"
+      },
+      {
+        "path": "docs/reviews/R173_F03_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+        "sha256": "a1b35b46817a5c0ebfaed74b72535b8d4832840a836dfa0640d4b9758c0ca41f"
+      }
+    ],
+    "product": "BLOCKED",
+    "productSummary": "F06 remains blocked and F07 is open; F03 acceptance is scoped, not a current full suite or live provider claim.",
     "acceptance": [],
     "owner": "Root ORCHESTRATOR"
   }
@@ -238,3 +227,7 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
 ```
 
 Exact pre-reviewed candidate archive `docs/reviews/probes/r173_f03_20261204/candidate-Settings.vue.txt` SHA `b32165a4f855d290898d92b2148d222b40d8722fe6aebadce349824d2e18f5e8`; focused test `docs/reviews/probes/r173_f03_20261204/candidate-ai-settings-binding.spec.ts.txt` SHA `75fc3a06788209f41b5dd35a35ccc0a5f0bd86d8c7c1a1c81dcd383706e6ab94`. Verify exact candidate hashes and diff before applying; no fallback or widening. The owner-approved new R173 review allocation is at most 20 measured active minutes including preparation; retain original F03 conservative ≤81m53s and separately authorized R171 ≤10m24s, do not reset or conflate limits, actual billing UNKNOWN. Worker action is capped at eight minutes.
+
+## Terminal disposition
+
+Scoped F03 repair material `9c3d2df596a2e7dc62bb4a6f85ad43bcd9b94c8d` independently accepted and read back. The R173 MET record applies only to the repaired UI flow with inherited scoped backend evidence; original six repair histories and prior UI failures remain. No full current suite, current typecheck, live provider or product completion claim. The spent audit pointer is cleared; F06 remains blocked.

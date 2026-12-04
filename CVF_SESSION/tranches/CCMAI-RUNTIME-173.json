@@ -40,20 +40,24 @@
   "claimBoundary": "Two-case local UI behavior and retained prior evidence only; no complete F03, provider or live governance claim without independent outcome review.",
   "bootstrapException": false,
   "baseCommit": "db765ba2a57e16f5522383b1e231e1570715114f",
-  "buildCommit": null,
+  "buildCommit": "9c3d2df596a2e7dc62bb4a6f85ad43bcd9b94c8d",
   "reviewEvidence": [
-    "docs/reviews/R173_F03_SEED_PREPARATION_INDEPENDENT_REVIEW_2026-12-04.md"
+    "docs/reviews/R173_F03_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+    "docs/reviews/R173_F03_COMMITTED_MATERIAL_READBACK_2026-12-04.md"
   ],
-  "disposition": "PENDING_INDEPENDENT_OUTCOME_REVIEW",
-  "freeze": "OPEN",
+  "disposition": "REVIEW_PASS",
+  "freeze": "FROZEN",
   "history": [
     "WORK_ORDER",
     "BUILD",
-    "REVIEW_PENDING"
+    "REVIEW_PENDING",
+    "REVIEW_PASS",
+    "FROZEN"
   ],
   "parentTranche": "CCMAI-RUNTIME-167",
-  "status": "REVIEW_PENDING",
-  "phase": "REVIEW",
+  "status": "FROZEN",
+  "phase": "FREEZE",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "COMPLETE_PENDING_REVIEW"
+  "workOrderStatus": "CLOSED",
+  "closer": "Root CLOSER / SESSION_SYNC_STEWARD"
 }

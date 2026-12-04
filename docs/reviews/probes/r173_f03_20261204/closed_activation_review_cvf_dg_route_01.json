@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_173_F03_EXACT_SAVED_IDENTITY.md",
+    "sha256": "6582dc8d23b7adc4dddda1f09440cf34d96eaf6f576e54081e265a83f310b9f3",
+    "criteria": [
+      "F03"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-173.json",
+  "decision": "ACCEPTED",
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-ROUTE-01",
+  "observedInvocation": {
+    "path": "docs/reviews/probes/r173_f03_20261204/closed_pre_activation_receipt.txt",
+    "sha256": "9fe96663b7952f525559b91cebe760cbd83f7b4d4eb0fbe26770e38737fbf713"
+  },
+  "observedOutcome": "NOT_APPLICABLE_WITH_REASON"
+}

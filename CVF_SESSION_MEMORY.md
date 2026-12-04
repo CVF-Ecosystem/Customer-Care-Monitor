@@ -2,15 +2,15 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "REVIEW", "activePhase": "REVIEW", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R173_F03_EXACT_IDENTITY_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-173", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "FREEZE", "activePhase": "FREEZE", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R173_F03_EXACT_IDENTITY_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-173", "parked": true} -->
 
 ## Current R173 F03 — 2026-12-04
 
-- Current mode: REVIEW
-- Active phase: REVIEW
+- Current mode: FREEZE
+- Active phase: FREEZE
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R173_F03_EXACT_IDENTITY_2026-12-04.md
 
-CCMAI-RUNTIME-173 REVIEW_PENDING: independently review exact saved identity repair and two-case result; preserve F06 hold and prior histories.
+CCMAI-RUNTIME-173 FREEZE: preserve scoped F03 result and prior history; address separately held R169 F06.
 
 ## Current R169 F06 — 2026-12-04
 
@@ -329,8 +329,8 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: REVIEW
-- Active phase: REVIEW
+- Current mode: FREEZE
+- Active phase: FREEZE
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R173_F03_EXACT_IDENTITY_2026-12-04.md
 
 CCMAI-RUNTIME-165 FREEZE: retain the independently reviewed local F04 outcome and prepare separate R171 fixture-only verification; F03 and other holds remain.
