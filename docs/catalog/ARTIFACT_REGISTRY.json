@@ -4,6 +4,48 @@
   "updatedAt": "2026-12-03",
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
+      {
+        "id": "r166-ready-audit-review-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/R166_F03_DISPATCH_READY_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md",
+        "status": "ACTIVE",
+        "description": "Independent exact R166 action and causal assessment review."
+      },
+      {
+        "id": "r166-ready-causal-assessment-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/probes/r166_f03_ui_20261204/repair_chain_assessment_ready.json",
+        "status": "ACTIVE",
+        "description": "Reviewed F03 causal assessment bound to exact READY action."
+      },
+      {
+        "id": "r166-seed-20261204",
+        "family": "continuity",
+        "path": "CVF_SESSION/authority/CCMAI-RUNTIME-166.json",
+        "status": "ACTIVE",
+        "description": "Committed narrow F03 UI causal repair seed."
+      },
+      {
+        "id": "r166-tranche-20261204",
+        "family": "continuity",
+        "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-166.json",
+        "status": "ACTIVE",
+        "description": "R166 causal repair work-order state."
+      },
+      {
+        "id": "r166-seed-review-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/R166_F03_UI_CAUSAL_REPAIR_SEED_INDEPENDENT_REVIEW_2026-12-04.md",
+        "status": "ACTIVE",
+        "description": "Independent narrow R166 authority review."
+      },
+      {
+        "id": "r166-order-20261204",
+        "family": "continuity",
+        "path": "docs/work_orders/CCMAI_RUNTIME_166_F03_UI_CAUSAL_REPAIR.md",
+        "status": "ACTIVE",
+        "description": "F03 UI causal repair pending reviewed audit and activation."
+      },
     {
       "id": "r164-causal-independent-review-20261204",
       "family": "continuity",
@@ -7126,9 +7168,9 @@
     {
       "id": "continuity-initial-handoff",
       "family": "continuity",
-      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R164_F03_2026-12-04.md",
+      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R166_F03_UI_2026-12-04.md",
       "status": "ACTIVE",
-      "description": "Current R164 F03 work-order handoff."
+      "description": "Current R166 F03 UI causal-repair handoff."
     },
     {
       "id": "r060-work-order",

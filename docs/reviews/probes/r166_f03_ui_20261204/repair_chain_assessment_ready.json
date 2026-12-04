@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "cvf.repairChainAssessment@1.0.0",
+  "milestoneId": "CR7",
+  "history": [
+    {
+      "path": "docs/reviews/probes/r161_f01_20261203/repair_attempt_unmet_normalized.json",
+      "sha256": "51a0957444b1c81da542607e5ec86900cfff505bac7bb05f6a7a812aec6352b1"
+    },
+    {
+      "path": "docs/reviews/probes/r161_f01_20261203/repair_attempt_resolved_scoped.json",
+      "sha256": "aad2cb646fb25131f3d1847801fd1e3260d2b88ab1d747ec3ab25b18f5ff4c26"
+    },
+    {
+      "path": "docs/reviews/probes/r164_f03_20261204/repair_attempt_unmet.json",
+      "sha256": "f96a29f9a41d414abbac7e0d93bbca38d730fc2dce6f72fa0d8dfd64927a418e"
+    }
+  ],
+  "affectedCriteria": [
+    "F01",
+    "F03"
+  ],
+  "failureBoundary": "R164 completed repair left F03-E unmet; native backend passed while stale save invalidation, dirty malformed destination comparison and tenant/loading admission remain defective. F01 earlier failure and resolved repair remain historically retained.",
+  "observedEvidence": [
+    {
+      "path": "docs/reviews/R164_F03_CAUSAL_ASSESSMENT_DRAFT_2026-12-04.md",
+      "sha256": "5fa78b49c415adff99b10fd716c33dd1da12383a7fa0631fd26df1262acdbf96"
+    },
+    {
+      "path": "docs/reviews/R164_F03_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+      "sha256": "b4174f6bc481dcd6bb62c8527bb035a4c6437fccc7010552dd8d98ee69961330"
+    },
+    {
+      "path": "docs/reviews/probes/r164_f03_20261204/worker_corrected_native_receipt.json",
+      "sha256": "70b55b7223d6f459b847f418808c43ce3f5ad08aa4c1c4917dd98da17a965b8d"
+    }
+  ],
+  "causeStatus": "HYPOTHESIS",
+  "causeOrHypothesis": "Observed source increments generation on save without settling pending flags, drops unsafe URL components in identity comparison, and lacks saved-tenant/loading save preflight. Why tests missed these transitions is hypothesized to be incomplete interleaving inventory; no cross-tenant write or edited-target send was observed.",
+  "remainingChain": [
+    "Independently review exact narrow UI action, unchanged backend pins, finite budget and this assessment.",
+    "After committed reviewed activation and Root release, repair only Settings.vue, focused test and guide within one remaining batch and one typecheck.",
+    "Independently review all requested interleavings and F03 source against inherited native receipt; stop on drift or failure.",
+    "Separate Root disposition and CR7 integration review retain F04–F07 and all other holds."
+  ],
+  "discriminator": {
+    "question": "Do separately held saved-key test and refresh requests settle after a same-destination save without stale completion corrupting newer work, while invalid destinations and tenant loading block actions?",
+    "expected": "One focused UI batch proves both interleavings, rejected URL classes, tenant readiness, stale error/finally and guide consistency with no skips; one typecheck passes and all backend pins stay exact.",
+    "budgetMinutes": 30
+  },
+  "correctiveAction": "One UI-only repair of generation/loading ownership, strict dirty destination comparison, save tenant/load admission and guide wording, using existing remaining UI test and typecheck budget; no native or external effects.",
+  "owner": "Root ORCHESTRATOR; Terra frontend REPAIR_WORKER; independent R2 REVIEWER",
+  "cumulativeMinutes": "UNKNOWN",
+  "additionalCeilingMinutes": 30,
+  "stopCondition": "Stop on source or backend pin drift, unreviewed path/effect, failed or skipped test, exhausted established capacity, 30 worker minutes, or independent review finding. Preserve all attempts; failed completed repair requires new reviewed causal audit.",
+  "reopenCondition": "Independent acceptance of exact packet and machine assessment, passing action activation/gates, committed continuity and explicit Root release; any failed correction remains blocked until a new audit.",
+  "disposition": "REPAIR_ADMITTED",
+  "admittedAction": {
+    "kind": "IMPLEMENT",
+    "selected": [
+      "F03"
+    ],
+    "owner": "Terra frontend REPAIR_WORKER",
+    "output": "docs/reviews/R166_F03_UI_REPAIR_WORKER_RETURN_2026-12-04.md",
+    "packet": {
+      "path": "docs/work_orders/CCMAI_RUNTIME_166_F03_UI_CAUSAL_REPAIR.md",
+      "sha256": "fe3617038d88c94c8b38a8deec75a8aa1552a5696e16390fe67c06c40fb17ee0"
+    }
+  },
+  "review": {
+    "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+    "decision": "ACCEPTED",
+    "evidence": [
+      {
+        "path": "docs/reviews/R166_F03_DISPATCH_READY_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md",
+        "sha256": "a5717dc862a7ce1cbd1e87d2a31843cdc2e1a5c56720ce056136c65aa2164561"
+      }
+    ]
+  }
+}

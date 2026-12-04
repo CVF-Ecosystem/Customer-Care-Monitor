@@ -1,6 +1,6 @@
 # R164 F03 destination-bound AI settings
 
-Status: ACTIVE
+Status: BLOCKED_WITH_REASON
 
 ## Current State
 

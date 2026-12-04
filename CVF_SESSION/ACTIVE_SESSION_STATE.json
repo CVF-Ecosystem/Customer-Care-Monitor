@@ -81,8 +81,8 @@
   },
   "schemaVersion": "1.0",
   "projectName": "Customer-Care-Monitor-AI",
-  "currentMode": "REVIEW",
-  "activePhase": "REVIEW",
+  "currentMode": "WORK_ORDER",
+  "activePhase": "WORK_ORDER",
   "phaseModel": [
     "INTAKE",
     "DESIGN",
@@ -92,9 +92,9 @@
     "REVIEW",
     "FREEZE"
   ],
-  "activeTranche": "CCMAI-RUNTIME-164",
-  "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R164_F03_2026-12-04.md",
-  "nextAllowedMove": "CCMAI-RUNTIME-164 CHANGES_REQUIRED: preserve the actual unmet F03 repair and evidence, then complete an independently reviewed causal audit before dependent implementation; preserve all prior holds.",
+  "activeTranche": "CCMAI-RUNTIME-166",
+  "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R166_F03_UI_2026-12-04.md",
+  "nextAllowedMove": "CCMAI-RUNTIME-166 WORK_ORDER: independently review and bind the exact F03 UI causal action and audit, activate and pass gates before repair; preserve R164 unmet outcome, budgets and all prior holds.",
   "parkedOperatorCheckpoint": "OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS: Facebook account and Zalo OA account setup/credentials/connectivity/live tests parked until owner resumes; prior local acceptance preserved.",
   "activeRole": "Root ORCHESTRATOR / SESSION_SYNC_STEWARD; Sol independent REVIEWER",
   "updatedAt": "2026-12-01",
