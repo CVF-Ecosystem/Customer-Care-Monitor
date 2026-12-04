@@ -40,3 +40,7 @@ One native diagnostic fixture: API 15/15, engine 21/21, notifications 37/40 with
 ## Final fixture repair transition
 
 WORK_ORDER_AUTHOR rehydrated R170 terminal 7d09f58950253394dd3acd42c9f5ec45aff8104c and scoped R172 UTC outcome. Original R169 seed first committed e1f060acc5302aa04ef47f2233ae2bd2e45d4a99 remains unchanged. The 457-input baseline is 4e565f6e1060f4722ea91fca42894286a6816b94d7d4fead0d91c486226c3d59. Two fixture paths only; no implementation or runtime before exact independent review and Root release. Earlier failures and seven repair histories retained.
+Root rehydrated R169 BUILD and releases only the two reviewed notification test fixture edits at 2d913d6adc26a3c7f2f4669da8abc6b4c30f7434 after doctor 29/29 and independent activation. Native and UI await separate releases.
+Root releases the single native verification arm on independently accepted inventory 016e4148283c6b228d5fbaad86b9f81f47626cff0eb65f42a108c74ae5ba8970 and ACTIVE commit 2d913d6adc26a3c7f2f4669da8abc6b4c30f7434.
+
+Root observed pre-reservation launcher refusal because ACTIVE omitted a required historical receipt digest. No lock, owned directory, compile or fixture started. Corrected exact action awaits independent binding and metadata-only dispatcher commit; frozen candidate unchanged.

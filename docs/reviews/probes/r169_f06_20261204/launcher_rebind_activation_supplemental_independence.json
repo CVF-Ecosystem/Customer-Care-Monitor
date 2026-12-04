@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
+    "sha256": "8c9062246f5dd3cb55180e48371cb60f9791f1e56f9161550a6ec1bec382ca4e",
+    "criteria": [
+      "F06"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-169.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "Independent of the package and source workers. Reviewed exact pre-reservation packet correction, absence of reserved or spent slots, unchanged fixture candidate and audit history. No reviewer product or runtime effects.",
+  "evidence": {
+    "path": "docs/reviews/R169_F06_LAUNCHER_REBIND_INDEPENDENT_REVIEW_2026-12-04.md",
+    "sha256": "0b6e64dbbe5e4f5f99ab4068a62289a90aeb28f7649c49d825218d39c795e10b"
+  }
+}

@@ -75,7 +75,7 @@
     "output": "docs/reviews/R169_F06_FINAL_REPAIR_WORKER_RETURN_2026-12-04.md",
     "packet": {
       "path": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
-      "sha256": "c5cba9d5b7646114263d10c835b17402d7e4bcd91f4779214c13906741a9abb9"
+      "sha256": "2146a99c545f00b7bc5779f8a3258f33fef54bffdbe34df237f91e4cf191df7d"
     }
   },
   "review": {
@@ -83,8 +83,8 @@
     "decision": "ACCEPTED",
     "evidence": [
       {
-        "path": "docs/reviews/R169_F06_FINAL_REPAIR_EXACT_PACKET_REVIEW_2026-12-04.md",
-        "sha256": "4a2be25d3cb4195947d3a042131784641dd43e32722cc65d82fa50a3b4550508"
+        "path": "docs/reviews/R169_F06_LAUNCHER_REBIND_INDEPENDENT_REVIEW_2026-12-04.md",
+        "sha256": "0b6e64dbbe5e4f5f99ab4068a62289a90aeb28f7649c49d825218d39c795e10b"
       }
     ]
   }

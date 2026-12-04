@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "cvf.repairChainAssessment@1.0.0",
+  "milestoneId": "CR7",
+  "history": [
+    {
+      "path": "docs/reviews/probes/r161_f01_20261203/repair_attempt_unmet_normalized.json",
+      "sha256": "51a0957444b1c81da542607e5ec86900cfff505bac7bb05f6a7a812aec6352b1"
+    },
+    {
+      "path": "docs/reviews/probes/r161_f01_20261203/repair_attempt_resolved_scoped.json",
+      "sha256": "aad2cb646fb25131f3d1847801fd1e3260d2b88ab1d747ec3ab25b18f5ff4c26"
+    },
+    {
+      "path": "docs/reviews/probes/r164_f03_20261204/repair_attempt_unmet.json",
+      "sha256": "f96a29f9a41d414abbac7e0d93bbca38d730fc2dce6f72fa0d8dfd64927a418e"
+    },
+    {
+      "path": "docs/reviews/probes/r166_f03_ui_20261204/repair_attempt_unmet.json",
+      "sha256": "7174c5040f1c4ccbeebba64adf91c2bc2784370cd1951366f3ff3b5071d3e5cc"
+    },
+    {
+      "path": "docs/reviews/probes/r167_f03_identity_20261204/repair_attempt_unmet.json",
+      "sha256": "bf538a17f8e065b6914215a13baa8e00ed540e1a0e7e3769df2459c3a33731b8"
+    },
+    {
+      "path": "docs/reviews/probes/r169_f06_20261204/repair_attempt_02_unmet.json",
+      "sha256": "29861a17dd132abb367927c9ab87e6ab809dde06984c064be48b3eecea1e161f"
+    },
+    {
+      "path": "docs/reviews/probes/r173_f03_20261204/repair_attempt_met.json",
+      "sha256": "f456fe2823bb5a14dc2f9b38b09fdc7ca3db8c97c23987f413d11916cc71de14"
+    }
+  ],
+  "affectedCriteria": [
+    "F01",
+    "F03",
+    "F06"
+  ],
+  "failureBoundary": "R169 native verification found two composite notification assertion failures and unknown individual operands; UI was not run. Prior compile and two blocked UI starts are retained.",
+  "observedEvidence": [
+    {
+      "path": "docs/reviews/R169_F06_NATIVE_ONLY_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+      "sha256": "14375ed07c81a2bf8fdd1e27f881a618ea7db72e3cd2b4f3ec45a1d5ab5fa7e9"
+    },
+    {
+      "path": "docs/reviews/probes/r169_f06_20261204/final_fixture_causal_worker_analysis.md.txt",
+      "sha256": "a28115bfed11e9e160317b0e6be14cc6064871a57dd1a571904c7aa9c3402029"
+    }
+  ],
+  "causeStatus": "PROVEN",
+  "causeOrHypothesis": "Retained fixture source proves stale recipient-only DATA observation and absolute listener-global rotation accounting; historical failed operands and product outcome remain UNKNOWN.",
+  "remainingChain": [
+    "Independently review exact action, 457 input baseline and retained fixture causal observations.",
+    "Repair only the two existing notification fixtures and independently review the candidate and inventory.",
+    "Separately release bounded native and UI arms; preserve each outcome, cost and any failed assertions."
+  ],
+  "discriminator": {
+    "question": "Do identity-bound fixture observations satisfy the original native scheduling matrix and separately bounded offline UI checks?",
+    "expected": "Separate exact native and UI outcomes, retained owned effects and cleanup; no product source changes.",
+    "budgetMinutes": 45
+  },
+  "correctiveAction": "Correct fixture gate identity and recipient-scoped AUTH observations, preserve existing assertions and run separately released bounded native and UI checks.",
+  "owner": "Root ORCHESTRATOR; Assigned R169 notification fixture REPAIR_WORKER; independent R169 R2 REVIEWER",
+  "cumulativeMinutes": "UNKNOWN",
+  "additionalCeilingMinutes": 45,
+  "stopCondition": "Stop on unclassified diagnostics, drift, unsafe effect, unknown ownership or cleanup, timeout or cap exhaustion.",
+  "reopenCondition": "Exact independent action and candidate review, activation, gates, continuity commit and separate Root releases.",
+  "disposition": "REPAIR_ADMITTED",
+  "admittedAction": {
+    "kind": "IMPLEMENT",
+    "selected": [
+      "F06"
+    ],
+    "owner": "Assigned R169 notification fixture REPAIR_WORKER",
+    "output": "docs/reviews/R169_F06_FINAL_REPAIR_WORKER_RETURN_2026-12-04.md",
+    "packet": {
+      "path": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
+      "sha256": "c5cba9d5b7646114263d10c835b17402d7e4bcd91f4779214c13906741a9abb9"
+    }
+  },
+  "review": {
+    "reviewer": "Independent R169 R2 REVIEWER",
+    "decision": "ACCEPTED",
+    "evidence": [
+      {
+        "path": "docs/reviews/R169_F06_FINAL_REPAIR_EXACT_PACKET_REVIEW_2026-12-04.md",
+        "sha256": "4a2be25d3cb4195947d3a042131784641dd43e32722cc65d82fa50a3b4550508"
+      }
+    ]
+  }
+}
