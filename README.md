@@ -1,50 +1,80 @@
 # Customer Care Monitor AI
 
-**Theo dõi chất lượng chăm sóc khách hàng từ các cuộc hội thoại, trong một không gian làm việc của riêng bạn.**
+Customer Care Monitor AI giúp người phụ trách chăm sóc khách hàng tìm những cuộc hội thoại cần xem lại. Mỗi bản cài đặt có **một workspace** cho công ty hoặc cá nhân. Trong workspace đó, quản trị viên kết nối các kênh, mời thành viên và phân quyền truy cập.
 
-Customer Care Monitor AI là sản phẩm của [Blackbird081](https://github.com/Blackbird081), dành cho một công ty hoặc cá nhân trên mỗi bản cài đặt. Ứng dụng tập hợp hội thoại từ các kênh đã kết nối, dùng AI hỗ trợ đánh giá chất lượng và phân loại nội dung, rồi trình bày kết quả để người phụ trách kiểm tra.
+## Từ hội thoại đến kết quả đánh giá
 
-## Bạn có thể làm gì?
+```mermaid
+flowchart TD
+    channels["Kênh đã kết nối<br/>Zalo OA · Facebook Messenger · Pancake"]
+    inbox["Hội thoại và tin nhắn trong workspace"]
+    job["Công việc phân tích<br/>Chọn hội thoại và đặt tiêu chí"]
+    quality["Đánh giá chất lượng CSKH"]
+    classify["Phân loại nội dung"]
+    results["Kết quả theo từng hội thoại"]
+    review["Người phụ trách đọc lại hội thoại<br/>và quyết định có cần xử lý"]
+    notify["Gửi thông báo ngay hoặc theo lịch"]
 
-- Kết nối Zalo OA, Facebook Messenger và Pancake; đồng bộ cuộc hội thoại và tin nhắn.
-- Tạo công việc đánh giá chất lượng hoặc phân loại hội thoại theo quy tắc của mình.
-- Xem kết quả, tìm cuộc hội thoại cần chú ý, theo dõi chi phí AI và nhật ký hoạt động.
-- Mời người cùng làm việc và phân quyền trong **một workspace** của bản cài đặt.
-
-Kết quả AI là **gợi ý để con người xem xét**. Mã nguồn hiện có quy trình con người rà soát. Tính năng mặc định tắt; có thể bật rõ ràng cho dữ liệu minh họa theo [hướng dẫn synthetic](docs/reference/INTERVENTION_SYNTHETIC_RUNBOOK.md). Kiểm thử local bằng dữ liệu giả không thay cho nghiệm thu AI thực tế, pilot hoặc phát hành. Không dùng điểm số hoặc nhãn AI làm quyết định cuối cùng khi chưa kiểm tra hội thoại và bằng chứng.
-
-## Bắt đầu
-
-Cần Docker và Docker Compose. Từ thư mục dự án:
-
-```bash
-cp .env.example .env
-# Điền DB_PASSWORD, MYSQL_ROOT_PASSWORD, JWT_SECRET và ENCRYPTION_KEY trong .env
-docker compose up -d --build
+    channels -->|Đồng bộ| inbox
+    inbox --> job
+    job --> quality
+    job --> classify
+    quality --> results
+    classify --> results
+    results --> review
+    results -->|Nếu đã cấu hình| notify
 ```
 
-Mở `http://localhost:8088`. Ở lần truy cập đầu tiên, nhập tên công ty hoặc cá nhân và tạo tài khoản quản trị. Workspace được tạo cùng tài khoản này; bạn không cần tạo thêm công ty sau khi đăng nhập.
+Ví dụ, để kiểm tra việc xử lý khiếu nại, hãy tạo công việc **đánh giá chất lượng** với tiêu chí của nhóm. Nếu chỉ cần biết khách đang hỏi về giao hàng, đổi trả hay thanh toán, hãy dùng **phân loại nội dung**. Khi một kết quả cần chú ý, người phụ trách mở hội thoại gốc để kiểm tra ngữ cảnh trước khi hành động. Workspace cũng ghi nhận chi phí AI và nhật ký hoạt động.
 
-Xem [hướng dẫn cài đặt và sử dụng](https://cvf-ecosystem.github.io/Customer-Care-Monitor/). Bản này được build từ source; chưa có Docker image phát hành riêng.
+Quy trình rà soát chuyên biệt mặc định tắt. Có thể bật quy trình này cho dữ liệu minh họa theo [hướng dẫn chạy với dữ liệu tổng hợp](docs/reference/INTERVENTION_SYNTHETIC_RUNBOOK.md).
 
-## Phát triển dự án
+## Chạy lần đầu bằng Docker Compose
 
-Backend dùng Go (module trong `backend/`), frontend dùng Vue và Node.js 24. Để kiểm tra khi sửa mã:
+Cài Docker có hỗ trợ Compose. Ứng dụng được build trực tiếp từ mã nguồn.
 
-```bash
-cd backend
-go test ./...
-go build ./...
+1. Tại thư mục gốc của dự án, tạo `.env` từ `.env.example`. Trên PowerShell dùng `Copy-Item .env.example .env`; trên macOS hoặc Linux dùng `cp .env.example .env`. Nếu đã có `.env`, dùng lại tệp hiện tại.
+2. Điền `DB_PASSWORD` và `MYSQL_ROOT_PASSWORD` cho MySQL. Đặt `JWT_SECRET` là chuỗi ngẫu nhiên ít nhất 32 ký tự và `ENCRYPTION_KEY` dài đúng 32 byte.
+3. Chạy lệnh sau từ thư mục gốc.
+
+   ```sh
+   docker compose up -d --build
+   ```
+
+4. Mở [ứng dụng trên máy của bạn](http://localhost:8088). Ở lần đầu, nhập tên công ty hoặc cá nhân và tạo tài khoản quản trị. Ứng dụng tạo workspace cùng với tài khoản này.
+
+Để thử giao diện trước khi kết nối kênh thật, xem [hướng dẫn dữ liệu minh họa](docs/admin/demo-data.md). Các bước cài đặt và vận hành chi tiết có trong [sổ tay sử dụng](https://cvf-ecosystem.github.io/Customer-Care-Monitor/).
+
+## Bên trong bản cài đặt
+
+```mermaid
+flowchart LR
+    browser["Trình duyệt"]
+    proxy["nginx<br/>Cổng HTTP mặc định 8088"]
+    app["app<br/>Backend Go phục vụ API và giao diện Vue"]
+    db[("db<br/>MySQL 8.0")]
+    files[("file_storage<br/>Tệp đính kèm cục bộ")]
+    ai["Nhà cung cấp AI đã cấu hình"]
+
+    browser --> proxy --> app
+    app -->|Đọc và ghi| db
+    app -->|Lưu tệp| files
+    app -->|Yêu cầu phân tích| ai
 ```
 
-```bash
-cd frontend
-npm ci
-npm run build
-```
+Ba dịch vụ `nginx`, `app`, `db` và các volume được khai báo trong [docker-compose.yml](docker-compose.yml). Khi cần chuyển tệp đính kèm sang lưu trữ S3, xem [hướng dẫn lưu trữ](docs/guide/s3-storage.md).
 
-Blackbird081 định hướng và phát triển sản phẩm, với Claude và Codex là hai agent hỗ trợ. Các thay đổi trong repo được quản lý theo [quy trình CVF](AGENTS.md). CVF hiện kiểm soát **quy trình thay đổi mã và tài liệu**; các cơ chế CVF cho luồng AI khi ứng dụng chạy vẫn là phần [đang được thiết kế](docs/PRODUCT_DIRECTION.md). Để tiếp tục phát triển hoặc cài đặt trên máy khác, xem [Hướng dẫn tiếp tục dự án khả chuyển](docs/reference/CVF_PROJECT_PORTABLE_CONTINUATION.md).
+## Phát triển và kiểm tra
+
+| Thành phần | Công cụ | Chạy từ thư mục thành phần |
+| --- | --- | --- |
+| [Backend](backend/) | Go 1.26 | `go build ./...` để biên dịch. Dùng MySQL dành riêng cho kiểm thử khi chạy `go test -p 1 ./...`. |
+| [Frontend](frontend/) | Vue, Node.js 24 | `npm ci` để cài phụ thuộc, `npm test` để chạy test, `npm run build` để kiểm tra kiểu và đóng gói. |
+
+Tham khảo [workflow kiểm thử backend](.github/workflows/backend.yml) để cấu hình `TEST_DB_DSN`. Khi chuyển sang máy khác, dùng [hướng dẫn tiếp tục dự án](docs/reference/CVF_PROJECT_PORTABLE_CONTINUATION.md).
+
+[Blackbird081](https://github.com/Blackbird081) định hướng và phát triển sản phẩm với sự hỗ trợ của Claude và Codex. Quy trình thay đổi mã và tài liệu được ghi trong [AGENTS.md](AGENTS.md). Phần tích hợp CVF vào luồng AI khi ứng dụng chạy đang ở giai đoạn thiết kế. Xem [định hướng sản phẩm](docs/PRODUCT_DIRECTION.md).
 
 ## Giấy phép
 
-Dự án được phát hành theo [giấy phép MIT](LICENSE). File LICENSE chứa điều khoản và các thông báo bản quyền cần giữ lại đối với mã được sử dụng trong sản phẩm.
+Dự án sử dụng [giấy phép MIT](LICENSE). Giữ các thông báo bản quyền theo điều khoản trong tệp giấy phép.
