@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "trancheId": "CCMAI-RUNTIME-167",
+  "authorityKind": "DISPATCHER_OWNED_F03_RAW_DESTINATION_IDENTITY_REPAIR",
+  "riskCeiling": "R2",
+  "roles": {
+    "workOrderAuthor": "Root ORCHESTRATOR / WORK_ORDER_AUTHOR",
+    "implementationWorker": "Assigned frontend REPAIR_WORKER",
+    "reviewer": "Independent R2 REVIEWER distinct from repair worker",
+    "commitSteward": "Root COMMIT_STEWARD",
+    "closer": "Root CLOSER / SESSION_SYNC_STEWARD"
+  },
+  "allowedPaths": [
+    "frontend/src/views/Settings.vue",
+    "frontend/src/__tests__/ai-settings-binding.spec.ts",
+    ".cvf/workspace-activation.json",
+    "CVF_SESSION/**",
+    "CVF_SESSION_MEMORY.md",
+    "IMPLEMENTATION_STATUS.json",
+    "docs/INDEX.md",
+    "docs/catalog/ARTIFACT_REGISTRY.json",
+    "docs/milestone-coverage-authority.json",
+    "docs/work_orders/CCMAI_RUNTIME_167_F03_RAW_IDENTITY_REPAIR.md",
+    "docs/reviews/R167_*.md",
+    "docs/reviews/probes/r167_f03_identity_20261204/**"
+  ],
+  "workerAllowedPaths": [
+    "frontend/src/views/Settings.vue",
+    "frontend/src/__tests__/ai-settings-binding.spec.ts"
+  ],
+  "prohibitedEffects": [
+    "No backend source, database/fixture, AI provider, browser, network, production data, real credentials, deployment or publication.",
+    "No source/test edits until independently reviewed causal assessment, committed seed, exact reviewed action, gates and explicit Root release.",
+    "Only one additional owner-approved offline UI test batch (fourth cumulative) and at most one remaining original typecheck, synthetic UI responses only; no CVF governance claim from mocks.",
+    "Workers do not commit or edit authority seeds; retain all failed R164/R166 attempts, consumed costs and UNKNOWNs."
+  ],
+  "workOrder": "docs/work_orders/CCMAI_RUNTIME_167_F03_RAW_IDENTITY_REPAIR.md",
+  "ownerAuthorization": "Owner approved CR7 roadmap and explicitly approved one additional offline UI batch on 2026-12-04 after R166; exact reviewed causal action, risk and effects remain bounded.",
+  "scope": "F03 UI-only raw destination identity repair and hard-negative regression; retain existing backend evidence and all prior UI fixes.",
+  "claimBoundary": "F03 scoped UI and inherited synthetic backend evidence only; no live governance/provider, product completion or deployment claim.",
+  "bootstrapException": false
+}
