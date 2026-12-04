@@ -2,15 +2,15 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "REVIEW", "activePhase": "REVIEW", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R172_F06_UTC_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-172", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "FREEZE", "activePhase": "FREEZE", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R172_F06_UTC_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-172", "parked": true} -->
 
 ## Current R172 F06 UTC — 2026-12-04
 
-- Current mode: REVIEW
-- Active phase: REVIEW
+- Current mode: FREEZE
+- Active phase: FREEZE
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R172_F06_UTC_2026-12-04.md
 
-CCMAI-RUNTIME-172 REVIEW_PENDING: independently review the scoped UTC target result; retain separate held R169 failures.
+CCMAI-RUNTIME-172 FREEZE: preserve scoped UTC target result and held R169 delivery; prepare separately governed R170 F07.
 
 ## Current R169 verification — 2026-12-04
 
@@ -345,8 +345,8 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: REVIEW
-- Active phase: REVIEW
+- Current mode: FREEZE
+- Active phase: FREEZE
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R172_F06_UTC_2026-12-04.md
 
 CCMAI-RUNTIME-165 FREEZE: retain the independently reviewed local F04 outcome and prepare separate R171 fixture-only verification; F03 and other holds remain.

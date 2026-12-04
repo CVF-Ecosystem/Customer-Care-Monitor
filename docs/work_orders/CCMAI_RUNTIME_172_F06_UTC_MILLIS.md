@@ -1,6 +1,6 @@
 # R172 F06 UTC-millisecond persistence successor
 
-Status: COMPLETE_PENDING_REVIEW
+Status: CLOSED
 Tranche: CCMAI-RUNTIME-172
 Risk: R2
 Worker: Assigned F06 UTC persistence IMPLEMENTATION_WORKER
@@ -8,7 +8,7 @@ Reviewer: Independent R2 REVIEWER distinct from implementation worker
 Commit steward and closer: Root
 workOrderStatusGrammar: cvf.workOrderStatusGrammar@1.0.0
 
-This action grants no effects until exact post-R169 source, immutable seed, independent action/fixture review, activation, gates, committed continuity and Root release. Owner explicitly authorized UTC milliseconds for new/edited jobs and legacy unchanged on 2026-12-04. R169 native diagnostic recorded two unknown notification failures and unrun UI; its seed, original campaign and consumed limits remain separate; no co-binding or replacement of its source manifest. Base `89f4c06d47b29f28f51f5cd79a881c640b07c7c0`; seed first commit `1afbd4679cc313287cae6ffef7b576fb4099d1b4`, seed SHA `9676eeb083b5e532af00bd76c83bfee98d1a8498cead16d0ef46d138bf96b2f5`. Exact 302-input baseline, final R169 disposition and independent F01/F03/F06 dependency review are required before source-only dispatch; independently review the final candidate manifest and fixture before separate native release.
+This CLOSED record grants no further source or runtime effects. Owner explicitly authorized UTC milliseconds for new/edited jobs and legacy unchanged on 2026-12-04. R169 native diagnostic recorded two unknown notification failures and unrun UI; its seed, original campaign and consumed limits remain separate; no co-binding or replacement of its source manifest. Base `89f4c06d47b29f28f51f5cd79a881c640b07c7c0`; seed first commit `1afbd4679cc313287cae6ffef7b576fb4099d1b4`, seed SHA `9676eeb083b5e532af00bd76c83bfee98d1a8498cead16d0ef46d138bf96b2f5`. Exact 302-input baseline, final R169 disposition and independent F01/F03/F06 dependency review are required before source-only dispatch; independently review the final candidate manifest and fixture before separate native release.
 
 Five exact worker paths: `backend/db/models/job.go`, `backend/api/handlers/jobs.go`, `backend/notifications/job_outputs.go`, `backend/notifications/delivery_manifest.go`, `backend/api/job_output_absolute_target_test.go`. Bind the independently reviewed `CR7_F06_ABSOLUTE_OUTPUT_TARGET_2026-12-04.md` exactly: nullable signed `output_at_utc_ms` and a shared `EffectiveOutputAt` accessor, no custom Job JSON marshaler, existing public `ProjectJob` copy and F01 redacted output projection unchanged. New and explicitly target-edited scheduled jobs atomically populate normalized UTC epoch and legacy datetime; old null rows retain driver-decoded fallback without backfill, unrelated edit preserves both, explicit change out of scheduled clears both. Use accessor in public projection and enrollment, preserve committed receipt due times, and retain scoped lock/cancellation behavior.
 
@@ -63,17 +63,17 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
       "decision": "Admit only reviewed R172 UTC persistence and preserve all other criteria."
     }
   },
-  "phase": "DISPATCH",
+  "phase": "REVIEW",
   "action": {
-    "kind": "IMPLEMENT",
+    "kind": "REVIEW",
     "selected": [
       "F06"
     ],
-    "owner": "Assigned F06 UTC persistence IMPLEMENTATION_WORKER",
-    "output": "docs/reviews/R172_F06_UTC_MILLIS_WORKER_RETURN_2026-12-04.md",
-    "budgetMinutes": 90,
-    "stop": "Stop on source, schema, scope, DB precision, fixture cleanup or cost ambiguity.",
-    "next": "Independent exact UTC persistence outcome review."
+    "owner": "Independent R2 REVIEWER",
+    "output": "docs/reviews/R172_F06_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+    "budgetMinutes": 15,
+    "stop": "Stop on source, receipt, evidence, range or cleanup mismatch.",
+    "next": "Preserve scoped UTC target result and address F07 and remaining F06."
   },
   "rows": [
     {
@@ -174,13 +174,21 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
     {
       "id": "F06",
       "state": "BLOCKED",
-      "gap": "R169 API/engine scoped tests passed, two notification assertions and effect mismatch remain unclassified; UI arm unrun. R172 separately addresses UTC persistence.",
+      "gap": "UTC target slice accepted; separate R169 notification assertions and UI evidence remain open.",
       "owner": "Assigned F06 UTC persistence IMPLEMENTATION_WORKER",
-      "destination": "Retain R169 native failure and UI hold; independently review R172 absolute-target slice.",
+      "destination": "Preserve UTC result and separately repair/review R169 delivery.",
       "evidence": [
         {
           "path": "docs/reviews/R169_F06_NATIVE_ONLY_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
           "sha256": "14375ed07c81a2bf8fdd1e27f881a618ea7db72e3cd2b4f3ec45a1d5ab5fa7e9"
+        },
+        {
+          "path": "docs/reviews/R172_F06_UTC_MILLIS_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+          "sha256": "fc030e44a957fc2775fc7855305540bd0c24113cdf3f92eb1a7c5260b86eb6a3"
+        },
+        {
+          "path": "docs/reviews/R172_F06_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+          "sha256": "89332a9cf9d3c2b1c2cfccec4abffc4890495f7834888ddb8a0bed4fd4f87dfb"
         }
       ]
     },
@@ -195,11 +203,20 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   ],
   "supportingWork": [],
   "conclusions": {
-    "tranche": "PENDING",
-    "trancheSummary": "UTC persistence successor awaits exact fixture and release.",
-    "trancheEvidence": [],
-    "product": "PENDING",
-    "productSummary": "F03 scoped result is accepted; F06 remains open pending R169 and R172, F07 open.",
+    "tranche": "COMPLETE",
+    "trancheSummary": "R172 UTC target slice independently reviewed and committed.",
+    "trancheEvidence": [
+      {
+        "path": "docs/reviews/R172_F06_UTC_MILLIS_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+        "sha256": "fc030e44a957fc2775fc7855305540bd0c24113cdf3f92eb1a7c5260b86eb6a3"
+      },
+      {
+        "path": "docs/reviews/R172_F06_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+        "sha256": "89332a9cf9d3c2b1c2cfccec4abffc4890495f7834888ddb8a0bed4fd4f87dfb"
+      }
+    ],
+    "product": "BLOCKED",
+    "productSummary": "F06 remains blocked on R169 delivery and UI evidence; F07 remains open.",
     "acceptance": [],
     "owner": "Root ORCHESTRATOR"
   }
@@ -209,3 +226,7 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
 The exact 302-backend-input integration inventory is `docs/reviews/probes/r172_f06_20261204/BASELINE_BACKEND_PINS.json` SHA `69f6ce145d42253899acf7aa230ed649697c4eae6472538a6608f1ce37354596`, matched at `89f4c06d47b29f28f51f5cd79a881c640b07c7c0`. The separate R169 receipt remains raw `3044433775fc3d42acbaa48f9daed31e2946cf3b61302f4997c8491e81e04daf`, normalized machine digest `d726674f89bf92c30d06b443937e98e7e8d871ed052a6d4ad08b86f582de749d`; this action does not repair or classify those failures.
 
 Independent seed, SPEC and affected-criteria review `docs/reviews/R172_F06_SPEC_SEED_AND_AFFECTED_CRITERIA_INDEPENDENT_REVIEW_2026-12-04.md` SHA `42e6206f5f1d8d6ff99f886981b190f084f681b618da897c7d6ea865f1d16d6b`: F01 existing redacted projection is a tested dependency; F03 remains scoped accepted; R169 unknown failures remain unclassified.
+
+## Terminal disposition
+
+Scoped UTC target material `ddcdabf0d1a9d92c957043a5a055fb9f637957f8` independently accepted and read back. This slice does not resolve F06 criterion: all seven repair history entries remain, spent action audit cleared, and R169 delivery/UI hold persists. No current full suite or production migration claim.
