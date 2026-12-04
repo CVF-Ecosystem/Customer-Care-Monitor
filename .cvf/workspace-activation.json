@@ -13,13 +13,13 @@
   },
   "sourcePolicy": "CORE_ONLY",
   "reviewer": "Sol 6.2 High independent R2 REVIEWER",
-  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-169.json",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-173.json",
   "actions": [
     {
-      "packet": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
-      "sha256": "9eadcd4b7de2ff674a0d556b8cf60e62bbc47ac01f4a6cab0e14348a3439abd8",
+      "packet": "docs/work_orders/CCMAI_RUNTIME_173_F03_EXACT_SAVED_IDENTITY.md",
+      "sha256": "3bb17f3659c7681ce1529e6c4a87edc22b9576d9144cd0de73d8d3cd414ed65f",
       "criteria": [
-        "F06"
+        "F03"
       ]
     }
   ],
@@ -27,25 +27,25 @@
     {
       "id": "CVF-DG-INST-01",
       "owner": "Root ORCHESTRATOR",
-      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-169.json",
+      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-173.json",
       "actions": [
-        "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md"
+        "docs/work_orders/CCMAI_RUNTIME_173_F03_EXACT_SAVED_IDENTITY.md"
       ],
       "criteria": [
-        "F06"
+        "F03"
       ],
       "actionBindings": [
         {
-          "packet": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
-          "sha256": "9eadcd4b7de2ff674a0d556b8cf60e62bbc47ac01f4a6cab0e14348a3439abd8",
+          "packet": "docs/work_orders/CCMAI_RUNTIME_173_F03_EXACT_SAVED_IDENTITY.md",
+          "sha256": "3bb17f3659c7681ce1529e6c4a87edc22b9576d9144cd0de73d8d3cd414ed65f",
           "criteria": [
-            "F06"
+            "F03"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r169_f06_20261204/resume_blocked_pre_activation_receipt.txt",
-        "sha256": "957b2f24be1ad5d717d7e6c6ebb8fc687cf17fcd73a88b1913a3c385362de44a"
+        "path": "docs/reviews/probes/r173_f03_20261204/active_pre_activation_receipt.txt",
+        "sha256": "cf6600468822f4c9f6edc7067cb474cc1afceef53cba7834fae27a627db716ef"
       },
       "disposition": "APPLIED",
       "reason": "Independent reviewer assessed exact action and observed invocation.",
@@ -55,33 +55,33 @@
       },
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r169_f06_20261204/resume_blocked_activation_review_cvf_dg_inst_01.json",
-          "sha256": "2f734ffdf02576c7663aa3b442dd0f3f368d3f23113e48ef2939387d6244174d"
+          "path": "docs/reviews/probes/r173_f03_20261204/active_activation_review_cvf_dg_inst_01.json",
+          "sha256": "8b820715dfc1942eddd7197daaf673c0f44048cc0eafee26f653861056c962bf"
         }
       ]
     },
     {
       "id": "CVF-DG-CONT-01",
       "owner": "Root SESSION_SYNC_STEWARD",
-      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-169.json",
+      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-173.json",
       "actions": [
-        "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md"
+        "docs/work_orders/CCMAI_RUNTIME_173_F03_EXACT_SAVED_IDENTITY.md"
       ],
       "criteria": [
-        "F06"
+        "F03"
       ],
       "actionBindings": [
         {
-          "packet": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
-          "sha256": "9eadcd4b7de2ff674a0d556b8cf60e62bbc47ac01f4a6cab0e14348a3439abd8",
+          "packet": "docs/work_orders/CCMAI_RUNTIME_173_F03_EXACT_SAVED_IDENTITY.md",
+          "sha256": "3bb17f3659c7681ce1529e6c4a87edc22b9576d9144cd0de73d8d3cd414ed65f",
           "criteria": [
-            "F06"
+            "F03"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r169_f06_20261204/resume_blocked_pre_activation_receipt.txt",
-        "sha256": "957b2f24be1ad5d717d7e6c6ebb8fc687cf17fcd73a88b1913a3c385362de44a"
+        "path": "docs/reviews/probes/r173_f03_20261204/active_pre_activation_receipt.txt",
+        "sha256": "cf6600468822f4c9f6edc7067cb474cc1afceef53cba7834fae27a627db716ef"
       },
       "disposition": "APPLIED",
       "reason": "Independent reviewer assessed exact action and observed invocation.",
@@ -91,33 +91,33 @@
       },
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r169_f06_20261204/resume_blocked_activation_review_cvf_dg_cont_01.json",
-          "sha256": "5f6d66310d5463971a3c196e987d94ae8a3bf1cba18c0a5021301993fc768073"
+          "path": "docs/reviews/probes/r173_f03_20261204/active_activation_review_cvf_dg_cont_01.json",
+          "sha256": "6a9b08d1a6ed630f1121f56239cf085098dc7de2fa48684b0d9ce6196eeba738"
         }
       ]
     },
     {
       "id": "CVF-DG-RANGE-01",
       "owner": "Root COMMIT_STEWARD",
-      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-169.json",
+      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-173.json",
       "actions": [
-        "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md"
+        "docs/work_orders/CCMAI_RUNTIME_173_F03_EXACT_SAVED_IDENTITY.md"
       ],
       "criteria": [
-        "F06"
+        "F03"
       ],
       "actionBindings": [
         {
-          "packet": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
-          "sha256": "9eadcd4b7de2ff674a0d556b8cf60e62bbc47ac01f4a6cab0e14348a3439abd8",
+          "packet": "docs/work_orders/CCMAI_RUNTIME_173_F03_EXACT_SAVED_IDENTITY.md",
+          "sha256": "3bb17f3659c7681ce1529e6c4a87edc22b9576d9144cd0de73d8d3cd414ed65f",
           "criteria": [
-            "F06"
+            "F03"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r169_f06_20261204/resume_blocked_pre_activation_receipt.txt",
-        "sha256": "957b2f24be1ad5d717d7e6c6ebb8fc687cf17fcd73a88b1913a3c385362de44a"
+        "path": "docs/reviews/probes/r173_f03_20261204/active_pre_activation_receipt.txt",
+        "sha256": "cf6600468822f4c9f6edc7067cb474cc1afceef53cba7834fae27a627db716ef"
       },
       "disposition": "APPLIED",
       "reason": "Independent reviewer assessed exact action and observed invocation.",
@@ -127,97 +127,101 @@
       },
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r169_f06_20261204/resume_blocked_activation_review_cvf_dg_range_01.json",
-          "sha256": "3a1e92fb76211840cc538cf6a7f91e2244d7b61996e883a1a5eef1fa81cb641e"
+          "path": "docs/reviews/probes/r173_f03_20261204/active_activation_review_cvf_dg_range_01.json",
+          "sha256": "6ad357920449bff19cea8a472c5dbb874196fff9727c23082a1feda48e06d8f4"
         }
       ]
     },
     {
       "id": "CVF-DG-APPL-01",
       "owner": "Root WORK_ORDER_AUTHOR",
-      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-169.json",
+      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-173.json",
       "actions": [
-        "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md"
+        "docs/work_orders/CCMAI_RUNTIME_173_F03_EXACT_SAVED_IDENTITY.md"
       ],
       "criteria": [
-        "F06"
+        "F03"
       ],
       "actionBindings": [
         {
-          "packet": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
-          "sha256": "9eadcd4b7de2ff674a0d556b8cf60e62bbc47ac01f4a6cab0e14348a3439abd8",
+          "packet": "docs/work_orders/CCMAI_RUNTIME_173_F03_EXACT_SAVED_IDENTITY.md",
+          "sha256": "3bb17f3659c7681ce1529e6c4a87edc22b9576d9144cd0de73d8d3cd414ed65f",
           "criteria": [
-            "F06"
+            "F03"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r169_f06_20261204/resume_blocked_pre_activation_receipt.txt",
-        "sha256": "957b2f24be1ad5d717d7e6c6ebb8fc687cf17fcd73a88b1913a3c385362de44a"
+        "path": "docs/reviews/probes/r173_f03_20261204/active_pre_activation_receipt.txt",
+        "sha256": "cf6600468822f4c9f6edc7067cb474cc1afceef53cba7834fae27a627db716ef"
       },
-      "disposition": "NOT_APPLICABLE_WITH_EVIDENCE",
-      "reason": "Blocked packet is not an active dispatch action.",
+      "disposition": "APPLIED",
+      "reason": "Independent reviewer assessed exact action and observed invocation.",
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r169_f06_20261204/resume_blocked_activation_review_cvf_dg_appl_01.json",
-          "sha256": "f98c7119fc8155b61de8a7a94d5dd6836a644752479dcba191832836d6cb7761"
+          "path": "docs/reviews/probes/r173_f03_20261204/active_activation_review_cvf_dg_appl_01.json",
+          "sha256": "dd1e079534dd42e1bd175feeb52e313bef186bf23e8bdd0420f566bbdbfb8b00"
         }
-      ]
+      ],
+      "configuredInvocation": {
+        "path": "docs/reviews/probes/r161_f01_20261203/capture_exact_pre_dispatch.py",
+        "sha256": "1654a364e7aee349c8e1673f30ae8a0f5f64cdd3b23c52ad3639b19caa6073d3"
+      }
     },
     {
       "id": "CVF-DG-ROUTE-01",
       "owner": "Root ORCHESTRATOR",
-      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-169.json",
+      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-173.json",
       "actions": [
-        "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md"
+        "docs/work_orders/CCMAI_RUNTIME_173_F03_EXACT_SAVED_IDENTITY.md"
       ],
       "criteria": [
-        "F06"
+        "F03"
       ],
       "actionBindings": [
         {
-          "packet": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
-          "sha256": "9eadcd4b7de2ff674a0d556b8cf60e62bbc47ac01f4a6cab0e14348a3439abd8",
+          "packet": "docs/work_orders/CCMAI_RUNTIME_173_F03_EXACT_SAVED_IDENTITY.md",
+          "sha256": "3bb17f3659c7681ce1529e6c4a87edc22b9576d9144cd0de73d8d3cd414ed65f",
           "criteria": [
-            "F06"
+            "F03"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r169_f06_20261204/resume_blocked_pre_activation_receipt.txt",
-        "sha256": "957b2f24be1ad5d717d7e6c6ebb8fc687cf17fcd73a88b1913a3c385362de44a"
+        "path": "docs/reviews/probes/r173_f03_20261204/active_pre_activation_receipt.txt",
+        "sha256": "cf6600468822f4c9f6edc7067cb474cc1afceef53cba7834fae27a627db716ef"
       },
       "disposition": "NOT_APPLICABLE_WITH_EVIDENCE",
       "reason": "No dispatchKind; routing control explicitly not applicable.",
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r169_f06_20261204/resume_blocked_activation_review_cvf_dg_route_01.json",
-          "sha256": "d87b3887d2dc7d68f610706086fe7567492d600d248e003565c2d65c3b806366"
+          "path": "docs/reviews/probes/r173_f03_20261204/active_activation_review_cvf_dg_route_01.json",
+          "sha256": "3f9305a3ac464f69cfa57b4efc3ea9ad9397da2f18318555945ca92e9b65bb7e"
         }
       ]
     },
     {
       "id": "CVF-DG-COV-01",
       "owner": "Root ORCHESTRATOR",
-      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-169.json",
+      "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-173.json",
       "actions": [
-        "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md"
+        "docs/work_orders/CCMAI_RUNTIME_173_F03_EXACT_SAVED_IDENTITY.md"
       ],
       "criteria": [
-        "F06"
+        "F03"
       ],
       "actionBindings": [
         {
-          "packet": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
-          "sha256": "9eadcd4b7de2ff674a0d556b8cf60e62bbc47ac01f4a6cab0e14348a3439abd8",
+          "packet": "docs/work_orders/CCMAI_RUNTIME_173_F03_EXACT_SAVED_IDENTITY.md",
+          "sha256": "3bb17f3659c7681ce1529e6c4a87edc22b9576d9144cd0de73d8d3cd414ed65f",
           "criteria": [
-            "F06"
+            "F03"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r169_f06_20261204/resume_blocked_pre_activation_receipt.txt",
-        "sha256": "957b2f24be1ad5d717d7e6c6ebb8fc687cf17fcd73a88b1913a3c385362de44a"
+        "path": "docs/reviews/probes/r173_f03_20261204/active_pre_activation_receipt.txt",
+        "sha256": "cf6600468822f4c9f6edc7067cb474cc1afceef53cba7834fae27a627db716ef"
       },
       "disposition": "APPLIED",
       "reason": "Independent reviewer assessed exact action and observed invocation.",
@@ -227,8 +231,8 @@
       },
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r169_f06_20261204/resume_blocked_activation_review_cvf_dg_cov_01.json",
-          "sha256": "a7c79da9b4b4e3b2f348bddf4519065a8a00c353e95314a00e213c3a61789b85"
+          "path": "docs/reviews/probes/r173_f03_20261204/active_activation_review_cvf_dg_cov_01.json",
+          "sha256": "1ed2cb705297a031b0d349b53d5654e2b097117b81ba14c9b23383b8fdba765d"
         }
       ]
     }
@@ -242,8 +246,8 @@
       "owner": "Root ORCHESTRATOR",
       "independenceEvidence": [
         {
-          "path": "docs/reviews/probes/r169_f06_20261204/resume_blocked_activation_supplemental_independence.json",
-          "sha256": "b41ec080a703f52c1603f8b0d70888f1fcc06ec9709133ac310c3f1bc7648d1c"
+          "path": "docs/reviews/probes/r173_f03_20261204/active_activation_supplemental_independence.json",
+          "sha256": "46405437052f7b18688b96dde0ffd3b5db4934f47b7667a090c6c69ad3e8fa7c"
         }
       ],
       "actions": [

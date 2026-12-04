@@ -1,0 +1,12 @@
+# R173 F03 exact saved identity causal assessment — draft
+
+Risk: R2
+Worker: Assigned F03 frontend REPAIR_WORKER
+Reviewer: Independent R2 REVIEWER distinct from worker
+Disposition: PENDING_INDEPENDENT_EXACT_REVIEW
+
+R164/R166/R167 completed repairs remain UNMET, original costs and REVIEW_COST_ESCALATION_REQUIRED retained. R171 repaired and passed the separate custom-test mock; it did not close F03. Independent static finding `docs/reviews/R167_F03_EXACT_SAVED_URL_STATIC_FINDING_2026-12-04.md` SHA `a8c3ab4ebede83a19a3300e31cf98b929fe82864a445e51a2ebba56b8a786f30` proves browser URL parser rejects the backend-accepted server-authorized example `https://svc.123/v1`. Current `matchesSavedDestination` validates effective/candidate before raw equality and `saveAI` validates the same URL before use. This is distinct from R167's observed stale PUT fixture failure; no network/DNS or actual remote endpoint evidence exists. Owner now explicitly authorizes this product repair and one offline invocation for exactly two focused cases.
+
+Bounded change: compare exact raw selected destination to nonempty server-projected effective identity for the same saved provider before browser parsing, within existing saved tenant, key-state, loading, revision and request guards. An exact match allows saved-key controls and unchanged model-only save; do not recreate or infer a server identity. Require existing browser validation, explicit fresh key and ordinary saved-state rules for any changed or unsaved destination. Maintain all raw userinfo/numeric/encoded and stale-response guards from prior efforts. Test (1) server response at exact unusual base, enabled saved controls, successful model-only PUT without key and returned revision/base; (2) changed unusual/other base cannot use saved credential and cannot implicitly save without re-entry. Named selected cases must be uniquely anchored; no other cases rerun. Source and tests remain separate from the ongoing F06 26 paths.
+
+One invocation consumes its slot whether pass, fail, timeout or ambiguity. No retry, typecheck, full UI batch, backend/provider/browser effects. Independent review must compare exact source and tests and record real effect counts. F03 remains BLOCKED unless scoped outcome and remaining acceptance are separately reviewed; a static source check alone cannot resolve it. A failure records actual UNMET and updates causal chain before dependent work. UNKNOWN historical active/billing time remains UNKNOWN; no reset of prior limits.

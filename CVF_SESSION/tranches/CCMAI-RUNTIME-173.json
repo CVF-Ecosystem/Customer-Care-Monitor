@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "trancheId": "CCMAI-RUNTIME-173",
+  "authorityKind": "DISPATCHER_OWNED_F03_EXACT_SAVED_IDENTITY_REPAIR",
+  "riskCeiling": "R2",
+  "roles": {
+    "workOrderAuthor": "Root ORCHESTRATOR / WORK_ORDER_AUTHOR",
+    "implementationWorker": "Assigned F03 frontend REPAIR_WORKER",
+    "reviewer": "Independent R2 REVIEWER distinct from repair worker",
+    "commitSteward": "Root COMMIT_STEWARD",
+    "closer": "Root CLOSER / SESSION_SYNC_STEWARD"
+  },
+  "workerAllowedPaths": [
+    "frontend/src/views/Settings.vue",
+    "frontend/src/__tests__/ai-settings-binding.spec.ts"
+  ],
+  "allowedPaths": [
+    "frontend/src/views/Settings.vue",
+    "frontend/src/__tests__/ai-settings-binding.spec.ts",
+    ".cvf/workspace-activation.json",
+    "CVF_SESSION/**",
+    "CVF_SESSION_MEMORY.md",
+    "IMPLEMENTATION_STATUS.json",
+    "docs/INDEX.md",
+    "docs/catalog/ARTIFACT_REGISTRY.json",
+    "docs/milestone-coverage-authority.json",
+    "docs/work_orders/CCMAI_RUNTIME_173_F03_EXACT_SAVED_IDENTITY.md",
+    "docs/reviews/R173_F03_*.md",
+    "docs/reviews/probes/r173_f03_20261204/**"
+  ],
+  "prohibitedEffects": [
+    "No backend, unrelated frontend, provider, browser, external network, database, production data, credentials, package install, typecheck, deployment or publication.",
+    "Exactly one owner-approved offline UI invocation selecting only two named cases; no retry or full suite. Preserve R164/R166/R167 failures and all prior costs.",
+    "No edits or invocation before independent causal audit, immutable seed, exact action activation, gates, committed continuity and Root release.",
+    "Workers do not commit or alter dispatcher authority."
+  ],
+  "workOrder": "docs/work_orders/CCMAI_RUNTIME_173_F03_EXACT_SAVED_IDENTITY.md",
+  "ownerAuthorization": "Owner explicitly approved F03 product repair and exactly one offline UI invocation for two cases on 2026-12-04.",
+  "scope": "F03 exact raw server-authorized saved destination and guarded model-only save; changed and unsaved targets retain existing validation and key requirements.",
+  "claimBoundary": "Two-case local UI behavior and retained prior evidence only; no complete F03, provider or live governance claim without independent outcome review.",
+  "bootstrapException": false,
+  "baseCommit": "db765ba2a57e16f5522383b1e231e1570715114f",
+  "buildCommit": null,
+  "reviewEvidence": [
+    "docs/reviews/R173_F03_SEED_PREPARATION_INDEPENDENT_REVIEW_2026-12-04.md"
+  ],
+  "disposition": "ACTIVE_ACTION_AND_CAUSAL_REVIEW_PENDING",
+  "freeze": "OPEN",
+  "history": [
+    "WORK_ORDER",
+    "BUILD"
+  ],
+  "parentTranche": "CCMAI-RUNTIME-167",
+  "status": "BUILD",
+  "phase": "BUILD",
+  "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
+  "workOrderStatus": "ACTIVE"
+}

@@ -1,6 +1,6 @@
 # R169 F06 per-run output scheduling
 
-Status: ACTIVE
+Status: BLOCKED_WITH_REASON
 
 ## Current State
 

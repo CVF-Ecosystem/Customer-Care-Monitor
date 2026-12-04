@@ -1,0 +1,10 @@
+{
+  "readOnly": true,
+  "observation": "Local files only; no install, test, runtime or network. Recheck exact candidate and tools before release.",
+  "pins": {
+    "frontend/package.json": "d16bea0b83ad7eb871576061f7ea91534a2dd2fdc7eef26eb20ec908e4fca24d",
+    "frontend/package-lock.json": "da41e1de5d5b853295a303092aab9433aeea8168fda2cf0420dd94e9f579fb00",
+    "frontend/node_modules/vitest/vitest.mjs": "39db22f579acf5639bbb17a261408debbde03f4692c0c439e77e7f13aeba74d6",
+    "frontend/node_modules/.bin/vitest.cmd": "f5959ce11885ed044bf1883d9a991d4db2a4690c255681d2e635991d34b393f1"
+  }
+}

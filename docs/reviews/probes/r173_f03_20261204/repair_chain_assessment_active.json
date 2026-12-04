@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "cvf.repairChainAssessment@1.0.0",
+  "milestoneId": "CR7",
+  "history": [
+    {
+      "path": "docs/reviews/probes/r161_f01_20261203/repair_attempt_unmet_normalized.json",
+      "sha256": "51a0957444b1c81da542607e5ec86900cfff505bac7bb05f6a7a812aec6352b1"
+    },
+    {
+      "path": "docs/reviews/probes/r161_f01_20261203/repair_attempt_resolved_scoped.json",
+      "sha256": "aad2cb646fb25131f3d1847801fd1e3260d2b88ab1d747ec3ab25b18f5ff4c26"
+    },
+    {
+      "path": "docs/reviews/probes/r164_f03_20261204/repair_attempt_unmet.json",
+      "sha256": "f96a29f9a41d414abbac7e0d93bbca38d730fc2dce6f72fa0d8dfd64927a418e"
+    },
+    {
+      "path": "docs/reviews/probes/r166_f03_ui_20261204/repair_attempt_unmet.json",
+      "sha256": "7174c5040f1c4ccbeebba64adf91c2bc2784370cd1951366f3ff3b5071d3e5cc"
+    },
+    {
+      "path": "docs/reviews/probes/r167_f03_identity_20261204/repair_attempt_unmet.json",
+      "sha256": "bf538a17f8e065b6914215a13baa8e00ed540e1a0e7e3769df2459c3a33731b8"
+    },
+    {
+      "path": "docs/reviews/probes/r169_f06_20261204/repair_attempt_02_unmet.json",
+      "sha256": "29861a17dd132abb367927c9ab87e6ab809dde06984c064be48b3eecea1e161f"
+    }
+  ],
+  "affectedCriteria": [
+    "F01",
+    "F03",
+    "F06"
+  ],
+  "failureBoundary": "R164, R166 and R167 F03 completed repairs UNMET; R171 mock-only diagnostic passed. Exact server-authorized unusual identity remains open. Owner approved product repair plus one invocation selecting two cases.",
+  "observedEvidence": [
+    {
+      "path": "docs/reviews/R167_F03_EXACT_SAVED_URL_STATIC_FINDING_2026-12-04.md",
+      "sha256": "a8c3ab4ebede83a19a3300e31cf98b929fe82864a445e51a2ebba56b8a786f30"
+    },
+    {
+      "path": "docs/reviews/R171_F03_TEST_FIXTURE_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+      "sha256": "492f786511208640cff85e2a09b283556c62706944fca33bb6ec5c2b25e0510b"
+    }
+  ],
+  "causeStatus": "PROVEN",
+  "causeOrHypothesis": "Current equality and save paths validate with browser parser before comparing exact backend-authorized saved identity, rejecting the scoped svc.123 example. R167 test-mock failure was distinct.",
+  "remainingChain": [
+    "Bind exact integrated baseline and independently review this two-path repair and bounded owner-approved invocation.",
+    "After release implement exact saved identity prevalidation guard and run only two named offline cases once.",
+    "Independently review result and retain all prior evidence; failure requires new audit before dependent work."
+  ],
+  "discriminator": {
+    "question": "Can the exact saved backend-authorized unusual destination retain key controls and model-only save while a changed destination cannot implicitly reuse the key?",
+    "expected": "Exactly two named cases pass, 18 existing cases filtered; no backend, provider, browser or full-suite effect.",
+    "budgetMinutes": 8
+  },
+  "correctiveAction": "Two frontend paths: raw exact server identity exception with existing tenant/provider guards and two focused cases; no parser relaxation for changed destinations.",
+  "owner": "Root ORCHESTRATOR; Assigned F03 frontend REPAIR_WORKER; independent R2 REVIEWER",
+  "cumulativeMinutes": "UNKNOWN",
+  "additionalCeilingMinutes": 8,
+  "stopCondition": "Stop on source, packet, selected-case or effect drift, first failed/ambiguous check or eight-minute cap; no retry.",
+  "reopenCondition": "Exact independent assessment, activation, committed continuity and Root release; future failure requires new causal review.",
+  "disposition": "REPAIR_ADMITTED",
+  "admittedAction": {
+    "kind": "IMPLEMENT",
+    "selected": [
+      "F03"
+    ],
+    "owner": "Assigned F03 frontend REPAIR_WORKER",
+    "output": "docs/reviews/R173_F03_EXACT_SAVED_IDENTITY_WORKER_RETURN_2026-12-04.md",
+    "packet": {
+      "path": "docs/work_orders/CCMAI_RUNTIME_173_F03_EXACT_SAVED_IDENTITY.md",
+      "sha256": "3bb17f3659c7681ce1529e6c4a87edc22b9576d9144cd0de73d8d3cd414ed65f"
+    }
+  },
+  "review": {
+    "reviewer": "Independent R2 REVIEWER",
+    "decision": "ACCEPTED",
+    "evidence": [
+      {
+        "path": "docs/reviews/R173_F03_ACTIVE_AND_CAUSAL_INDEPENDENT_REVIEW_2026-12-04.md",
+        "sha256": "619bb341827826cc6a9e3542bdc9eff6b34b017c51b322f260b58da7eb66aabf"
+      }
+    ]
+  }
+}

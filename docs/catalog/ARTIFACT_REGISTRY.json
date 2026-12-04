@@ -7322,9 +7322,9 @@
     {
       "id": "continuity-initial-handoff",
       "family": "continuity",
-      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md",
+      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R173_F03_EXACT_IDENTITY_2026-12-04.md",
       "status": "ACTIVE",
-      "description": "Current R169 F06 per-run delivery handoff."
+      "description": "Current R173 F03 exact identity handoff."
     },
     {
       "id": "r060-work-order",
@@ -42815,6 +42815,41 @@
       "path": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
       "status": "ACTIVE",
       "description": "R169 exact F06 action."
+    },
+    {
+      "id": "r173-seed-20261204",
+      "family": "continuity",
+      "path": "CVF_SESSION/authority/CCMAI-RUNTIME-173.json",
+      "status": "ACTIVE",
+      "description": "R173 F03 repair authority."
+    },
+    {
+      "id": "r173-tranche-20261204",
+      "family": "continuity",
+      "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-173.json",
+      "status": "ACTIVE",
+      "description": "R173 F03 tranche state."
+    },
+    {
+      "id": "r173-causal-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R173_F03_EXACT_SAVED_IDENTITY_CAUSAL_ASSESSMENT_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "R173 exact saved identity causal assessment."
+    },
+    {
+      "id": "r173-seed-review-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R173_F03_SEED_PREPARATION_INDEPENDENT_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent R173 seed and criteria review."
+    },
+    {
+      "id": "r173-action-20261204",
+      "family": "continuity",
+      "path": "docs/work_orders/CCMAI_RUNTIME_173_F03_EXACT_SAVED_IDENTITY.md",
+      "status": "ACTIVE",
+      "description": "R173 exact F03 repair action."
     }
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_173_F03_EXACT_SAVED_IDENTITY.md",
+    "sha256": "3bb17f3659c7681ce1529e6c4a87edc22b9576d9144cd0de73d8d3cd414ed65f",
+    "criteria": [
+      "F03"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-173.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "R173 exact F03 Settings repair and two selected offline UI cases are independent of F01 jobs output authority and the blocked F06 scheduling diagnostic. Both histories and effects remain retained.",
+  "evidence": {
+    "path": "docs/reviews/R173_F03_ACTIVE_AND_CAUSAL_INDEPENDENT_REVIEW_2026-12-04.md",
+    "sha256": "619bb341827826cc6a9e3542bdc9eff6b34b017c51b322f260b58da7eb66aabf"
+  }
+}
