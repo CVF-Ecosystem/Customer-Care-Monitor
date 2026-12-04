@@ -2,15 +2,15 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "WORK_ORDER", "activePhase": "WORK_ORDER", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R163_F02_R116_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-163", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R163_F02_R116_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-163", "parked": true} -->
 
 ## Current R163 successor — 2026-12-04
 
-- Current mode: WORK_ORDER
-- Active phase: WORK_ORDER
+- Current mode: BUILD
+- Active phase: BUILD
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R163_F02_R116_2026-12-04.md
 
-CCMAI-RUNTIME-163 WORK_ORDER: prepare exact combined F02 repair and R116 test-only action, independently review and activate it before any source or fixture effects; preserve R162 3/3 attempts and all holds, with one owner-approved additional fixture.
+CCMAI-RUNTIME-163 BUILD preparation: independently review and activate the exact ACTIVE action, pass gates and commit continuity before Root releases the single bounded F02 repair and R116 fixture; preserve all prior attempts and holds.
 
 ## Current R162 fixture cap hard hold — 2026-12-03
 
@@ -265,11 +265,11 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: WORK_ORDER
-- Active phase: WORK_ORDER
+- Current mode: BUILD
+- Active phase: BUILD
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R163_F02_R116_2026-12-04.md
 
-CCMAI-RUNTIME-163 WORK_ORDER: prepare exact combined F02 repair and R116 test-only action, independently review and activate it before any source or fixture effects; preserve R162 3/3 attempts and all holds, with one owner-approved additional fixture.
+CCMAI-RUNTIME-163 BUILD preparation: independently review and activate the exact ACTIVE action, pass gates and commit continuity before Root releases the single bounded F02 repair and R116 fixture; preserve all prior attempts and holds.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 

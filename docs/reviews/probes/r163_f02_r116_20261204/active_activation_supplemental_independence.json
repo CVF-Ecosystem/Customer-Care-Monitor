@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_163_F02_R116_SUCCESSOR.md",
+    "sha256": "8182100606bdf5015adcc7fe8db4c76e133277031a9ccb9e6b8f241768de9e44",
+    "criteria": [
+      "F02"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-163.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "The exact isolated local synthetic F02/R116 ACTIVE action is independently reviewed. The held R152 pack supplies no acceptance dependency.",
+  "evidence": {
+    "path": "docs/reviews/R163_F02_R116_ACTIVE_ACTION_INDEPENDENT_REVIEW_2026-12-04.md",
+    "sha256": "d1f32c3d9ce2fb5441f8cc090f1f32fd130c5b5713a3b4ff2eff13c75426edf4"
+  }
+}
