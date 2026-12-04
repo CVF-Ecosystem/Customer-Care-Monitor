@@ -7322,7 +7322,7 @@
     {
       "id": "continuity-initial-handoff",
       "family": "continuity",
-      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R165_F04_2026-12-04.md",
+      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R171_F03_FIXTURE_VERIFY_2026-12-04.md",
       "status": "ACTIVE",
       "description": "Current R165 F04 storage migration handoff."
     },
@@ -42689,6 +42689,34 @@
       "path": "docs/reviews/R165_F04_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
       "status": "ACTIVE",
       "description": "Independent committed F04 material readback."
+    },
+    {
+      "id": "r171-seed-20261204",
+      "family": "continuity",
+      "path": "CVF_SESSION/authority/CCMAI-RUNTIME-171.json",
+      "status": "ACTIVE",
+      "description": "R171 fixture-only authority."
+    },
+    {
+      "id": "r171-tranche-20261204",
+      "family": "continuity",
+      "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-171.json",
+      "status": "ACTIVE",
+      "description": "R171 verification state."
+    },
+    {
+      "id": "r171-action-20261204",
+      "family": "continuity",
+      "path": "docs/work_orders/CCMAI_RUNTIME_171_F03_TEST_FIXTURE_VERIFY.md",
+      "status": "ACTIVE",
+      "description": "R171 one-case fixture verification action."
+    },
+    {
+      "id": "r171-cause-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R171_F03_TEST_FIXTURE_CAUSAL_ASSESSMENT_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "R171 fixture failure causal assessment."
     }
   ]
 }

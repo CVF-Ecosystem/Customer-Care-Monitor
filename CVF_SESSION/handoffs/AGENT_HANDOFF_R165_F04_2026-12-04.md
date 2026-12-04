@@ -1,6 +1,6 @@
 # R165 F04 verified storage migration
 
-Status: ACTIVE
+Status: CLOSED
 
 ## Current State
 

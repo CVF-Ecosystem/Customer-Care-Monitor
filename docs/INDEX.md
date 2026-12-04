@@ -17,7 +17,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Historical pre-message F02 evidence/FREEZE assessment; next-step recommendation superseded by the post-R032 assessment.: `docs/reviews/F02_REMAINING_EVIDENCE_AND_FREEZE_ASSESSMENT_2026-10-02.md`
 - Historical post-R032 assessment/proposal; owner delegates local closure decisions, now executed under R033; live remains OPEN.: `docs/reviews/F02_POST_R032_EVIDENCE_AND_LOCAL_FREEZE_PROPOSAL_2026-10-03.md`
-- Current R165 F04 storage migration handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R165_F04_2026-12-04.md`
+- Current R165 F04 storage migration handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R171_F03_FIXTURE_VERIFY_2026-12-04.md`
 - Downstream gate learning intake for CVF parent assessment and transfer; source evidence and deferred disposition.: `docs/reviews/learnings/CCMAI_TO_CVF_DOWNSTREAM_GATE_LEARNING_INTAKE_2026-10-01.md`
 - Owner-agreed shared finding/learning folder convention: immediate project learning and CVF parent intake.: `docs/reviews/learnings/README.md`
 - Shared learning: repair acknowledgment, continuity synchronization, mutation validity and evidence honesty; read before BUILD/REPAIR.: `docs/reviews/learnings/feedback_cvf_repair_workflow.md`
@@ -5526,6 +5526,10 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - Committed narrow F03 raw destination identity repair seed.: `CVF_SESSION/authority/CCMAI-RUNTIME-167.json`
 - R167 action and review state.: `CVF_SESSION/tranches/CCMAI-RUNTIME-167.json`
 - F03 raw identity worker return; fourth UI batch retained failing.: `docs/reviews/R167_F03_RAW_IDENTITY_WORKER_RETURN_2026-12-04.md`
+- R171 one-case fixture verification action.: `docs/work_orders/CCMAI_RUNTIME_171_F03_TEST_FIXTURE_VERIFY.md`
+- R171 fixture failure causal assessment.: `docs/reviews/R171_F03_TEST_FIXTURE_CAUSAL_ASSESSMENT_2026-12-04.md`
+- R171 fixture-only authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-171.json`
+- R171 verification state.: `CVF_SESSION/tranches/CCMAI-RUNTIME-171.json`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.json`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/manifest.json`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.stdout.bin`

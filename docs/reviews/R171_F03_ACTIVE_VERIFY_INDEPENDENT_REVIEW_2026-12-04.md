@@ -1,0 +1,13 @@
+# R171 F03 fixture-only ACTIVE action review
+
+Date: 2026-12-04
+Risk: R2
+Worker: Assigned test-only VERIFICATION_WORKER
+Reviewer: Sol 6.2 High independent R2 REVIEWER
+Disposition: ACCEPTED_FOR_BOUNDED_DIAGNOSTIC_BINDING_AND_STATIC_ACTIVATION_REVIEW
+
+I accept the exact ACTIVE action raw and LF-normalized SHA-256 `06e3ee1665a7067b1aa537305b04f46d648148ebae0d82944dd180770448c7cb` and proposed `DIAGNOSTIC_ONLY` assessment SHA-256 `ec441f32f1ec2d0ae000dc639913d014d25f5db9ad8a4c02b3875c7adbbffd21`, with final independent evidence pinned to this record. The proposed assessment identifies the seed's test-only verification worker role. The five historical assessment entries, including three F03 UNMET repairs and the F01 history, match the existing registry. The proven cause is limited to the failing test's earlier default PUT response. The `svc.123` source defect remains separately recorded and F03 stays BLOCKED. [Work order](../work_orders/CCMAI_RUNTIME_171_F03_TEST_FIXTURE_VERIFY.md) · [Causal assessment](R171_F03_TEST_FIXTURE_CAUSAL_ASSESSMENT_2026-12-04.md) · [Retained F03 source finding](R167_F03_EXACT_SAVED_URL_STATIC_FINDING_2026-12-04.md)
+
+The immutable seed SHA-256 `b4a3d8d4f195365193eaa028d1a7d8d3ca06fbca16d6ae37fffba6b403c060bc` is present at baseline `9581889593c6bdefdc0170888d19aa06e3cdf72b`. The exact candidate SHA-256 `a74cb477a2361a27465b3b10a665d6dcd14ea69cb1f65a785a55db5cd3fe0f62` differs by one inserted line before the target case's model-only save. It installs a one-time PUT mock with the case's effective custom base, matching the production response projection. I matched the original test and Settings hashes to the committed baseline. The full original test assertions remain. [Seed](../../CVF_SESSION/authority/CCMAI-RUNTIME-171.json) · [Target case](../../frontend/src/__tests__/ai-settings-binding.spec.ts:187) · [Backend response](../../backend/api/handlers/settings.go:130)
+
+The owner's authorization covers one offline invocation and the one case. The installed Vitest 4.1.0 runner's name filter joins the describe and test names with a space. The anchored selector targets that unique expanded case. Verbose output must identify the selected pass, with 17 cases filtered in the same file and the seven cases in the other file outside this invocation. The eight-minute cap includes execution, termination and evidence capture. No retry, typecheck or additional test is admitted. The original failing fourth batch and all prior evidence remain retained. A pass can support only the named fixture result. Binding, exact predispatch checks, committed continuity and Root's release are pending prerequisites. This review ran no product test or runtime effect.

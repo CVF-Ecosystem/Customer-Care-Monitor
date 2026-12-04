@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0",
+  "trancheId": "CCMAI-RUNTIME-171",
+  "authorityKind": "DISPATCHER_OWNED_F03_TEST_FIXTURE_VERIFY",
+  "riskCeiling": "R2",
+  "roles": {
+    "workOrderAuthor": "Root ORCHESTRATOR / WORK_ORDER_AUTHOR",
+    "implementationWorker": "Assigned test-only VERIFICATION_WORKER",
+    "reviewer": "Independent R2 REVIEWER distinct from worker",
+    "commitSteward": "Root COMMIT_STEWARD",
+    "closer": "Root CLOSER / SESSION_SYNC_STEWARD"
+  },
+  "allowedPaths": [
+    "frontend/src/__tests__/ai-settings-binding.spec.ts",
+    ".cvf/workspace-activation.json",
+    "CVF_SESSION/**",
+    "CVF_SESSION_MEMORY.md",
+    "IMPLEMENTATION_STATUS.json",
+    "docs/INDEX.md",
+    "docs/catalog/ARTIFACT_REGISTRY.json",
+    "docs/milestone-coverage-authority.json",
+    "docs/work_orders/CCMAI_RUNTIME_171_F03_TEST_FIXTURE_VERIFY.md",
+    "docs/reviews/R171_*.md",
+    "docs/reviews/probes/r171_f03_verify_20261204/**"
+  ],
+  "workerAllowedPaths": [
+    "frontend/src/__tests__/ai-settings-binding.spec.ts"
+  ],
+  "prohibitedEffects": [
+    "No product source, backend, additional tests, typecheck, full batch, database, fixture, browser, provider, external network, production data, real credentials, installation, deployment or publication.",
+    "Exactly one offline selected test invocation after independently reviewed and committed seed/action, required gates and Root release; retain all prior failed attempts and consumed budgets.",
+    "Worker cannot commit or edit authority seeds."
+  ],
+  "workOrder": "docs/work_orders/CCMAI_RUNTIME_171_F03_TEST_FIXTURE_VERIFY.md",
+  "ownerAuthorization": "Owner explicitly approved custom-test mock correction and exactly one selected case on 2026-12-04.",
+  "scope": "Correct only the case-local mock response and verify only that case; F03 product remains blocked.",
+  "claimBoundary": "Fixture defect only; no full F03, product, real provider or governance behavior claim.",
+  "bootstrapException": false,
+  "baseCommit": "9581889593c6bdefdc0170888d19aa06e3cdf72b",
+  "buildCommit": null,
+  "reviewEvidence": [],
+  "disposition": "ACTIVE_ACTION_REVIEW_PENDING",
+  "freeze": "OPEN",
+  "history": [
+    "WORK_ORDER",
+    "BUILD"
+  ],
+  "parentTranche": "CCMAI-RUNTIME-167",
+  "status": "BUILD",
+  "phase": "BUILD",
+  "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
+  "workOrderStatus": "ACTIVE"
+}

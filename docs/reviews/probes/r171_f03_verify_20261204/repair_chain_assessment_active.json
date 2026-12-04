@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "cvf.repairChainAssessment@1.0.0",
+  "milestoneId": "CR7",
+  "history": [
+    {
+      "path": "docs/reviews/probes/r161_f01_20261203/repair_attempt_unmet_normalized.json",
+      "sha256": "51a0957444b1c81da542607e5ec86900cfff505bac7bb05f6a7a812aec6352b1"
+    },
+    {
+      "path": "docs/reviews/probes/r161_f01_20261203/repair_attempt_resolved_scoped.json",
+      "sha256": "aad2cb646fb25131f3d1847801fd1e3260d2b88ab1d747ec3ab25b18f5ff4c26"
+    },
+    {
+      "path": "docs/reviews/probes/r164_f03_20261204/repair_attempt_unmet.json",
+      "sha256": "f96a29f9a41d414abbac7e0d93bbca38d730fc2dce6f72fa0d8dfd64927a418e"
+    },
+    {
+      "path": "docs/reviews/probes/r166_f03_ui_20261204/repair_attempt_unmet.json",
+      "sha256": "7174c5040f1c4ccbeebba64adf91c2bc2784370cd1951366f3ff3b5071d3e5cc"
+    },
+    {
+      "path": "docs/reviews/probes/r167_f03_identity_20261204/repair_attempt_unmet.json",
+      "sha256": "bf538a17f8e065b6914215a13baa8e00ed540e1a0e7e3769df2459c3a33731b8"
+    }
+  ],
+  "affectedCriteria": [
+    "F01",
+    "F03"
+  ],
+  "failureBoundary": "R164, R166 and R167 completed F03 repairs remain UNMET; R167 selected failure is fixture mock mismatch, distinct from open svc.123 product parser issue. Owner authorized only one mock edit and one selected case.",
+  "observedEvidence": [
+    {
+      "path": "docs/reviews/R171_F03_TEST_FIXTURE_CAUSAL_ASSESSMENT_2026-12-04.md",
+      "sha256": "90f66163c91e8dfac0b2466a48142404b900e4f454079c50f5e61a09affcd173"
+    },
+    {
+      "path": "docs/reviews/R167_F03_EXACT_SAVED_URL_STATIC_FINDING_2026-12-04.md",
+      "sha256": "a8c3ab4ebede83a19a3300e31cf98b929fe82864a445e51a2ebba56b8a786f30"
+    }
+  ],
+  "causeStatus": "PROVEN",
+  "causeOrHypothesis": "The failing custom case PUT mock captures default base before the case changes its GET base. Separate exact svc.123 browser validation product issue remains open.",
+  "remainingChain": [
+    "Independently review and bind the exact bounded one-case fixture-only VERIFY action.",
+    "After committed activation and Root release apply only the reviewed one-line mock correction and execute the one selected offline case once.",
+    "Independently review the exact diff and receipt; product F03 remains blocked."
+  ],
+  "discriminator": {
+    "question": "Does the one retained custom-address case pass with the backend-shaped model-only PUT response?",
+    "expected": "One selected named case passes, 17 same-file cases filtered and seven other batch cases not invoked; no product edit or additional test.",
+    "budgetMinutes": 8
+  },
+  "correctiveAction": "One case-local mock insertion and exactly one selected offline test; diagnostic only, no production change.",
+  "owner": "Root ORCHESTRATOR; Assigned test-only VERIFICATION_WORKER; independent R2 REVIEWER",
+  "cumulativeMinutes": "UNKNOWN",
+  "additionalCeilingMinutes": 8,
+  "stopCondition": "Stop at eight minutes, unexpected effect, source drift, wrong selector or first failing or ambiguous result; no retry.",
+  "reopenCondition": "Independent exact action and assessment acceptance, binding, committed continuity and Root release. Product repair needs separately reviewed authority.",
+  "disposition": "DIAGNOSTIC_ONLY",
+  "admittedAction": {
+    "kind": "VERIFY",
+    "selected": [
+      "F03"
+    ],
+    "owner": "Assigned test-only VERIFICATION_WORKER",
+    "output": "docs/reviews/R171_F03_TEST_FIXTURE_WORKER_RETURN_2026-12-04.md",
+    "packet": {
+      "path": "docs/work_orders/CCMAI_RUNTIME_171_F03_TEST_FIXTURE_VERIFY.md",
+      "sha256": "06e3ee1665a7067b1aa537305b04f46d648148ebae0d82944dd180770448c7cb"
+    }
+  },
+  "review": {
+    "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+    "decision": "ACCEPTED",
+    "evidence": [
+      {
+        "path": "docs/reviews/R171_F03_ACTIVE_VERIFY_INDEPENDENT_REVIEW_2026-12-04.md",
+        "sha256": "6d4d01af62ba00bf00bad1fdba6a433d03f4fed77b2583b9e0646746fbfd4d94"
+      }
+    ]
+  }
+}

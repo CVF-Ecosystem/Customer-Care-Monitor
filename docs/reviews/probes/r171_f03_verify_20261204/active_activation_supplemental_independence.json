@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_171_F03_TEST_FIXTURE_VERIFY.md",
+    "sha256": "06e3ee1665a7067b1aa537305b04f46d648148ebae0d82944dd180770448c7cb",
+    "criteria": [
+      "F03"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-171.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "Exact R171 bounded offline UI diagnostic uses independently reviewed local action and causal controls. It derives no authority, effects or acceptance from a held supplemental pack or from R165 storage work.",
+  "evidence": {
+    "path": "docs/reviews/R171_F03_ACTIVE_VERIFY_INDEPENDENT_REVIEW_2026-12-04.md",
+    "sha256": "6d4d01af62ba00bf00bad1fdba6a433d03f4fed77b2583b9e0646746fbfd4d94"
+  }
+}
