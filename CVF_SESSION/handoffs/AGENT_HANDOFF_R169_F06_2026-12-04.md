@@ -4,11 +4,11 @@ Status: ACTIVE
 
 ## Current State
 
-- Current mode: BUILD
-- Active phase: BUILD
-- Active role: Root ORCHESTRATOR / WORK_ORDER_AUTHOR; independent R169 R2 REVIEWER
+- Current mode: REVIEW
+- Active phase: REVIEW
+- Active role: Root ORCHESTRATOR / SESSION_SYNC_STEWARD; independent R169 R2 REVIEWER
 - Active tranche: CCMAI-RUNTIME-169
-- Next allowed move: CCMAI-RUNTIME-169 BUILD: independently bind the exact fixture repair action, then Root may release source-only repair.
+- Next allowed move: CCMAI-RUNTIME-169 CHANGES_REQUIRED: preserve native failure and unknown UI owner outcome; prepare separately reviewed focused native and UI continuation.
 - Parked operator checkpoint: OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS
 
 ## Transition acknowledgment
@@ -44,3 +44,7 @@ Root rehydrated R169 BUILD and releases only the two reviewed notification test 
 Root releases the single native verification arm on independently accepted inventory 016e4148283c6b228d5fbaad86b9f81f47626cff0eb65f42a108c74ae5ba8970 and ACTIVE commit 2d913d6adc26a3c7f2f4669da8abc6b4c30f7434.
 
 Root observed pre-reservation launcher refusal because ACTIVE omitted a required historical receipt digest. No lock, owned directory, compile or fixture started. Corrected exact action awaits independent binding and metadata-only dispatcher commit; frozen candidate unchanged.
+Root releases the previously unspent native arm on unchanged frozen candidate 016e4148283c6b228d5fbaad86b9f81f47626cff0eb65f42a108c74ae5ba8970, corrected dispatch f8560b74c834cc6426e295d05d6cafade416c114.
+Root releases the independently scoped offline UI arm after terminal native receipt f20d48d5e99409b01cec865875b9db9a3ac638824972f6ec42e6a67548bccd0d identified one bounded API assertion, full cleanup, known local effects and unchanged pins. The native assertion stays open.
+
+Final repair native receipt f20d48d5 retained: notifications 40/40, engine 21/21; API legacy case failed. UI owner exited without receipt; Vitest spent, typecheck usage UNKNOWN. Independent source assessment preserves actual composite operand UNKNOWN. F06 remains BLOCKED; next focused native and durable UI continuations require separate reviewed action.

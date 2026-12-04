@@ -43,23 +43,43 @@ type r091DeliverySMTPPlan struct {
 	holdAfterData       *r091SMTPGate
 	closeConnectionQuit bool
 	expectedAuth        string
+	authRecipient       string
+	dataGates           map[r091SMTPDataKey]*r091SMTPGate
+}
+
+type r091SMTPDataKey struct {
+	recipient string
+	ordinal   int
+}
+
+type r091SMTPGatedData struct {
+	key        r091SMTPDataKey
+	connection int
+	gate       *r091SMTPGate
+}
+
+type r091SMTPAcceptedData struct {
+	connection  int
+	matchedAuth bool
 }
 
 type r091DeliverySMTPServer struct {
-	listener         net.Listener
-	plans            []r091DeliverySMTPPlan
-	connected        chan int
-	commandSeen      chan string
-	connectionClosed chan int
-	dataReady        chan string
-	accepted         chan string
-	done             chan struct{}
-	mu               sync.Mutex
-	conns            []net.Conn
-	count            int
-	acceptedCount    int
-	matchedAuthCount int
-	recipients       map[string]int
+	listener          net.Listener
+	plans             []r091DeliverySMTPPlan
+	connected         chan int
+	commandSeen       chan string
+	connectionClosed  chan int
+	dataReady         chan string
+	gatedDataReady    chan r091SMTPGatedData
+	accepted          chan string
+	done              chan struct{}
+	mu                sync.Mutex
+	conns             []net.Conn
+	count             int
+	acceptedCount     int
+	recipients        map[string]int
+	dataOrdinals      map[string]int
+	authenticatedData []r091SMTPAcceptedData
 }
 
 type f06SMTPMeasure struct {
@@ -124,6 +144,7 @@ func r091StartDeliverySMTP(t *testing.T, plans ...r091DeliverySMTPPlan) *r091Del
 	s := &r091DeliverySMTPServer{
 		listener: ln, plans: plans, connected: make(chan int, 16), commandSeen: make(chan string, 16),
 		connectionClosed: make(chan int, 16), dataReady: make(chan string, 16),
+		gatedDataReady: make(chan r091SMTPGatedData, 16), dataOrdinals: make(map[string]int),
 		accepted: make(chan string, 16), done: make(chan struct{}), recipients: make(map[string]int),
 	}
 	go func() {
@@ -171,10 +192,16 @@ func (s *r091DeliverySMTPServer) connectionCount() int {
 	return s.count
 }
 
-func (s *r091DeliverySMTPServer) outcomeCounts() (sessions, accepted, matchedAuth int) {
+func (s *r091DeliverySMTPServer) outcomeCounts() (sessions, accepted int) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	return s.count, s.acceptedCount, s.matchedAuthCount
+	return s.count, s.acceptedCount
+}
+
+func (s *r091DeliverySMTPServer) observedAuthData() []r091SMTPAcceptedData {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return append([]r091SMTPAcceptedData(nil), s.authenticatedData...)
 }
 
 func (s *r091DeliverySMTPServer) serve(conn net.Conn, attempt int, plan r091DeliverySMTPPlan) {
@@ -199,6 +226,7 @@ func (s *r091DeliverySMTPServer) serve(conn net.Conn, attempt int, plan r091Deli
 		return
 	}
 	recipient := ""
+	matchedAuth := false
 	for {
 		line, err := r.ReadString('\n')
 		if err != nil {
@@ -230,14 +258,10 @@ func (s *r091DeliverySMTPServer) serve(conn net.Conn, attempt int, plan r091Deli
 				return
 			}
 		case strings.HasPrefix(upper, "AUTH "):
-			if plan.expectedAuth != "" && command == plan.expectedAuth {
-				s.mu.Lock()
-				s.matchedAuthCount++
-				s.mu.Unlock()
-			}
 			if !write("235 synthetic authentication accepted\r\n") {
 				return
 			}
+			matchedAuth = plan.expectedAuth != "" && command == plan.expectedAuth
 		case strings.HasPrefix(upper, "RCPT TO:"):
 			recipient = strings.Trim(strings.TrimSpace(command[len("RCPT TO:"):]), "<>")
 			if !write("250 recipient accepted\r\n") {
@@ -265,6 +289,18 @@ func (s *r091DeliverySMTPServer) serve(conn net.Conn, attempt int, plan r091Deli
 					return
 				}
 			}
+			if len(plan.dataGates) > 0 {
+				s.mu.Lock()
+				s.dataOrdinals[recipient]++
+				key := r091SMTPDataKey{recipient: recipient, ordinal: s.dataOrdinals[recipient]}
+				s.mu.Unlock()
+				if gate := plan.dataGates[key]; gate != nil {
+					s.gatedDataReady <- r091SMTPGatedData{key: key, connection: attempt, gate: gate}
+					if !s.waitForGateOrClientClose(conn, r, gate, attempt) {
+						return
+					}
+				}
+			}
 			reply := plan.defaultDataReply
 			if choices, ok := plan.replyByRecipient[recipient]; ok && len(choices) > 0 {
 				s.mu.Lock()
@@ -285,6 +321,9 @@ func (s *r091DeliverySMTPServer) serve(conn net.Conn, attempt int, plan r091Deli
 			if strings.HasPrefix(reply, "250") {
 				s.mu.Lock()
 				s.acceptedCount++
+				if plan.authRecipient != "" && recipient == plan.authRecipient {
+					s.authenticatedData = append(s.authenticatedData, r091SMTPAcceptedData{connection: attempt, matchedAuth: matchedAuth})
+				}
 				s.mu.Unlock()
 				select {
 				case s.accepted <- recipient:
@@ -335,6 +374,9 @@ func (s *r091DeliverySMTPServer) closeAndJoin(t *testing.T) {
 	for _, plan := range s.plans {
 		plan.holdAfterData.release()
 		plan.holdCommand.release()
+		for _, gate := range plan.dataGates {
+			gate.release()
+		}
 	}
 	s.mu.Lock()
 	conns := append([]net.Conn(nil), s.conns...)

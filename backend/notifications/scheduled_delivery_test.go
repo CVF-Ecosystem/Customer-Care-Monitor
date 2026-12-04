@@ -9,6 +9,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"path"
 	"testing"
 	"time"
 
@@ -266,19 +267,11 @@ func f06SecondRun(t *testing.T, first *r091OutboundFixture) *r091OutboundFixture
 	return &next
 }
 
-func f06WaitForData(t *testing.T, sink *r091DeliverySMTPServer, recipient string) {
+func f06WitnessCheck(t *testing.T, code string, ok bool, failure string) {
 	t.Helper()
-	timer := time.NewTimer(3 * time.Second)
-	defer timer.Stop()
-	for {
-		select {
-		case seen := <-sink.dataReady:
-			if seen == recipient+"@example.invalid" {
-				return
-			}
-		case <-timer.C:
-			t.Fatal("expected synthetic DATA boundary was not observed")
-		}
+	if !ok {
+		fmt.Printf("F06-DIAG %s %s\n", path.Base(t.Name()), code)
+		t.Fatal(failure)
 	}
 }
 
@@ -350,8 +343,9 @@ func f06JoinRestart(t *testing.T, input f06RestartInput) int {
 	return pid
 }
 
-func f06AtDataBoundary(t *testing.T, sink *r091DeliverySMTPServer, gate *r091SMTPGate, recipient string, send func(context.Context) error, observe func()) error {
+func f06AtDataBoundary(t *testing.T, sink *r091DeliverySMTPServer, gate *r091SMTPGate, key r091SMTPDataKey, send func(context.Context) error, observe func()) error {
 	t.Helper()
+	before := sink.connectionCount()
 	ctx, cancel := context.WithTimeout(context.Background(), 6*time.Second)
 	result, joined := make(chan error, 1), make(chan struct{})
 	go func() {
@@ -363,7 +357,18 @@ func f06AtDataBoundary(t *testing.T, sink *r091DeliverySMTPServer, gate *r091SMT
 		cancel()
 		<-joined
 	}()
-	f06WaitForData(t, sink, recipient)
+	timer := time.NewTimer(3 * time.Second)
+	defer timer.Stop()
+	select {
+	case seen := <-sink.gatedDataReady:
+		f06WitnessCheck(t, "TRANSPORT", seen.connection > before, "DATA did not belong to a new SMTP connection")
+		f06WitnessCheck(t, "TRANSPORT", seen.key == key, "DATA did not match the scoped recipient and attempt ordinal")
+		f06WitnessCheck(t, "TRANSPORT", seen.gate == gate, "DATA did not reach the expected gate")
+	case <-joined:
+		f06WitnessCheck(t, "TRANSPORT", false, "delivery returned before its gated DATA boundary")
+	case <-timer.C:
+		f06WitnessCheck(t, "TRANSPORT", false, "expected gated DATA boundary was not observed")
+	}
 	observe()
 	gate.release()
 	return <-result
@@ -373,6 +378,8 @@ func TestF06ScheduledDeliveryCampaign(t *testing.T) {
 	// A single loopback listener serves the entire matrix. Distinct synthetic
 	// recipients select replies, and only the asserted winning claims use gates.
 	claimGate, raceGate := r091NewSMTPGate(), r091NewSMTPGate()
+	spentData := r091SMTPDataKey{recipient: "spent@example.invalid", ordinal: 2}
+	raceData := r091SMTPDataKey{recipient: "race@example.invalid", ordinal: 1}
 	replies := map[string][]string{
 		"retry@example.invalid":          {"451 synthetic not accepted", "250 synthetic accepted"},
 		"spent@example.invalid":          {"451 synthetic not accepted"},
@@ -382,14 +389,11 @@ func TestF06ScheduledDeliveryCampaign(t *testing.T) {
 	const account = "f06-synthetic"
 	const rotatedPass = "f06-password-rotated"
 	auth := "AUTH PLAIN " + base64.StdEncoding.EncodeToString([]byte("\x00"+account+"\x00"+rotatedPass))
-	plans := make([]r091DeliverySMTPPlan, 16)
-	for i := range plans {
-		plans[i] = r091DeliverySMTPPlan{defaultDataReply: "250 synthetic accepted", replyByRecipient: replies}
-	}
-	plans[8].holdAfterData = claimGate
-	plans[11].expectedAuth, plans[12].expectedAuth = auth, auth
-	plans[13].holdAfterData = raceGate
-	sink := r091StartDeliverySMTP(t, plans...)
+	sink := r091StartDeliverySMTP(t, r091DeliverySMTPPlan{
+		defaultDataReply: "250 synthetic accepted", replyByRecipient: replies,
+		authRecipient: "rotated@example.invalid", expectedAuth: auth,
+		dataGates: map[r091SMTPDataKey]*r091SMTPGate{spentData: claimGate, raceData: raceGate},
+	})
 	ctx := context.Background()
 	dispatcher := NewDispatcher()
 	finish := time.Now().UTC().Add(-10 * time.Minute).Round(time.Millisecond)
@@ -407,9 +411,9 @@ func TestF06ScheduledDeliveryCampaign(t *testing.T) {
 	email := func(recipient string) storedJobOutput { return f06Email(sink.port(), recipient) }
 	caseRun := func(name string, expectedSessions, expectedAccepted, expectedJoins int, test func(*testing.T) int) {
 		t.Run(name, func(t *testing.T) {
-			startSessions, startAccepted, _ := sink.outcomeCounts()
+			startSessions, startAccepted := sink.outcomeCounts()
 			joins := test(t)
-			sessions, accepted, _ := sink.outcomeCounts()
+			sessions, accepted := sink.outcomeCounts()
 			sessions, accepted = sessions-startSessions, accepted-startAccepted
 			f06Expect(t, sessions == expectedSessions && accepted == expectedAccepted && joins == expectedJoins,
 				"unexpected SMTP session, accepted DATA or joined child count")
@@ -515,14 +519,23 @@ func TestF06ScheduledDeliveryCampaign(t *testing.T) {
 	caseRun("catchup_consumed_at_claim", 2, 0, 0, func(t *testing.T) int {
 		f := makeRun(t, instant, email("spent"))
 		f06Expect(t, errors.Is(sweep(finish, normalStart), errScheduledAttemptIncomplete), "initial failure did not persist")
+		prior := f06Receipt(t, f)
+		f06WitnessCheck(t, "CATCHUP", isKnownUnsent(prior) && prior.AttemptCount == 1 && !prior.CatchupUsed,
+			"initial rejection did not leave one known-unsent attempt with catch-up available")
 		next := time.Now().UTC().Add(time.Second)
-		err := f06AtDataBoundary(t, sink, claimGate, "spent", func(ctx context.Context) error {
+		err := f06AtDataBoundary(t, sink, claimGate, spentData, func(ctx context.Context) error {
 			return dispatcher.SweepDue(ctx, f06QuietDB(), DueSweep{Now: next, StartedAt: next, Limit: 10})
 		}, func() {
 			claim := f06Receipt(t, f)
-			f06Expect(t, claim.Status == deliverySending && claim.CatchupUsed && claim.AttemptCount == 2 && claim.ActiveAttemptID != "",
-				"catch-up was not durably consumed before the SMTP result")
+			f06WitnessCheck(t, "CLAIM", claim.Status == deliverySending, "second attempt was not sending at gated DATA")
+			f06WitnessCheck(t, "CATCHUP", claim.CatchupUsed, "catch-up was not durably consumed at the second claim")
+			f06WitnessCheck(t, "CLAIM", claim.AttemptCount == 2, "second gated attempt had the wrong durable attempt count")
+			f06WitnessCheck(t, "CLAIM", claim.ActiveAttemptID != "", "second gated attempt had no durable active attempt ID")
+			f06WitnessCheck(t, "CLAIM", claim.ActiveAttemptID != prior.ActiveAttemptID, "second gated attempt reused the prior attempt ID")
 			f06Must(t, sweep(next.Add(time.Second), next.Add(time.Second)))
+			competing := f06Receipt(t, f)
+			f06WitnessCheck(t, "CLAIM", competing.Status == deliverySending && competing.ActiveAttemptID == claim.ActiveAttemptID &&
+				competing.AttemptCount == 2 && competing.CatchupUsed, "competing sweep changed the gated second claim")
 		})
 		f06Expect(t, errors.Is(err, errScheduledAttemptIncomplete), "second known rejection was hidden")
 		f06State(t, f, DeliveryStateHeld, reasonCatchupExhausted)
@@ -577,17 +590,33 @@ func TestF06ScheduledDeliveryCampaign(t *testing.T) {
 			newManifest.OutputsRevision != f.job.OutputsVersion && len(newRows) == 2 &&
 			newRows[0].ID == oldRows[0].ID && newRows[1].ID == oldRows[1].ID && isQueued(newRows[0]) && isQueued(newRows[1]),
 			"credential rotation or reorder silently replaced, edited or cancelled frozen receipt identities")
-		_, _, beforeAuth := sink.outcomeCounts()
+		before := sink.connectionCount()
 		f06Must(t, sweep(finish, normalStart))
-		_, _, afterAuth := sink.outcomeCounts()
-		f06Expect(t, afterAuth-beforeAuth == 2 && f06Marked(t, f), "winning claims did not use the rotated credential for both stable IDs")
+		accepted := sink.observedAuthData()
+		f06WitnessCheck(t, "TRANSPORT", len(accepted) == 2, "rotation did not record two accepted DATA responses")
+		f06WitnessCheck(t, "TRANSPORT", accepted[0].connection > before, "first accepted rotation DATA lacked a new SMTP connection")
+		f06WitnessCheck(t, "TRANSPORT", accepted[1].connection > before, "second accepted rotation DATA lacked a new SMTP connection")
+		f06WitnessCheck(t, "TRANSPORT", accepted[0].connection != accepted[1].connection, "rotation reused one connection for both acceptance records")
+		f06WitnessCheck(t, "TRANSPORT", accepted[0].matchedAuth, "first accepted rotation connection did not use the current credential")
+		f06WitnessCheck(t, "TRANSPORT", accepted[1].matchedAuth, "second accepted rotation connection did not use the current credential")
+		_, completed := f06Inventory(t, f)
+		f06WitnessCheck(t, "PERSISTENCE", len(completed) == 2, "rotation did not retain both durable output receipts")
+		for i, row := range completed {
+			f06WitnessCheck(t, "PERSISTENCE", row.ID == oldRows[i].ID && row.OutputKey == oldRows[i].OutputKey,
+				"rotation acceptance did not complete the original stable receipt")
+			f06WitnessCheck(t, "PERSISTENCE", isAccepted(row) && row.AttemptCount == 1,
+				"rotation receipt did not durably record its first accepted attempt")
+		}
+		f06WitnessCheck(t, "PERSISTENCE", completed[0].ActiveAttemptID != completed[1].ActiveAttemptID,
+			"two stable receipts shared one active attempt ID")
+		f06WitnessCheck(t, "PERSISTENCE", f06Marked(t, f), "rotation did not mark the captured result delivered")
 		fmt.Println("F06-WITNESS stable_f01_ids_and_claim_credentials")
 		return 0
 	})
 
 	caseRun("two_workers_one_claim", 1, 1, 0, func(t *testing.T) int {
 		f := makeRun(t, instant, email("race"))
-		err := f06AtDataBoundary(t, sink, raceGate, "race", func(ctx context.Context) error {
+		err := f06AtDataBoundary(t, sink, raceGate, raceData, func(ctx context.Context) error {
 			return dispatcher.SendDueRun(ctx, f06QuietDB(), f06Key(f), finish)
 		}, func() {
 			f06Must(t, sweep(finish, normalStart))

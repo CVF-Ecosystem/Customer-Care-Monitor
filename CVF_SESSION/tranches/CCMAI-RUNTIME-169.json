@@ -70,7 +70,7 @@
   "baseCommit": "7d09f58950253394dd3acd42c9f5ec45aff8104c",
   "buildCommit": null,
   "reviewEvidence": [],
-  "disposition": "PENDING",
+  "disposition": "CHANGES_REQUIRED",
   "freeze": "OPEN",
   "history": [
     "WORK_ORDER",
@@ -83,12 +83,14 @@
     "BUILD",
     "REVIEW_PENDING",
     "CHANGES_REQUIRED",
-    "BUILD"
+    "BUILD",
+    "REVIEW_PENDING",
+    "CHANGES_REQUIRED"
   ],
   "parentTranche": "CCMAI-RUNTIME-168",
-  "status": "BUILD",
-  "phase": "BUILD",
+  "status": "CHANGES_REQUIRED",
+  "phase": "REVIEW",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "ACTIVE",
+  "workOrderStatus": "BLOCKED_WITH_REASON",
   "x-originalBaseCommit": "e1f060acc5302aa04ef47f2233ae2bd2e45d4a99"
 }

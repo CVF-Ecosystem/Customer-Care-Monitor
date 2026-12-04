@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
+    "sha256": "1c9908914e8546c1ae737dc55a338f9eb3cdc20759ec4792d4f12d894c1268ee",
+    "criteria": [
+      "F06"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-169.json",
+  "decision": "ACCEPTED",
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-APPL-01",
+  "observedInvocation": {
+    "path": "docs/reviews/probes/r169_f06_20261204/final_unmet_pre_activation_receipt.txt",
+    "sha256": "df361729289e3ded462557aef7a36df456e1692ad9093e3c230d299806da18d5"
+  },
+  "observedOutcome": "NOT_APPLICABLE_WITH_REASON"
+}

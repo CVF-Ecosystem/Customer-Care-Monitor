@@ -1,6 +1,6 @@
 # R169 F06 final fixture repair and integrated verification
 
-Status: ACTIVE
+Status: BLOCKED_WITH_REASON
 Tranche: CCMAI-RUNTIME-169
 Risk: R2
 Worker: Assigned R169 notification fixture REPAIR_WORKER
@@ -8,7 +8,7 @@ Reviewer: Independent R169 R2 REVIEWER
 Commit steward and closer: Root
 workOrderStatusGrammar: cvf.workOrderStatusGrammar@1.0.0
 
-This ACTIVE action grants no effects until exact independent review, activation, gates, committed continuity and separate Root releases. Integrated base `7d09f58950253394dd3acd42c9f5ec45aff8104c` contains original immutable R169 seed first committed `e1f060acc5302aa04ef47f2233ae2bd2e45d4a99`, original F06 source material `465ffbc565a85fdd9a08273e3a6dec8b872b1b61`, scoped R172 UTC precision and scoped R170 invitation acceptance. The 457-entry integrated backend/frontend inventory is archived as `docs/reviews/probes/r169_f06_20261204/final_repair_baseline.json` SHA `4e565f6e1060f4722ea91fca42894286a6816b94d7d4fead0d91c486226c3d59`. Preserve seven repair history entries, original compiled/launch failures, R169 native failure and UNKNOWN operands. Historical native receipt raw SHA-256 `3044433775fc3d42acbaa48f9daed31e2946cf3b61302f4997c8491e81e04daf` is retained under `docs/reviews/probes/r169_f06_20261204/worker_native_only_receipt.json`. No new product or dependency edits.
+This BLOCKED action grants no further implementation or runtime effects. Integrated base `7d09f58950253394dd3acd42c9f5ec45aff8104c` contains original immutable R169 seed first committed `e1f060acc5302aa04ef47f2233ae2bd2e45d4a99`, original F06 source material `465ffbc565a85fdd9a08273e3a6dec8b872b1b61`, scoped R172 UTC precision and scoped R170 invitation acceptance. The 457-entry integrated backend/frontend inventory is archived as `docs/reviews/probes/r169_f06_20261204/final_repair_baseline.json` SHA `4e565f6e1060f4722ea91fca42894286a6816b94d7d4fead0d91c486226c3d59`. Preserve seven repair history entries, original compiled/launch failures, R169 native failure and UNKNOWN operands. Historical native receipt raw SHA-256 `3044433775fc3d42acbaa48f9daed31e2946cf3b61302f4997c8491e81e04daf` is retained under `docs/reviews/probes/r169_f06_20261204/worker_native_only_receipt.json`. No new product or dependency edits.
 
 Worker edits only `backend/notifications/scheduled_delivery_test.go` and `backend/notifications/dispatcher_delivery_test.go`. Worker-authored retained-source causal analysis `docs/reviews/probes/r169_f06_20261204/final_fixture_causal_worker_analysis.md.txt` SHA `a28115bfed11e9e160317b0e6be14cc6064871a57dd1a571904c7aa9c3402029` identifies stale recipient-only DATA event and connection-global rotation accounting; it does not identify the failed operands or prove the product result. Bind typed connection, recipient and per-recipient ordinal to the same gate; preserve releases and joins, count rotated credential only on that recipient's DATA, and split AUTH, durable receipt ID and marker assertions without removing prior cases or protections. Stop on a product failure for new review.
 
@@ -59,17 +59,17 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
       "decision": "Admit one native-only and one separately gated offline UI evidence arm for unchanged F06 material."
     }
   },
-  "phase": "DISPATCH",
+  "phase": "REVIEW",
   "action": {
-    "kind": "IMPLEMENT",
+    "kind": "REVIEW",
     "selected": [
       "F06"
     ],
-    "owner": "Assigned R169 notification fixture REPAIR_WORKER",
-    "budgetMinutes": 45,
-    "output": "docs/reviews/R169_F06_FINAL_REPAIR_WORKER_RETURN_2026-12-04.md",
-    "stop": "Stop on unclassified diagnostics, source or locality drift, unsafe effect, unknown ownership or cleanup, timeout or cap exhaustion.",
-    "next": "Independently review exact fixture candidate before separate native and UI releases."
+    "owner": "Independent R169 R2 REVIEWER",
+    "output": "docs/reviews/R169_F06_FINAL_NATIVE_INDEPENDENT_ASSESSMENT_2026-12-04.md",
+    "budgetMinutes": 15,
+    "stop": "Stop on source, receipt, evidence, range or cleanup mismatch.",
+    "next": "Preserve unmet result and independently admit bounded focused native and UI continuation."
   },
   "rows": [
     {
@@ -208,9 +208,9 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
     {
       "id": "F06",
       "state": "BLOCKED",
-      "gap": "Two original native notification assertion operands remain unknown; UI and typecheck are unrun. R172 UTC precision passed separately.",
-      "owner": "Assigned R169 notification fixture REPAIR_WORKER",
-      "destination": "Repair only the two native fixtures, then independently verify separate native and UI outcomes.",
+      "gap": "Native notifications and engine passed, API legacy fixture failed; final UI owner left no receipt and subprocess outcomes remain unknown.",
+      "owner": "Root ORCHESTRATOR",
+      "destination": "Review one-case legacy fixture correction and separately bounded durable UI continuation.",
       "evidence": [
         {
           "path": "docs/reviews/probes/r169_f06_20261204/worker_resume_receipt.json",
@@ -238,11 +238,11 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   ],
   "supportingWork": [],
   "conclusions": {
-    "tranche": "PENDING",
-    "trancheSummary": "F06 fixture repair and independent native/UI verification await release.",
+    "tranche": "BLOCKED",
+    "trancheSummary": "Final fixture repair did not complete F06: native API case failed and UI outcome is unknown.",
     "trancheEvidence": [],
-    "product": "PENDING",
-    "productSummary": "F06 remains blocked; F07 and prior scoped results remain accepted.",
+    "product": "BLOCKED",
+    "productSummary": "F06 remains held; prior scoped F07 and UTC results stay accepted.",
     "acceptance": [],
     "owner": "Root ORCHESTRATOR"
   }

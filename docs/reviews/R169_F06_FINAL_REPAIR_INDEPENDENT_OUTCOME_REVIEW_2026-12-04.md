@@ -1,0 +1,14 @@
+# R169 F06 final fixture repair independent outcome
+
+Risk: R2
+Worker: Assigned R169 notification fixture REPAIR_WORKER
+Reviewer: Sol 6.2 High independent R2 REVIEWER distinct from the workers
+Disposition: CHANGES_REQUIRED. The completed bounded repair did not meet the combined F06 verification outcome. Preserve the native domain passes and the UI observation gap.
+
+Independent native assessment `b0b95c56f2503ff5b747526b91ec00e986ea7493a91883d850a3de5060e98539` and owned/archived receipt `f20d48d5e99409b01cec865875b9db9a3ac638824972f6ec42e6a67548bccd0d` prove the pinned notification fixture repair passed 40/40, engine passed 21/21, and API passed 13/15 with one named legacy fixture subcase and its parent failing. Measured SMTP effects, exact pins and all five owned cleanup checks passed. The integrated test fixture clears only compatibility `output_at` on a modern R172 row. Its valid canonical timestamp therefore remains effective. The failing projection's individual observed operands remain unknown. No evidence supports a product rollback or implicit repair rerun.
+
+The separately released UI arm reserved owner `ceb46f2989b0446e9e1c86dbc34a52e7`. Root reported session `99973` returned exit 1 with no console output. Independent inspection found the matching reservation file, an empty owned directory and no matching final verifier, Vitest or vue-tsc process. The artifact set does not establish whether Vitest or typecheck executed, either phase's exit, any selected case result, the new guard outcome, or why the wrapper ended without a receipt. Treat the one authorized UI opportunity as consumed by the reservation and keep actual subprocess effects, typecheck and billing UNKNOWN. Preserve the lock and empty-directory observation with the historical failed launches. No fresh UI behavior or typecheck pass is claimed.
+
+Enroll this completed repair as CR7/F06 `REPAIR`, `UNMET`, `UNPROVED` for the full combined criterion. Add one attempt to the seven existing records, preserving all earlier outcomes and cumulative unknowns. Clear the spent action audit for BLOCKED continuity. A subsequent separately reviewed audit may admit only the named invalid-legacy API fixture correction and anchored MySQL check, and at most one newly authorized offline UI verification and conditional typecheck with durable pre-spawn, terminal phase and ownership evidence. Parent process and descendants must be joined or proven terminal before release. Preserve the source, pins and custody of the prior UI owner. The newly bounded verification can distinguish the two unresolved observations without repeating passing native package runs or changing product sources.
+
+F06 and CR7 remain BLOCKED. Preserve scoped R172 UTC target acceptance, the accepted notification and engine runs, and the other criteria's scoped dispositions. No reviewer compile, UI test, MySQL, provider or fixture effect occurred.

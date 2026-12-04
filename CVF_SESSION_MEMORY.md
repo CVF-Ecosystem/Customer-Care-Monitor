@@ -2,15 +2,15 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-169", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "REVIEW", "activePhase": "REVIEW", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-169", "parked": true} -->
 
 ## Current R169 final fixture repair — 2026-12-04
 
-- Current mode: BUILD
-- Active phase: BUILD
+- Current mode: REVIEW
+- Active phase: REVIEW
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md
 
-CCMAI-RUNTIME-169 BUILD: independently bind the exact fixture repair action, then Root may release source-only repair.
+CCMAI-RUNTIME-169 CHANGES_REQUIRED: preserve native failure and unknown UI owner outcome; prepare separately reviewed focused native and UI continuation.
 
 ## Current R170 F07 — 2026-12-04
 
@@ -361,11 +361,11 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: BUILD
-- Active phase: BUILD
+- Current mode: REVIEW
+- Active phase: REVIEW
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md
 
-CCMAI-RUNTIME-169 BUILD: independently bind the exact fixture repair action, then Root may release source-only repair.
+CCMAI-RUNTIME-169 CHANGES_REQUIRED: preserve native failure and unknown UI owner outcome; prepare separately reviewed focused native and UI continuation.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 

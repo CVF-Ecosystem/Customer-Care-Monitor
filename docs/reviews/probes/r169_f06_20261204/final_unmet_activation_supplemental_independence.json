@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
+    "sha256": "1c9908914e8546c1ae737dc55a338f9eb3cdc20759ec4792d4f12d894c1268ee",
+    "criteria": [
+      "F06"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-169.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "Independent of R169 fixture and application workers. Reviewed exact native outcomes, UI observation gap, eighth UNMET repair entry and no further effect authority in the held action.",
+  "evidence": {
+    "path": "docs/reviews/R169_F06_FINAL_REPAIR_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+    "sha256": "e425d7707a5db017e23e2f515c9dabc2e571f8d1c91c9e8268324cdb90721a23"
+  }
+}
