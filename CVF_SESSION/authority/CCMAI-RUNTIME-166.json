@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0",
+  "trancheId": "CCMAI-RUNTIME-166",
+  "authorityKind": "DISPATCHER_OWNED_F03_CAUSAL_UI_REPAIR",
+  "riskCeiling": "R2",
+  "roles": {
+    "workOrderAuthor": "Root ORCHESTRATOR / WORK_ORDER_AUTHOR",
+    "implementationWorker": "Assigned UI REPAIR_WORKER",
+    "reviewer": "Independent R2 REVIEWER distinct from repair worker",
+    "commitSteward": "Root COMMIT_STEWARD",
+    "closer": "Root CLOSER / SESSION_SYNC_STEWARD"
+  },
+  "allowedPaths": [
+    "frontend/src/views/Settings.vue",
+    "frontend/src/__tests__/ai-settings-binding.spec.ts",
+    "docs/usage/ai-settings.md",
+    ".cvf/workspace-activation.json",
+    "CVF_SESSION/**",
+    "CVF_SESSION_MEMORY.md",
+    "IMPLEMENTATION_STATUS.json",
+    "docs/INDEX.md",
+    "docs/catalog/ARTIFACT_REGISTRY.json",
+    "docs/milestone-coverage-authority.json",
+    "docs/work_orders/CCMAI_RUNTIME_166_F03_UI_CAUSAL_REPAIR.md",
+    "docs/reviews/R166_*.md",
+    "docs/reviews/probes/r166_f03_ui_20261204/**"
+  ],
+  "workerAllowedPaths": [
+    "frontend/src/views/Settings.vue",
+    "frontend/src/__tests__/ai-settings-binding.spec.ts",
+    "docs/usage/ai-settings.md"
+  ],
+  "prohibitedEffects": [
+    "No backend source or tests, database/fixture, AI provider, browser, network, production data, real credentials, deployment or publication.",
+    "No source/test changes until independent causal assessment, committed seed, exact reviewed action, gates and Root release.",
+    "Only one remaining focused frontend test batch and at most one typecheck, synthetic UI responses only; no CVF governance claim from mocks.",
+    "Workers do not commit or edit authority seeds; retain all R164 attempts, costs and UNKNOWNs."
+  ],
+  "workOrder": "docs/work_orders/CCMAI_RUNTIME_166_F03_UI_CAUSAL_REPAIR.md",
+  "ownerAuthorization": "Owner approved CR7 roadmap and delegated same-scope repair; exact successor action must match independently reviewed causal assessment and existing budgets.",
+  "scope": "F03 UI-only causal repair for loading flags, dirty destination validation, tenant/loading admission and guide correction; preserve verified backend bytes.",
+  "claimBoundary": "F03 scoped UI and inherited synthetic backend evidence only; F04-F07 and prior holds remain open.",
+  "bootstrapException": false
+}
