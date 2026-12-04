@@ -1,0 +1,13 @@
+{
+  "kind": "LOCAL_NODE_URL_READ_ONLY_CHECK",
+  "input": "https://@api.openai.com/v1",
+  "parsed": {
+    "username": "",
+    "password": "",
+    "origin": "https://api.openai.com",
+    "pathname": "/v1"
+  },
+  "implication": "Current comparison treats explicit empty userinfo as unchanged; backend rejects userinfo. No application request was sent.",
+  "providerCalls": 0,
+  "fixtureStarts": 0
+}

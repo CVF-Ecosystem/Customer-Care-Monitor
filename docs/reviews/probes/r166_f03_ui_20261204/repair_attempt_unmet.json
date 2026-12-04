@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "cvf.repairAttempt@1.0.0",
+  "milestoneId": "CR7",
+  "criterionIds": [
+    "F03"
+  ],
+  "trancheId": "CCMAI-RUNTIME-166",
+  "activity": "REPAIR",
+  "result": "UNMET",
+  "proofState": "UNPROVED",
+  "elapsedMinutes": "UNKNOWN",
+  "evidence": [
+    {
+      "path": "docs/reviews/R166_F03_UI_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+      "sha256": "d8c9a0951822771b1fb9e2de994a535f673663d6af2651afe85a7db35ea606dd"
+    },
+    {
+      "path": "docs/reviews/R166_F03_UI_REPAIR_WORKER_RETURN_2026-12-04.md",
+      "sha256": "b4650760e94e7003b6275d520e52b243eba3dd54f685791673f1fbd6ca2669f9"
+    },
+    {
+      "path": "docs/reviews/probes/r166_f03_ui_20261204/frontend_batch.txt",
+      "sha256": "a807759e6eae3b131b4ff40edb1831806780d5aee544546ce12bd948497407a1"
+    },
+    {
+      "path": "docs/reviews/probes/r166_f03_ui_20261204/empty_userinfo_self_check.json",
+      "sha256": "b0c8f3c8f99a7110c391beef3ad7ab217a0ab84dffd314285586298c834722bc"
+    }
+  ]
+}

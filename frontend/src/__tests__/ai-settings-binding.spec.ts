@@ -101,6 +101,59 @@ describe('AI settings destination binding', () => {
     await call
     expect(document.body.textContent).not.toContain('old tenant response')
   })
+  it.each(['test', 'refresh'])('settles old %s loading on save without touching a newer action', async (kind) => {
+    const { state } = await setup()
+    state.aiSettings.model = 'gpt-5-mini'
+    const old = deferred<any>(), next = deferred<any>()
+    post.mockReturnValueOnce(old.promise).mockReturnValueOnce(next.promise)
+    const run = () => kind === 'test' ? state.testKey() : state.refreshModelList()
+    const flag = kind === 'test' ? 'testingKey' : 'refreshingModels'
+    const first = run()
+    expect(state[flag]).toBe(true)
+    await state.saveAI(); await flushPromises()
+    expect(state[flag]).toBe(false)
+    const second = run()
+    expect(state[flag]).toBe(true)
+    old.resolve({ data: { ai_config_revision: 'r1', message: 'old', models: [{ id: 'old', title: 'old' }] } })
+    await first; await flushPromises()
+    expect(state[flag]).toBe(true)
+    next.resolve({ data: { ai_config_revision: 'r2', models: [], source: 'static' } })
+    await second; await flushPromises()
+    expect(state[flag]).toBe(false)
+  })
+  it('blocks invalid edited destinations but accepts the equivalent default', async () => {
+    const { state } = await setup()
+    state.useCustomBaseUrl = true
+    for (const value of [
+      'https://api.openai.com/v1?x=1', 'https://api.openai.com/v1#x',
+      'https://user@api.openai.com/v1', 'https://api.openai.com/v1//x',
+      'https://api.openai.com/v1/../x', 'https://api.openai.com/v1/%2fsecret',
+      'https://api.openai.com/v1/%25x', 'https://api.openai.com:0/v1',
+      'https://api.openai.com/v1\\x', 'not a url',
+    ]) {
+      state.aiSettings.baseUrl = value
+      expect(state.canUseSavedKey, value).toBe(false)
+      state.aiSettings.apiKey = 'synthetic-new-key'
+      await state.saveAI()
+      expect(put, value).not.toHaveBeenCalled()
+    }
+    state.aiSettings.apiKey = '••••••••'
+    state.aiSettings.baseUrl = 'https://api.openai.com:443/v1/'
+    expect(state.canUseSavedKey).toBe(true)
+    await state.saveAI()
+    expect(put).toHaveBeenCalledWith('/tenants/t1/settings/ai', expect.objectContaining({ api_key: '', expected_revision: 'r1' }))
+  })
+  it('does not save an old form while the next tenant is loading', async () => {
+    const { state, router } = await setup()
+    const nextTenant = deferred<any>()
+    get.mockImplementation((url: string) => url === '/tenants/t2/settings' ? nextTenant.promise : Promise.resolve({ data: { backend: 'local' } }))
+    await router.push('/t2/settings'); await flushPromises()
+    state.aiSettings.apiKey = 'synthetic-new-key'
+    await state.saveAI()
+    expect(put).not.toHaveBeenCalled()
+    nextTenant.resolve({ data: { settings: {}, ai_config_revision: '', ai_key_state: 'missing', tenant: {} } })
+    await flushPromises()
+  })
   it('uses a friendly conflict message without exposing server text', async () => {
     const { state } = await setup()
     put.mockRejectedValueOnce({ response: { data: { error: 'ai_settings_conflict', message: 'raw-secret-message' } } })

@@ -96,22 +96,10 @@ từ 01/01/2027.
 
 Nhập key vào ô **API Key** rồi bấm **Lưu cài đặt**.
 
-Sau đó bấm **Kiểm tra API Key**. Nút này gọi thật một lượt tới nhà cung cấp bằng
-key vừa lưu (tốn vài token, không đáng kể), nên kết quả phản ánh đúng tình trạng key:
+Sau đó bấm **Kiểm tra API Key**. Nút này kiểm tra cấu hình đã lưu và có thể gọi nhà cung cấp. Nếu không thể kết nối, hãy kiểm tra lại nhà cung cấp, địa chỉ và khóa rồi thử lại.
 
-| Thông báo | Ý nghĩa |
-|---|---|
-| Kết nối thành công | Key dùng được với model đang chọn |
-| API key không hợp lệ hoặc không có quyền truy cập | Key sai, đã bị thu hồi, hoặc không có quyền |
-| API key đã hết hạn mức hoặc bị giới hạn tần suất | Thường gặp với key miễn phí — chờ hạn mức khôi phục hoặc nâng cấp tài khoản |
-| Model đang chọn không dùng được với API key này | Đổi sang model khác |
-| Không kết nối được tới nhà cung cấp | Mạng hoặc tường lửa chặn |
-| Không giải mã được API key đã lưu | Xem mục bên dưới |
-
-::: tip Đã lưu key rồi thì không phải nhập lại
-Ô API Key hiển thị `••••••••` nghĩa là đã có key lưu sẵn. Muốn đổi model hay cỡ lô,
-cứ để nguyên ô đó rồi **Lưu cài đặt** — key cũ được giữ nguyên. Chỉ nhập lại khi
-muốn thay key.
+::: tip Khi nào cần nhập lại khóa?
+Dấu `••••••••` cho biết có khóa đã lưu. Bạn có thể để nguyên dấu này khi chỉ đổi model tại cùng nhà cung cấp và địa chỉ đã liên kết. Hãy nhập lại khóa khi đổi nhà cung cấp, đổi địa chỉ, hoặc khi ứng dụng yêu cầu xác nhận lại cấu hình cũ.
 :::
 
 ### Không giải mã được API key đã lưu

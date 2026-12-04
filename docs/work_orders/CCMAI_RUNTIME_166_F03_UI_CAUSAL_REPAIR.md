@@ -1,6 +1,6 @@
 # R166 — F03 UI causal repair
 
-Status: ACTIVE
+Status: BLOCKED_WITH_REASON
 Tranche: CCMAI-RUNTIME-166
 Risk: R2
 Worker: Terra frontend REPAIR_WORKER
@@ -73,17 +73,17 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
       "decision": "Admit bounded scope and retain ownership of remaining criteria"
     }
   },
-  "phase": "DISPATCH",
+  "phase": "REVIEW",
   "action": {
-    "kind": "IMPLEMENT",
+    "kind": "REVIEW",
     "selected": [
       "F03"
     ],
-    "owner": "Terra frontend REPAIR_WORKER",
-    "output": "docs/reviews/R166_F03_UI_REPAIR_WORKER_RETURN_2026-12-04.md",
+    "owner": "Sol independent R2 REVIEWER",
+    "output": "docs/reviews/R166_F03_UI_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
     "budgetMinutes": 30,
-    "stop": "Stop on source or backend pin drift, invalid scope, failed or skipped check, capacity or timeout, or any unreviewed effect.",
-    "next": "Independent R2 review of exact UI, regression evidence, unchanged backend and inherited native evidence."
+    "stop": "Stop dependent implementation: completed R166 repair remains unmet; audit, review cost escalation and new UI verification authority required.",
+    "next": "Preserve both unmet repairs and complete independent causal audit and bounded authority before further dependent work."
   },
   "rows": [
     {
@@ -119,13 +119,13 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
     {
       "id": "F03",
       "state": "BLOCKED",
-      "gap": "Completed combined repair and synthetic native success did not satisfy F03-E: independent review found stale pending flags, unsafe URL comparison and tenant/save readiness gaps.",
+      "gap": "R166 remains unmet because raw empty userinfo normalizes away while backend rejects it; all 3/3 UI batches are consumed.",
       "owner": "Root ORCHESTRATOR",
-      "destination": "Autonomously enroll failed repair, independently audit cause and authorize bounded corrective work.",
+      "destination": "Independently reviewed causal audit, cost escalation and bounded verification authority before dependent repair.",
       "evidence": [
         {
-          "path": "docs/reviews/R164_F03_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
-          "sha256": "b4174f6bc481dcd6bb62c8527bb035a4c6437fccc7010552dd8d98ee69961330"
+          "path": "docs/reviews/R166_F03_UI_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+          "sha256": "d8c9a0951822771b1fb9e2de994a535f673663d6af2651afe85a7db35ea606dd"
         }
       ]
     },
@@ -164,13 +164,22 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   ],
   "supportingWork": [],
   "conclusions": {
-    "tranche": "PENDING",
-    "trancheSummary": "UI causal repair action pending admission and independent review.",
-    "trancheEvidence": [],
-    "product": "PENDING",
-    "productSummary": "F03 remains blocked and F04–F07 remain open.",
+    "tranche": "BLOCKED",
+    "trancheSummary": "R166 completed UI repair remains unmet; review cost escalation and new test authority required.",
+    "trancheEvidence": [
+      {
+        "path": "docs/reviews/R166_F03_UI_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+        "sha256": "d8c9a0951822771b1fb9e2de994a535f673663d6af2651afe85a7db35ea606dd"
+      }
+    ],
+    "product": "BLOCKED",
+    "productSummary": "F03 blocked, F04–F07 remain independently owned and open.",
     "acceptance": [],
     "owner": "Root ORCHESTRATOR"
   }
 }
 ```
+
+## Independent outcome and renewed convergence hold
+
+Independent outcome review `docs/reviews/R166_F03_UI_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md` SHA-256 `d8c9a0951822771b1fb9e2de994a535f673663d6af2651afe85a7db35ea606dd` confirms the explicit empty-userinfo form remains unguarded despite 17/17 passing UI checks. R166 completed repair is UNMET and enrolled in existing CR7 repairControls as `docs/reviews/probes/r166_f03_ui_20261204/repair_attempt_unmet.json` SHA-256 `7174c5040f1c4ccbeebba64adf91c2bc2784370cd1951366f3ff3b5071d3e5cc`; original F01 and R164 history remain intact. REVIEW_COST_ESCALATION_REQUIRED: 3/3 original UI batches are consumed and the next corrective repair approaches the third F03 repair activity. Do not make dependent source changes until the cause, cost, exact future action and any additional bounded UI verification capacity are independently reviewed and admitted under appropriate authority. No product acceptance; independent F04 design may proceed only under separately demonstrated independence.

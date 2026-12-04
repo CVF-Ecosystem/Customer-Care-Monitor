@@ -349,13 +349,24 @@ let mounted = true
 let loadingSettings = false
 let initGeneration = 0
 const currentBase = () => useCustomBaseUrl.value ? (aiSettings.baseUrl || '') : ''
-function normalizedBase(value: string, provider: string): string {
+function normalizedBase(value: string, provider: string): string | null {
   if (!value) value = ({ claude: 'https://api.anthropic.com', gemini: 'https://generativelanguage.googleapis.com', openai: 'https://api.openai.com/v1', xai: 'https://api.x.ai/v1' } as Record<string, string>)[provider] || ''
-  try { const u = new URL(value); return `${u.origin}${u.pathname.replace(/\/$/, '')}` } catch { return value }
+  // Validate raw components before URL can normalize away unsafe input.
+  if (!value || value.trim() !== value || /[\u0000-\u001f\u007f-\u009f\\?#]/.test(value)) return null
+  const match = /^(https?):\/\/([^/]+)(.*)$/i.exec(value)
+  if (!match || match[2].endsWith(':') || /%2f|%25/i.test(match[3])) return null
+  try {
+    const path = decodeURIComponent(match[3])
+    if (path.includes('//') || /[\\?#\u0000-\u001f\u007f-\u009f]/.test(path) || path.split('/').some(part => part === '.' || part === '..')) return null
+    const u = new URL(value)
+    if (!['http:', 'https:'].includes(u.protocol) || !u.hostname || u.username || u.password || u.search || u.hash || u.port === '0') return null
+    return `${u.origin}${u.pathname.replace(/\/$/, '')}`
+  } catch { return null }
 }
-const destinationChanged = computed(() => aiSettings.provider !== savedAI.provider || normalizedBase(currentBase(), aiSettings.provider) !== normalizedBase(savedAI.base, savedAI.provider))
+const currentDestination = computed(() => normalizedBase(currentBase(), aiSettings.provider))
+const destinationChanged = computed(() => !currentDestination.value || aiSettings.provider !== savedAI.provider || currentDestination.value !== normalizedBase(savedAI.base, savedAI.provider))
 const requiresKey = computed(() => destinationChanged.value || savedAI.keyState !== 'ready')
-const canUseSavedKey = computed(() => !!savedAI.tenant && savedAI.tenant === tenantId.value && !requiresKey.value)
+const canUseSavedKey = computed(() => !loading.value && !loadError.value && !!savedAI.tenant && savedAI.tenant === tenantId.value && !requiresKey.value)
 type AIContext = { tenant: string; revision: string; generation: number }
 function aiContext(): AIContext { return { tenant: tenantId.value, revision: savedAI.revision, generation: aiGeneration } }
 function contextCurrent(c: AIContext, data?: any): boolean {
@@ -522,6 +533,8 @@ async function saveAnalysis() {
 }
 
 async function saveAI() {
+  if (!mounted || loading.value || loadError.value || !savedAI.tenant || savedAI.tenant !== tenantId.value) return
+  if (!currentDestination.value) { showSnack(t('st_url_scheme'), 'error'); return }
   const apiKeyToSend = aiSettings.apiKey === '••••••••' ? '' : aiSettings.apiKey
   if (!apiKeyToSend && (!hasSavedKey.value || requiresKey.value)) {
     showSnack(t('st_ai_reenter_key'), 'error')
@@ -549,8 +562,7 @@ async function saveAI() {
       savedAI.keyState = data.ai_key_state || 'missing'
       if (apiKeyToSend) { aiSettings.apiKey = '••••••••'; hasSavedKey.value = true }
     } finally { loadingSettings = false }
-    aiGeneration++
-    fetchedModels.value = []; modelsSource.value = ''
+    invalidateAI()
     showSnack(t('st_saved'), 'success')
     void loadModelList()
   } catch (err: any) {

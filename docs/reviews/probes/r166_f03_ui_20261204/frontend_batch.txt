@@ -1,0 +1,5 @@
+Command from frontend/ with npm_config_offline=true:
+npm test -- --run src/__tests__/ai-settings-binding.spec.ts src/__tests__/settings-users-auth.spec.ts
+Exit 0; 2 files, 17 tests passed, zero skipped. Duration 46.82s.
+Typecheck: npx --no-install vue-tsc -b --pretty false, same cwd and offline setting; exit 0.
+This is mocked UI behavior, not governance proof.

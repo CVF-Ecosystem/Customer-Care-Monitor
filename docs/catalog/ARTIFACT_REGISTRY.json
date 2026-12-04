@@ -5,6 +5,27 @@
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
       {
+        "id": "r166-worker-return-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/R166_F03_UI_REPAIR_WORKER_RETURN_2026-12-04.md",
+        "status": "ACTIVE",
+        "description": "F03 UI repair return and self-identified empty-userinfo gap."
+      },
+      {
+        "id": "r166-unmet-review-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/R166_F03_UI_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+        "status": "ACTIVE",
+        "description": "Independent F03 UI repair outcome remains unmet."
+      },
+      {
+        "id": "r166-repair-unmet-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/probes/r166_f03_ui_20261204/repair_attempt_unmet.json",
+        "status": "ACTIVE",
+        "description": "Second F03 failed repair enrolled; review cost escalation required."
+      },
+      {
         "id": "r166-active-audit-review-20261204",
         "family": "continuity",
         "path": "docs/reviews/R166_F03_ACTIVE_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md",

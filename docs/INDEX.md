@@ -5500,9 +5500,12 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - F03 UI causal repair pending reviewed audit and activation.: `docs/work_orders/CCMAI_RUNTIME_166_F03_UI_CAUSAL_REPAIR.md`
 - Independent exact R166 action and causal assessment review.: `docs/reviews/R166_F03_DISPATCH_READY_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md`
 - Reviewed F03 causal assessment bound to exact READY action.: `docs/reviews/probes/r166_f03_ui_20261204/repair_chain_assessment_ready.json`
+- Second F03 failed repair enrolled; review cost escalation required.: `docs/reviews/probes/r166_f03_ui_20261204/repair_attempt_unmet.json`
 - Committed narrow F03 UI causal repair seed.: `CVF_SESSION/authority/CCMAI-RUNTIME-166.json`
 - Independent narrow R166 authority review.: `docs/reviews/R166_F03_UI_CAUSAL_REPAIR_SEED_INDEPENDENT_REVIEW_2026-12-04.md`
 - R166 causal repair work-order state.: `CVF_SESSION/tranches/CCMAI-RUNTIME-166.json`
+- Independent F03 UI repair outcome remains unmet.: `docs/reviews/R166_F03_UI_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md`
+- F03 UI repair return and self-identified empty-userinfo gap.: `docs/reviews/R166_F03_UI_REPAIR_WORKER_RETURN_2026-12-04.md`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.json`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/manifest.json`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.stdout.bin`
