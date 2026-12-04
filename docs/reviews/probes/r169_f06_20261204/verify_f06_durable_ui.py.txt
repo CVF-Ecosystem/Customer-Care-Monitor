@@ -1,0 +1,207 @@
+"""Run the reviewed F06 frontend matrix with an owner-scoped durable phase journal."""
+import argparse
+from datetime import datetime, timezone
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import time
+import uuid
+
+HERE = Path(__file__).resolve().parent
+from hashlib import sha256
+def digest(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+dep = HERE / "verify_f06_ui_only.py"
+if digest(dep) != "6fce3ea1f945fa67084a1652a675d9db9952eb76712c5a4611c8de7097dc093a":
+    raise SystemExit("UI helper changed")
+spec = importlib.util.spec_from_file_location("reviewed_ui", dep)
+ui = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(ui)
+base = ui.base
+root = base.ROOT
+packet = root / "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md"
+archive = root / "docs/reviews/probes/r169_f06_20261204"
+source_file = archive / "final_repair_source_pins.json"
+history = archive / "final_native_receipt.json"
+matrix_pin = "0b4266a5276360604b5828fc3db4ada02736319cef978872ef74a379dbfe9250"
+tools_pin = "ed0fd1cddaf49e7cdacacd69690f3bf9317216e190941d885ba41aae89746c4d"
+history_pin = "f20d48d5e99409b01cec865875b9db9a3ac638824972f6ec42e6a67548bccd0d"
+source_pin = "016e4148283c6b228d5fbaad86b9f81f47626cff0eb65f42a108c74ae5ba8970"
+def utc():
+    return datetime.now(timezone.utc).isoformat()
+
+def require(ok, message):
+    if not ok:
+        raise RuntimeError(message)
+
+def check(args, previous, fixture):
+    require(Path.cwd().resolve() == root and previous.git("rev-parse", "HEAD").strip() == args.head, "HEAD drift")
+    for path, expected in [(packet,args.packet), (Path(__file__),args.harness), (source_file,source_pin),
+                           (history,history_pin), (base.MATRIX,matrix_pin), (ui.GUARD,ui.GUARD_SHA),
+                           (base.NODE,base.NODE_SHA), (base.FRONTEND_TOOLS,tools_pin)]:
+        require(path.is_file() and not path.is_symlink() and digest(path) == expected, "asset drift")
+    content = packet.read_text(encoding="utf-8-sig")
+    require(re.findall(r"^Status:.*$", content, re.M) == ["Status: ACTIVE"] and
+            all(x in content for x in (Path(__file__).name, args.harness, history_pin)), "action drift")
+    state = base.load_json(root / "CVF_SESSION/ACTIVE_SESSION_STATE.json")
+    require(state["activeTranche"]=="CCMAI-RUNTIME-169" and state["currentMode"]=="BUILD", "inactive action")
+    native = base.load_json(history)
+    require(all(native[k] is True for k in ("localEffectsKnown","protectedUnchanged","ownedResidualsAbsent","postPinsMatch")), "native custody")
+    current = base.source_inventory(previous,fixture)
+    frontend = lambda inventory: {k:v for k,v in inventory.items() if k.startswith("frontend/")}
+    require(frontend(current)==frontend(base.load_json(source_file)) and len(frontend(current))>100,"frontend drift")
+    require(base.frontend_tool_inventory(fixture)==base.load_json(base.FRONTEND_TOOLS),"tool drift")
+    return current
+
+import ctypes
+from ctypes import wintypes
+
+class OwnedWindowsJob:
+    """Hold a non-inherited job handle so owner termination ends every child."""
+    def __init__(self):
+        self.kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+        handle, dword, ptr = wintypes.HANDLE, wintypes.DWORD, ctypes.c_void_p
+        for name, result, args in (
+            ("CreateJobObjectW", handle, [ptr, wintypes.LPCWSTR]),
+            ("SetInformationJobObject", wintypes.BOOL, [handle, ctypes.c_int, ptr, dword]),
+            ("AssignProcessToJobObject", wintypes.BOOL, [handle, handle]),
+            ("QueryInformationJobObject", wintypes.BOOL, [handle, ctypes.c_int, ptr, dword, ptr]),
+            ("TerminateJobObject", wintypes.BOOL, [handle, dword]),
+            ("CloseHandle", wintypes.BOOL, [handle])):
+            func = getattr(self.kernel, name)
+            func.restype, func.argtypes = result, args
+        self.handle = self.kernel.CreateJobObjectW(None, None)
+        if not self.handle:
+            raise ctypes.WinError(ctypes.get_last_error())
+        require(ctypes.sizeof(ptr)==8,"64-bit Windows required")
+        # JOBOBJECT_EXTENDED_LIMIT_INFORMATION on Windows x64, basic LimitFlags offset 16.
+        limits = ctypes.create_string_buffer(144)
+        dword.from_buffer(limits,16).value = 0x2000
+        if not self.kernel.SetInformationJobObject(self.handle,9,limits,len(limits)):
+            self.close()
+            raise RuntimeError("cannot arm kill-on-close")
+
+    def attach_and_resume(self, child):
+        if not self.kernel.AssignProcessToJobObject(self.handle,int(child._handle)):
+            raise ctypes.WinError(ctypes.get_last_error())
+        resume = ctypes.WinDLL("ntdll").NtResumeProcess
+        resume.argtypes, resume.restype = [wintypes.HANDLE], ctypes.c_long
+        require(resume(int(child._handle)) == 0,"cannot resume owned process")
+
+    def active(self):
+        accounting = ctypes.create_string_buffer(48)
+        if not self.kernel.QueryInformationJobObject(self.handle,1,accounting,len(accounting),None):
+            raise ctypes.WinError(ctypes.get_last_error())
+        return wintypes.DWORD.from_buffer(accounting,40).value
+
+    def close(self):
+        if self.handle:
+            self.kernel.CloseHandle(self.handle)
+            self.handle = None
+
+def collect(output,state,row,command,env,limit):
+    def persist():
+        ui.native.save_receipt(output,state)
+    row.update(status="RESERVED",startedUtc=utc(),argv=command[1:])
+    persist()
+    out, err = (output / (row["phase"]+suffix) for suffix in (".stdout",".stderr"))
+    job = OwnedWindowsJob()
+    child = None
+    try:
+        with out.open("xb") as stdout, err.open("xb") as stderr:
+            start = time.monotonic()
+            child = subprocess.Popen(command,cwd=base.FRONTEND,env=env,stdout=stdout,stderr=stderr,
+                                     stdin=subprocess.DEVNULL,creationflags=subprocess.CREATE_NO_WINDOW | 4)
+            row.update(pid=child.pid,status="SUSPENDED")
+            persist()
+            job.attach_and_resume(child)
+            row.update(status="RUNNING")
+            persist()
+            while child.poll() is None:
+                overflow=max(out.stat().st_size,err.stat().st_size)>4_000_000
+                late=time.monotonic()-start>limit
+                if overflow or late:
+                    row.update(timedOut=late,outputLimit=overflow)
+                    break
+                time.sleep(.2)
+            row["ordinaryExit"] = child.poll() is not None
+    finally:
+        try:
+            # A suspended child that failed assignment has never executed any user code.
+            if child is not None:
+                if child.poll() is None:
+                    child.kill()
+                row["exit"] = child.wait(timeout=5)
+                if job.active():
+                    if not job.kernel.TerminateJobObject(job.handle,1):
+                        raise ctypes.WinError(ctypes.get_last_error())
+                until = time.monotonic()+5
+                while job.active() and time.monotonic()<until:
+                    time.sleep(.05)
+                row["ownedProcessesAbsent"] = job.active()==0
+                row.update(seconds=round(time.monotonic()-start,3),status="TERMINAL")
+        finally:
+            job.close()
+            persist()
+    require(row["ownedProcessesAbsent"] and row["ordinaryExit"] and not row.get("outputLimit")
+            and max(out.stat().st_size,err.stat().st_size)<=4_000_000,"phase terminated outside limits")
+    return out.read_bytes(),err.read_bytes()
+
+def main():
+    parser=argparse.ArgumentParser()
+    for key in ("head","packet","harness"):
+        parser.add_argument("--"+key,required=True)
+    args=parser.parse_args()
+    previous,fixture=base.load_helpers()
+    source=check(args,previous,fixture)
+    matrix=base.load_json(base.MATRIX)
+    expected=matrix["frontendTests"]
+    require(sum(map(len,expected.values()))==22,"matrix drift")
+    env={k:v for k,v in os.environ.items() if k.upper() in base.BUILD_SYSTEM_ENV}
+    env.update(TZ="America/Los_Angeles",NO_COLOR="1",npm_config_offline="true",
+               NODE_OPTIONS=f'--require "{ui.GUARD.as_posix()}"')
+    owner=uuid.uuid4().hex
+    output=HERE/("durable-ui-"+owner)
+    with (HERE/"durable-ui.lock").open("x",encoding="ascii") as lock:
+        lock.write(owner)
+    output.mkdir()
+    state=dict(owner=owner,scope="F06_DURABLE_OFFLINE_UI",parentPid=os.getpid(),startedUtc=utc(),head=args.head,
+               packetSha256=args.packet,harnessSha256=args.harness,retainedSourceSha256=source_pin,frontendFilesMatched=153,nativeReceiptSha256=history_pin,
+               guardSha256=ui.GUARD_SHA,frontendToolsSha256=tools_pin,frontend=[],externalRequestsAuthorized=0)
+    ui.native.save_receipt(output,state)
+    try:
+        phases=[("vitest",["run","--reporter=json","--retry=0","--pool=threads","--maxWorkers=1","--no-file-parallelism",
+                           "--no-cache",*sorted(expected)],matrix["limits"]["frontendSeconds"]),
+                ("typecheck",["--noEmit","-p","tsconfig.app.json"],matrix["limits"]["typecheckSeconds"])]
+        for phase,argv,limit in phases:
+            if phase=="typecheck":
+                check(args,previous,fixture)
+            row=dict(phase=phase,timedOut=False)
+            state["frontend"].append(row)
+            out,err=collect(output,state,row,[str(base.NODE),"node_modules/"+base.ENTRIES[phase],*argv],env,limit)
+            guards,clean=ui.guard_report(out,err)
+            row.update(**guards,stdoutSha256=base.digest(out),stderrSha256=base.digest(err))
+            if phase=="vitest":
+                row.update(base.frontend_report(out,expected))
+                row.update(ui.resume.vitest_failure_summary(out,clean,expected,row))
+            else:
+                row.update(exact=True,diagnostics=base.typecheck_diagnostics(out,clean,source))
+            safe=not row["timedOut"] and not row["deniedNetworkAttempt"]
+            row["pass"]=safe and row["exit"]==0 and row["exact"]
+            ui.native.save_receipt(output,state)
+            require(row["pass"] or (phase=="vitest" and safe and row["exit"]==1 and row["completeNamedFailure"]),"UI result outside continuation")
+        check(args,previous,fixture)
+        state["postPinsMatch"]=True
+    except Exception as error:
+        state["errorType"]=type(error).__name__
+    finally:
+        state["finishedUtc"]=utc()
+        state["pass"]=state.get("postPinsMatch") is True and len(state["frontend"])==2 and all(r.get("pass") for r in state["frontend"])
+        ui.native.save_receipt(output,state)
+    return 0 if state["pass"] else 1
+if __name__=="__main__":
+    raise SystemExit(main())

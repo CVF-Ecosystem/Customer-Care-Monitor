@@ -83,7 +83,10 @@
         "F03",
         "F06"
       ],
-      "audit": null
+      "audit": {
+        "path": "docs/reviews/probes/r169_f06_20261204/legacy_ui_audit.json",
+        "sha256": "7834678e7d767c8a1e2e58df6fa6a1c7a7735ab1733d18ca3d7bbe2488d0a561"
+      }
     }
   }
 }

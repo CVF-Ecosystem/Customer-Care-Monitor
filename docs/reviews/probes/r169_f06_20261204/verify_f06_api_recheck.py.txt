@@ -1,0 +1,312 @@
+"""One separately released R169 API-only recheck after the integrated native campaign."""
+
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import hashlib
+import importlib.util
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+import uuid
+
+HERE = Path(__file__).resolve().parent
+HELPER = HERE / "verify_f06_final_repair.py"
+HELPER_SHA = "684dfaa601ebf0e2f1ac247e6241a5f4e5944ab173908565b4d6513504c558c5"
+BASELINE_SHA = "016e4148283c6b228d5fbaad86b9f81f47626cff0eb65f42a108c74ae5ba8970"
+PRIOR_NATIVE_SHA = "f20d48d5e99409b01cec865875b9db9a3ac638824972f6ec42e6a67548bccd0d"
+MATRIX_SHA = "0b4266a5276360604b5828fc3db4ada02736319cef978872ef74a379dbfe9250"
+API_FIXTURE = "backend/api/job_output_schedule_test.go"
+PACKAGE = "api"
+OUTPUT = "api.test"
+COMPILE_SECONDS = 240
+NATIVE_SECONDS = 300
+CLEANUP_SECONDS = 120
+FAILED_LEAF = "TestF06OutputScheduleRoutesAndReadback/legacy_invalid_schedule_visible"
+RUNNER_SECONDS = 95
+GO_TEST_SECONDS = 85
+
+
+def load_reviewed():
+    sys.dont_write_bytecode = True
+    if HELPER.is_symlink() or hashlib.sha256(HELPER.read_bytes()).hexdigest() != HELPER_SHA:
+        raise SystemExit("Reviewed integrated F06 helper drift")
+    spec = importlib.util.spec_from_file_location("r169_api_recheck_helper", HELPER)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def check_inputs(final, previous, fixture, args):
+    base = final.base
+    root = base.ROOT
+    archive = root / "docs/reviews/probes/r169_f06_20261204"
+    candidate = HERE / "api_recheck_source_pins.json"
+    packet = base.release_artifact(fixture, args.packet_path, "docs/work_orders")
+    spec = base.release_artifact(fixture, args.spec_path, "docs/specs")
+    seed = root / "CVF_SESSION/authority/CCMAI-RUNTIME-169.json"
+    prior_receipt = archive / "final_native_receipt.json"
+    prior_source = archive / "final_repair_source_pins.json"
+    pins = {
+        packet: args.packet_sha256,
+        spec: args.spec_sha256,
+        seed: args.seed_sha256,
+        Path(__file__): args.harness_sha256,
+        candidate: args.source_sha256,
+        prior_receipt: PRIOR_NATIVE_SHA,
+        prior_source: BASELINE_SHA,
+        base.MATRIX: MATRIX_SHA,
+        base.GO: base.GO_SHA,
+    }
+    fixture.check(Path.cwd().resolve() == root and args.packet_path == final.native.PACKET and
+                  args.tranche == "CCMAI-RUNTIME-169" and
+                  all(base.SHA40.fullmatch(x) for x in (args.dispatch_commit, args.baseline_commit)) and
+                  previous.git("rev-parse", "HEAD").strip() == args.dispatch_commit and
+                  previous.git("merge-base", args.baseline_commit, args.dispatch_commit).strip() == args.baseline_commit,
+                  "API recheck dispatch identity drift")
+    fixture.check(all(base.SHA64.fullmatch(want) and file.is_file() and not file.is_symlink() and base.sha(file) == want
+                      for file, want in pins.items()), "API recheck release byte drift")
+    text = packet.read_text(encoding="utf-8-sig")
+    fixture.check(re.findall(r"^Status:.*$", text, re.MULTILINE) == ["Status: ACTIVE"] and
+                  all(token in text for token in (Path(__file__).name, args.harness_sha256, args.baseline_commit,
+                                                  BASELINE_SHA, PRIOR_NATIVE_SHA, API_FIXTURE)),
+                  "ACTIVE packet lacks exact API recheck binding")
+    state = base.load_json(root / "CVF_SESSION/ACTIVE_SESSION_STATE.json")
+    authority = base.load_json(seed)
+    fixture.check(state.get("currentMode") == state.get("activePhase") == "BUILD" and
+                  state.get("activeTranche") == args.tranche and authority.get("workOrder") == args.packet_path and
+                  API_FIXTURE in authority.get("workerAllowedPaths", []), "API recheck BUILD authority not active")
+    native = base.load_json(prior_receipt)
+    rows = {row["package"]: row for row in native["runs"]}
+    fixture.check(native["sourcePinsSha256"] == BASELINE_SHA and native["localEffectsKnown"] is True and
+                  native["postPinsMatch"] is True and native["ownedResidualsAbsent"] is True and
+                  all(item["absent"] for item in native["cleanup"]) and
+                  not rows[PACKAGE]["pass"] and FAILED_LEAF in rows[PACKAGE]["failedOrSkippedCases"] and
+                  rows["engine"]["pass"] and rows["notifications"]["pass"], "Retained native outcome drift")
+    current = base.source_inventory(previous, fixture)
+    before = base.load_json(prior_source)
+    changes = {name for name in before.keys() | current.keys() if before.get(name) != current.get(name)}
+    # Both notification changes are already bound by the prior tested inventory.
+    # They may be committed or uncommitted at the new metadata-only dispatch.
+    git_change = set(previous.git("diff", "--name-only", "--no-renames", "-z", args.baseline_commit, "--",
+                                  "backend", "frontend").split("\0"))
+    git_change.update(previous.git("ls-files", "--others", "--exclude-standard", "-z", "--",
+                                   "backend", "frontend").split("\0"))
+    git_change.discard("")
+    fixture.check(current == base.load_json(candidate) and changes == {API_FIXTURE} and
+                  {API_FIXTURE} <= git_change <= final.FIXTURES | {API_FIXTURE},
+                  "API fixture-only source delta drift")
+    matrix = base.load_json(base.MATRIX)
+    base.verify_matrix(fixture, matrix)
+    fixture.check(len(matrix["tests"][PACKAGE]) == 2 and
+                  sum(1 + len(children) for children in matrix["tests"][PACKAGE].values()) == 15,
+                  "API recheck matrix selection drift")
+    return current, matrix
+
+
+def compile_api(base, fixture, directory, source, evidence):
+    binaries = directory / "bin"
+    binaries.mkdir()
+    telemetry = directory / "telemetry"
+    telemetry.mkdir()
+    (telemetry / "mode").write_text("off\n", encoding="ascii")
+    offline = {"GOPROXY": "off", "GOSUMDB": "off", "GOTOOLCHAIN": "local", "GOENV": "off", "GOWORK": "off",
+               "GOFLAGS": "", "GOPRIVATE": "", "GONOPROXY": "none", "GOAUTH": "off", "GOVCS": "*:off",
+               "GOOS": "linux", "GOARCH": "amd64", "CGO_ENABLED": "0", "TEST_TELEMETRY_DIR": str(telemetry)}
+    evidence["offlineBuildEnvironment"] = dict(offline, TEST_TELEMETRY_DIR="<owned-attempt>/telemetry")
+    env = {key: value for key, value in os.environ.items() if key.upper() in base.BUILD_SYSTEM_ENV}
+    env.update(offline)
+    binary = binaries / OUTPUT
+    record = {"argv": ["pinned_go", "test", "-mod=readonly", "-c", "-o", "<owned-bin>/api.test", "./api"],
+              "exit": None, "timedOut": False}
+    evidence["compile"].append(record)
+    started = time.monotonic()
+    try:
+        result = subprocess.run([str(base.GO), "test", "-mod=readonly", "-c", "-o", str(binary), "./api"],
+                                cwd=base.ROOT / "backend", env=env, capture_output=True, timeout=COMPILE_SECONDS)
+    except subprocess.TimeoutExpired as error:
+        output = (error.stderr or b"") + (error.stdout or b"")
+        record.update(timedOut=True, seconds=round(time.monotonic() - started, 3), outputSha256=base.digest(output),
+                      diagnostics=base.safe_diagnostics(output, source))
+        raise
+    output = result.stderr + result.stdout
+    record.update(exit=result.returncode, seconds=round(time.monotonic() - started, 3), outputSha256=base.digest(output),
+                  diagnostics=base.safe_diagnostics(output, source))
+    fixture.check(result.returncode == 0, "Offline API compile returned nonzero")
+    fixture.check(set(binaries.iterdir()) == {binary} and binary.is_file() and not binary.is_symlink(),
+                  "Unexpected API compile output")
+    evidence["binaries"] = {OUTPUT: base.sha(binary)}
+    return binaries
+
+
+def run_subcase(final, fixture, database_id, owner, name, binaries, matrix, env, evidence, created, source):
+    base = final.base
+    parent, leaf = FAILED_LEAF.split("/")
+    expected = {parent, FAILED_LEAF}
+    argv = ["/tests/api.test", f"-test.run=^{parent}$/^{leaf}$", "-test.v", "-test.count=1",
+            "-test.parallel=1", f"-test.timeout={GO_TEST_SECONDS}s"]
+    command = ["create", "--name", name, "--label", f"{base.OWNER_LABEL}={owner}", "--network", "container:" + database_id,
+               "--pull", "never", "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges:true",
+               "--user", base.RUNNER_USER, "--workdir", "/tmp", "--tmpfs", "/tmp:" + base.MOUNT_TMP,
+               "--mount", f"type=bind,source={binaries},target=/tests,readonly", "--env", "TEST_DB_DSN",
+               "--entrypoint", argv[0], fixture.RUNNER, *argv[1:]]
+    record = {"package": PACKAGE, "expectedCases": sorted(expected), "exit": None, "timedOut": False,
+              "createArgv": [arg.replace(str(binaries), "<owned-bin>") for arg in command]}
+    evidence["runs"].append(record)
+    identifier = fixture.checked_docker(*command, env=dict(os.environ, **env))
+    created[name] = identifier
+    record["identity"] = base.verify_runner(fixture, fixture.inspect("container", identifier), name, owner, identifier,
+                                            database_id, binaries, argv, env)
+    fixture.check(base.sha(binaries / OUTPUT) == evidence["binaries"][OUTPUT], "API binary drift before start")
+    started = time.monotonic()
+    try:
+        result = fixture.docker("start", "--attach", identifier, timeout=RUNNER_SECONDS)
+        record["exit"] = result.returncode
+        streams = (result.stdout, result.stderr)
+    except subprocess.TimeoutExpired as error:
+        record["timedOut"] = True
+        streams = (error.stdout, error.stderr)
+    stdout, stderr = (blob if isinstance(blob, bytes) else (blob or "").encode("utf-8") for blob in streams)
+    output = stdout.decode("utf-8", errors="replace") + "\n" + stderr.decode("utf-8", errors="replace")
+    status = base.check_result(PACKAGE, matrix, output, expected, source)
+    markers = base.WITNESS_LINE.findall(output)
+    allowed_parent_markers = {"saved_tuple_validation_and_privacy", "jobs_writer_reads_workspace_zone"}
+    known_markers = (set(markers) <= allowed_parent_markers and len(markers) == len(set(markers))
+                     and sum(line.startswith("F06-WITNESS ") for line in output.splitlines()) == len(markers))
+    no_transport_markers = not any(line.startswith(("F06-CASE ", "F06-SINK ", "F06-RETAINED-SMTP "))
+                                   for line in output.splitlines())
+    exact = (Counter(base.RUN_LINE.findall(output)) == Counter(expected)
+             and Counter(base.RESULT_LINE.findall(output)) == Counter(("PASS", name) for name in expected)
+             and "PASS" in output.splitlines() and not any(line.startswith("F06-DIAG ") for line in output.splitlines()))
+    record.update(seconds=round(time.monotonic() - started, 3), stdoutSha256=base.digest(stdout),
+                  stderrSha256=base.digest(stderr), outputSha256=base.digest(stdout + stderr),
+                  passedCases=status["passedCases"], failedOrSkippedCases=status["failedOrSkippedCases"],
+                  diagnostics=status["diagnostics"], skipCount=status["skipCount"], failureCount=status["failureCount"],
+                  unexpectedTestCount=status["unexpectedTestCount"],
+                  parentWitnessMarkers=sorted(set(markers) & allowed_parent_markers), exact=exact,
+                  expectedTransportMarkersAbsent=no_transport_markers)
+    fixture.check(not record["timedOut"], "API recheck runner timed out")
+    state = fixture.inspect("container", identifier)["State"]
+    record["containerExit"] = state["ExitCode"]
+    record["cleanExit"] = state["Status"] == "exited" and not state["Running"] and not state["OOMKilled"]
+    record["pass"] = (record["exit"] == record["containerExit"] == 0 and record["cleanExit"] and exact
+                      and no_transport_markers and known_markers)
+
+
+def run(final, previous, fixture, args):
+    base = final.base
+    source, matrix = check_inputs(final, previous, fixture, args)
+    fixture.check(not list(HERE.glob("api-recheck-*")), "API recheck already reserved")
+    owner = uuid.uuid4().hex
+    with (HERE / "api-recheck.lock").open("x", encoding="ascii") as lock:
+        lock.write(owner + "\n")
+    directory = HERE / f"api-recheck-{owner}"
+    directory.mkdir()
+    prefix = f"ccma-r169-f06-api-{owner[:12]}"
+    network, database, runner = prefix + "-net", prefix + "-db", prefix + "-api"
+    created = {}
+    started = protected = binaries = None
+    evidence = {
+        "scope": "F06_API_ONLY_RECHECK", "tranche": args.tranche, "owner": owner,
+        "startedUtc": datetime.now(timezone.utc).isoformat(), "dispatchCommit": args.dispatch_commit,
+        "baselineCommit": args.baseline_commit, "baselineSourceSha256": BASELINE_SHA,
+        "sourcePinsSha256": args.source_sha256, "sourceFileCount": len(source), "matrixSha256": MATRIX_SHA,
+        "packetSha256": args.packet_sha256, "specSha256": args.spec_sha256, "seedSha256": args.seed_sha256,
+        "harnessSha256": args.harness_sha256, "priorNativeReceiptSha256": PRIOR_NATIVE_SHA,
+        "compile": [], "runs": [], "cleanup": [], "fixtureStarts": 0, "authorizedExternalRequests": 0,
+    }
+    try:
+        binaries = compile_api(base, fixture, directory, source, evidence)
+        final.save_receipt(directory, evidence)
+        fixture.check(check_inputs(final, previous, fixture, args) == (source, matrix), "Pre-fixture input drift")
+        evidence["localDocker"] = fixture.verify_local_docker()
+        mysql = fixture.inspect("image", fixture.MYSQL)
+        image = fixture.inspect("image", fixture.RUNNER)
+        fixture.check(mysql["Id"] == fixture.MYSQL.split("@")[1] and image["Id"] == fixture.RUNNER
+                      and all(item["Os"] == "linux" and item["Architecture"] == "amd64" for item in (mysql, image)),
+                      "Pinned Linux amd64 images unavailable")
+        fixture.check("," not in str(binaries) and network not in fixture.names("network") and
+                      not ({database, runner} & fixture.names("container")), "Fresh API fixture identity conflict")
+        protected = base.protected_digest(fixture, owner)
+        evidence["protectedBeforeSha256"] = protected
+        started = time.monotonic()
+        fixture.docker_deadline = started + NATIVE_SECONDS - CLEANUP_SECONDS
+        evidence["fixtureStarts"] = 1
+        cmd = ["network", "create", "--driver", "bridge", "--internal", "--label", f"{base.OWNER_LABEL}={owner}", network]
+        evidence["networkCreateArgv"] = cmd
+        created[network] = fixture.checked_docker(*cmd)
+        metadata = fixture.inspect("network", created[network])
+        fixture.require_owned(metadata, "network", network, owner)
+        fixture.check(metadata["Id"] == created[network] and metadata["Driver"] == "bridge" and metadata["Internal"]
+                      and not metadata.get("Containers"), "API fixture network isolation drift")
+        password = uuid.uuid4().hex
+        db_env = {"MYSQL_ROOT_PASSWORD": uuid.uuid4().hex, "MYSQL_PASSWORD": password,
+                  "MYSQL_USER": base.USER, "MYSQL_DATABASE": base.SCHEMA}
+        cmd = ["run", "--detach", "--name", database, "--label", f"{base.OWNER_LABEL}={owner}", "--network", network,
+               "--pull", "never", "--tmpfs", "/var/lib/mysql"]
+        for key in db_env:
+            cmd.extend(("--env", key))
+        cmd.extend((fixture.MYSQL, "--skip-log-bin"))
+        evidence["databaseRunArgv"] = cmd
+        created[database] = fixture.checked_docker(*cmd, env=dict(os.environ, **db_env))
+        ids = (created[network], created[database])
+        evidence["fixture"] = fixture.fixture_identity(network, database, owner, ids, mysql["Id"])
+        evidence["readinessAttempts"] = base.wait_ready(fixture, database, matrix["limits"]["dbReadinessSeconds"])
+        env = {"TEST_DB_DSN": f"{base.USER}:{password}@tcp(127.0.0.1:3306)/{base.SCHEMA}?charset=utf8mb4&parseTime=true&loc=UTC"}
+        run_subcase(final, fixture, ids[1], owner, runner, binaries, matrix, env, evidence, created, source)
+        fixture.fixture_identity(network, database, owner, ids, mysql["Id"])
+    except fixture.VerifyError as error:
+        evidence["error"] = str(error)
+    except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt) as error:
+        evidence["errorType"] = type(error).__name__
+    finally:
+        if started is not None:
+            fixture.docker_deadline = started + NATIVE_SECONDS
+            for kind, name in (("container", runner), ("container", database), ("network", network)):
+                evidence["cleanup"].append(fixture.cleanup(kind, name, owner, created.get(name)))
+            try:
+                evidence["ownedResidualsAbsent"] = not any(
+                    fixture.listing(kind, f"label={base.OWNER_LABEL}={owner}") for kind in ("container", "network"))
+                evidence["protectedAfterSha256"] = base.protected_digest(fixture, owner)
+                evidence["protectedUnchanged"] = evidence["protectedAfterSha256"] == protected
+            except (fixture.VerifyError, OSError, ValueError, KeyError, subprocess.SubprocessError):
+                evidence["ownedResidualsAbsent"] = False
+            evidence["nativeSeconds"] = round(time.monotonic() - started, 3)
+        try:
+            evidence["postPinsMatch"] = check_inputs(final, previous, fixture, args) == (source, matrix)
+            if binaries is not None:
+                binary = binaries / OUTPUT
+                evidence["postPinsMatch"] = (evidence["postPinsMatch"] and set(binaries.iterdir()) == {binary}
+                                             and binary.is_file() and not binary.is_symlink()
+                                             and base.sha(binary) == evidence["binaries"][OUTPUT])
+        except (fixture.VerifyError, OSError, ValueError, KeyError, subprocess.SubprocessError):
+            evidence["postPinsMatch"] = False
+        evidence["finishedUtc"] = datetime.now(timezone.utc).isoformat()
+        evidence["pass"] = (
+            "error" not in evidence and "errorType" not in evidence and evidence["fixtureStarts"] == 1
+            and evidence["postPinsMatch"] and evidence.get("protectedUnchanged") is True
+            and evidence.get("ownedResidualsAbsent") is True and len(evidence["cleanup"]) == 3
+            and all(item["absent"] for item in evidence["cleanup"]) and len(evidence["runs"]) == 1
+            and evidence["runs"][0].get("pass") is True and evidence.get("nativeSeconds", float("inf")) <= NATIVE_SECONDS
+        )
+        final.save_receipt(directory, evidence)
+        print(f"F06 API RECHECK {'PASS' if evidence['pass'] else 'BLOCKED'} {(directory / 'receipt.json').relative_to(base.ROOT)}")
+    return 0 if evidence["pass"] else 1
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("tranche", "dispatch-commit", "baseline-commit", "packet-path", "packet-sha256",
+                 "spec-path", "spec-sha256", "seed-sha256", "harness-sha256", "source-sha256"):
+        parser.add_argument("--" + name, required=True)
+    args = parser.parse_args()
+    final = load_reviewed()
+    previous, fixture = final.base.load_helpers()
+    return run(final, previous, fixture, args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

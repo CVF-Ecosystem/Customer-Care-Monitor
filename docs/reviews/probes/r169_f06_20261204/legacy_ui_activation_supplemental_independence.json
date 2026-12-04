@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
+    "sha256": "051471768f20646e9c75e71274080a1933e44e061a98a5f1f6dc6ee363023bff",
+    "criteria": [
+      "F06"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-169.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "Independent of the API fixture and durable launcher workers. Reviewed exact single-file source scope, retained evidence, bounded isolated native and UI scopes and distinct ownership conditions. No reviewer runtime effects.",
+  "evidence": {
+    "path": "docs/reviews/R169_F06_LEGACY_UI_ACTIVE_INDEPENDENT_REVIEW_2026-12-04.md",
+    "sha256": "b56119be106aaa82bbbf9e01dab83c39e98e127911630289bfb4db705ca0014a"
+  }
+}

@@ -4,11 +4,11 @@ Status: ACTIVE
 
 ## Current State
 
-- Current mode: REVIEW
-- Active phase: REVIEW
-- Active role: Root ORCHESTRATOR / SESSION_SYNC_STEWARD; independent R169 R2 REVIEWER
+- Current mode: BUILD
+- Active phase: BUILD
+- Active role: Root ORCHESTRATOR / WORK_ORDER_AUTHOR; independent R169 R2 REVIEWER
 - Active tranche: CCMAI-RUNTIME-169
-- Next allowed move: CCMAI-RUNTIME-169 CHANGES_REQUIRED: preserve native failure and unknown UI owner outcome; prepare separately reviewed focused native and UI continuation.
+- Next allowed move: CCMAI-RUNTIME-169 BUILD: independently bind the focused legacy fixture and durable UI action, then Root may release source-only repair.
 - Parked operator checkpoint: OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS
 
 ## Transition acknowledgment
@@ -48,3 +48,5 @@ Root releases the previously unspent native arm on unchanged frozen candidate 01
 Root releases the independently scoped offline UI arm after terminal native receipt f20d48d5e99409b01cec865875b9db9a3ac638824972f6ec42e6a67548bccd0d identified one bounded API assertion, full cleanup, known local effects and unchanged pins. The native assertion stays open.
 
 Final repair native receipt f20d48d5 retained: notifications 40/40, engine 21/21; API legacy case failed. UI owner exited without receipt; Vitest spent, typecheck usage UNKNOWN. Independent source assessment preserves actual composite operand UNKNOWN. F06 remains BLOCKED; next focused native and durable UI continuations require separate reviewed action.
+
+WORK_ORDER_AUTHOR rehydrated blocked material a4ccc51a50042e0bc72fab38ec88c2734035e12e with eight history entries. Exact successor action proposes one legacy API fixture path and separate focused native/UI arms; no source or runtime before independent binding and Root release. Prior UI owner outcome remains UNKNOWN.

@@ -1,0 +1,29 @@
+# R169 F06 focused invalid legacy API recheck
+
+Status: ignored source-preparation draft for Root and independent review. This draft grants no source edit, compile, application, database, browser, or verification effect.
+
+## Retained failure and proposed source change
+
+Final native receipt `docs/reviews/probes/r169_f06_20261204/final_native_receipt.json` SHA-256 `f20d48d5e99409b01cec865875b9db9a3ac638824972f6ec42e6a67548bccd0d` records an exact runner termination, protected and input pin match, full five-resource cleanup, and one failed API leaf at `backend/api/job_output_schedule_test.go:249` plus its Go parent. Thirteen other API nodes, all 21 engine nodes, and all 40 notification nodes passed on the integrated 457-input candidate. The combined F06 result remains unmet. The leaf emitted `PROJECTION`; the failed observed operands were not retained.
+
+The mounted create route introduced by the separately accepted R172 work writes both compatibility `output_at` and canonical `output_at_utc_ms`. The pre-R172 fixture cleared only the compatibility field. `models.Job.EffectiveOutputAt` gives the canonical field precedence, so that fixture still describes a valid scheduled target. The source therefore shows a stale fixture setup, separate from any hypothesis about the failed observed operands.
+
+After separate source-only release, change only `backend/api/job_output_schedule_test.go` in `legacy_invalid_schedule_visible`. Assert the newly created job initially has both timestamp fields. Clear both columns in one scoped fixture update using nullable map values, then re-read and assert both fields and the effective target are absent while mode remains `scheduled`. Retain the same unrelated mounted edit, explicitly assert both columns and the effective target remain absent after it, and preserve the original hold/reason/privacy assertion unchanged. No product, dependency, notification fixture, UI source, clock or schema changes.
+
+## Exact recheck
+
+- The test command is `/tests/api.test -test.run=^TestF06OutputScheduleRoutesAndReadback$/^legacy_invalid_schedule_visible$ -test.v -test.count=1 -test.parallel=1 -test.timeout=85s`. Expect exactly two started and passed nodes: the named child and its Go parent. Parent-level marker lines may still be emitted by ordinary Go control flow. The receipt records them only as marker names and makes no claim for sibling semantics. Require zero case effect rows, listener rows, retained SMTP rows, skips, unknown nodes and diagnostic markers for success. Keep the 13 other prior API passes and previous package results under their original native receipt.
+- One offline compile, `go test -mod=readonly -c -o <owned-bin>/api.test ./api`, with the existing pinned Go executable and offline environment. Compile limit 240 seconds. Start one fresh uniquely owned no-pull internal bridge, one MySQL tmpfs DB and one unprivileged read-only mounted API runner. One explicit reservation; no replay. Reuse the exact existing Docker locality, image, runner, SQL readiness and cleanup checks. Budget 300 native seconds including 120 seconds reserved for cleanup, up to 60 seconds database readiness and a 95-second API outer limit. Test definition starts no SMTP or HTTP listener and sends no provider or external request.
+- Bind the exact edited 457-entry integrated source and frontend inputs. The current inventory may differ from the previous tested `016e4148283c6b228d5fbaad86b9f81f47626cff0eb65f42a108c74ae5ba8970` only at the API fixture. If the two prior notification fixture changes are not committed into the dispatch ancestor, their exact previous hashes remain independently pinned and they may appear in that tracked diff. This API recheck neither executes nor modifies UI. A separately released UI run must bind its own exact integrated source, phase journal and terminal evidence. Preserve the prior spent UI opportunity and UNKNOWN subprocess/typecheck outcomes.
+- Retain startup identity, source, binary and receipt hashes, sanitized assertion coordinates, completed termination, exact effect bounds and all three owned resource cleanup checks. Keep failed source/compile/fixture outcomes and cumulative time UNKNOWN where applicable. A timeout, missing required witness or custody, unauthorized effect, pin/scope drift or failed assertion stops the recheck and returns to independent review.
+
+## Candidate preparation and eventual run
+
+After separately released source work, use the original inventory helper from project root to write `api_recheck_source_pins.json` under `.cvf/runtime/r169-f06-prepare` with no test or compile. Then freeze the candidate, review this adapter independently, bind the exact ACTIVE packet, and wait for explicit runtime release.
+
+```powershell
+python -B -c "from pathlib import Path; import subprocess,sys; p=Path('.cvf/runtime/r169-f06-prepare'); (p/'api_recheck_source_pins.json').write_bytes(subprocess.check_output([sys.executable,'-B',str(p/'verify_f06.py'),'--inventory'],timeout=45))"
+python -B .cvf/runtime/r169-f06-prepare/verify_f06_api_recheck.py --tranche CCMAI-RUNTIME-169 --dispatch-commit <released-head> --baseline-commit <accepted-integrated-ancestor> --packet-path docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md --packet-sha256 <active-packet-sha256> --spec-path docs/specs/CR7_F06_PER_RUN_OUTPUT_SCHEDULING_2026-12-04.md --spec-sha256 a82ffa02fc0276447cf97a48c97ebe6f51a2e19cadb249d3ce495124bd538b1e --seed-sha256 c7de10a64bd4f3ae4ee73944037c8755b3279b3e76600ff182859f2c2744e65a --harness-sha256 <reviewed-adapter-sha256> --source-sha256 <frozen-candidate-sha256>
+```
+
+The future adapter output is `api-recheck-<owner>/receipt.json` under ignored runtime with an exclusive `api-recheck.lock`. Preserve original historical locks and receipts. A focused green leaf closes only the invalid-legacy fixture observation paired with retained evidence. It does not imply combined F06 or CR7 acceptance.

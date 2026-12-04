@@ -1,20 +1,20 @@
-# R169 F06 final fixture repair and integrated verification
+# R169 F06 legacy fixture and durable UI continuation
 
-Status: BLOCKED_WITH_REASON
+Status: ACTIVE
 Tranche: CCMAI-RUNTIME-169
 Risk: R2
-Worker: Assigned R169 notification fixture REPAIR_WORKER
+Worker: Assigned R169 legacy fixture REPAIR_WORKER
 Reviewer: Independent R169 R2 REVIEWER
 Commit steward and closer: Root
 workOrderStatusGrammar: cvf.workOrderStatusGrammar@1.0.0
 
-This BLOCKED action grants no further implementation or runtime effects. Integrated base `7d09f58950253394dd3acd42c9f5ec45aff8104c` contains original immutable R169 seed first committed `e1f060acc5302aa04ef47f2233ae2bd2e45d4a99`, original F06 source material `465ffbc565a85fdd9a08273e3a6dec8b872b1b61`, scoped R172 UTC precision and scoped R170 invitation acceptance. The 457-entry integrated backend/frontend inventory is archived as `docs/reviews/probes/r169_f06_20261204/final_repair_baseline.json` SHA `4e565f6e1060f4722ea91fca42894286a6816b94d7d4fead0d91c486226c3d59`. Preserve seven repair history entries, original compiled/launch failures, R169 native failure and UNKNOWN operands. Historical native receipt raw SHA-256 `3044433775fc3d42acbaa48f9daed31e2946cf3b61302f4997c8491e81e04daf` is retained under `docs/reviews/probes/r169_f06_20261204/worker_native_only_receipt.json`. No new product or dependency edits.
+No source or runtime before exact independent action review, activation, gates, committed continuity and separate Root releases. Integrated base `a4ccc51a50042e0bc72fab38ec88c2734035e12e` contains original immutable R169 seed and all prior failures. The exact 457-input baseline `docs/reviews/probes/r169_f06_20261204/legacy_successor_baseline.json` SHA `016e4148283c6b228d5fbaad86b9f81f47626cff0eb65f42a108c74ae5ba8970` matches `final_repair_source_pins.json`. Retained final native receipt SHA `f20d48d5e99409b01cec865875b9db9a3ac638824972f6ec42e6a67548bccd0d` records notifications 40/40, engine 21/21, API one failed leaf and parent; all owned fixture resources absent. The UI owner exited without a receipt: one Vitest opportunity charged, actual test and typecheck outcomes UNKNOWN. Preserve all eight repair records, original evidence and cumulative UNKNOWNs.
 
-Worker edits only `backend/notifications/scheduled_delivery_test.go` and `backend/notifications/dispatcher_delivery_test.go`. Worker-authored retained-source causal analysis `docs/reviews/probes/r169_f06_20261204/final_fixture_causal_worker_analysis.md.txt` SHA `a28115bfed11e9e160317b0e6be14cc6064871a57dd1a571904c7aa9c3402029` identifies stale recipient-only DATA event and connection-global rotation accounting; it does not identify the failed operands or prove the product result. Bind typed connection, recipient and per-recipient ordinal to the same gate; preserve releases and joins, count rotated credential only on that recipient's DATA, and split AUTH, durable receipt ID and marker assertions without removing prior cases or protections. Stop on a product failure for new review.
+Only worker path `backend/api/job_output_schedule_test.go`: in existing `legacy_invalid_schedule_visible` create, require both modern timestamp values, clear `output_at` and `output_at_utc_ms` together for that exact tenant/job, reload and assert raw columns and EffectiveOutputAt nil before enrollment and after unrelated edit. Preserve every existing hold, nil due, reason and privacy assertion. Independent source analysis proves the old fixture clears only the compatibility timestamp after R172 writes the canonical epoch; the failed historical composite operand remains UNKNOWN. No product, schema, notification fixture or other test edits.
 
-The exact verifier `docs/reviews/probes/r169_f06_20261204/verify_f06_final_repair.py.txt` SHA `684dfaa601ebf0e2f1ac247e6241a5f4e5944ab173908565b4d6513504c558c5`, recipe `docs/reviews/probes/r169_f06_20261204/FINAL_REPAIR_VERIFIER_REVIEW.md.txt` SHA `f713bfc783f9d3117dcd5085b4b5ade1d7b71d69d31bd25f470485d49b02ad65`, original matrix `0b4266a5276360604b5828fc3db4ada02736319cef978872ef74a379dbfe9250`, and exact archived baseline bind separate native and UI arms. Candidate fixture diff and inventory require independent review before any runtime; Root releases each arm separately.
+Exact native verifier `verify_f06_api_recheck.py` SHA `358c2adeaba32bebfa7c5fdb292b6af2bf75c1bc81cea37c83cbca939a5fc5cb` and recipe `docs/reviews/probes/r169_f06_20261204/FOCUSED_API_RECHECK_DRAFT.md.txt` SHA `819175d96d471645b33f17e27d01a087df59224341932afd592eea450d347279` pin original source `016e4148283c6b228d5fbaad86b9f81f47626cff0eb65f42a108c74ae5ba8970`, prior receipt `f20d48d5e99409b01cec865875b9db9a3ac638824972f6ec42e6a67548bccd0d`, and one selected Go parent/child. One offline API compile up to 240 seconds, one fresh owned internal MySQL/API fixture with no SMTP, no listener or external calls. Exact candidate and source inventory require independent review before runtime release.
 
-Root allocates at most 45 additional worker and 20 reviewer minutes, nested within original 320/150 ceilings when known; historical cumulative time remains UNKNOWN, no implied remaining capacity. At most one offline compile (240 seconds), one newly owned no-pull internal native fixture (1140 seconds including 300 cleanup, original 14 top-level/62 case matrix and bounded synthetic SMTP/listeners), one guarded offline Vitest (150 seconds), and one originally unspent typecheck (120 seconds). Native and UI outcomes remain separate. UI after native requires classified completed native termination, exact source/binary and known ownership and full cleanup, not simply effectsMatch. If compile fails, UI requires independent classification of every diagnostic as known ordinary, zero fixture effects, unchanged pins and explicit Root UI release; unknown, filtered or truncated output holds UI. Unknown/timeout, effect or guard divergence, pin drift or unsafe cleanup stops dependent work. No retries, real credentials, external services or production data. The recipe provides exact invocation and sanitized receipts.
+Exact durable UI verifier `verify_f06_durable_ui.py` SHA `b39c1c12b098fc708c029b620c948379351bb47d0dc9dc87f07f5791136c867c` pins prior native receipt and same 153 frontend inputs, tools, matrix and guarded offline selector. Use a hidden owned parent, persistent phase journals and a bounded outer owner watchdog. Root records exact Python owner PID/start and Node direct descendants with reviewed phase argv before and after, including a possible suspended child before job assignment; on timeout or recovery, kill and reap only validated owned PIDs and verify absence before any further effect. At most one Vitest and one typecheck, each with bounded captured diagnostics; retain prior unknown UI owner reservation and do not infer its subprocess usage. Root separately releases native and UI arms, independently once source frozen and reviewed. Owner allocates incremental maximum 45 worker and 20 reviewer minutes, original cumulative totals UNKNOWN and no budget reset. Stop on unknown diagnostics, ownership, cleanup, source drift, unsafe effect, guard or timeout. No retries, real recipients, production data, external providers, installs or browser.
 
 ## Gate-To-Role Closeability Contract
 
@@ -34,7 +34,7 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
 | pre_implementation_autorun | IMPLEMENTATION | implementation-worker | IMPLEMENTATION | seed-path acknowledgment, pinned candidate and authorized attempt | EXACT_PATHS | commit-steward | MATERIAL_COMMIT | dispatch_continuity |
 | worker_return_fast | WORKER_RETURN | implementation-worker | WORKER_RETURN | scoped API, engine, notifications, forms and exact case receipts | EXACT_PATHS | commit-steward | MATERIAL_COMMIT | focused_checker_tests,adif_integrity,pre_implementation_autorun |
 | reviewer_fast | REVIEW | reviewer | REVIEW | independent timezone, outcome, crash and edit ordering, F01/F03/F05 integration | EXACT_PATHS | commit-steward | MATERIAL_COMMIT | worker_return_fast |
-| pre_commit | PRE_MATERIAL_COMMIT | reviewer | PRE_MATERIAL_COMMIT | two fixture paths, exact verified R169 evidence and unchanged product source | EXACT_PATHS | commit-steward | MATERIAL_COMMIT | reviewer_fast |
+| pre_commit | PRE_MATERIAL_COMMIT | reviewer | PRE_MATERIAL_COMMIT | one API fixture path, exact verified R169 evidence and unchanged product source | EXACT_PATHS | commit-steward | MATERIAL_COMMIT | reviewer_fast |
 | terminal_completion_review | POST_MATERIAL | reviewer | POST_MATERIAL | separate native and UI results and CR7 remainder | EXACT_PATHS | commit-steward | CONTINUITY_COMMIT | pre_commit |
 | continuity | CONTINUITY_COMMIT | session-sync-steward | CONTINUITY_COMMIT | R169 handoff, status, index and catalog | EXACT_PATHS | session-sync-steward | CONTINUITY_COMMIT | terminal_completion_review |
 | committed_range_closure | POST_MATERIAL_CLOSURE | reviewer | POST_MATERIAL_CLOSURE | exact R169 committed range and scoped claim | EXACT_PATHS | session-sync-steward | CONTINUITY_COMMIT | continuity |
@@ -59,17 +59,17 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
       "decision": "Admit one native-only and one separately gated offline UI evidence arm for unchanged F06 material."
     }
   },
-  "phase": "REVIEW",
+  "phase": "DISPATCH",
   "action": {
-    "kind": "REVIEW",
+    "kind": "IMPLEMENT",
     "selected": [
       "F06"
     ],
-    "owner": "Independent R169 R2 REVIEWER",
-    "output": "docs/reviews/R169_F06_FINAL_NATIVE_INDEPENDENT_ASSESSMENT_2026-12-04.md",
-    "budgetMinutes": 15,
-    "stop": "Stop on source, receipt, evidence, range or cleanup mismatch.",
-    "next": "Preserve unmet result and independently admit bounded focused native and UI continuation."
+    "owner": "Assigned R169 legacy fixture REPAIR_WORKER",
+    "budgetMinutes": 45,
+    "output": "docs/reviews/R169_F06_LEGACY_UI_WORKER_RETURN_2026-12-04.md",
+    "stop": "Stop on source or effect drift, unclassified diagnostics, unknown ownership or cleanup, timeout or cap exhaustion.",
+    "next": "Independently review exact one-file candidate and separately release bounded native and UI verification."
   },
   "rows": [
     {
@@ -208,9 +208,9 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
     {
       "id": "F06",
       "state": "BLOCKED",
-      "gap": "Native notifications and engine passed, API legacy fixture failed; final UI owner left no receipt and subprocess outcomes remain unknown.",
-      "owner": "Root ORCHESTRATOR",
-      "destination": "Review one-case legacy fixture correction and separately bounded durable UI continuation.",
+      "gap": "Native API legacy fixture failed; notification and engine passed; prior UI owner exited without receipt and subprocess effects unknown.",
+      "owner": "Assigned R169 legacy fixture REPAIR_WORKER",
+      "destination": "Review the one fixture change and separately verify focused native and durable UI arms.",
       "evidence": [
         {
           "path": "docs/reviews/probes/r169_f06_20261204/worker_resume_receipt.json",
@@ -238,11 +238,11 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   ],
   "supportingWork": [],
   "conclusions": {
-    "tranche": "BLOCKED",
-    "trancheSummary": "Final fixture repair did not complete F06: native API case failed and UI outcome is unknown.",
+    "tranche": "PENDING",
+    "trancheSummary": "Focused F06 fixture and separate UI verification await review.",
     "trancheEvidence": [],
-    "product": "BLOCKED",
-    "productSummary": "F06 remains held; prior scoped F07 and UTC results stay accepted.",
+    "product": "PENDING",
+    "productSummary": "F06 remains held; previous scoped UTC and F07 outcomes remain accepted.",
     "acceptance": [],
     "owner": "Root ORCHESTRATOR"
   }

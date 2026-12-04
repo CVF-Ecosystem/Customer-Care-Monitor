@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "cvf.repairChainAssessment@1.0.0",
+  "milestoneId": "CR7",
+  "history": [
+    {
+      "path": "docs/reviews/probes/r161_f01_20261203/repair_attempt_unmet_normalized.json",
+      "sha256": "51a0957444b1c81da542607e5ec86900cfff505bac7bb05f6a7a812aec6352b1"
+    },
+    {
+      "path": "docs/reviews/probes/r161_f01_20261203/repair_attempt_resolved_scoped.json",
+      "sha256": "aad2cb646fb25131f3d1847801fd1e3260d2b88ab1d747ec3ab25b18f5ff4c26"
+    },
+    {
+      "path": "docs/reviews/probes/r164_f03_20261204/repair_attempt_unmet.json",
+      "sha256": "f96a29f9a41d414abbac7e0d93bbca38d730fc2dce6f72fa0d8dfd64927a418e"
+    },
+    {
+      "path": "docs/reviews/probes/r166_f03_ui_20261204/repair_attempt_unmet.json",
+      "sha256": "7174c5040f1c4ccbeebba64adf91c2bc2784370cd1951366f3ff3b5071d3e5cc"
+    },
+    {
+      "path": "docs/reviews/probes/r167_f03_identity_20261204/repair_attempt_unmet.json",
+      "sha256": "bf538a17f8e065b6914215a13baa8e00ed540e1a0e7e3769df2459c3a33731b8"
+    },
+    {
+      "path": "docs/reviews/probes/r169_f06_20261204/repair_attempt_02_unmet.json",
+      "sha256": "29861a17dd132abb367927c9ab87e6ab809dde06984c064be48b3eecea1e161f"
+    },
+    {
+      "path": "docs/reviews/probes/r173_f03_20261204/repair_attempt_met.json",
+      "sha256": "f456fe2823bb5a14dc2f9b38b09fdc7ca3db8c97c23987f413d11916cc71de14"
+    },
+    {
+      "path": "docs/reviews/probes/r169_f06_20261204/final_fixture_repair_unmet.json",
+      "sha256": "2041df5b531e05c73d2b5b5037d7dc5d4545b1e9455cf747005706805bacb8a5"
+    }
+  ],
+  "affectedCriteria": [
+    "F01",
+    "F03",
+    "F06"
+  ],
+  "failureBoundary": "Native F06 notification and engine passed; API legacy fixture failed a composite projection assertion with unknown individual operand. UI owner exited without receipt; actual subprocess and typecheck outcomes UNKNOWN.",
+  "observedEvidence": [
+    {
+      "path": "docs/reviews/R169_F06_FINAL_NATIVE_INDEPENDENT_ASSESSMENT_2026-12-04.md",
+      "sha256": "b0b95c56f2503ff5b747526b91ec00e986ea7493a91883d850a3de5060e98539"
+    },
+    {
+      "path": "docs/reviews/R169_F06_FINAL_REPAIR_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+      "sha256": "e425d7707a5db017e23e2f515c9dabc2e571f8d1c91c9e8268324cdb90721a23"
+    }
+  ],
+  "causeStatus": "PROVEN",
+  "causeOrHypothesis": "R172 modern create writes canonical epoch; the legacy fixture clears only the compatibility timestamp, leaving the effective target valid. Historical failed composite operand and UI owner loss remain UNKNOWN.",
+  "remainingChain": [
+    "Independently review exact action, native/UI helpers and integrated 457-input baseline.",
+    "Correct only the existing API legacy fixture and independently review exact candidate.",
+    "Separately release focused native and journaled UI arms, retain all results and unresolved outcomes."
+  ],
+  "discriminator": {
+    "question": "Does a true legacy missing-target row retain the expected hold and do separately journaled offline UI checks pass?",
+    "expected": "A focused native parent/child and independently retained UI outcomes with safe cleanup; no product source changes.",
+    "budgetMinutes": 45
+  },
+  "correctiveAction": "Clear and assert both timestamp representations within the one legacy fixture, then separately verify one native case and durable offline UI.",
+  "owner": "Root ORCHESTRATOR; Assigned R169 legacy fixture REPAIR_WORKER; independent R169 R2 REVIEWER",
+  "cumulativeMinutes": "UNKNOWN",
+  "additionalCeilingMinutes": 45,
+  "stopCondition": "Stop on unknown diagnostics, source or effect drift, guard, timeout, ownership or cleanup uncertainty.",
+  "reopenCondition": "Exact independent review, action activation, gates, continuity commit and separate Root releases.",
+  "disposition": "REPAIR_ADMITTED",
+  "admittedAction": {
+    "kind": "IMPLEMENT",
+    "selected": [
+      "F06"
+    ],
+    "owner": "Assigned R169 legacy fixture REPAIR_WORKER",
+    "output": "docs/reviews/R169_F06_LEGACY_UI_WORKER_RETURN_2026-12-04.md",
+    "packet": {
+      "path": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
+      "sha256": "20104ccbe569dada8629ad95d8e1e31991271a5f9ecb9d834e401a9c0e4e6b23"
+    }
+  },
+  "review": {
+    "reviewer": "Independent R169 R2 REVIEWER",
+    "decision": "ACCEPTED",
+    "evidence": [
+      {
+        "path": "docs/reviews/R169_F06_LEGACY_UI_ACTIVE_INDEPENDENT_REVIEW_2026-12-04.md",
+        "sha256": "b56119be106aaa82bbbf9e01dab83c39e98e127911630289bfb4db705ca0014a"
+      }
+    ]
+  }
+}
