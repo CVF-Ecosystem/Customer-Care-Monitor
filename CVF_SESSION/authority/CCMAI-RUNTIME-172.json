@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0",
+  "trancheId": "CCMAI-RUNTIME-172",
+  "authorityKind": "DISPATCHER_OWNED_F06_UTC_MILLIS_SUCCESSOR",
+  "riskCeiling": "R2",
+  "roles": {
+    "workOrderAuthor": "Root ORCHESTRATOR / WORK_ORDER_AUTHOR",
+    "implementationWorker": "Assigned F06 UTC persistence IMPLEMENTATION_WORKER",
+    "reviewer": "Independent R2 REVIEWER distinct from implementation worker",
+    "commitSteward": "Root COMMIT_STEWARD",
+    "closer": "Root CLOSER / SESSION_SYNC_STEWARD"
+  },
+  "workerAllowedPaths": [
+    "backend/db/models/job.go",
+    "backend/api/handlers/jobs.go",
+    "backend/notifications/job_outputs.go",
+    "backend/notifications/delivery_manifest.go",
+    "backend/api/job_output_absolute_target_test.go"
+  ],
+  "allowedPaths": [
+    "backend/db/models/job.go",
+    "backend/api/handlers/jobs.go",
+    "backend/notifications/job_outputs.go",
+    "backend/notifications/delivery_manifest.go",
+    "backend/api/job_output_absolute_target_test.go",
+    ".cvf/workspace-activation.json",
+    "CVF_SESSION/**",
+    "CVF_SESSION_MEMORY.md",
+    "IMPLEMENTATION_STATUS.json",
+    "docs/INDEX.md",
+    "docs/catalog/ARTIFACT_REGISTRY.json",
+    "docs/milestone-coverage-authority.json",
+    "docs/work_orders/CCMAI_RUNTIME_172_F06_UTC_MILLIS.md",
+    "docs/reviews/R172_F06_*.md",
+    "docs/reviews/probes/r172_f06_20261204/**",
+    "docs/specs/CR7_F06_ABSOLUTE_OUTPUT_TARGET_2026-12-04.md"
+  ],
+  "prohibitedEffects": [
+    "No real production migration, data, credentials, provider, external recipients/network, browser, deployment, publication or retrospective delivery.",
+    "No R169 authority modification, unreviewed paths or reuse of spent fixture resources.",
+    "No source/runtime before independent exact action, immutable seed, gates, continuity commit and Root release.",
+    "Workers do not commit or edit seeds."
+  ],
+  "workOrder": "docs/work_orders/CCMAI_RUNTIME_172_F06_UTC_MILLIS.md",
+  "ownerAuthorization": "Owner explicitly approved optional UTC millisecond representation for new/edited jobs while leaving legacy rows unchanged on 2026-12-04.",
+  "scope": "F06 new and explicitly schedule-edited job output instant persistence through nullable UTC millisecond field; preserve legacy read behavior and existing delivery semantics.",
+  "claimBoundary": "Scoped synthetic application/DB precision and timezone behavior only; no migration or whole F06 completion claim.",
+  "bootstrapException": false
+}
