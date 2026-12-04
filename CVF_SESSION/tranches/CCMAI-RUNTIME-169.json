@@ -96,7 +96,7 @@
   "reviewEvidence": [
     "docs/reviews/R169_F06_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md"
   ],
-  "disposition": "NATIVE_AND_UI_VERIFY_REVIEW_PENDING",
+  "disposition": "F06_NATIVE_DIAGNOSTIC_BLOCKED",
   "freeze": "OPEN",
   "history": [
     "WORK_ORDER",
@@ -106,12 +106,14 @@
     "BUILD",
     "REVIEW_PENDING",
     "CHANGES_REQUIRED",
-    "BUILD"
+    "BUILD",
+    "REVIEW_PENDING",
+    "CHANGES_REQUIRED"
   ],
   "parentTranche": "CCMAI-RUNTIME-168",
-  "status": "BUILD",
-  "phase": "BUILD",
+  "status": "CHANGES_REQUIRED",
+  "phase": "REVIEW",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "ACTIVE",
+  "workOrderStatus": "BLOCKED_WITH_REASON",
   "x-originalBaseCommit": "e1f060acc5302aa04ef47f2233ae2bd2e45d4a99"
 }

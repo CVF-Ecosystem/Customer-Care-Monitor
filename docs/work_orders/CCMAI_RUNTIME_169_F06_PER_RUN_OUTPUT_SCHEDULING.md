@@ -1,6 +1,6 @@
 # R169 F06 separate native and offline UI verification
 
-Status: ACTIVE
+Status: BLOCKED_WITH_REASON
 Tranche: CCMAI-RUNTIME-169
 Risk: R2
 Worker: Assigned R169 backend and frontend IMPLEMENTATION_WORKERs
@@ -69,19 +69,17 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
       "decision": "Admit one native-only and one separately gated offline UI evidence arm for unchanged F06 material."
     }
   },
-  "phase": "DISPATCH",
+  "phase": "REVIEW",
   "action": {
-    "kind": "VERIFY",
+    "kind": "REVIEW",
     "selected": [
       "F06"
     ],
-    "owner": "Assigned R169 backend and frontend IMPLEMENTATION_WORKERs",
+    "owner": "Independent R169 R2 REVIEWER",
     "output": "docs/reviews/R169_F06_NATIVE_AND_UI_WORKER_RETURN_2026-12-04.md",
-    "budgetMinutes": 40,
-    "question": "Do the unchanged R169 Go binaries satisfy the isolated native scheduling matrix, and can the separately gated offline UI diagnostic localize the prior guarded failure and produce the exact form and typecheck evidence?",
-    "stop": "Stop on scope, pins, time, guard, ownership or clearance ambiguity. Retain each observed phase separately; an out-of-scope or ambiguous effect stops dependent work.",
-    "next": "Independent review of native and UI evidence as separate bounded claims.",
-    "sourceBoundary": "No tracked source edits. Use the original 302 pinned R169 backend inputs and retained executables, then exactly 153 independently pinned committed frontend inputs including the two R173-only changes."
+    "budgetMinutes": 15,
+    "stop": "Stop on source, receipt, effect or cleanup mismatch.",
+    "next": "Retain F06 hold and review separately authorized R172 target persistence."
   },
   "rows": [
     {
@@ -220,9 +218,9 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
     {
       "id": "F06",
       "state": "BLOCKED",
-      "gap": "R169 compile passed; two UI launch attempts returned no report, the latest with an unclassified guard denial. Native, typecheck and accepted results are absent.",
+      "gap": "Native VERIFY: API 15/15, engine 21/21, notifications 37/40; two assertions and effect mismatch remain unclassified. UI/typecheck arm not released.",
       "owner": "Assigned R169 backend and frontend IMPLEMENTATION_WORKERs",
-      "destination": "Review immutable native artifacts and separately bounded UI diagnostic before release.",
+      "destination": "Preserve native receipt, diagnose separately and retain F06 hold; R172 is a separate absolute-target slice.",
       "evidence": [
         {
           "path": "docs/reviews/probes/r169_f06_20261204/worker_resume_receipt.json",
@@ -241,13 +239,17 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   ],
   "supportingWork": [],
   "conclusions": {
-    "tranche": "PENDING",
-    "trancheSummary": "R169 native and frontend diagnostic evidence are pending and will be judged independently.",
+    "tranche": "BLOCKED",
+    "trancheSummary": "Native diagnostic has two unclassified failures; UI arm unrun.",
     "trancheEvidence": [],
-    "product": "PENDING",
-    "productSummary": "F06 remains held. R173 F03 and R170 F07 remain separately accounted; no whole CR7 result.",
+    "product": "BLOCKED",
+    "productSummary": "F06 remains blocked and F07 open; F03 scoped repair remains accepted.",
     "acceptance": [],
     "owner": "Root ORCHESTRATOR"
   }
 }
 ```
+
+## Native diagnostic blocked
+
+Retained native VERIFY receipt raw `3044433775fc3d42acbaa48f9daed31e2946cf3b61302f4997c8491e81e04daf` records two unclassified notification assertions and effect mismatch; API/engine selected nodes passed and cleanup was verified. UI arm was not released. This action grants no further effects. The spent diagnostic audit pointer is cleared, all seven repair-history entries remain.

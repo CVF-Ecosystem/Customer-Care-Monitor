@@ -4,11 +4,11 @@ Status: ACTIVE
 
 ## Current State
 
-- Current mode: BUILD
-- Active phase: BUILD
+- Current mode: REVIEW
+- Active phase: REVIEW
 - Active role: Root ORCHESTRATOR / SESSION_SYNC_STEWARD; Sol independent REVIEWER
 - Active tranche: CCMAI-RUNTIME-169
-- Next allowed move: CCMAI-RUNTIME-169 BUILD preparation: independently review the bounded native and UI verification against the settled F03 baseline.
+- Next allowed move: CCMAI-RUNTIME-169 CHANGES_REQUIRED: retain scoped native failures and unrun UI; prepare separately approved R172 UTC target repair.
 - Parked operator checkpoint: OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS
 
 ## Transition acknowledgment
@@ -32,3 +32,7 @@ Root releases the exact no-compile continuation at 5735da7757b4d69e5ea5768a33e66
 No-compile continuation stopped on guard signal before a UI report; no typecheck or native fixture. F06 remains held, actual operation unlocalized. The spent diagnostic audit pointer is cleared; histories retained.
 
 WORK_ORDER_AUTHOR rehydrated scoped F03 terminal `234e71de2488da555a3769cdd20f42868a4b6afd` as current verification base, preserving original R169 base e1f060ac and material 465ffbc. No product source edits or new compile; exact separate native and UI arms require independent action/fixture review, activation and individual Root releases. F06 remains held until evidence is reviewed.
+
+Root releases the reviewed native-only arm at 122aac14205b9ee8eee0b2182b3b57a998aa8874 after exact trusted replay 0a80859ce1406ece0e65faedecc2efdccbaf942c553d73b4dac55533c75f8748. Native verifies its retained binaries and cleanup. Root checks the actual receipt before any separate UI release on the same commit.
+
+One native diagnostic fixture: API 15/15, engine 21/21, notifications 37/40 with two unclassified failures and effect mismatch; cleanup 5/5. UI arm unrun. No new repair history; spent diagnostic audit cleared.

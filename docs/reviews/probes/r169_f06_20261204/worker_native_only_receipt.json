@@ -1,0 +1,658 @@
+{
+  "authorizedExternalRequests": 0,
+  "binaries": {
+    "api.test": "bb39751c362263457c16b2b28801551e48dcb7c4d57670d950217777ab277521",
+    "engine.test": "316c393ba717d13642f6269a2df323d4b046907a99f2326f3cc5526891f67c24",
+    "notifications.test": "8663bd9f65b28058ebe96cfb75773f06f8fac2d444d9c38177edddcac8f96866"
+  },
+  "blockedFrontendReceiptSha256": "a4b8e57187e29f1242619cb420e670f7e234224f3a7bc3f4aa19efae3f673eec",
+  "cleanup": [
+    {
+      "absent": true,
+      "kind": "container",
+      "name": "ccma-r169-f06-e89854c2ee0a-notifications",
+      "removed": true
+    },
+    {
+      "absent": true,
+      "kind": "container",
+      "name": "ccma-r169-f06-e89854c2ee0a-engine",
+      "removed": true
+    },
+    {
+      "absent": true,
+      "kind": "container",
+      "name": "ccma-r169-f06-e89854c2ee0a-api",
+      "removed": true
+    },
+    {
+      "absent": true,
+      "kind": "container",
+      "name": "ccma-r169-f06-e89854c2ee0a-db",
+      "removed": true
+    },
+    {
+      "absent": true,
+      "kind": "network",
+      "name": "ccma-r169-f06-e89854c2ee0a-net",
+      "removed": true
+    }
+  ],
+  "compile": [],
+  "databaseRunArgv": [
+    "run",
+    "--detach",
+    "--name",
+    "ccma-r169-f06-e89854c2ee0a-db",
+    "--label",
+    "cvf.r169.f06-owner=e89854c2ee0a46f9bcaa950a723d8ad8",
+    "--network",
+    "ccma-r169-f06-e89854c2ee0a-net",
+    "--pull",
+    "never",
+    "--tmpfs",
+    "/var/lib/mysql",
+    "--env",
+    "MYSQL_ROOT_PASSWORD",
+    "--env",
+    "MYSQL_PASSWORD",
+    "--env",
+    "MYSQL_USER",
+    "--env",
+    "MYSQL_DATABASE",
+    "mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+    "--skip-log-bin"
+  ],
+  "dispatchCommit": "122aac14205b9ee8eee0b2182b3b57a998aa8874",
+  "error": "Native runner failed the exact F06 matrix",
+  "finishedUtc": "2026-12-04T07:31:27.257466+00:00",
+  "fixture": {
+    "databaseId": "11bf2128770bdc594bbbca04961f0558226d487d57d1f00ab72145659c17486e",
+    "imageId": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+    "internal": true,
+    "networkId": "61fecfc50748291a016b8fb8e949286e066f57691ffd3dce4df5e3a52c6faa14",
+    "publishedPorts": 0,
+    "tmpfs": "/var/lib/mysql"
+  },
+  "fixtureStarts": 1,
+  "frontend": [],
+  "harnessSha256": "c94b0ce28fab846134fe8c3d84cb258b9a17f1f648bc7dc5aac6159bcc6a29ad",
+  "localDocker": {
+    "context": "desktop-linux",
+    "endpoint": "npipe:////./pipe/dockerDesktopLinuxEngine",
+    "overridesUnset": true
+  },
+  "matrixSha256": "0b4266a5276360604b5828fc3db4ada02736319cef978872ef74a379dbfe9250",
+  "nativeSeconds": 42.203,
+  "networkCreateArgv": [
+    "network",
+    "create",
+    "--driver",
+    "bridge",
+    "--internal",
+    "--label",
+    "cvf.r169.f06-owner=e89854c2ee0a46f9bcaa950a723d8ad8",
+    "ccma-r169-f06-e89854c2ee0a-net"
+  ],
+  "originalHarnessSha256": "069f9604ade2c4bcf5c2d46860163c62d45cddde6f511b5e711d2fd0e5524e1d",
+  "ownedResidualsAbsent": true,
+  "owner": "e89854c2ee0a46f9bcaa950a723d8ad8",
+  "packetSha256": "6b44e886cdb6973bde12f6a64bdf714c734b94e03041d3d2e3936d93b6a96b0d",
+  "pass": false,
+  "postPinsMatch": true,
+  "previousReceiptSha256": "eb088d67e3d5bb90b67df86746a3dc8f8d373c54d929ec88bbb752c7e7bc593a",
+  "protectedAfterSha256": "a60afb8565b5737d81a86045a21398484893b8c84065e632f4e73f6a46be290e",
+  "protectedBeforeSha256": "a60afb8565b5737d81a86045a21398484893b8c84065e632f4e73f6a46be290e",
+  "protectedUnchanged": true,
+  "readinessAttempts": 7,
+  "resumeOfAttempt": 2,
+  "runs": [
+    {
+      "caseEffects": [
+        [
+          "disabled_before_claim",
+          0,
+          0,
+          0
+        ],
+        [
+          "recipient_changed_before_claim",
+          0,
+          0,
+          0
+        ],
+        [
+          "claim_before_edit",
+          1,
+          1,
+          0
+        ],
+        [
+          "a_b_a_does_not_resurrect",
+          0,
+          0,
+          0
+        ],
+        [
+          "stale_output_version_no_cancel",
+          0,
+          0,
+          0
+        ],
+        [
+          "edit_failure_rollback",
+          0,
+          0,
+          0
+        ],
+        [
+          "timing_only_edit_preserves_due",
+          0,
+          0,
+          0
+        ]
+      ],
+      "containerExit": 0,
+      "createArgv": [
+        "create",
+        "--name",
+        "ccma-r169-f06-e89854c2ee0a-api",
+        "--label",
+        "cvf.r169.f06-owner=e89854c2ee0a46f9bcaa950a723d8ad8",
+        "--network",
+        "container:11bf2128770bdc594bbbca04961f0558226d487d57d1f00ab72145659c17486e",
+        "--pull",
+        "never",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges:true",
+        "--user",
+        "65532:65532",
+        "--workdir",
+        "/tmp",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,noexec,mode=1777,size=192m",
+        "--mount",
+        "type=bind,source=<owned-bin>,target=/tests,readonly",
+        "--env",
+        "TEST_DB_DSN",
+        "--entrypoint",
+        "/tests/api.test",
+        "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "-test.run=^(TestF06OutputEditCancelsPendingAtomically|TestF06OutputScheduleRoutesAndReadback)$",
+        "-test.v",
+        "-test.count=1",
+        "-test.parallel=1",
+        "-test.timeout=150s"
+      ],
+      "diagnostics": [],
+      "effectsMatch": true,
+      "exact": true,
+      "exit": 0,
+      "expectedCases": [
+        "TestF06OutputEditCancelsPendingAtomically",
+        "TestF06OutputEditCancelsPendingAtomically/a_b_a_does_not_resurrect",
+        "TestF06OutputEditCancelsPendingAtomically/claim_before_edit",
+        "TestF06OutputEditCancelsPendingAtomically/disabled_before_claim",
+        "TestF06OutputEditCancelsPendingAtomically/edit_failure_rollback",
+        "TestF06OutputEditCancelsPendingAtomically/recipient_changed_before_claim",
+        "TestF06OutputEditCancelsPendingAtomically/stale_output_version_no_cancel",
+        "TestF06OutputEditCancelsPendingAtomically/timing_only_edit_preserves_due",
+        "TestF06OutputScheduleRoutesAndReadback",
+        "TestF06OutputScheduleRoutesAndReadback/all_modes_create_edit_reload",
+        "TestF06OutputScheduleRoutesAndReadback/legacy_invalid_schedule_visible",
+        "TestF06OutputScheduleRoutesAndReadback/output_only_does_not_reload_analysis_cron",
+        "TestF06OutputScheduleRoutesAndReadback/partial_update_keeps_tuple",
+        "TestF06OutputScheduleRoutesAndReadback/reject_cross_mode_fields",
+        "TestF06OutputScheduleRoutesAndReadback/workspace_timezone_visible_to_jobs_writer"
+      ],
+      "failedOrSkippedCases": [],
+      "failureCount": 0,
+      "identity": {
+        "binaryMountReadOnly": true,
+        "id": "1a7de3e45bd3581b0e780a146075d0ba0ee69217ba0ce7fdb1a271e829471437",
+        "imageId": "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "networkMode": "container:11bf2128770bdc594bbbca04961f0558226d487d57d1f00ab72145659c17486e",
+        "nonRoot": true,
+        "readonlyRoot": true
+      },
+      "outputSha256": "fbbae179f501f80f35c1aec1ff062acb144f007a650b97afe879b7f91e36cd37",
+      "package": "api",
+      "pass": true,
+      "passedCases": [
+        "TestF06OutputEditCancelsPendingAtomically",
+        "TestF06OutputEditCancelsPendingAtomically/a_b_a_does_not_resurrect",
+        "TestF06OutputEditCancelsPendingAtomically/claim_before_edit",
+        "TestF06OutputEditCancelsPendingAtomically/disabled_before_claim",
+        "TestF06OutputEditCancelsPendingAtomically/edit_failure_rollback",
+        "TestF06OutputEditCancelsPendingAtomically/recipient_changed_before_claim",
+        "TestF06OutputEditCancelsPendingAtomically/stale_output_version_no_cancel",
+        "TestF06OutputEditCancelsPendingAtomically/timing_only_edit_preserves_due",
+        "TestF06OutputScheduleRoutesAndReadback",
+        "TestF06OutputScheduleRoutesAndReadback/all_modes_create_edit_reload",
+        "TestF06OutputScheduleRoutesAndReadback/legacy_invalid_schedule_visible",
+        "TestF06OutputScheduleRoutesAndReadback/output_only_does_not_reload_analysis_cron",
+        "TestF06OutputScheduleRoutesAndReadback/partial_update_keeps_tuple",
+        "TestF06OutputScheduleRoutesAndReadback/reject_cross_mode_fields",
+        "TestF06OutputScheduleRoutesAndReadback/workspace_timezone_visible_to_jobs_writer"
+      ],
+      "retainedSMTP": [],
+      "seconds": 4.859,
+      "sinkReports": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "skipCount": 0,
+      "stderrSha256": "055c94a2bedaaf84ec778cc51938884108fe28e6718c629df96e35c520991d38",
+      "stdoutSha256": "9ebc2c75ad0c4380f8336a62b399fea976c6878f1fb91e9d8ca8f78cb65f3739",
+      "timedOut": false,
+      "unexpectedTestCount": 0,
+      "witnesses": [
+        "claim_winner_keeps_pre_edit_output",
+        "edit_and_cancel_same_transaction",
+        "jobs_writer_reads_workspace_zone",
+        "saved_tuple_validation_and_privacy"
+      ]
+    },
+    {
+      "caseEffects": [],
+      "containerExit": 0,
+      "createArgv": [
+        "create",
+        "--name",
+        "ccma-r169-f06-e89854c2ee0a-engine",
+        "--label",
+        "cvf.r169.f06-owner=e89854c2ee0a46f9bcaa950a723d8ad8",
+        "--network",
+        "container:11bf2128770bdc594bbbca04961f0558226d487d57d1f00ab72145659c17486e",
+        "--pull",
+        "never",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges:true",
+        "--user",
+        "65532:65532",
+        "--workdir",
+        "/tmp",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,noexec,mode=1777,size=192m",
+        "--mount",
+        "type=bind,source=<owned-bin>,target=/tests,readonly",
+        "--env",
+        "TEST_DB_DSN",
+        "--entrypoint",
+        "/tests/engine.test",
+        "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "-test.run=^(TestCancelAfterPartialProgressDoesNotNotify|TestF06SchedulerDueTaskLifecycle|TestF06TerminalDeliveryEnrollment|TestOrdinaryRunFailuresKeepCheckpoint|TestOrdinaryRunTerminalWriteFailure)$",
+        "-test.v",
+        "-test.count=1",
+        "-test.parallel=1",
+        "-test.timeout=200s"
+      ],
+      "diagnostics": [],
+      "effectsMatch": true,
+      "exact": true,
+      "exit": 0,
+      "expectedCases": [
+        "TestCancelAfterPartialProgressDoesNotNotify",
+        "TestF06SchedulerDueTaskLifecycle",
+        "TestF06SchedulerDueTaskLifecycle/analysis_reload_leaves_delivery_task",
+        "TestF06SchedulerDueTaskLifecycle/repeat_tick_bounded",
+        "TestF06SchedulerDueTaskLifecycle/shutdown_stops_new_claims",
+        "TestF06SchedulerDueTaskLifecycle/startup_once",
+        "TestF06TerminalDeliveryEnrollment",
+        "TestF06TerminalDeliveryEnrollment/enqueue_failure_rolls_back_terminal",
+        "TestF06TerminalDeliveryEnrollment/known_commit_readback_no_duplicate",
+        "TestF06TerminalDeliveryEnrollment/legacy_invalid_enrollment_hold",
+        "TestF06TerminalDeliveryEnrollment/legacy_rows_not_backfilled",
+        "TestF06TerminalDeliveryEnrollment/no_work_or_cancelled",
+        "TestF06TerminalDeliveryEnrollment/ordinary_and_explicit_success",
+        "TestF06TerminalDeliveryEnrollment/published_partial",
+        "TestOrdinaryRunFailuresKeepCheckpoint",
+        "TestOrdinaryRunFailuresKeepCheckpoint/batch=false",
+        "TestOrdinaryRunFailuresKeepCheckpoint/batch=true",
+        "TestOrdinaryRunTerminalWriteFailure",
+        "TestOrdinaryRunTerminalWriteFailure/control",
+        "TestOrdinaryRunTerminalWriteFailure/job-row-missing",
+        "TestOrdinaryRunTerminalWriteFailure/job-write-error"
+      ],
+      "failedOrSkippedCases": [],
+      "failureCount": 0,
+      "identity": {
+        "binaryMountReadOnly": true,
+        "id": "fd357d0ba2f2d702ab5c6d12792624fae8161e75ee9142ac3c21e22b6c72a2ad",
+        "imageId": "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "networkMode": "container:11bf2128770bdc594bbbca04961f0558226d487d57d1f00ab72145659c17486e",
+        "nonRoot": true,
+        "readonlyRoot": true
+      },
+      "outputSha256": "7287b967eab05ff844cc79ab00cccd649708b8fc3c53252d6fd213a6bd53e00e",
+      "package": "engine",
+      "pass": true,
+      "passedCases": [
+        "TestCancelAfterPartialProgressDoesNotNotify",
+        "TestF06SchedulerDueTaskLifecycle",
+        "TestF06SchedulerDueTaskLifecycle/analysis_reload_leaves_delivery_task",
+        "TestF06SchedulerDueTaskLifecycle/repeat_tick_bounded",
+        "TestF06SchedulerDueTaskLifecycle/shutdown_stops_new_claims",
+        "TestF06SchedulerDueTaskLifecycle/startup_once",
+        "TestF06TerminalDeliveryEnrollment",
+        "TestF06TerminalDeliveryEnrollment/enqueue_failure_rolls_back_terminal",
+        "TestF06TerminalDeliveryEnrollment/known_commit_readback_no_duplicate",
+        "TestF06TerminalDeliveryEnrollment/legacy_invalid_enrollment_hold",
+        "TestF06TerminalDeliveryEnrollment/legacy_rows_not_backfilled",
+        "TestF06TerminalDeliveryEnrollment/no_work_or_cancelled",
+        "TestF06TerminalDeliveryEnrollment/ordinary_and_explicit_success",
+        "TestF06TerminalDeliveryEnrollment/published_partial",
+        "TestOrdinaryRunFailuresKeepCheckpoint",
+        "TestOrdinaryRunFailuresKeepCheckpoint/batch=false",
+        "TestOrdinaryRunFailuresKeepCheckpoint/batch=true",
+        "TestOrdinaryRunTerminalWriteFailure",
+        "TestOrdinaryRunTerminalWriteFailure/control",
+        "TestOrdinaryRunTerminalWriteFailure/job-row-missing",
+        "TestOrdinaryRunTerminalWriteFailure/job-write-error"
+      ],
+      "retainedSMTP": [],
+      "seconds": 13.39,
+      "sinkReports": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "skipCount": 0,
+      "stderrSha256": "d72a7d46f5e1b5cb32e06796040663a5dd4daaf8cee7b949e89569217ae96536",
+      "stdoutSha256": "3057a072cbd4f6e6d5e6cd58ac14264cff7a3faaafaca76ec58c5f5f262209d0",
+      "timedOut": false,
+      "unexpectedTestCount": 0,
+      "witnesses": [
+        "atomic_fault_and_commit_readback",
+        "finalizer_enrolls_exact_results_and_checkpoint",
+        "startup_due_task_and_shutdown"
+      ]
+    },
+    {
+      "caseEffects": [
+        [
+          "instant_due",
+          1,
+          1,
+          0
+        ],
+        [
+          "one_time_due",
+          1,
+          1,
+          0
+        ],
+        [
+          "two_runs_same_cron_tick",
+          2,
+          2,
+          0
+        ],
+        [
+          "startup_pending_only_once",
+          1,
+          1,
+          2
+        ],
+        [
+          "known_unsent_one_catchup",
+          2,
+          1,
+          0
+        ],
+        [
+          "sent_sending_unknown_are_not_replayed",
+          2,
+          1,
+          0
+        ],
+        [
+          "two_workers_one_claim",
+          1,
+          1,
+          0
+        ],
+        [
+          "notified_only_after_all",
+          2,
+          1,
+          0
+        ],
+        [
+          "missing_parent_or_result_holds",
+          0,
+          0,
+          0
+        ],
+        [
+          "template_changed_cancels",
+          0,
+          0,
+          0
+        ],
+        [
+          "expired_uncertain_claim_holds",
+          0,
+          0,
+          0
+        ],
+        [
+          "legacy_failed_receipt_excluded",
+          0,
+          0,
+          0
+        ]
+      ],
+      "containerExit": 1,
+      "createArgv": [
+        "create",
+        "--name",
+        "ccma-r169-f06-e89854c2ee0a-notifications",
+        "--label",
+        "cvf.r169.f06-owner=e89854c2ee0a46f9bcaa950a723d8ad8",
+        "--network",
+        "container:11bf2128770bdc594bbbca04961f0558226d487d57d1f00ab72145659c17486e",
+        "--pull",
+        "never",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges:true",
+        "--user",
+        "65532:65532",
+        "--workdir",
+        "/tmp",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,noexec,mode=1777,size=192m",
+        "--mount",
+        "type=bind,source=<owned-bin>,target=/tests,readonly",
+        "--env",
+        "TEST_DB_DSN",
+        "--entrypoint",
+        "/tests/notifications.test",
+        "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "-test.run=^(TestF06OutputScheduleClock|TestF06ScheduledDeliveryCampaign|TestR091DeliveryClaimsOutputOnceUnderConcurrentNotify|TestR091DeliveryRejectsConfigChangeAndLeavesAllFailedUnnotified|TestR091DeliveryUnknownAndCrashLeftSendingAreNotRetried|TestR161OutputDeliverySMTP|TestR161OutputProjectionAndMerge)$",
+        "-test.v",
+        "-test.count=1",
+        "-test.parallel=1",
+        "-test.timeout=300s"
+      ],
+      "diagnostics": [
+        {
+          "category": "TEST_ASSERTION_LOCATION",
+          "line": 523,
+          "path": "backend/notifications/scheduled_delivery_test.go",
+          "test": "TestF06ScheduledDeliveryCampaign/catchup_consumed_at_claim"
+        },
+        {
+          "category": "TEST_ASSERTION_LOCATION",
+          "line": 583,
+          "path": "backend/notifications/scheduled_delivery_test.go",
+          "test": "TestF06ScheduledDeliveryCampaign/stable_ids_rotation_reorder"
+        }
+      ],
+      "effectsMatch": false,
+      "exact": false,
+      "exit": 1,
+      "expectedCases": [
+        "TestF06OutputScheduleClock",
+        "TestF06OutputScheduleClock/cron_at_boundary",
+        "TestF06OutputScheduleClock/cron_before_boundary",
+        "TestF06OutputScheduleClock/dst_gap",
+        "TestF06OutputScheduleClock/dst_overlap",
+        "TestF06OutputScheduleClock/instant_at_completion",
+        "TestF06OutputScheduleClock/invalid_zone_or_read_failure",
+        "TestF06OutputScheduleClock/no_occurrence",
+        "TestF06OutputScheduleClock/one_time_future",
+        "TestF06OutputScheduleClock/one_time_past",
+        "TestF06OutputScheduleClock/reject_invalid_grammar",
+        "TestF06OutputScheduleClock/workspace_midnight",
+        "TestF06ScheduledDeliveryCampaign",
+        "TestF06ScheduledDeliveryCampaign/catchup_consumed_at_claim",
+        "TestF06ScheduledDeliveryCampaign/expired_uncertain_claim_holds",
+        "TestF06ScheduledDeliveryCampaign/instant_due",
+        "TestF06ScheduledDeliveryCampaign/known_unsent_one_catchup",
+        "TestF06ScheduledDeliveryCampaign/legacy_failed_receipt_excluded",
+        "TestF06ScheduledDeliveryCampaign/missing_parent_or_result_holds",
+        "TestF06ScheduledDeliveryCampaign/notified_only_after_all",
+        "TestF06ScheduledDeliveryCampaign/one_time_due",
+        "TestF06ScheduledDeliveryCampaign/sent_sending_unknown_are_not_replayed",
+        "TestF06ScheduledDeliveryCampaign/stable_ids_rotation_reorder",
+        "TestF06ScheduledDeliveryCampaign/startup_pending_only_once",
+        "TestF06ScheduledDeliveryCampaign/template_changed_cancels",
+        "TestF06ScheduledDeliveryCampaign/two_runs_same_cron_tick",
+        "TestF06ScheduledDeliveryCampaign/two_workers_one_claim",
+        "TestR091DeliveryClaimsOutputOnceUnderConcurrentNotify",
+        "TestR091DeliveryRejectsConfigChangeAndLeavesAllFailedUnnotified",
+        "TestR091DeliveryUnknownAndCrashLeftSendingAreNotRetried",
+        "TestR161OutputDeliverySMTP",
+        "TestR161OutputProjectionAndMerge",
+        "TestR161OutputProjectionAndMerge/changed_identity",
+        "TestR161OutputProjectionAndMerge/clear_required_password",
+        "TestR161OutputProjectionAndMerge/duplicate",
+        "TestR161OutputProjectionAndMerge/keep_with_explicit_null_secret",
+        "TestR161OutputProjectionAndMerge/malformed_array",
+        "TestR161OutputProjectionAndMerge/replace_with_mask",
+        "TestR161OutputProjectionAndMerge/stale",
+        "TestR161OutputProjectionAndMerge/unknown"
+      ],
+      "failedOrSkippedCases": [
+        "TestF06ScheduledDeliveryCampaign",
+        "TestF06ScheduledDeliveryCampaign/catchup_consumed_at_claim",
+        "TestF06ScheduledDeliveryCampaign/stable_ids_rotation_reorder"
+      ],
+      "failureCount": 3,
+      "identity": {
+        "binaryMountReadOnly": true,
+        "id": "af2588c0e820ee4ba148316bda5b49e86d4879588ed998084d51bb18d56ed414",
+        "imageId": "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "networkMode": "container:11bf2128770bdc594bbbca04961f0558226d487d57d1f00ab72145659c17486e",
+        "nonRoot": true,
+        "readonlyRoot": true
+      },
+      "outputSha256": "4bbd0e5b20ab4f6315a609e71bd2a37f83de75e95f146c6b5eb082dd889fb000",
+      "package": "notifications",
+      "pass": false,
+      "passedCases": [
+        "TestF06OutputScheduleClock",
+        "TestF06OutputScheduleClock/cron_at_boundary",
+        "TestF06OutputScheduleClock/cron_before_boundary",
+        "TestF06OutputScheduleClock/dst_gap",
+        "TestF06OutputScheduleClock/dst_overlap",
+        "TestF06OutputScheduleClock/instant_at_completion",
+        "TestF06OutputScheduleClock/invalid_zone_or_read_failure",
+        "TestF06OutputScheduleClock/no_occurrence",
+        "TestF06OutputScheduleClock/one_time_future",
+        "TestF06OutputScheduleClock/one_time_past",
+        "TestF06OutputScheduleClock/reject_invalid_grammar",
+        "TestF06OutputScheduleClock/workspace_midnight",
+        "TestF06ScheduledDeliveryCampaign/expired_uncertain_claim_holds",
+        "TestF06ScheduledDeliveryCampaign/instant_due",
+        "TestF06ScheduledDeliveryCampaign/known_unsent_one_catchup",
+        "TestF06ScheduledDeliveryCampaign/legacy_failed_receipt_excluded",
+        "TestF06ScheduledDeliveryCampaign/missing_parent_or_result_holds",
+        "TestF06ScheduledDeliveryCampaign/notified_only_after_all",
+        "TestF06ScheduledDeliveryCampaign/one_time_due",
+        "TestF06ScheduledDeliveryCampaign/sent_sending_unknown_are_not_replayed",
+        "TestF06ScheduledDeliveryCampaign/startup_pending_only_once",
+        "TestF06ScheduledDeliveryCampaign/template_changed_cancels",
+        "TestF06ScheduledDeliveryCampaign/two_runs_same_cron_tick",
+        "TestF06ScheduledDeliveryCampaign/two_workers_one_claim",
+        "TestR091DeliveryClaimsOutputOnceUnderConcurrentNotify",
+        "TestR091DeliveryRejectsConfigChangeAndLeavesAllFailedUnnotified",
+        "TestR091DeliveryUnknownAndCrashLeftSendingAreNotRetried",
+        "TestR161OutputDeliverySMTP",
+        "TestR161OutputProjectionAndMerge",
+        "TestR161OutputProjectionAndMerge/changed_identity",
+        "TestR161OutputProjectionAndMerge/clear_required_password",
+        "TestR161OutputProjectionAndMerge/duplicate",
+        "TestR161OutputProjectionAndMerge/keep_with_explicit_null_secret",
+        "TestR161OutputProjectionAndMerge/malformed_array",
+        "TestR161OutputProjectionAndMerge/replace_with_mask",
+        "TestR161OutputProjectionAndMerge/stale",
+        "TestR161OutputProjectionAndMerge/unknown"
+      ],
+      "retainedSMTP": [
+        [
+          "TestR091DeliveryUnknownAndCrashLeftSendingAreNotRetried",
+          2,
+          0
+        ],
+        [
+          "TestR091DeliveryUnknownAndCrashLeftSendingAreNotRetried",
+          1,
+          1
+        ],
+        [
+          "TestR091DeliveryClaimsOutputOnceUnderConcurrentNotify",
+          1,
+          1
+        ],
+        [
+          "TestR161OutputDeliverySMTP",
+          1,
+          4
+        ]
+      ],
+      "seconds": 9.375,
+      "sinkReports": [
+        [
+          1,
+          1,
+          15
+        ]
+      ],
+      "skipCount": 0,
+      "stderrSha256": "a35b2d3161e82ea631d351d6943f72f60e6f1bae4c258545e3e51fd75b3a83d0",
+      "stdoutSha256": "19ee1250afaaef05417a61879c287cde5cc3e06b55b66c6e97cbfb9f60e5ec74",
+      "timedOut": false,
+      "unexpectedTestCount": 0,
+      "witnesses": [
+        "elapsed_claim_and_edit_hold_proof",
+        "marker_waits_for_all_and_repairs_without_send",
+        "two_runs_keep_same_tick_independent",
+        "unknown_and_legacy_never_send",
+        "utc_clock_workspace_dst"
+      ]
+    }
+  ],
+  "scope": "F06_NATIVE_APPLICATION_ONLY",
+  "seedSha256": "c7de10a64bd4f3ae4ee73944037c8755b3279b3e76600ff182859f2c2744e65a",
+  "sourceFileCount": 302,
+  "sourcePinsSha256": "86e0cc930d0a11932a896d74de1cabd88b66fa4d9f7e2c1613d74c5924210bc7",
+  "specSha256": "a82ffa02fc0276447cf97a48c97ebe6f51a2e19cadb249d3ce495124bd538b1e",
+  "startedUtc": "2026-12-04T07:30:42.765273+00:00",
+  "tranche": "CCMAI-RUNTIME-169"
+}

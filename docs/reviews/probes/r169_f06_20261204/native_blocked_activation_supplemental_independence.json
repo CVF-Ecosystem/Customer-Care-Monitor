@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
+    "sha256": "e6434d54bb863f4feb24ef2867422ca5b74ccf5a48f5afeacd5aa18752811b70",
+    "criteria": [
+      "F06"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-169.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "Independent of implementation and verification workers. Reviewed exact scoped native failure and the ineligible UI action, preserved prior repair history and audited BLOCKED continuity. No reviewer product or fixture effects.",
+  "evidence": {
+    "path": "docs/reviews/R169_F06_NATIVE_ONLY_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+    "sha256": "14375ed07c81a2bf8fdd1e27f881a618ea7db72e3cd2b4f3ec45a1d5ab5fa7e9"
+  }
+}
