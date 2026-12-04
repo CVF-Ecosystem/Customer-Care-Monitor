@@ -1,6 +1,6 @@
 # R163 F02 repair and R116 historical compatibility successor
 
-Status: ACTIVE
+Status: CLOSED
 Tranche: CCMAI-RUNTIME-163
 Risk: R2
 Worker: Sol 6.2 Medium IMPLEMENTATION_WORKER
@@ -82,17 +82,17 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
       "decision": "Admit bounded scope and retain ownership of remaining criteria"
     }
   },
-  "phase": "DISPATCH",
+  "phase": "REVIEW",
   "action": {
-    "kind": "IMPLEMENT",
+    "kind": "REVIEW",
     "selected": [
       "F02"
     ],
-    "owner": "Sol 6.2 Medium IMPLEMENTATION_WORKER",
-    "output": "docs/reviews/R163_F02_R116_WORKER_RETURN_2026-12-04.md",
+    "owner": "Sol 6.2 High independent REVIEWER",
+    "output": "docs/reviews/R163_F02_R116_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
     "budgetMinutes": 15,
-    "stop": "Stop on unsafe isolation, pin mismatch, unexpected failure, missing capacity or timing, scope drift or cleanup uncertainty; no retry.",
-    "next": "Independent R2 review of exact source, native outcomes and cleanup before any acceptance."
+    "stop": "Stop on source, test, evidence, range or cleanup mismatch.",
+    "next": "Retain F02 scoped result and prepare F03 under independent authority."
   },
   "rows": [
     {
@@ -110,14 +110,18 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
     },
     {
       "id": "F02",
-      "state": "IMPLEMENTED_UNPROVED",
-      "gap": "R162 attempt 3 reproduced 500 with unclassified 3569/HY000; exact statement and stage unknown. No repair applied.",
+      "state": "VERIFIED",
+      "gap": "Scoped F02 application and named R116 compatibility accepted; original failing statement remains unknown.",
       "owner": "Root ORCHESTRATOR",
-      "destination": "Review and activate one bounded lock-source repair and combined synthetic native verification.",
+      "destination": "Preserve committed material and integrate with future CR7 work.",
       "evidence": [
         {
-          "path": "docs/reviews/R162_F02_FINAL_CONDITIONAL_BLOCKED_INDEPENDENT_REVIEW_2026-12-03.md",
-          "sha256": "8e829df70332528f613cb6a19fd938d56b9caa923d1b7d5f2e65b4771c8485d4"
+          "path": "docs/reviews/R163_F02_R116_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+          "sha256": "06dce2f2ee1f3fd74f32a3a1af9eb243040a8ed35b37ddcaf2c2f0ea1fca77be"
+        },
+        {
+          "path": "docs/reviews/R163_F02_R116_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+          "sha256": "37d69a7d6aa3e8ff1dc6d4efdee3913b4890bd3bdc607fd525e5562364be1f50"
         }
       ]
     },
@@ -164,13 +168,26 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   ],
   "supportingWork": [],
   "conclusions": {
-    "tranche": "PENDING",
-    "trancheSummary": "Successor draft; independent review and activation pending.",
-    "trancheEvidence": [],
-    "product": "PENDING",
-    "productSummary": "F02–F07 remain open; F01 accepted only within scoped evidence.",
+    "tranche": "COMPLETE",
+    "trancheSummary": "F02 scoped material and named R116 tests independently accepted and committed.",
+    "trancheEvidence": [
+      {
+        "path": "docs/reviews/R163_F02_R116_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+        "sha256": "06dce2f2ee1f3fd74f32a3a1af9eb243040a8ed35b37ddcaf2c2f0ea1fca77be"
+      },
+      {
+        "path": "docs/reviews/R163_F02_R116_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+        "sha256": "37d69a7d6aa3e8ff1dc6d4efdee3913b4890bd3bdc607fd525e5562364be1f50"
+      }
+    ],
+    "product": "BLOCKED",
+    "productSummary": "CR7 F03 through F07 remain open and independently owned.",
     "acceptance": [],
     "owner": "Root ORCHESTRATOR"
   }
 }
 ```
+
+## Terminal disposition
+
+Scoped F02 and named R116 synthetic compatibility evidence accepted by independent review at material `f6446d5e71449d1e4309af9df749143292359efb`; independent committed material readback `docs/reviews/R163_F02_R116_COMMITTED_MATERIAL_READBACK_2026-12-04.md` SHA-256 `37d69a7d6aa3e8ff1dc6d4efdee3913b4890bd3bdc607fd525e5562364be1f50`. R162 original 3/3 fixture attempts, frontend failure and repair, setup errno 3064, unclassified 3569 and exact original statement/stage UNKNOWN remain historical facts. Total fixture attempts 4/4, Go compile invocations 2/2. No live governance, production deployment or whole-product acceptance. F03–F07 remain open; proceed to a separately reviewed F03 SPEC and authority.

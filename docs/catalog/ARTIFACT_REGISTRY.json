@@ -4,6 +4,20 @@
   "updatedAt": "2026-12-03",
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
+    {
+      "id": "r163-closed-action-review-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R163_F02_R116_CLOSED_ACTION_INDEPENDENT_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent terminal F02/R116 review action and claim boundary."
+    },
+    {
+      "id": "r163-committed-readback-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R163_F02_R116_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent committed R163 material readback; scoped F02 and R116 evidence."
+    },
       {
         "id": "r163-worker-return-20261204",
         "family": "continuity",

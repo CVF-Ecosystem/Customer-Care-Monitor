@@ -5473,6 +5473,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - Initial F02 worker return blocked after native backend campaign failures.: `docs/reviews/R162_F02_DEMO_RESET_WORKER_RETURN_2026-12-03.md`
 - Independent F02 SPEC and seed preparation review.: `docs/reviews/R162_F02_SPEC_AND_SEED_REVIEW_2026-12-03.md`
 - F02 BUILD preparation pending independent action review and activation.: `CVF_SESSION/tranches/CCMAI-RUNTIME-162.json`
+- Independent terminal F02/R116 review action and claim boundary.: `docs/reviews/R163_F02_R116_CLOSED_ACTION_INDEPENDENT_REVIEW_2026-12-04.md`
+- Independent committed R163 material readback; scoped F02 and R116 evidence.: `docs/reviews/R163_F02_R116_COMMITTED_MATERIAL_READBACK_2026-12-04.md`
 - Independent scoped F02 and R116 material review; final committed readback pending.: `docs/reviews/R163_F02_R116_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md`
 - R163 native scoped tests, SQL controls and fixture cleanup receipt.: `docs/reviews/probes/r163_f02_r116_20261204/worker_native_receipt.json`
 - Committed successor authority for bounded F02 repair and R116 test-only compatibility.: `CVF_SESSION/authority/CCMAI-RUNTIME-163.json`

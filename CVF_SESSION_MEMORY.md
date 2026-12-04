@@ -2,15 +2,15 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R163_F02_R116_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-163", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "FREEZE", "activePhase": "FREEZE", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R163_F02_R116_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-163", "parked": true} -->
 
 ## Current R163 successor — 2026-12-04
 
-- Current mode: BUILD
-- Active phase: BUILD
+- Current mode: FREEZE
+- Active phase: FREEZE
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R163_F02_R116_2026-12-04.md
 
-CCMAI-RUNTIME-163 BUILD preparation: independently review and activate the exact ACTIVE action, pass gates and commit continuity before Root releases the single bounded F02 repair and R116 fixture; preserve all prior attempts and holds.
+CCMAI-RUNTIME-163 terminal committed readback, then CCMAI-RUNTIME-164 F03: independently review and finalize the SPEC, pin the post-R163 baseline, and prepare separate bounded authority before implementation; preserve all prior holds and parked Facebook/Zalo OA.
 
 ## Current R162 fixture cap hard hold — 2026-12-03
 
@@ -265,11 +265,11 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: BUILD
-- Active phase: BUILD
+- Current mode: FREEZE
+- Active phase: FREEZE
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R163_F02_R116_2026-12-04.md
 
-CCMAI-RUNTIME-163 BUILD preparation: independently review and activate the exact ACTIVE action, pass gates and commit continuity before Root releases the single bounded F02 repair and R116 fixture; preserve all prior attempts and holds.
+CCMAI-RUNTIME-163 terminal committed readback, then CCMAI-RUNTIME-164 F03: independently review and finalize the SPEC, pin the post-R163 baseline, and prepare separate bounded authority before implementation; preserve all prior holds and parked Facebook/Zalo OA.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 

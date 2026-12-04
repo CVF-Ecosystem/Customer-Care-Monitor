@@ -52,18 +52,25 @@
   "claimBoundary": "Scoped F02 application and synthetic R116 test evidence only; no live CVF governance, complete product, or release claim.",
   "bootstrapException": false,
   "baseCommit": "0fa2e9659023deb24987f7ac651fb9904eb3f09f",
-  "buildCommit": null,
-  "reviewEvidence": [],
-  "disposition": "ACTIVE_ACTION_PENDING_REVIEW_ACTIVATION_AND_RELEASE",
-  "freeze": "OPEN",
+  "buildCommit": "f6446d5e71449d1e4309af9df749143292359efb",
+  "reviewEvidence": [
+    "docs/reviews/R163_F02_R116_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+    "docs/reviews/R163_F02_R116_COMMITTED_MATERIAL_READBACK_2026-12-04.md"
+  ],
+  "disposition": "REVIEW_PASS",
+  "freeze": "FROZEN",
   "history": [
     "WORK_ORDER",
     "DISPATCH_READY",
-    "BUILD"
+    "BUILD",
+    "REVIEW_PENDING",
+    "REVIEW_PASS",
+    "FROZEN"
   ],
   "parentTranche": "CCMAI-RUNTIME-162",
-  "status": "BUILD",
-  "phase": "BUILD",
+  "status": "FROZEN",
+  "phase": "FREEZE",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "ACTIVE"
+  "workOrderStatus": "CLOSED",
+  "closer": "Root CLOSER / SESSION_SYNC_STEWARD"
 }

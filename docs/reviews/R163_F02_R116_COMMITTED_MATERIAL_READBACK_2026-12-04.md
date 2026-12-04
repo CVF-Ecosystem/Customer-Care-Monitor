@@ -1,0 +1,12 @@
+# R163 F02 and R116 committed material readback
+
+Risk: R2
+Worker: Sol 6.2 Medium IMPLEMENTATION_WORKER
+Reviewer: Sol 6.2 High independent R2 REVIEWER
+Disposition: REVIEW_PASS_COMMITTED_SCOPE
+
+I independently read material commit `f6446d5e71449d1e4309af9df749143292359efb` on the released ACTIVE commit `3e66f2de57327df751a5ee928de64659d6cbcc0d`. Its 21 changed paths contain exactly the 14 admitted product, test, and admin-doc paths plus the scoped continuity and evidence. All 60 paths in the immutable-seed-to-material range are authorized. The seed blob is unchanged. I compared committed blobs to all 283 raw-pinned local Go inputs and all 14 material paths using LF-normalized content for the Git comparison, while matching the local raw hashes against the native and inherited records. The pinned harness, source inventory, native receipt, worker return and independent outcome review also match their committed blobs under the same comparison. The full-range whitespace check flagged CRLF in catalog rows and context markers in archived patches. The product-path whitespace check passed with CRLF recognized. [Scope and input inventory](probes/r163_f02_r116_20261204/source_pins.json)
+
+The scoped F02 product criterion and the two named historical R116 compatibility tests meet the reviewed acceptance conditions. The archived native receipt records the complete focused matrix, both broad 3569/HY000 controls versus passing source-alias controls, exact owned cleanup and zero provider calls. The original unclassified event's actual statement and stage remain unknown. CR7 product acceptance remains pending with F03 through F07 open. Historical failures, consumed budgets, other existing holds and Facebook/Zalo OA parking remain in effect. [Independent outcome review](R163_F02_R116_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md) · [Native receipt](probes/r163_f02_r116_20261204/worker_native_receipt.json)
+
+Trusted local range evaluation from seed `0fa2e9659023deb24987f7ac651fb9904eb3f09f` to material `f6446d5e71449d1e4309af9df749143292359efb` exited 0 with INST, CONT, RANGE, APPL, ROLE, CLAIM and COV PASS. ROUTE was inapplicable. This readback supports review passage for the scoped committed material. Exact CLOSED action review, activation, and committed continuity readback remain required before final closure. [Trusted material range receipt](probes/r163_f02_r116_20261204/material_committed_range_receipt.txt)
