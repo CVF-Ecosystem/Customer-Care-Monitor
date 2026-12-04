@@ -1,0 +1,15 @@
+--- a/backend/api/handlers/demo_provenance.go
++++ b/backend/api/handlers/demo_provenance.go
+@@ -536,8 +536,10 @@
+ 		JOIN %s parent ON parent.id = (CONVERT(refs.reference_id USING %s) COLLATE %s)`,
+ 		column, column, column, column, target, encoding.Charset, encoding.Collation)
+ 	for chunk := range slices.Chunk(ids, demoChunkSize) {
+-		query := demoCurrent(tx.Table(source+" AS src")).Select("src.id").
+-			Joins(join).Where("parent.id IN ?", chunk)
++		// Target parent rows were already locked by the reset. Lock the source
++		// rows explicitly so the JSON table function is not a lock target.
++		query := tx.Table(source+" AS src").Clauses(clause.Locking{Strength: "UPDATE", Table: clause.Table{Name: "src"}}).
++			Select("src.id").Joins(join).Where("parent.id IN ?", chunk)
+ 		if len(allowed) != 0 {
+ 			query = query.Where("src.id NOT IN ?", allowed)
+ 		}

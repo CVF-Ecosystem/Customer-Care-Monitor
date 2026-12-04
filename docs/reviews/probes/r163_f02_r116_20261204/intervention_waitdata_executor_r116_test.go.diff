@@ -1,0 +1,97 @@
+--- a/backend/api/handlers/intervention_waitdata_executor_r116_test.go
++++ b/backend/api/handlers/intervention_waitdata_executor_r116_test.go
+@@ -195,6 +195,30 @@
+ 	return rec.Code
+ }
+ 
++func r116DeleteLegacyDemo(f *r102Fixture) (int, string) {
++	req := httptest.NewRequest(http.MethodDelete, "/api/v1/tenants/"+f.tenant+"/demo/reset", nil)
++	req.Header.Set("Authorization", "Bearer "+f.token[f.owner])
++	req.Header.Set("If-Match", `"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"`)
++	rec := httptest.NewRecorder()
++	f.router.ServeHTTP(rec, req)
++	var body struct {
++		Error string `json:"error"`
++	}
++	if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil {
++		return rec.Code, ""
++	}
++	return rec.Code, body.Error
++}
++
++func r116AssertLegacyDemoPreserved(t *testing.T, f *r102Fixture, s r116Seed, before r116OriginalHistory, settings string) {
++	t.Helper()
++	var tenant models.Tenant
++	r102DB(t, db.DB.Select("settings").Where("id = ?", f.tenant).Take(&tenant).Error)
++	if !reflect.DeepEqual(r116History(t, f, s), before) || tenant.Settings != settings {
++		t.Fatal("legacy demo reset changed marker or original intervention history")
++	}
++}
++
+ func r116RawExecute(f *r102Fixture, actor, caseID, requestID, body string) int {
+ 	req := httptest.NewRequest(http.MethodPost, "/api/v1/tenants/"+f.tenant+"/intervention-cases/"+caseID+"/rerun-requests/"+requestID+"/execute", strings.NewReader(body))
+ 	req.Header.Set("Authorization", "Bearer "+f.token[actor])
+@@ -313,9 +337,13 @@
+ 		}
+ 	}
+ 	r102DB(t, db.DB.Model(&models.Tenant{}).Where("id = ?", f.tenant).Update("settings", `{"is_demo_data":true}`).Error)
+-	if got := r116Delete(f, "/demo/reset"); got != 409 {
+-		t.Fatalf("A8 demo reset got %d", got)
+-	}
++	beforeReset := r116History(t, f, s)
++	var beforeTenant models.Tenant
++	r102DB(t, db.DB.Select("settings").Where("id = ?", f.tenant).Take(&beforeTenant).Error)
++	if status, code := r116DeleteLegacyDemo(f); status != http.StatusConflict || code != "demo_provenance_unavailable" {
++		t.Fatalf("A8 legacy demo reset got %d %q", status, code)
++	}
++	r116AssertLegacyDemoPreserved(t, f, s, beforeReset, beforeTenant.Settings)
+ 	r102DB(t, db.DB.Model(&models.AnalysisSnapshot{}).Where("tenant_id = ? AND id = ?", f.tenant, f.snap).Count(&snaps).Error)
+ 	var original models.AnalysisSnapshot
+ 	r102DB(t, db.DB.Where("tenant_id = ? AND id = ?", f.tenant, f.snap).Take(&original).Error)
+@@ -390,15 +418,41 @@
+ 			r102DB(t, db.DB.Where("id = ?", f.snap).Take(&originalSnapshot).Error)
+ 			r102DB(t, db.DB.Model(&models.Tenant{}).Where("id = ?", f.tenant).Update("settings", `{"is_demo_data":true}`).Error)
+ 			paths := []string{"/jobs/" + f.job, "/jobs/" + f.job + "/runs", "/jobs/" + f.job + "/results", "/channels/" + f.channel, "/channels/" + f.channel + "/conversations", "/demo/reset"}
+-			results := make(chan int, len(paths))
+-			for _, path := range paths { go func(path string) { results <- r116Delete(f, path) }(path) }
++			beforeReset := r116History(t, f, s)
++			var beforeTenant models.Tenant
++			r102DB(t, db.DB.Select("settings").Where("id = ?", f.tenant).Take(&beforeTenant).Error)
++			type deleteResult struct {
++				path   string
++				status int
++				code   string
++			}
++			results := make(chan deleteResult, len(paths))
++			for _, path := range paths {
++				go func(path string) {
++					if path == "/demo/reset" {
++						status, code := r116DeleteLegacyDemo(f)
++						results <- deleteResult{path: path, status: status, code: code}
++						return
++					}
++					results <- deleteResult{path: path, status: r116Delete(f, path)}
++				}(path)
++			}
++			deadline := time.NewTimer(5 * time.Second)
++			defer deadline.Stop()
+ 			for range paths {
+ 				select {
+-				case status := <-results:
+-					if status != 409 { t.Fatalf("blocked destructive endpoint %d", status) }
+-				case <-time.After(5 * time.Second): t.Fatal("destructive endpoint held DB lock over transport")
++				case result := <-results:
++					if result.status != http.StatusConflict {
++						t.Fatalf("blocked destructive endpoint %s got %d", result.path, result.status)
++					}
++					if result.path == "/demo/reset" && result.code != "demo_provenance_unavailable" {
++						t.Fatalf("legacy demo reset got %q", result.code)
++					}
++				case <-deadline.C:
++					t.Fatal("destructive endpoint held DB lock over transport")
+ 				}
+ 			}
++			r116AssertLegacyDemoPreserved(t, f, s, beforeReset, beforeTenant.Settings)
+ 			var afterRun models.JobRun
+ 			var afterSnapshot models.AnalysisSnapshot
+ 			r102DB(t, db.DB.Where("id = ?", f.run).Take(&afterRun).Error)

@@ -4,6 +4,27 @@
   "updatedAt": "2026-12-03",
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
+      {
+        "id": "r163-successor-authority-20261204",
+        "family": "continuity",
+        "path": "CVF_SESSION/authority/CCMAI-RUNTIME-163.json",
+        "status": "ACTIVE",
+        "description": "Committed successor authority for bounded F02 repair and R116 test-only compatibility."
+      },
+  {
+        "id": "r163-successor-tranche-20261204",
+        "family": "continuity",
+        "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-163.json",
+        "status": "ACTIVE",
+        "description": "R163 governed successor tranche in WORK_ORDER."
+      },
+      {
+        "id": "r163-successor-order-20261204",
+        "family": "continuity",
+        "path": "docs/work_orders/CCMAI_RUNTIME_163_F02_R116_SUCCESSOR.md",
+        "status": "ACTIVE",
+        "description": "Draft bounded F02 repair and R116 test-only successor; no execution admitted."
+      },
     {
       "id": "r162-final-blocked-review-20261203",
       "family": "continuity",
@@ -6972,9 +6993,9 @@
     {
       "id": "continuity-initial-handoff",
       "family": "continuity",
-      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R162_F02_2026-12-03.md",
+      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R163_F02_R116_2026-12-04.md",
       "status": "ACTIVE",
-      "description": "Current R162 F02 dispatch preparation handoff."
+      "description": "Current R163 bounded successor work-order handoff."
     },
     {
       "id": "r060-work-order",

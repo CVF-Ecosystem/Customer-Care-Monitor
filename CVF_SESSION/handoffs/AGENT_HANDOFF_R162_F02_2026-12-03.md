@@ -1,6 +1,6 @@
 # R162 F02 safe demo reset
 
-Status: ACTIVE
+Status: BLOCKED_WITH_REASON
 
 ## Current State
 

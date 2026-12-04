@@ -2,7 +2,15 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R162_F02_2026-12-03.md", "activeTranche": "CCMAI-RUNTIME-162", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "WORK_ORDER", "activePhase": "WORK_ORDER", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R163_F02_R116_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-163", "parked": true} -->
+
+## Current R163 successor — 2026-12-04
+
+- Current mode: WORK_ORDER
+- Active phase: WORK_ORDER
+- Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R163_F02_R116_2026-12-04.md
+
+CCMAI-RUNTIME-163 WORK_ORDER: prepare exact combined F02 repair and R116 test-only action, independently review and activate it before any source or fixture effects; preserve R162 3/3 attempts and all holds, with one owner-approved additional fixture.
 
 ## Current R162 fixture cap hard hold — 2026-12-03
 
@@ -257,11 +265,11 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: BUILD
-- Active phase: BUILD
-- Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R162_F02_2026-12-03.md
+- Current mode: WORK_ORDER
+- Active phase: WORK_ORDER
+- Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R163_F02_R116_2026-12-04.md
 
-CCMAI-RUNTIME-162 BUILD_BLOCKED: preserve the 3/3 fixture hard hold; before dependent F02 work obtain static diagnosis of the duplicate-locking-clause hypothesis, independent repair review and owner-approved additional fixture/reviewer budget. Prepare independently scoped F03-F07 designs under the approved roadmap; preserve all prior holds and parked Facebook/Zalo OA.
+CCMAI-RUNTIME-163 WORK_ORDER: prepare exact combined F02 repair and R116 test-only action, independently review and activate it before any source or fixture effects; preserve R162 3/3 attempts and all holds, with one owner-approved additional fixture.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 
