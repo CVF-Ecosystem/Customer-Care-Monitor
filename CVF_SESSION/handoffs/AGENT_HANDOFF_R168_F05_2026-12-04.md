@@ -1,6 +1,6 @@
 # R168 F05 result identity
 
-Status: ACTIVE
+Status: CLOSED
 
 ## Current State
 

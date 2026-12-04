@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
+    "sha256": "94e2bc4728c194d00598eccf3d0e8712ea002eb16b424fd93879657066f91bd5",
+    "criteria": [
+      "F06"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-169.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "F06 is independently scoped with its own local fixtures, held F03 browser behavior untouched, and pinned inherited F01, F03 backend, and F05 behavior. It neither replays historical effects nor closes the remaining criteria.",
+  "evidence": {
+    "path": "docs/reviews/R169_F06_ACTIVE_ACTION_INDEPENDENT_REVIEW_2026-12-04.md",
+    "sha256": "32717fb3dde60ca3348607e8155707f3f228ccc99c7f1ce9a1a438940328a98c"
+  }
+}

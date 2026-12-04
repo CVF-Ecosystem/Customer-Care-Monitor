@@ -1,0 +1,635 @@
+"""F06 local application evidence runner. Execution requires an independently reviewed ACTIVE packet and Root release."""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path, PurePosixPath
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import uuid
+
+
+HERE = Path(__file__).resolve().parent
+RUNTIME = HERE.parent
+ROOT = HERE.parents[2]
+DELEGATE = RUNTIME / "r162-dec4-repair/verify_combined.py"
+DELEGATE_SHA = "f9a428aa6ae4ca845bdda3a62eb699cf4ca268e936072fe21e690a1e0ef93ce8"
+GO = RUNTIME / "toolchain/go/bin/go.exe"
+GO_SHA = "c2f0bc63168a96e854e6e5dd32493cc00a415ddcd4bf94580e302c103b23adfe"
+MATRIX = HERE / "matrix.json"
+SOURCE_PINS = HERE / "source_pins.json"
+OWNER_LABEL = "cvf.r169.f06-owner"
+SCHEMA = "r169f06"
+USER = "r169worker"
+MOUNT_TMP = "rw,nosuid,nodev,noexec,mode=1777,size=192m"
+RUNNER_USER = "65532:65532"
+SHA40 = re.compile(r"[a-f0-9]{40}")
+SHA64 = re.compile(r"[a-f0-9]{64}")
+RUN_LINE = re.compile(r"^=== RUN[ \t]+(Test[A-Za-z0-9_]+(?:/[^\r\n]+)?)$", re.MULTILINE)
+RESULT_LINE = re.compile(r"^[ \t]*--- (PASS|FAIL|SKIP): (Test[A-Za-z0-9_]+(?:/[^\r\n]+)?) \([0-9.]+s\)$", re.MULTILINE)
+CASE_LINE = re.compile(r"^F06-CASE ([a-z0-9_]+) ((?:[0-9]{1,3} ){2}[0-9]{1,3})$", re.MULTILINE)
+LISTENER_LINE = re.compile(r"^F06-SINK ([0-9]{1,2}) ([0-9]{1,2}) ([0-9]{1,2})$", re.MULTILINE)
+RETAINED_LINE = re.compile(r"^F06-RETAINED-SMTP (Test[A-Za-z0-9]+) ([0-9]{1,2}) ([0-9]{1,2})$", re.MULTILINE)
+PACKAGES = ("api", "engine", "notifications")
+WITNESS_LINE = re.compile(r"^F06-WITNESS ([a-z0-9_]+)$", re.MULTILINE)
+DIAGNOSTIC_LINE = re.compile(r"^F06-DIAG ([a-z0-9_]+) ([A-Z_]{1,36})$", re.MULTILINE)
+OUTPUTS = {"api.test", "engine.test", "notifications.test"}
+NODE = Path("C:/nvm4w/nodejs/node.exe")
+NODE_SHA = "39d45b5933f339d3ebdebd76474893dab5d7da1038920f65cf5bbcf0f20f3636"
+FRONTEND = ROOT / "frontend"
+FRONTEND_TOOLS = HERE / "FRONTEND_TOOLS.json"
+OFFLINE = HERE / "offline_frontend.cjs"
+ENTRIES = {"vitest": "vitest/vitest.mjs", "typecheck": "vue-tsc/bin/vue-tsc.js"}
+BUILD_SYSTEM_ENV = {"SYSTEMROOT", "WINDIR", "COMSPEC", "SYSTEMDRIVE", "PATH", "PATHEXT", "TEMP", "TMP",
+                    "USERPROFILE", "LOCALAPPDATA", "APPDATA"}
+
+
+def sha(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def digest(blob: bytes) -> str:
+    return hashlib.sha256(blob).hexdigest()
+
+
+def load_json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def load_helpers():
+    if sha(DELEGATE) != DELEGATE_SHA:
+        raise RuntimeError("Reviewed R163 helpers changed")
+    spec = importlib.util.spec_from_file_location("reviewed_r163_helpers", DELEGATE)
+    if spec is None or spec.loader is None:
+        raise RuntimeError("Reviewed R163 helpers unavailable")
+    sys.dont_write_bytecode = True
+    previous = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(previous)
+    fixture = previous.load_fixture()
+    previous.OWNER_LABEL = fixture.OWNERSHIP = OWNER_LABEL
+    return previous, fixture
+
+
+def source_inventory(previous, fixture):
+    backend = ROOT / "backend"
+    paths = list(backend.rglob("*.go")) + [backend / "go.mod", backend / "go.sum"]
+    fixture.check(all(path.is_file() and not path.is_symlink()
+                      and path.resolve().is_relative_to(backend.resolve()) for path in paths),
+                  "Unsafe Go compiler input")
+    tracked = {path for path in previous.git("ls-files", "-z", "--cached", "--others", "--exclude-standard",
+                                            "--", "backend").split("\0")
+               if path.endswith(".go") or path in {"backend/go.mod", "backend/go.sum"}}
+    fixture.check(tracked == {path.relative_to(ROOT).as_posix() for path in paths},
+                  "Untracked ignored or missing Go compiler inputs")
+    frontend_paths = previous.git("ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "frontend").split("\0")
+    for name in sorted(set(frontend_paths) - {""}):
+        path = ROOT / name
+        fixture.check(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(FRONTEND),
+                      "Unsafe or missing frontend source")
+        paths.append(path)
+    return {path.relative_to(ROOT).as_posix(): sha(path) for path in paths}
+
+
+def frontend_tool_inventory(fixture):
+    install = FRONTEND / "node_modules"
+    roots = {".vite", ".vite-temp", ".tmp"}
+    fixture.check(install.is_dir() and not install.is_symlink(), "Local node_modules unavailable")
+    source = {}
+    for directory, folders, files in os.walk(install):
+        base = Path(directory)
+        if base == install:
+            folders[:] = [name for name in folders if name not in roots]
+        fixture.check(all(not (base / folder).is_symlink() and (base / folder).resolve().is_relative_to(install)
+                          for folder in folders), "Node dependency path escapes local install")
+        for name in files:
+            path = base / name
+            fixture.check(not path.is_symlink() and path.resolve().is_relative_to(install), "Unsafe Node dependency file")
+            source[path.relative_to(install).as_posix()] = sha(path)
+    fixture.check({".package-lock.json", *ENTRIES.values()} <= source.keys(), "Incomplete Node dependency inventory")
+    return source
+
+
+def release_artifact(fixture, value, directory):
+    rel = PurePosixPath(value)
+    where = PurePosixPath(directory)
+    path = ROOT.joinpath(*rel.parts)
+    fixture.check(rel.parent == where and re.fullmatch(r"[A-Za-z0-9_/-]+[.]md", value) is not None
+                  and not path.is_symlink() and path.resolve().is_relative_to(ROOT / directory),
+                  "Wrong release artifact path")
+    return path
+
+
+def release_inputs(previous, fixture, args):
+    fixture.check(Path.cwd().resolve() == ROOT and HERE.is_relative_to(RUNTIME), "Wrong project or verifier directory")
+    fixture.check(bool(SHA40.fullmatch(args.dispatch_commit)) and previous.git("rev-parse", "HEAD").strip() == args.dispatch_commit,
+                  "Dispatch commit drift")
+    fixture.check(args.tranche == "CCMAI-RUNTIME-169", "Unbound R169 tranche")
+    spec = release_artifact(fixture, args.spec_path, "docs/specs")
+    packet = release_artifact(fixture, args.packet_path, "docs/work_orders")
+    seed = ROOT / "CVF_SESSION/authority" / (args.tranche + ".json")
+    pins = {GO: GO_SHA, spec: args.spec_sha256, seed: args.seed_sha256, packet: args.packet_sha256,
+            MATRIX: args.matrix_sha256, HERE / "verify_f06.py": args.harness_sha256, SOURCE_PINS: args.source_sha256,
+            NODE: NODE_SHA, FRONTEND_TOOLS: args.frontend_tools_sha256, OFFLINE: args.frontend_guard_sha256}
+    fixture.check(all(SHA64.fullmatch(want) and path.is_file() and not path.is_symlink() and sha(path) == want
+                      for path, want in pins.items()), "Release byte pin drift")
+    fixture.check(re.findall(r"^Status:.*$", packet.read_text(encoding="utf-8-sig"), re.MULTILINE) == ["Status: ACTIVE"],
+                  "Released F06 work order is not exact ACTIVE")
+    state = load_json(ROOT / "CVF_SESSION/ACTIVE_SESSION_STATE.json")
+    authority = load_json(seed)
+    fixture.check(state.get("currentMode") == "BUILD" and state.get("activePhase") == "BUILD"
+                  and state.get("activeTranche") == args.tranche and authority["trancheId"] == args.tranche
+                  and authority["workOrder"] == args.packet_path, "F06 BUILD authority or continuity is not active")
+    allowed = set(authority["workerAllowedPaths"])
+    changed = set(previous.git("diff", "--name-only", "--no-renames", "-z", "HEAD", "--", "backend", "frontend").split("\0"))
+    changed.update(previous.git("ls-files", "--others", "--exclude-standard", "-z", "--", "backend", "frontend").split("\0"))
+    changed.discard("")
+    fixture.check(changed <= allowed, "Implementation changes exceed the F06 seed")
+    source = source_inventory(previous, fixture)
+    fixture.check(source == load_json(SOURCE_PINS), "Candidate source inventory drift")
+    fixture.check({"backend/api/job_output_schedule_test.go", "backend/engine/scheduled_delivery_test.go",
+                   "backend/notifications/scheduled_delivery_test.go", "frontend/src/__tests__/job-output-schedule.spec.ts"} <= source.keys(), "Candidate fixture source is incomplete")
+    return source
+
+
+def verify_matrix(fixture, matrix):
+    limits = matrix["limits"]
+    tests, effects = matrix["tests"], matrix["effects"]
+    fixture.check(matrix["schemaVersion"] == "ccma.f06.nativeFixtureMatrix@1.0.0"
+                  and set(tests) == set(effects) == set(PACKAGES)
+                  and [len(tests[p]) for p in PACKAGES] == [2, 5, 7]
+                  and [len(effects[p]) for p in PACKAGES] == [7, 0, 14]
+                  and sorted(len(tests) for tests in matrix["frontendTests"].values()) == [6, 8, 8], "Wrong F06 matrix shape")
+    slots = [counts for rows in effects.values() for counts in rows.values()]
+    fixture.check(all(len(row) == 3 and all(type(n) is int and 0 <= n <= 3 for n in row)
+                      and row[1] <= row[0] for row in slots), "Wrong F06 effect counts")
+    fixture.check(sum(row[0] for row in slots) == limits["newSMTP"] == 17
+                  and sum(row[2] for row in slots) == limits["restartChildStarts"] == 2
+                  and sum(row[2] for row in matrix["retainedSMTP"]) == limits["retainedSMTPMax"] == 6
+                  and sum(row[0] for row in matrix["listenerReports"].values()) + len(matrix["retainedSMTP"]) == 6
+                  and max(row[1] for row in matrix["retainedSMTP"]) == limits["listenerPeakMax"] == 2, "F06 effect budget drift")
+    fixture.check(limits["nativeSeconds"] == 1140 and limits["cleanupReserveSeconds"] == 300
+                  and limits["compileSeconds"] == 240 and limits["frontendSeconds"] == 150
+                  and limits["typecheckSeconds"] == 120 and limits["dbReadinessSeconds"] == 60
+                  and limits["nativeSeconds"] - limits["cleanupReserveSeconds"] >=
+                  limits["dbReadinessSeconds"] + sum(limits[p + "RunnerSeconds"] for p in PACKAGES),
+                  "F06 elapsed budget drift")
+
+
+def safe_diagnostics(blob, source):
+    """Return only reviewed compile categories and pinned file coordinates."""
+    rows = []
+    diagnostic = re.compile(r"^(?:\./)?([A-Za-z0-9_./-]+\.go):(\d+):(\d+): (.{1,500})$")
+    package = re.compile(r"^# github\.com/CVF-Ecosystem/Customer-Care-Monitor/backend(?:/([A-Za-z0-9_/-]+))?(?: \[[^\r\n]{1,200}\])?$")
+    package_dir = ""
+    patterns = (
+        ("unused_import", r"imported and not used"),
+        ("unused_variable", r"declared and not used"),
+        ("undefined", r"^undefined:"),
+        ("redeclared", r"redeclared"),
+        ("syntax_error", r"syntax error"),
+        ("type_mismatch", r"cannot use|mismatched types|does not implement"),
+        ("signature_mismatch", r"not enough arguments|too many arguments|assignment mismatch"),
+    )
+    for raw in blob.decode("utf-8", errors="replace").splitlines():
+        context = package.fullmatch(raw)
+        if context:
+            package_dir = context[1] or ""
+        match = diagnostic.fullmatch(raw.replace("\\", "/"))
+        if match:
+            file = "backend/" + match[1]
+            if file not in source and package_dir and "/" not in match[1]:
+                file = f"backend/{package_dir}/{match[1]}"
+            if file not in source or ".." in PurePosixPath(file).parts:
+                continue
+            kind = next((label for label, pattern in patterns if re.search(pattern, match[4])), "other_source_error")
+            rows.append({"path": file, "line": int(match[2]), "column": int(match[3]), "category": kind})
+        elif any(hint in raw for hint in ("module lookup disabled", "module lookup disabled by GOPROXY",
+                                           "import lookup disabled by -mod=readonly", "missing go.sum entry")):
+            rows.append({"category": "offline_dependency_unavailable"})
+        if len(rows) == 20:
+            break
+    return rows
+
+
+def compile_binaries(fixture, output, source, duration, evidence):
+    binaries = output / "bin"
+    binaries.mkdir()
+    telemetry = output / "telemetry"
+    telemetry.mkdir()
+    (telemetry / "mode").write_text("off\n", encoding="ascii")
+    offline = {"GOPROXY": "off", "GOSUMDB": "off", "GOTOOLCHAIN": "local", "GOENV": "off", "GOWORK": "off",
+               "GOFLAGS": "", "GOPRIVATE": "", "GONOPROXY": "none", "GOAUTH": "off", "GOVCS": "*:off",
+               "GOOS": "linux", "GOARCH": "amd64", "CGO_ENABLED": "0", "TEST_TELEMETRY_DIR": str(telemetry)}
+    evidence["offlineBuildEnvironment"] = dict(offline, TEST_TELEMETRY_DIR="<owned-attempt>/telemetry")
+    env = {key: value for key, value in os.environ.items() if key.upper() in BUILD_SYSTEM_ENV}
+    env.update(offline)
+    argv = ["test", "-mod=readonly", "-c", "-o", str(binaries), "./api", "./engine", "./notifications"]
+    shown = [arg if arg != str(binaries) else "<owned-bin>" for arg in argv]
+    record = {"argv": ["pinned_go", *shown], "exit": None, "timedOut": False}
+    evidence["compile"].append(record)
+    started = time.monotonic()
+    try:
+        result = subprocess.run([str(GO), *argv], cwd=ROOT / "backend", env=env,
+                                capture_output=True, timeout=duration, check=False)
+    except subprocess.TimeoutExpired as error:
+        combined = (error.stderr or b"") + (error.stdout or b"")
+        record.update(timedOut=True, seconds=round(time.monotonic() - started, 3), outputSha256=digest(combined),
+                      diagnostics=safe_diagnostics(combined, source))
+        raise
+    combined = result.stderr + result.stdout
+    record.update(exit=result.returncode, seconds=round(time.monotonic() - started, 3),
+                  outputSha256=digest(combined), diagnostics=safe_diagnostics(combined, source))
+    evidence["partialBinaryNames"] = sorted(path.name for path in binaries.iterdir() if path.name in OUTPUTS)
+    fixture.check(result.returncode == 0, "Offline compile returned nonzero")
+    fixture.check({path.name for path in binaries.iterdir()} == OUTPUTS
+                  and all(path.is_file() and not path.is_symlink() for path in binaries.iterdir()), "Unexpected compile output")
+    evidence["binaries"] = {path.name: sha(path) for path in binaries.iterdir()}
+    return binaries
+
+
+def wait_ready(fixture, database, duration):
+    command = ('exec env MYSQL_PWD="$MYSQL_PASSWORD" mysql --protocol=tcp --host=127.0.0.1 '
+               '--user=r169worker --database=r169f06 --batch --skip-column-names --execute="SELECT DATABASE(), VERSION()"')
+    deadline = time.monotonic() + duration
+    attempts = 0
+    while time.monotonic() < deadline:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            break
+        result = fixture.docker("exec", database, "sh", "-c", command, timeout=min(remaining, 5))
+        attempts += 1
+        if result.returncode == 0:
+            fixture.check(result.stdout.strip() == "r169f06\t8.0.46", "Unexpected MySQL schema or version")
+            return attempts
+        fixture.check(result.returncode == 1, "MySQL readiness probe failed to execute")
+        time.sleep(min(1, max(0, deadline - time.monotonic())))
+    raise fixture.VerifyError("Fresh isolated MySQL did not become ready")
+
+
+def protected_digest(fixture, owner):
+    items = {}
+    for kind in ("container", "network"):
+        own = {entry["ID"] for entry in fixture.listing(kind, f"label={OWNER_LABEL}={owner}")}
+        items[kind] = sorted((entry["ID"], entry.get("State", "")) for entry in fixture.listing(kind) if entry["ID"] not in own)
+    return digest(json.dumps(items, sort_keys=True).encode())
+
+
+def verify_runner(fixture, metadata, name, owner, identifier, database_id, binaries, argv, injected):
+    fixture.require_owned(metadata, "container", name, owner)
+    cfg, host = metadata["Config"], metadata["HostConfig"]
+    fixture.check(metadata["Id"] == identifier and metadata["Image"] == fixture.RUNNER
+                  and metadata["State"]["Status"] == "created" and not metadata["State"]["Running"],
+                  "Runner identity or state drift")
+    fixture.check(host["NetworkMode"] == "container:" + database_id and host["ReadonlyRootfs"]
+                  and not any(host.get(key) for key in ("PortBindings", "PublishAllPorts", "Privileged", "Devices", "ExtraHosts"))
+                  and {cap.upper() for cap in host.get("CapDrop", ())} == {"ALL"}
+                  and set(host.get("SecurityOpt", ())) == {"no-new-privileges:true"}
+                  and host["Tmpfs"] == {"/tmp": MOUNT_TMP}, "Runner isolation drift")
+    fixture.check(cfg["Entrypoint"] == [argv[0]] and cfg["Cmd"] == argv[1:] and cfg["User"] == RUNNER_USER
+                  and cfg["WorkingDir"] == "/tmp", "Runner entrypoint or user drift")
+    mounts = [mount for mount in metadata["Mounts"] if mount["Type"] != "tmpfs"]
+    fixture.check(len(mounts) == 1 and mounts[0]["Type"] == "bind" and not mounts[0]["RW"]
+                  and mounts[0]["Destination"] == "/tests"
+                  and mounts[0]["Source"].replace("\\", "/").casefold().endswith(
+                      f"/r169-f06-prepare/{binaries.parent.name}/bin".casefold()), "Runner binary mount drift")
+    env = dict(entry.split("=", 1) for entry in cfg["Env"])
+    fixture.check(all(env.get(key) == value for key, value in injected.items())
+                  and all(key in injected for key in env if key == "TEST_DB_DSN" or key.startswith("CCMAI_"))
+                  and not any(value for key, value in env.items() if key.casefold() in
+                              {"http_proxy", "https_proxy", "all_proxy", "ftp_proxy"}), "Runner fixture environment drift")
+    return {"id": identifier, "imageId": metadata["Image"], "networkMode": host["NetworkMode"],
+            "binaryMountReadOnly": True, "readonlyRoot": True, "nonRoot": True}
+
+
+def check_result(package, matrix, output, expected, source):
+    starts = RUN_LINE.findall(output)
+    results = RESULT_LINE.findall(output)
+    passed = [name for status, name in results if status == "PASS"]
+    failures = [name for status, name in results if status in {"FAIL", "SKIP"} and name in expected]
+    exact = (Counter(starts) == Counter(passed) == Counter(expected) and len(results) == len(expected)
+             and "PASS" in output.splitlines())
+    rows = [(name, *tuple(map(int, counters.split()))) for name, counters in CASE_LINE.findall(output)]
+    sinks = [tuple(map(int, line)) for line in LISTENER_LINE.findall(output)]
+    retained = [(name, int(peak), int(sessions)) for name, peak, sessions in RETAINED_LINE.findall(output)]
+    witnesses = WITNESS_LINE.findall(output)
+    codes = DIAGNOSTIC_LINE.findall(output)
+    records = {"F06-CASE ": rows, "F06-SINK ": sinks, "F06-RETAINED-SMTP ": retained,
+               "F06-WITNESS ": witnesses, "F06-DIAG ": codes}
+    syntax = all(sum(line.startswith(prefix) for line in output.splitlines()) == len(entries)
+                 for prefix, entries in records.items())
+    expected_retained = [tuple(row) for row in matrix["retainedSMTP"]] if package == "notifications" else []
+    effects_match = (Counter(rows) == Counter((name, *counts) for name, counts in matrix["effects"][package].items())
+                     and sinks == [tuple(matrix["listenerReports"][package])]
+                     and Counter(witnesses) == Counter(matrix["witnesses"][package])
+                     and Counter(retained) == Counter(expected_retained) and not codes)
+    allowed_cases = expected | {name.split("/")[-1] for name in expected}
+    diagnostics = [{"case": name, "category": code} for name, code in codes
+                   if name in allowed_cases and code in matrix["diagnosticCodes"]][:20]
+    package_files = {PurePosixPath(path).name: path for path in source
+                     if PurePosixPath(path).parent.as_posix() == "backend/" + package and path.endswith("_test.go")}
+    current = None
+    for raw in output.splitlines():
+        started = RUN_LINE.fullmatch(raw)
+        if started:
+            current = started[1]
+        position = re.match(r"^[ \t]+([A-Za-z0-9_]+_test[.]go):([0-9]{1,6}):", raw)
+        if (position and current in failures and position[1] in package_files and len(diagnostics) < 20):
+            diagnostics.append({"test": current, "path": package_files[position[1]], "line": int(position[2]),
+                                "category": "TEST_ASSERTION_LOCATION"})
+    return {
+        "exact": exact, "effectsMatch": effects_match and syntax, "passedCases": sorted(set(passed) & expected),
+        "failedOrSkippedCases": sorted(set(failures)), "diagnostics": diagnostics,
+        "unexpectedTestCount": sum(name not in expected for name in starts),
+        "failureCount": sum(status == "FAIL" for status, _ in results),
+        "skipCount": sum(status == "SKIP" for status, _ in results),
+        "caseEffects": [row for row in rows if row[0] in matrix["effects"][package]],
+        "sinkReports": sinks[:4], "witnesses": sorted(set(witnesses) & set(matrix["witnesses"][package])),
+        "retainedSMTP": [row for row in retained if row in expected_retained],
+    }
+
+
+def run_package(fixture, package, database_id, owner, name, binaries, matrix, env, evidence, created, source):
+    duration = matrix["limits"][package + "RunnerSeconds"]
+    tests = matrix["tests"][package]
+    top = set(tests)
+    subcases = [f"{parent}/{case}" for parent, cases in tests.items() for case in cases]
+    test_argv = [f"/tests/{package}.test", "-test.run=^(" + "|".join(sorted(top)) + ")$",
+                 "-test.v", "-test.count=1", "-test.parallel=1", f"-test.timeout={duration - 10}s"]
+    create = ["create", "--name", name, "--label", f"{OWNER_LABEL}={owner}", "--network", "container:" + database_id,
+              "--pull", "never", "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges:true",
+              "--user", RUNNER_USER, "--workdir", "/tmp", "--tmpfs", "/tmp:" + MOUNT_TMP,
+              "--mount", f"type=bind,source={binaries},target=/tests,readonly"]
+    for key in env:
+        create.extend(("--env", key))
+    create += ["--entrypoint", test_argv[0], fixture.RUNNER, *test_argv[1:]]
+    saved_create = [arg.replace(str(binaries), "<owned-bin>") for arg in create]
+    record = {"package": package, "createArgv": saved_create, "expectedCases": sorted(top | set(subcases)),
+              "exit": None, "timedOut": False}
+    evidence["runs"].append(record)
+    identifier = fixture.checked_docker(*create, env=dict(os.environ, **env))
+    created[name] = identifier
+    record["identity"] = verify_runner(fixture, fixture.inspect("container", identifier), name, owner, identifier,
+                                       database_id, binaries, test_argv, env)
+    fixture.check(all(sha(binaries / file) == checksum for file, checksum in evidence["binaries"].items()),
+                  "Binary drift before runner start")
+    start = time.monotonic()
+    try:
+        run = fixture.docker("start", "--attach", identifier, timeout=duration)
+        record["exit"] = run.returncode
+        streams = (run.stdout, run.stderr)
+    except subprocess.TimeoutExpired as error:
+        record["timedOut"] = True
+        streams = (error.stdout, error.stderr)
+    stdout, stderr = (x if isinstance(x, bytes) else (x or "").encode("utf-8") for x in streams)
+    output = stdout.decode("utf-8", errors="replace") + "\n" + stderr.decode("utf-8", errors="replace")
+    record.update(seconds=round(time.monotonic() - start, 3), outputSha256=digest(stdout + stderr),
+                  stdoutSha256=digest(stdout), stderrSha256=digest(stderr),
+                  **check_result(package, matrix, output, top | set(subcases), source))
+    fixture.check(not record["timedOut"], "Native runner timed out")
+    state = fixture.inspect("container", identifier)["State"]
+    record["containerExit"] = state["ExitCode"]
+    record["pass"] = (record["exit"] == record["containerExit"] == 0 and record["exact"] and record["effectsMatch"]
+                      and state["Status"] == "exited" and not state["Running"] and not state["OOMKilled"])
+    fixture.check(record["pass"], "Native runner failed the exact F06 matrix")
+
+
+def frontend_report(stdout, expected):
+    reports = []
+    for line in stdout.decode("utf-8", errors="replace").splitlines():
+        if line.startswith("{") and '"testResults"' in line:
+            try:
+                value = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(value, dict) and isinstance(value.get("testResults"), list):
+                reports.append(value)
+    if len(reports) != 1:
+        return {"exact": False, "reportCount": len(reports), "diagnostic": "FRONTEND_REPORT_MISSING_OR_MULTIPLE"}
+    report = reports[0]
+    files, rows = [], []
+    unexpected = 0
+    for file in report["testResults"]:
+        if not isinstance(file, dict) or not isinstance(file.get("name"), str) or not isinstance(file.get("assertionResults"), list):
+            unexpected += 1
+            continue
+        absolute = Path(file["name"])
+        if not absolute.is_absolute() or not absolute.resolve().is_relative_to(FRONTEND):
+            unexpected += 1
+            continue
+        name = absolute.resolve().relative_to(FRONTEND).as_posix()
+        if name not in expected:
+            unexpected += 1
+            continue
+        files.append(name)
+        for case in file["assertionResults"]:
+            if (not isinstance(case, dict) or case.get("title") not in expected[name]
+                    or case.get("status") not in {"passed", "failed", "skipped", "pending", "todo"}):
+                unexpected += 1
+                continue
+            rows.append((name, case["title"], case["status"]))
+    want = Counter((name, title, "passed") for name, titles in expected.items() for title in titles)
+    return {"exact": Counter(rows) == want and Counter(files) == Counter(expected.keys()) and unexpected == 0
+            and report.get("success") is True and report.get("numTotalTests") == sum(want.values()),
+            "unexpectedEntries": unexpected, "knownCaseResults": rows}
+
+
+def typecheck_diagnostics(stdout, stderr, source):
+    pattern = re.compile(r"^(src/[A-Za-z0-9_./-]+)\(([0-9]{1,6}),([0-9]{1,6})\): error (TS[0-9]{4}):")
+    rows = []
+    for line in (stdout + b"\n" + stderr).decode("utf-8", errors="replace").splitlines():
+        match = pattern.match(line.replace("\\", "/"))
+        if match and "frontend/" + match[1] in source:
+            rows.append({"path": "frontend/" + match[1], "line": int(match[2]), "column": int(match[3]), "category": match[4]})
+        if len(rows) == 20:
+            break
+    return rows
+
+
+def run_frontend(fixture, matrix, source, evidence):
+    env = {key: value for key, value in os.environ.items() if key.upper() in BUILD_SYSTEM_ENV}
+    env.update(TZ="America/Los_Angeles", NO_COLOR="1", npm_config_offline="true",
+               NODE_OPTIONS=f'--require "{OFFLINE}"')
+    expected = matrix["frontendTests"]
+    limits = matrix["limits"]
+    commands = (
+        ("vitest", limits["frontendSeconds"], ("run", "--reporter=json", "--retry=0", "--pool=threads",
+                                              "--maxWorkers=1", "--no-file-parallelism", "--no-cache", *sorted(expected))),
+        ("typecheck", limits["typecheckSeconds"], ("--noEmit", "-p", "tsconfig.app.json")),
+    )
+    for phase, duration, arguments in commands:
+        command = [ENTRIES[phase], *arguments]
+        record = {"phase": phase, "argv": ["pinned_node", "node_modules/" + command[0], *arguments],
+                  "exit": None, "timedOut": False}
+        evidence["frontend"].append(record)
+        began = time.monotonic()
+        try:
+            result = subprocess.run([str(NODE), *record["argv"][1:]], cwd=FRONTEND, env=env,
+                                    capture_output=True, timeout=duration, check=False)
+            record["exit"] = result.returncode
+            stdout, stderr = result.stdout, result.stderr
+        except subprocess.TimeoutExpired as error:
+            record["timedOut"] = True
+            stdout, stderr = error.stdout or b"", error.stderr or b""
+        record.update(seconds=round(time.monotonic() - began, 3), stdoutSha256=digest(stdout), stderrSha256=digest(stderr),
+                      deniedNetworkAttempt=b"F06_FRONTEND_NETWORK_ATTEMPT" in (stdout + stderr))
+        if phase == "vitest":
+            record.update(frontend_report(stdout, expected))
+        else:
+            record.update(diagnostics=typecheck_diagnostics(stdout, stderr, source), exact=True)
+        fixture.check(record["exit"] == 0 and record["exact"] and not record["timedOut"]
+                      and not record["deniedNetworkAttempt"], "Frontend step failed reviewed F06 scope")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--frontend-tools-inventory", action="store_true")
+    parser.add_argument("--frontend-tools-sha256")
+    parser.add_argument("--frontend-guard-sha256")
+    parser.add_argument("--inventory", action="store_true", help="Read-only generator for reviewed source_pins.json")
+    parser.add_argument("--dispatch-commit")
+    parser.add_argument("--tranche")
+    parser.add_argument("--packet-path")
+    parser.add_argument("--packet-sha256")
+    parser.add_argument("--spec-path")
+    parser.add_argument("--spec-sha256")
+    parser.add_argument("--seed-sha256")
+    parser.add_argument("--harness-sha256")
+    parser.add_argument("--matrix-sha256")
+    parser.add_argument("--source-sha256")
+    parser.add_argument("--attempt", type=int)
+    args = parser.parse_args()
+    if not (args.inventory or args.frontend_tools_inventory) and (not all((args.attempt, args.dispatch_commit, args.tranche, args.packet_path,
+                                         args.packet_sha256, args.spec_path, args.spec_sha256, args.seed_sha256,
+                                         args.harness_sha256, args.matrix_sha256, args.source_sha256,
+                                         args.frontend_tools_sha256, args.frontend_guard_sha256))
+                               or not 1 <= args.attempt <= 99):
+        parser.error("Execution requires all release pins and an authorized unused attempt number")
+    previous, fixture = load_helpers()
+    if args.frontend_tools_inventory:
+        fixture.check(Path.cwd().resolve() == ROOT, "Run inventory from the project root")
+        print(json.dumps(frontend_tool_inventory(fixture), sort_keys=True, indent=2))
+        return 0
+    if args.inventory:
+        fixture.check(Path.cwd().resolve() == ROOT, "Run inventory from the project root")
+        print(json.dumps(source_inventory(previous, fixture), sort_keys=True, indent=2))
+        return 0
+
+    start = None
+    binaries = None
+    protected = None
+    created = {}
+    owner = uuid.uuid4().hex
+    prefix = f"ccma-r169-f06-{owner[:12]}"
+    network, database = prefix + "-net", prefix + "-db"
+    names = {package: prefix + "-" + package for package in PACKAGES}
+    fixture.check(not list(HERE.glob(f"attempt-{args.attempt:02d}-*")), "Attempt ordinal already recorded")
+    output = HERE / f"attempt-{args.attempt:02d}-{owner}"
+    lock = HERE / f"ordinal-{args.attempt:02d}.lock"
+    source = release_inputs(previous, fixture, args)
+    matrix = load_json(MATRIX)
+    verify_matrix(fixture, matrix)
+    limits = matrix["limits"]
+    with lock.open("x", encoding="ascii") as reservation:
+        reservation.write(owner + "\n")
+    output.mkdir()
+    evidence = {
+        "attempt": args.attempt, "startedUtc": datetime.now(timezone.utc).isoformat(), "owner": owner,
+        "dispatchCommit": args.dispatch_commit, "packetSha256": args.packet_sha256, "specSha256": args.spec_sha256, "seedSha256": args.seed_sha256, "tranche": args.tranche,
+        "harnessSha256": args.harness_sha256, "matrixSha256": args.matrix_sha256, "sourcePinsSha256": args.source_sha256,
+        "frontendToolsSha256": args.frontend_tools_sha256, "frontendGuardSha256": args.frontend_guard_sha256,
+        "compile": [], "runs": [], "frontend": [], "cleanup": [], "fixtureStarts": 0, "authorizedExternalRequests": 0,
+    }
+    try:
+        evidence["sourceFileCount"] = len(source)
+        fixture.check(frontend_tool_inventory(fixture) == load_json(FRONTEND_TOOLS), "Local frontend dependencies drifted")
+        binaries = compile_binaries(fixture, output, source, limits["compileSeconds"], evidence)
+        run_frontend(fixture, matrix, source, evidence)
+        fixture.check(release_inputs(previous, fixture, args) == source, "Postcompile source drift")
+        evidence["localDocker"] = fixture.verify_local_docker()
+        mysql = fixture.inspect("image", fixture.MYSQL)
+        runner = fixture.inspect("image", fixture.RUNNER)
+        fixture.check(mysql["Id"] == fixture.MYSQL.split("@")[1] and runner["Id"] == fixture.RUNNER
+                      and all(image["Os"] == "linux" and image["Architecture"] == "amd64" for image in (mysql, runner)),
+                      "Pinned Linux amd64 fixture images unavailable")
+        fixture.check("," not in str(binaries), "Unexpected comma in binary mount path")
+        fixture.check(network not in fixture.names("network") and not ({database, *names.values()} & fixture.names("container")),
+                      "Fresh fixture resource name collided")
+        protected = protected_digest(fixture, owner)
+        evidence["protectedBeforeSha256"] = protected
+        start = time.monotonic()
+        fixture.docker_deadline = start + limits["nativeSeconds"] - limits["cleanupReserveSeconds"]
+        evidence["fixtureStarts"] = 1
+        evidence["networkCreateArgv"] = ["network", "create", "--driver", "bridge", "--internal",
+                                         "--label", f"{OWNER_LABEL}={owner}", network]
+        created[network] = fixture.checked_docker(*evidence["networkCreateArgv"])
+        net = fixture.inspect("network", created[network])
+        fixture.require_owned(net, "network", network, owner)
+        fixture.check(net["Id"] == created[network] and net["Internal"] and net["Driver"] == "bridge"
+                      and not net.get("Containers"), "Fresh network isolation drift")
+        password = uuid.uuid4().hex
+        db_env = {"MYSQL_ROOT_PASSWORD": uuid.uuid4().hex, "MYSQL_PASSWORD": password,
+                  "MYSQL_USER": USER, "MYSQL_DATABASE": SCHEMA}
+        cmd = ["run", "--detach", "--name", database, "--label", f"{OWNER_LABEL}={owner}",
+               "--network", network, "--pull", "never", "--tmpfs", "/var/lib/mysql"]
+        for key in db_env:
+            cmd.extend(("--env", key))
+        cmd.extend((fixture.MYSQL, "--skip-log-bin"))
+        evidence["databaseRunArgv"] = cmd
+        created[database] = fixture.checked_docker(*cmd, env=dict(os.environ, **db_env))
+        ids = (created[network], created[database])
+        evidence["fixture"] = fixture.fixture_identity(network, database, owner, ids, mysql["Id"])
+        evidence["readinessAttempts"] = wait_ready(fixture, database, limits["dbReadinessSeconds"])
+        db_test_env = {"TEST_DB_DSN": f"{USER}:{password}@tcp(127.0.0.1:3306)/{SCHEMA}?charset=utf8mb4&parseTime=true&loc=UTC"}
+        for package in PACKAGES:
+            env = db_test_env
+            fixture.fixture_identity(network, database, owner, ids, mysql["Id"])
+            run_package(fixture, package, ids[1], owner, names[package], binaries, matrix, env, evidence, created, source)
+        fixture.fixture_identity(network, database, owner, ids, mysql["Id"])
+    except fixture.VerifyError as error:
+        evidence["error"] = str(error)
+    except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt) as error:
+        evidence["errorType"] = type(error).__name__
+    finally:
+        if start is not None:
+            fixture.docker_deadline = start + limits["nativeSeconds"]
+            for kind, name in [*(("container", item) for item in reversed(names.values())), ("container", database), ("network", network)]:
+                evidence["cleanup"].append(fixture.cleanup(kind, name, owner, created.get(name)))
+            try:
+                evidence["ownedResidualsAbsent"] = not any(
+                    fixture.listing(kind, f"label={OWNER_LABEL}={owner}") for kind in ("container", "network"))
+                evidence["protectedAfterSha256"] = protected_digest(fixture, owner)
+                evidence["protectedUnchanged"] = protected == evidence["protectedAfterSha256"]
+            except (fixture.VerifyError, OSError, ValueError, KeyError, subprocess.SubprocessError):
+                evidence["ownedResidualsAbsent"] = False
+            evidence["nativeSeconds"] = round(time.monotonic() - start, 3)
+        if binaries is not None:
+            try:
+                evidence["postPinsMatch"] = release_inputs(previous, fixture, args) == source and all(
+                    sha(binaries / file) == checksum for file, checksum in evidence["binaries"].items()) and (
+                        frontend_tool_inventory(fixture) == load_json(FRONTEND_TOOLS))
+            except (fixture.VerifyError, OSError, ValueError, KeyError, subprocess.SubprocessError):
+                evidence["postPinsMatch"] = False
+        evidence["finishedUtc"] = datetime.now(timezone.utc).isoformat()
+        evidence["pass"] = ("error" not in evidence and "errorType" not in evidence
+                            and len(evidence["runs"]) == 3 and len(evidence["frontend"]) == 2 and all(run.get("pass") for run in evidence["runs"])
+                            and evidence.get("postPinsMatch") is True and evidence.get("protectedUnchanged") is True
+                            and evidence.get("ownedResidualsAbsent") is True and len(evidence["cleanup"]) == 5
+                            and all(entry["absent"] for entry in evidence["cleanup"])
+                            and evidence.get("nativeSeconds", float("inf")) <= limits["nativeSeconds"])
+        path = output / "receipt.json"
+        path.write_text(json.dumps(evidence, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        print(f"F06 {'PASS' if evidence['pass'] else 'BLOCKED'} {path.relative_to(ROOT)}")
+    return 0 if evidence["pass"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

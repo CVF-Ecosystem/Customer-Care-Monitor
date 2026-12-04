@@ -1,0 +1,335 @@
+{
+  "schemaVersion": "ccma.f06.nativeFixtureMatrix@1.0.0",
+  "tests": {
+    "api": {
+      "TestF06OutputScheduleRoutesAndReadback": [
+        "all_modes_create_edit_reload",
+        "reject_cross_mode_fields",
+        "partial_update_keeps_tuple",
+        "output_only_does_not_reload_analysis_cron",
+        "workspace_timezone_visible_to_jobs_writer",
+        "legacy_invalid_schedule_visible"
+      ],
+      "TestF06OutputEditCancelsPendingAtomically": [
+        "disabled_before_claim",
+        "recipient_changed_before_claim",
+        "claim_before_edit",
+        "a_b_a_does_not_resurrect",
+        "stale_output_version_no_cancel",
+        "edit_failure_rollback",
+        "timing_only_edit_preserves_due"
+      ]
+    },
+    "engine": {
+      "TestF06TerminalDeliveryEnrollment": [
+        "ordinary_and_explicit_success",
+        "published_partial",
+        "no_work_or_cancelled",
+        "enqueue_failure_rolls_back_terminal",
+        "known_commit_readback_no_duplicate",
+        "legacy_invalid_enrollment_hold",
+        "legacy_rows_not_backfilled"
+      ],
+      "TestF06SchedulerDueTaskLifecycle": [
+        "startup_once",
+        "repeat_tick_bounded",
+        "analysis_reload_leaves_delivery_task",
+        "shutdown_stops_new_claims"
+      ],
+      "TestOrdinaryRunFailuresKeepCheckpoint": [
+        "batch=false",
+        "batch=true"
+      ],
+      "TestOrdinaryRunTerminalWriteFailure": [
+        "job-write-error",
+        "job-row-missing",
+        "control"
+      ],
+      "TestCancelAfterPartialProgressDoesNotNotify": []
+    },
+    "notifications": {
+      "TestF06OutputScheduleClock": [
+        "instant_at_completion",
+        "one_time_future",
+        "one_time_past",
+        "cron_at_boundary",
+        "cron_before_boundary",
+        "no_occurrence",
+        "reject_invalid_grammar",
+        "workspace_midnight",
+        "dst_gap",
+        "dst_overlap",
+        "invalid_zone_or_read_failure"
+      ],
+      "TestF06ScheduledDeliveryCampaign": [
+        "instant_due",
+        "one_time_due",
+        "two_runs_same_cron_tick",
+        "startup_pending_only_once",
+        "known_unsent_one_catchup",
+        "catchup_consumed_at_claim",
+        "sent_sending_unknown_are_not_replayed",
+        "stable_ids_rotation_reorder",
+        "two_workers_one_claim",
+        "notified_only_after_all",
+        "missing_parent_or_result_holds",
+        "template_changed_cancels",
+        "expired_uncertain_claim_holds",
+        "legacy_failed_receipt_excluded"
+      ],
+      "TestR091DeliveryClaimsOutputOnceUnderConcurrentNotify": [],
+      "TestR091DeliveryUnknownAndCrashLeftSendingAreNotRetried": [],
+      "TestR091DeliveryRejectsConfigChangeAndLeavesAllFailedUnnotified": [],
+      "TestR161OutputProjectionAndMerge": [
+        "stale",
+        "unknown",
+        "duplicate",
+        "changed_identity",
+        "clear_required_password",
+        "keep_with_explicit_null_secret",
+        "replace_with_mask",
+        "malformed_array"
+      ],
+      "TestR161OutputDeliverySMTP": []
+    }
+  },
+  "frontendTests": {
+    "src/__tests__/job-output-schedule.spec.ts": [
+      "create_one_time_workspace_zone",
+      "edit_reload_one_time",
+      "midnight_and_custom_cron_preserved",
+      "dst_gap_and_overlap_rejected",
+      "all_modes_canonical_fields",
+      "timezone_unavailable_no_guess",
+      "analysis_fields_unchanged",
+      "stale_f01_output_version_still_conflicts"
+    ],
+    "src/__tests__/job-outputs.spec.ts": [
+      "loads saved outputs without filling credential fields and retains IDs while editing",
+      "shows saved credentials without claiming a saved email was tested",
+      "clears the conflict after retry and saves changes against the refreshed version",
+      "normalizes SMTP port and permits an unauthenticated new email output",
+      "ignores a delayed send result when the target has changed",
+      "omits outputs when saving other fields and sends IDs and version for an output change"
+    ],
+    "src/__tests__/jobs-screens.spec.ts": [
+      "reads the three CronPicker shapes and never guesses others",
+      "counts channels, unknown when malformed (never 0)",
+      "list shows type, schedule in words, channel count, Vietnamese run labels and dd/mm/yyyy (UX-12/13/14)",
+      "delete asks first, names the cascade, and only deletes on confirm",
+      "list load error shows an alert and retries",
+      "edit: a failed load shows no form and no Save, so defaults can never overwrite the job",
+      "email output explains the missing test support and keeps the gate closed",
+      "create: the disabled Next says why, and revisiting the output step keeps an untested output untested"
+    ]
+  },
+  "caseColumns": [
+    "smtpSessions",
+    "smtpAccepted",
+    "restartChildStarts"
+  ],
+  "effects": {
+    "api": {
+      "disabled_before_claim": [
+        0,
+        0,
+        0
+      ],
+      "recipient_changed_before_claim": [
+        0,
+        0,
+        0
+      ],
+      "claim_before_edit": [
+        1,
+        1,
+        0
+      ],
+      "a_b_a_does_not_resurrect": [
+        0,
+        0,
+        0
+      ],
+      "stale_output_version_no_cancel": [
+        0,
+        0,
+        0
+      ],
+      "edit_failure_rollback": [
+        0,
+        0,
+        0
+      ],
+      "timing_only_edit_preserves_due": [
+        0,
+        0,
+        0
+      ]
+    },
+    "engine": {},
+    "notifications": {
+      "instant_due": [
+        1,
+        1,
+        0
+      ],
+      "one_time_due": [
+        1,
+        1,
+        0
+      ],
+      "two_runs_same_cron_tick": [
+        2,
+        2,
+        0
+      ],
+      "startup_pending_only_once": [
+        1,
+        1,
+        2
+      ],
+      "known_unsent_one_catchup": [
+        2,
+        1,
+        0
+      ],
+      "catchup_consumed_at_claim": [
+        2,
+        0,
+        0
+      ],
+      "sent_sending_unknown_are_not_replayed": [
+        2,
+        1,
+        0
+      ],
+      "stable_ids_rotation_reorder": [
+        2,
+        2,
+        0
+      ],
+      "two_workers_one_claim": [
+        1,
+        1,
+        0
+      ],
+      "notified_only_after_all": [
+        2,
+        1,
+        0
+      ],
+      "missing_parent_or_result_holds": [
+        0,
+        0,
+        0
+      ],
+      "template_changed_cancels": [
+        0,
+        0,
+        0
+      ],
+      "expired_uncertain_claim_holds": [
+        0,
+        0,
+        0
+      ],
+      "legacy_failed_receipt_excluded": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "witnesses": {
+    "api": [
+      "saved_tuple_validation_and_privacy",
+      "jobs_writer_reads_workspace_zone",
+      "edit_and_cancel_same_transaction",
+      "claim_winner_keeps_pre_edit_output"
+    ],
+    "engine": [
+      "finalizer_enrolls_exact_results_and_checkpoint",
+      "atomic_fault_and_commit_readback",
+      "startup_due_task_and_shutdown"
+    ],
+    "notifications": [
+      "utc_clock_workspace_dst",
+      "two_runs_keep_same_tick_independent",
+      "startup_catchup_is_durable",
+      "unknown_and_legacy_never_send",
+      "stable_f01_ids_and_claim_credentials",
+      "elapsed_claim_and_edit_hold_proof",
+      "marker_waits_for_all_and_repairs_without_send"
+    ]
+  },
+  "listenerReports": {
+    "api": [
+      1,
+      1,
+      1
+    ],
+    "engine": [
+      0,
+      0,
+      0
+    ],
+    "notifications": [
+      1,
+      1,
+      16
+    ]
+  },
+  "retainedSMTP": [
+    [
+      "TestR091DeliveryUnknownAndCrashLeftSendingAreNotRetried",
+      1,
+      1
+    ],
+    [
+      "TestR091DeliveryUnknownAndCrashLeftSendingAreNotRetried",
+      2,
+      0
+    ],
+    [
+      "TestR091DeliveryClaimsOutputOnceUnderConcurrentNotify",
+      1,
+      1
+    ],
+    [
+      "TestR161OutputDeliverySMTP",
+      1,
+      4
+    ]
+  ],
+  "diagnosticCodes": [
+    "SETUP",
+    "TIMEZONE",
+    "DUE",
+    "SCHEDULE_FIELDS",
+    "PERSISTENCE",
+    "CLAIM",
+    "ENROLLMENT",
+    "CANCEL",
+    "CATCHUP",
+    "TRANSPORT",
+    "PROJECTION",
+    "SHUTDOWN",
+    "OTHER_ASSERTION"
+  ],
+  "limits": {
+    "compileSeconds": 240,
+    "nativeSeconds": 1140,
+    "cleanupReserveSeconds": 300,
+    "dbReadinessSeconds": 60,
+    "apiRunnerSeconds": 160,
+    "engineRunnerSeconds": 210,
+    "notificationsRunnerSeconds": 310,
+    "frontendSeconds": 150,
+    "typecheckSeconds": 120,
+    "newSMTP": 17,
+    "retainedSMTPMax": 6,
+    "listenerStartsMax": 6,
+    "listenerPeakMax": 2,
+    "restartChildStarts": 2
+  }
+}

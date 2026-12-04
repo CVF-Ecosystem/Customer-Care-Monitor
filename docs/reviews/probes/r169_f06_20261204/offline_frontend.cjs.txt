@@ -1,0 +1,22 @@
+'use strict'
+
+const net = require('node:net')
+const dgram = require('node:dgram')
+const dns = require('node:dns')
+
+function denyNetwork() {
+  process.stderr.write('F06_FRONTEND_NETWORK_ATTEMPT\n')
+  throw new Error('F06_FRONTEND_NETWORK_ATTEMPT')
+}
+
+net.Socket.prototype.connect = denyNetwork
+net.Server.prototype.listen = denyNetwork
+dgram.createSocket = denyNetwork
+
+for (const resolver of [dns, dns.promises]) {
+  for (const name of Object.keys(resolver)) {
+    if (typeof resolver[name] === 'function' && /^(lookup|resolve|reverse)/.test(name)) {
+      resolver[name] = denyNetwork
+    }
+  }
+}

@@ -7322,9 +7322,9 @@
     {
       "id": "continuity-initial-handoff",
       "family": "continuity",
-      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R168_F05_2026-12-04.md",
+      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md",
       "status": "ACTIVE",
-      "description": "Current R168 F05 result identity handoff."
+      "description": "Current R169 F06 per-run delivery handoff."
     },
     {
       "id": "r060-work-order",
@@ -42780,6 +42780,41 @@
       "path": "docs/reviews/R168_F05_ATTEMPT_01_AND_FIXTURE_REPAIR_INDEPENDENT_REVIEW_2026-12-04.md",
       "status": "ACTIVE",
       "description": "Independent failed attempt and fixture correction review."
+    },
+    {
+      "id": "r169-seed-20261204",
+      "family": "continuity",
+      "path": "CVF_SESSION/authority/CCMAI-RUNTIME-169.json",
+      "status": "ACTIVE",
+      "description": "R169 F06 authority."
+    },
+    {
+      "id": "r169-tranche-20261204",
+      "family": "continuity",
+      "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-169.json",
+      "status": "ACTIVE",
+      "description": "R169 F06 tranche state."
+    },
+    {
+      "id": "r169-spec-20261204",
+      "family": "continuity",
+      "path": "docs/specs/CR7_F06_PER_RUN_OUTPUT_SCHEDULING_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "F06 per-run delivery SPEC."
+    },
+    {
+      "id": "r169-spec-review-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R169_F06_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent F06 SPEC, seed and criteria review."
+    },
+    {
+      "id": "r169-action-20261204",
+      "family": "continuity",
+      "path": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
+      "status": "ACTIVE",
+      "description": "R169 exact F06 action."
     }
   ]
 }

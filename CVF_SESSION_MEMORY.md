@@ -2,7 +2,15 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "FREEZE", "activePhase": "FREEZE", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R168_F05_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-168", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-169", "parked": true} -->
+
+## Current R169 F06 — 2026-12-04
+
+- Current mode: BUILD
+- Active phase: BUILD
+- Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md
+
+CCMAI-RUNTIME-169 BUILD preparation: independently review and activate the exact F06 action before Root release; preserve F03 product hold and prior holds.
 
 ## Current R168 F05 — 2026-12-04
 
@@ -313,9 +321,9 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: FREEZE
-- Active phase: FREEZE
-- Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R168_F05_2026-12-04.md
+- Current mode: BUILD
+- Active phase: BUILD
+- Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md
 
 CCMAI-RUNTIME-165 FREEZE: retain the independently reviewed local F04 outcome and prepare separate R171 fixture-only verification; F03 and other holds remain.
 
