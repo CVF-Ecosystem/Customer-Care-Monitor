@@ -46,17 +46,23 @@
     "docs/reviews/probes/r170_f07_20261204/**"
   ],
   "baseCommit": "2aaccb189ba8e44f60a790e8c4d57c90e18cf92b",
-  "buildCommit": null,
-  "reviewEvidence": [],
-  "disposition": "PENDING",
-  "freeze": "OPEN",
+  "buildCommit": "c99e9137ef250da90598f8e340ef085f547c858e",
+  "reviewEvidence": [
+    "docs/reviews/R170_F07_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+    "docs/reviews/R170_F07_COMMITTED_MATERIAL_READBACK_2026-12-04.md"
+  ],
+  "disposition": "REVIEW_PASS",
+  "freeze": "FROZEN",
   "history": [
     "WORK_ORDER",
     "BUILD",
-    "REVIEW_PENDING"
+    "REVIEW_PENDING",
+    "REVIEW_PASS",
+    "FROZEN"
   ],
-  "status": "REVIEW_PENDING",
-  "phase": "REVIEW",
+  "status": "FROZEN",
+  "phase": "FREEZE",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "COMPLETE_PENDING_REVIEW"
+  "workOrderStatus": "CLOSED",
+  "closer": "Root CLOSER / SESSION_SYNC_STEWARD"
 }

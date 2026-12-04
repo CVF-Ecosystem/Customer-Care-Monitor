@@ -1,8 +1,8 @@
 # R170 F07 invitation atomicity and password byte limit
 
-ACTIVE preparation grants no effects before exact independent review, activation, gates and Root release.
+CLOSED terminal review grants no further implementation or runtime effects.
 
-Status: COMPLETE_PENDING_REVIEW
+Status: CLOSED
 Tranche: CCMAI-RUNTIME-170
 Risk: R2
 Worker: Assigned R170 invite and password IMPLEMENTATION_WORKER
@@ -89,17 +89,17 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
       "decision": "Admit F07 only after exact source, fixture and affected-criterion independence review."
     }
   },
-  "phase": "DISPATCH",
+  "phase": "REVIEW",
   "action": {
-    "kind": "IMPLEMENT",
+    "kind": "REVIEW",
     "selected": [
       "F07"
     ],
-    "owner": "Assigned R170 invite and password IMPLEMENTATION_WORKER",
-    "budgetMinutes": 90,
-    "output": "docs/reviews/R170_F07_INVITE_ATOMICITY_WORKER_RETURN_2026-12-04.md",
-    "stop": "Stop on wrong transaction or access evidence, unsafe output, drift, failed or skipped checks, unknown cleanup or elapsed cap.",
-    "next": "Independent R2 invitation transaction, password, mounted access and retained-outcome review."
+    "owner": "Independent R170 R2 REVIEWER",
+    "output": "docs/reviews/R170_F07_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+    "budgetMinutes": 15,
+    "stop": "Stop on source, receipt, evidence, range or cleanup mismatch.",
+    "next": "Preserve scoped F07 result and separately address held F06 delivery."
   },
   "rows": [
     {
@@ -272,20 +272,38 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
     },
     {
       "id": "F07",
-      "state": "NOT_STARTED",
-      "gap": "Invite atomicity, password bytes and mounted permission evidence await dispatch.",
-      "owner": "Assigned R170 invite and password IMPLEMENTATION_WORKER",
-      "destination": "Return exact four paths and owned native outcome for independent review.",
-      "evidence": []
+      "state": "VERIFIED",
+      "gap": "Scoped invitation atomicity and password byte limit independently accepted using local synthetic native evidence.",
+      "owner": "Root ORCHESTRATOR",
+      "destination": "Preserve exact F07 outcome and separately address F06.",
+      "evidence": [
+        {
+          "path": "docs/reviews/R170_F07_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+          "sha256": "b8bc36fbc65d4dcfab2a2f355accb2b87fda05c43dc7ce5b238799e9f5560942"
+        },
+        {
+          "path": "docs/reviews/R170_F07_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+          "sha256": "77b56152f447ea3472edd20dd043a3fd8f48a0e51fc12dcd5a54b2467e73bd32"
+        }
+      ]
     }
   ],
   "supportingWork": [],
   "conclusions": {
-    "tranche": "PENDING",
-    "trancheSummary": "F07 invitation and password outcomes await implementation and review.",
-    "trancheEvidence": [],
-    "product": "PENDING",
-    "productSummary": "Retain scoped F01–F05 outcomes, the current F06 hold, and pending local F07 verification.",
+    "tranche": "COMPLETE",
+    "trancheSummary": "R170 F07 scoped native material independently reviewed and committed.",
+    "trancheEvidence": [
+      {
+        "path": "docs/reviews/R170_F07_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+        "sha256": "b8bc36fbc65d4dcfab2a2f355accb2b87fda05c43dc7ce5b238799e9f5560942"
+      },
+      {
+        "path": "docs/reviews/R170_F07_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+        "sha256": "77b56152f447ea3472edd20dd043a3fd8f48a0e51fc12dcd5a54b2467e73bd32"
+      }
+    ],
+    "product": "BLOCKED",
+    "productSummary": "F06 remains blocked on delivery and UI evidence; F07 local invite and password slice is accepted.",
     "acceptance": [],
     "owner": "Root ORCHESTRATOR"
   }
