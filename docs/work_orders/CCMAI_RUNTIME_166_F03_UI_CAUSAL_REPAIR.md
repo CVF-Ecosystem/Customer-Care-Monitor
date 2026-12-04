@@ -1,6 +1,6 @@
 # R166 — F03 UI causal repair
 
-Status: DISPATCH_READY
+Status: ACTIVE
 Tranche: CCMAI-RUNTIME-166
 Risk: R2
 Worker: Terra frontend REPAIR_WORKER

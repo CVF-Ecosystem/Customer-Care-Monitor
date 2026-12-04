@@ -5,6 +5,20 @@
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
       {
+        "id": "r166-active-audit-review-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/R166_F03_ACTIVE_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md",
+        "status": "ACTIVE",
+        "description": "Independent exact ACTIVE UI action and causal assessment review."
+      },
+      {
+        "id": "r166-active-causal-assessment-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/probes/r166_f03_ui_20261204/repair_chain_assessment_active.json",
+        "status": "ACTIVE",
+        "description": "F03 causal assessment bound to exact ACTIVE action."
+      },
+      {
         "id": "r166-ready-audit-review-20261204",
         "family": "continuity",
         "path": "docs/reviews/R166_F03_DISPATCH_READY_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md",

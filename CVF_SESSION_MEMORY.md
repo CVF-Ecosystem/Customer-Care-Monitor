@@ -2,15 +2,15 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "WORK_ORDER", "activePhase": "WORK_ORDER", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R166_F03_UI_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-166", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R166_F03_UI_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-166", "parked": true} -->
 
 ## Current R166 UI causal repair — 2026-12-04
 
-- Current mode: WORK_ORDER
-- Active phase: WORK_ORDER
+- Current mode: BUILD
+- Active phase: BUILD
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R166_F03_UI_2026-12-04.md
 
-CCMAI-RUNTIME-166 WORK_ORDER: independently review and bind the exact F03 UI causal action and audit, activate and pass gates before repair; preserve R164 unmet outcome, budgets and all prior holds.
+CCMAI-RUNTIME-166 BUILD preparation: independently review and bind the exact ACTIVE UI causal action and audit, pass gates and commit continuity before Root releases repair; preserve all prior holds.
 
 ## Current R164 F03 — 2026-12-04
 
@@ -281,11 +281,11 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: WORK_ORDER
-- Active phase: WORK_ORDER
+- Current mode: BUILD
+- Active phase: BUILD
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R166_F03_UI_2026-12-04.md
 
-CCMAI-RUNTIME-166 WORK_ORDER: independently review and bind the exact F03 UI causal action and audit, activate and pass gates before repair; preserve R164 unmet outcome, budgets and all prior holds.
+CCMAI-RUNTIME-166 BUILD preparation: independently review and bind the exact ACTIVE UI causal action and audit, pass gates and commit continuity before Root releases repair; preserve all prior holds.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 

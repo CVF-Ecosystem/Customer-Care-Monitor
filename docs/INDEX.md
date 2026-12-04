@@ -5495,6 +5495,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - F03 destination-bound AI settings SPEC, independently reviewed.: `docs/specs/CR7_F03_AI_DESTINATION_BINDING_2026-12-04.md`
 - Independent F03 SPEC and seed review.: `docs/reviews/R164_F03_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md`
 - F03 tranche work-order state.: `CVF_SESSION/tranches/CCMAI-RUNTIME-164.json`
+- Independent exact ACTIVE UI action and causal assessment review.: `docs/reviews/R166_F03_ACTIVE_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md`
+- F03 causal assessment bound to exact ACTIVE action.: `docs/reviews/probes/r166_f03_ui_20261204/repair_chain_assessment_active.json`
 - F03 UI causal repair pending reviewed audit and activation.: `docs/work_orders/CCMAI_RUNTIME_166_F03_UI_CAUSAL_REPAIR.md`
 - Independent exact R166 action and causal assessment review.: `docs/reviews/R166_F03_DISPATCH_READY_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md`
 - Reviewed F03 causal assessment bound to exact READY action.: `docs/reviews/probes/r166_f03_ui_20261204/repair_chain_assessment_ready.json`

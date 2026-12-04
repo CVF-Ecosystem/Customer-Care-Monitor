@@ -63,8 +63,8 @@
         "F03"
       ],
       "audit": {
-        "path": "docs/reviews/probes/r166_f03_ui_20261204/repair_chain_assessment_ready.json",
-        "sha256": "d658708a928d3afb2a1a7337989c36f669217bcb5230fa34a1fb2a6073643318"
+        "path": "docs/reviews/probes/r166_f03_ui_20261204/repair_chain_assessment_active.json",
+        "sha256": "2298c911ee3b45a9ac1c563aef7c1619a0d6176e9b26289d9e936be3ae3823fa"
       }
     }
   }

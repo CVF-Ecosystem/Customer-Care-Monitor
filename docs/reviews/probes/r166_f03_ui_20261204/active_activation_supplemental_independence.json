@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_166_F03_UI_CAUSAL_REPAIR.md",
+    "sha256": "d3bc01a467a7c8070a17f75b234332aba7964cc256f1cdb6ec226a1f2d7af4ab",
+    "criteria": [
+      "F03"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-166.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "The exact local UI-only ACTIVE action uses independently reviewed project controls and inherited evidence. The held R152 pack supplies no acceptance dependency.",
+  "evidence": {
+    "path": "docs/reviews/R166_F03_ACTIVE_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md",
+    "sha256": "db174bfdb537b4c6f10e2fd670a429a68417bc384d76f179669f68cd5c29264b"
+  }
+}
