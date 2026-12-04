@@ -1,12 +1,12 @@
 # R171 — F03 test fixture verification
 
-Status: COMPLETE_PENDING_REVIEW
+Status: CLOSED
 Risk: R2
 Worker: Assigned test-only VERIFICATION_WORKER
 Reviewer: Independent R2 REVIEWER distinct from worker
 Commit steward: Root
 
-This DIAGNOSTIC_ONLY / VERIFY action grants no edit or execution before independent review, binding, committed continuity and Root release. Maximum elapsed action time is eight minutes, including test process termination and evidence capture; stop on expiry. Exact seed, causal record and action must be independently reviewed, committed with current integrated baseline and canonically activated before Root releases the worker. R165 storage activity is an independent effect class; do not touch or bind mutable in-flight F04 candidate sources. Common post-R165 base is `9581889593c6bdefdc0170888d19aa06e3cdf72b`; the R165 terminal readback was reported to Root without a separately tracked artifact. Pin this committed base and verify the R167 UI blobs below remain exact. Preserve all historical F03 failures, REVIEW_COST_ESCALATION_REQUIRED, prior effect accounting and F04/F05–F07 dispositions.
+This CLOSED diagnostic record grants no further edit or execution. Maximum elapsed action time is eight minutes, including test process termination and evidence capture; stop on expiry. Exact seed, causal record and action must be independently reviewed, committed with current integrated baseline and canonically activated before Root releases the worker. R165 storage activity is an independent effect class; do not touch or bind mutable in-flight F04 candidate sources. Common post-R165 base is `9581889593c6bdefdc0170888d19aa06e3cdf72b`; the R165 terminal readback was reported to Root without a separately tracked artifact. Pin this committed base and verify the R167 UI blobs below remain exact. Preserve all historical F03 failures, REVIEW_COST_ESCALATION_REQUIRED, prior effect accounting and F04/F05–F07 dispositions.
 
 Only worker-editable path `frontend/src/__tests__/ai-settings-binding.spec.ts`, baseline SHA-256 `2e86f8894a73792341e10afb6050eeba81e2a86a09d092cdb4eaf41ccd596b3c`. Read-only `frontend/src/views/Settings.vue` SHA-256 `9d99194164cea8810609b717cfa4260fc93bb1a1a4feb88fea7a46ed3b11a544`. In the single case `keeps an exact unusual saved custom address and treats default toggle as changed`, add a one-time successful PUT response with `ai_config_revision: 'r2'`, `ai_key_state: 'ready'`, and `ai_effective_base_url: effectiveBase` after the case sets the custom value and before save. Preserve all existing assertions unchanged; add no other test edits. Exact independently reviewed candidate bytes are `.cvf/runtime/r171-f03-verify/candidate-test.ts` SHA-256 `a74cb477a2361a27465b3b10a665d6dcd14ea69cb1f65a785a55db5cd3fe0f62`, a one-line mock insertion; verify the raw diff before applying. No production edit, other test change, test config, typecheck, full suite, browser, provider, network, DB, install or fixture effect.
 
@@ -67,19 +67,17 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
       "decision": "Admit only R171's selected F03 diagnostic and preserve the product hold."
     }
   },
-  "phase": "DISPATCH",
+  "phase": "REVIEW",
   "action": {
-    "kind": "VERIFY",
+    "kind": "REVIEW",
     "selected": [
       "F03"
     ],
-    "owner": "Assigned test-only VERIFICATION_WORKER",
-    "output": "docs/reviews/R171_F03_TEST_FIXTURE_WORKER_RETURN_2026-12-04.md",
+    "owner": "Independent R2 REVIEWER",
+    "output": "docs/reviews/R171_F03_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
     "budgetMinutes": 8,
-    "stop": "Stop at eight minutes, source or selector drift, unexpected effects, first invocation failure or ambiguous result.",
-    "next": "Independent bounded fixture-only outcome review; F03 product remains blocked.",
-    "question": "Does the one retained custom-address case pass with the backend-shaped model-only PUT response?",
-    "sourceBoundary": "One pre-pinned frontend test file, synthetic mock response and exactly one offline Vitest case."
+    "stop": "Stop on fixture, selected test, material or evidence mismatch.",
+    "next": "Retain fixture-only result and keep F03 product blocked pending separate audit and authority."
   },
   "rows": [
     {
@@ -189,13 +187,26 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   ],
   "supportingWork": [],
   "conclusions": {
-    "tranche": "PENDING",
-    "trancheSummary": "The selected fixture-only check awaits release and review.",
-    "trancheEvidence": [],
-    "product": "PENDING",
-    "productSummary": "F03 remains blocked and F05–F07 remain open; F04 is scoped local only.",
+    "tranche": "COMPLETE",
+    "trancheSummary": "One-case fixture correction and result independently accepted and committed.",
+    "trancheEvidence": [
+      {
+        "path": "docs/reviews/R171_F03_TEST_FIXTURE_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+        "sha256": "492f786511208640cff85e2a09b283556c62706944fca33bb6ec5c2b25e0510b"
+      },
+      {
+        "path": "docs/reviews/R171_F03_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+        "sha256": "4ce0db709652ef8559d015a2a7ec9514dfbbaac027d862d77e4df2807680a0a3"
+      }
+    ],
+    "product": "BLOCKED",
+    "productSummary": "F03 product exact saved URL edge remains blocked; F05–F07 remain open.",
     "acceptance": [],
     "owner": "Root ORCHESTRATOR"
   }
 }
 ```
+
+## Terminal disposition
+
+Fixture-only material `ac385cb791b080a689f692c72e56834043464daa` accepted and read back. One selected case passed, 17 filtered, and prior failures remain. The spent DIAGNOSTIC_ONLY audit pointer is cleared, preserving both audit artifacts and all five history entries; future F03 implementation requires a new independently reviewed causal audit. The `https://svc.123/v1` product issue remains open.

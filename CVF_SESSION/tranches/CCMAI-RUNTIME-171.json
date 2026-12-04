@@ -37,18 +37,24 @@
   "claimBoundary": "Fixture defect only; no full F03, product, real provider or governance behavior claim.",
   "bootstrapException": false,
   "baseCommit": "9581889593c6bdefdc0170888d19aa06e3cdf72b",
-  "buildCommit": null,
-  "reviewEvidence": [],
-  "disposition": "PENDING_INDEPENDENT_FIXTURE_REVIEW",
-  "freeze": "OPEN",
+  "buildCommit": "ac385cb791b080a689f692c72e56834043464daa",
+  "reviewEvidence": [
+    "docs/reviews/R171_F03_TEST_FIXTURE_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+    "docs/reviews/R171_F03_COMMITTED_MATERIAL_READBACK_2026-12-04.md"
+  ],
+  "disposition": "REVIEW_PASS",
+  "freeze": "FROZEN",
   "history": [
     "WORK_ORDER",
     "BUILD",
-    "REVIEW_PENDING"
+    "REVIEW_PENDING",
+    "REVIEW_PASS",
+    "FROZEN"
   ],
   "parentTranche": "CCMAI-RUNTIME-167",
-  "status": "REVIEW_PENDING",
-  "phase": "REVIEW",
+  "status": "FROZEN",
+  "phase": "FREEZE",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "COMPLETE_PENDING_REVIEW"
+  "workOrderStatus": "CLOSED",
+  "closer": "Root CLOSER / SESSION_SYNC_STEWARD"
 }

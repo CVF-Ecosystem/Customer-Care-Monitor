@@ -70,10 +70,7 @@
         "F01",
         "F03"
       ],
-      "audit": {
-        "path": "docs/reviews/probes/r171_f03_verify_20261204/repair_chain_assessment_return.json",
-        "sha256": "3d3bfabee655619e4125573ef7954f9c2dcab35a6b3cbfb484d75704a413a58f"
-      }
+      "audit": null
     }
   }
 }
