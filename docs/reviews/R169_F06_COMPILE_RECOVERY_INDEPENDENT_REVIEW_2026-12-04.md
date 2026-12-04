@@ -1,0 +1,12 @@
+# R169 F06 compile recovery independent review
+
+Risk: R2
+Worker: Assigned R169 backend and frontend IMPLEMENTATION_WORKERs
+Reviewer: Sol 6.2 High independent R2 REVIEWER
+Disposition: PASS for exact source and recovery action review. Activation, replay and Root release remain required.
+
+Original isolated attempt 1 receipt SHA-256 `97c9460e5e651d0f7f210f41ad5b0d77457cbd50b0276c143e9e27a6f7e8b378` is byte-identical to its original owned receipt. It records one offline compile, exit 1 in 43.625 seconds, with two undefined references at `backend/notifications/delivery_manifest.go` lines 334 and 444. Source reversal identifies both as `logger.Discard`. The earlier source review checked parsing and missed this package import. No compiled binary, UI run, typecheck, native campaign, DB, listener or external request was recorded on attempt 1. Its ordinal, source inventory and original receipt are retained.
+
+The corrected candidate manifest SHA-256 `86e0cc930d0a11932a896d74de1cabd88b66fa4d9f7e2c1613d74c5924210bc7` matches all 455 current raw inputs. The sole changed file is `backend/notifications/delivery_manifest.go`, corrected SHA-256 `c895f6e7aefff65686b3c68d6da22b736d2a3e1dc34fa4a690a3f516d3c9f7e9`. Removing the single `gorm.io/gorm/logger` import recreates the failed file SHA-256 `63e2bc48c9a0ef24025c25f8a3d2c9ebca8cd960e7b517e8c1252959312770f2`. Restoring that manifest entry recreates the failed inventory SHA-256 `04c33a172ed3448d70ac8695687e5560b6ad96c44cfa93b12c0eec326da80f4f`. The imported package already supplies `Discard` elsewhere in the pinned repository. A separate static source pass checked package selectors and imports across all 15 changed/new Go files. Native case counts, external API test package links, frontend candidate, verifier and matrix remain as reviewed. The reviewer ran no compile or test.
+
+The exact recovery ACTIVE packet is `5297af1213ffefef6f703046209b04f63241adf325ef54208ba3448e17dda193`. Relative to the released ACTIVE bytes, it records the retained failure and permits one corrective offline compile with ordinal 2. The original single frontend batch, single typecheck and single owned native campaign remain available only if compilation succeeds. The 320-minute worker and 150-minute independent review caps remain cumulative. There was no previous completed repair outcome to enroll. Stop on further failure or drift and account for spent effects before any additional decision. F03 stays held and R172 owns canonical job target storage.

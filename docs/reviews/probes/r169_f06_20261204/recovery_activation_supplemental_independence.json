@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
+    "sha256": "5297af1213ffefef6f703046209b04f63241adf325ef54208ba3448e17dda193",
+    "criteria": [
+      "F06"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-169.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "The reviewed missing import correction and one replacement compile preserve F06 scope, unspent original tests and inherited F01/F03 boundaries. The first failed attempt remains retained.",
+  "evidence": {
+    "path": "docs/reviews/R169_F06_COMPILE_RECOVERY_INDEPENDENT_REVIEW_2026-12-04.md",
+    "sha256": "2e2e9c37dcb9df654efc6c9de125d8443c4b59a50eb04628677b0f342dcff3e2"
+  }
+}
