@@ -1,7 +1,10 @@
 package notifications
 
 import (
+	"context"
 	"errors"
+	"strconv"
+	"strings"
 	"time"
 
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db"
@@ -10,6 +13,145 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 )
+
+type scheduledClaim struct {
+	key     DeliveryRunKey
+	job     models.Job
+	run     models.JobRun
+	results []models.JobResult
+	output  scheduledOutput
+	receipt models.NotificationDeliveryReceipt
+	logID   string
+}
+
+func persistScheduledClaim(tx *gorm.DB, receipt models.NotificationDeliveryReceipt, now time.Time, useCatchup bool) (string, error) {
+	logID := pkg.NewUUID()
+	entry := models.NotificationLog{
+		ID: logID, TenantID: receipt.TenantID, JobID: receipt.JobID, JobRunID: receipt.JobRunID,
+		ChannelType: receipt.ChannelType, Status: deliverySending, SentAt: now, CreatedAt: now,
+		DeliveryOutputKey: receipt.OutputKey, DeliveryAttempt: receipt.AttemptCount + 1,
+	}
+	if err := tx.Create(&entry).Error; err != nil {
+		return "", ErrOutputScheduleUnavailable
+	}
+	changed := receiptCondition(tx, receipt).Updates(map[string]any{
+		"status": deliverySending, "attempt_count": receipt.AttemptCount + 1,
+		"active_attempt_id": logID, "safe_error": "", "reason": "", "updated_at": now,
+		"catchup_used": receipt.CatchupUsed || useCatchup, "claimed_at": now.UnixMilli(), "attempt_ended_at": nil,
+	})
+	if changed.Error != nil || changed.RowsAffected != 1 {
+		return "", ErrOutputScheduleUnavailable
+	}
+	var verified int64
+	key := DeliveryRunKey{TenantID: receipt.TenantID, JobID: receipt.JobID, RunID: receipt.JobRunID}
+	if err := runScope(tx.Model(&models.NotificationDeliveryReceipt{}), key).
+		Where("id = ? AND output_key = ? AND manifest_hash = ? AND status = ? AND active_attempt_id = ? AND attempt_count = ? AND catchup_used = ? AND claimed_at = ?",
+			receipt.ID, receipt.OutputKey, receipt.ManifestHash, deliverySending, logID, receipt.AttemptCount+1, receipt.CatchupUsed || useCatchup, now.UnixMilli()).
+		Count(&verified).Error; err != nil || verified != 1 {
+		return "", ErrOutputScheduleUnavailable
+	}
+	if err := runScope(tx.Model(&models.NotificationLog{}), key).
+		Where("id = ? AND delivery_output_key = ? AND delivery_attempt = ? AND status = ?", logID, receipt.OutputKey, receipt.AttemptCount+1, deliverySending).
+		Count(&verified).Error; err != nil || verified != 1 {
+		return "", ErrOutputScheduleUnavailable
+	}
+	return logID, nil
+}
+
+func receiptCondition(tx *gorm.DB, row models.NotificationDeliveryReceipt) *gorm.DB {
+	key := DeliveryRunKey{TenantID: row.TenantID, JobID: row.JobID, RunID: row.JobRunID}
+	return runScope(tx.Model(&models.NotificationDeliveryReceipt{}), key).
+		Where("id = ? AND manifest_hash = ? AND output_key = ? AND status = ? AND attempt_count = ? AND catchup_used = ?",
+			row.ID, row.ManifestHash, row.OutputKey, row.Status, row.AttemptCount, row.CatchupUsed)
+}
+
+// A retryable row must carry the typed evidence written by the same transaction
+// that finished the existing attempt log. Legacy failed rows cannot qualify.
+func verifyKnownUnsentAttempt(tx *gorm.DB, row models.NotificationDeliveryReceipt) (bool, error) {
+	var count int64
+	key := DeliveryRunKey{TenantID: row.TenantID, JobID: row.JobID, RunID: row.JobRunID}
+	err := runScope(tx.Model(&models.NotificationLog{}), key).
+		Where("id = ? AND delivery_output_key = ? AND delivery_attempt = ? AND status = ? AND error_message = ?",
+			row.ActiveAttemptID, row.OutputKey, row.AttemptCount, deliveryFailedStatus, reasonKnownUnsent).
+		Count(&count).Error
+	return count == 1, err
+}
+
+// Only explicit SMTP rejection or a typed pre-DATA stage can demonstrate
+// nonacceptance. A reply after DATA with an unexpected class is ambiguous.
+func scheduledOutcome(channel string, err error) (string, DeliveryReason) {
+	if err == nil {
+		return deliverySent, ""
+	}
+	typed, ok := err.(*deliveryError)
+	if !ok || typed.status != deliveryFailedStatus || channel != "email" {
+		return deliveryUnknown, reasonAcceptanceUnknown
+	}
+	stage := typed.stage
+	code := 0
+	if i := strings.LastIndexByte(stage, '_'); i >= 0 {
+		if number, parseErr := strconv.Atoi(stage[i+1:]); parseErr == nil && number >= 100 && number <= 599 {
+			stage, code = stage[:i], number
+		}
+	}
+	switch stage {
+	case "configuration", "auth_unavailable", "auth", "starttls":
+		return string(DeliveryStateHeld), reasonTransportHeld
+	case "connect", "deadline", "greeting", "hello", "mail_from", "recipient", "data_command":
+		return deliveryFailedStatus, reasonKnownUnsent
+	case "data_reply":
+		if code >= 400 && code <= 599 {
+			return deliveryFailedStatus, reasonKnownUnsent
+		}
+	}
+	return deliveryUnknown, reasonAcceptanceUnknown
+}
+
+func finishScheduledAttempt(ctx context.Context, db *gorm.DB, claim scheduledClaim, status string, reason DeliveryReason) error {
+	// A stopped sweep still gets a short chance to record the outcome of its
+	// winning claim. Failure leaves durable sending and never creates a retry.
+	finishCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+	defer cancel()
+	err := scheduledDB(finishCtx, db).Transaction(func(tx *gorm.DB) error {
+		_, run, err := lockScheduledParents(tx, claim.key)
+		if err != nil || !deliverableRunStatus(run.Status) {
+			return ErrOutputScheduleUnavailable
+		}
+		manifest, rows, err := readScheduledInventory(lockedRows(tx), claim.key)
+		if err != nil || manifest.ManifestHash != claim.receipt.ManifestHash {
+			return ErrOutputScheduleUnavailable
+		}
+		if _, valid := verifyScheduledInventory(manifest, rows); !valid {
+			return ErrOutputScheduleUnavailable
+		}
+		row, found := findScheduledReceipt(rows, claim.receipt.OutputKey)
+		if !found || row.ID != claim.receipt.ID || row.Status != deliverySending ||
+			row.ActiveAttemptID != claim.logID || row.AttemptCount != claim.receipt.AttemptCount+1 {
+			return ErrOutputScheduleUnavailable
+		}
+		now := time.Now().UTC().Round(time.Millisecond)
+		updates := map[string]any{"status": status, "reason": reason, "safe_error": reason, "updated_at": now, "attempt_ended_at": now.UnixMilli()}
+		if status == deliverySent {
+			updates["sent_at"] = now
+		}
+		changed := receiptCondition(tx, row).Where("active_attempt_id = ?", claim.logID).Updates(updates)
+		if changed.Error != nil || changed.RowsAffected != 1 {
+			return ErrOutputScheduleUnavailable
+		}
+		logged := runScope(tx.Model(&models.NotificationLog{}), claim.key).
+			Where("id = ? AND delivery_output_key = ? AND delivery_attempt = ? AND status = ?",
+				claim.logID, row.OutputKey, row.AttemptCount, deliverySending).
+			Updates(map[string]any{"status": status, "error_message": reason})
+		if logged.Error != nil || logged.RowsAffected != 1 {
+			return ErrOutputScheduleUnavailable
+		}
+		return nil
+	})
+	if err != nil {
+		return ErrOutputScheduleUnavailable
+	}
+	return nil
+}
 
 type deliveryClaim struct {
 	claimed bool

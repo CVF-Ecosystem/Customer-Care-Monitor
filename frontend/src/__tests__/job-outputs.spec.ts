@@ -55,7 +55,8 @@ describe('job output credential editing', () => {
     expect(w.find('[data-testid="jw-email-unsupported"]').exists()).toBe(true)
   })
   it('clears the conflict after retry and saves changes against the refreshed version', async () => {
-    get.mockResolvedValueOnce({ data: saved }).mockResolvedValueOnce({ data: { ...saved, outputs_version: 'v2' } })
+    let reads = 0
+    get.mockImplementation((url: string) => Promise.resolve({ data: url === '/tenants/t1' ? { output_timezone: 'Asia/Ho_Chi_Minh' } : { ...saved, outputs_version: ++reads === 1 ? 'v1' : 'v2' } }))
     put.mockRejectedValueOnce({ response: { status: 409 } }).mockResolvedValueOnce({ data: {} })
     const w = await mountAt(JobEdit)
     const vm = w.vm as any
@@ -96,7 +97,7 @@ describe('job output credential editing', () => {
     expect(form.outputs_validated).toBe(false)
   })
   it('omits outputs when saving other fields and sends IDs and version for an output change', async () => {
-    get.mockResolvedValue({ data: saved }); put.mockResolvedValue({ data: {} })
+    get.mockImplementation((url: string) => Promise.resolve({ data: url === '/tenants/t1' ? { output_timezone: 'Asia/Ho_Chi_Minh' } : saved })); put.mockResolvedValue({ data: {} })
     const w = await mountAt(JobEdit)
     const vm = w.vm as any
     vm.form.name = 'Changed'; await vm.saveJob(); await flushPromises()

@@ -6,7 +6,9 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"slices"
 	"sort"
+	"strings"
 	"time"
 
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db"
@@ -14,6 +16,7 @@ import (
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/pkg"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
+	"gorm.io/gorm/logger"
 )
 
 type deliverySet struct {
@@ -72,6 +75,9 @@ func freezeDeliverySet(ctx context.Context, requestedJob models.Job, requestedRu
 		hasManifest := err == nil
 		if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
 			return errors.New("notification manifest could not be read")
+		}
+		if hasManifest && existing.ScheduleVersion != 0 {
+			return errors.New("scheduled notification requires a due claim")
 		}
 		if !hasManifest && len(outputs) == 0 {
 			result = nil // An empty output list is not a delivery and has no completion marker.
@@ -165,6 +171,299 @@ func freezeDeliverySet(ctx context.Context, requestedJob models.Job, requestedRu
 		return nil, err
 	}
 	return result, nil
+}
+
+const scheduledDeliveryVersion = 1
+
+type scheduledOutput struct {
+	entry       storedJobOutput
+	destination string
+	template    string
+	key         string
+}
+
+func scheduledOutputs(job models.Job) ([]scheduledOutput, error) {
+	entries, err := readStoredJobOutputs(job)
+	if err != nil {
+		return nil, err
+	}
+	outputs := make([]scheduledOutput, 0, len(entries))
+	for _, entry := range entries {
+		cfg := entry.OutputConfig
+		type destination struct {
+			Type, Host, Account, From, Chat string
+			Port                            int
+			Recipients                      []string
+		}
+		target := destination{Type: cfg.Type}
+		switch cfg.Type {
+		case "telegram":
+			target.Chat = strings.TrimSpace(cfg.ChatID)
+			if target.Chat == "" || strings.TrimSpace(cfg.BotToken) == "" {
+				return nil, ErrInvalidJobOutputs
+			}
+		case "email":
+			target.Host, target.Port = strings.ToLower(strings.TrimSpace(cfg.SMTPHost)), cfg.SMTPPort
+			target.Account, target.From = cfg.SMTPUser, strings.TrimSpace(cfg.From)
+			target.Recipients = splitComma(cfg.To)
+			sort.Strings(target.Recipients)
+			target.Recipients = slices.Compact(target.Recipients)
+			if target.Host == "" || target.Port < 1 || target.Port > 65535 || target.From == "" ||
+				len(target.Recipients) == 0 || (target.Account != "" && strings.TrimSpace(cfg.SMTPPass) == "") {
+				return nil, ErrInvalidJobOutputs
+			}
+		}
+		destinationJSON, _ := json.Marshal(target)
+		template := "default"
+		if cfg.Template == "custom" && cfg.CustomTemplate != "" {
+			template = digest([]byte(cfg.CustomTemplate))
+		}
+		destinationHash := digest(destinationJSON)
+		identity, _ := json.Marshal([]string{"scheduled-v1", entry.ID, destinationHash, template})
+		outputs = append(outputs, scheduledOutput{entry: entry, destination: destinationHash, template: template, key: digest(identity)})
+	}
+	slices.SortFunc(outputs, func(a, b scheduledOutput) int { return strings.Compare(a.key, b.key) })
+	return outputs, nil
+}
+
+func enrollmentDigest(manifest models.NotificationDeliveryManifest, resultIDs, outputKeys []string) string {
+	// MySQL may reformat its JSON columns. Hash the decoded, sorted inventory.
+	value := struct {
+		Version                                int
+		Tenant, Job, Run, Mode, Revision, Zone string
+		Reason, FinishWall, Configuration      string
+		Finish, Due                            *time.Time
+		ResultIDs, OutputKeys                  []string
+	}{
+		manifest.ScheduleVersion, manifest.TenantID, manifest.JobID, manifest.JobRunID,
+		manifest.ScheduleMode, manifest.OutputsRevision, manifest.OutputTimezone, manifest.Reason, manifest.RunFinishedWall, manifest.ConfigurationHash,
+		utcTimePointer(manifest.RunFinishedAt), utcTimePointer(manifest.DueAt), resultIDs, outputKeys,
+	}
+	encoded, _ := json.Marshal(value)
+	return digest(encoded)
+}
+
+func scheduledConfigurationHash(keys, channels []string) string {
+	encoded, _ := json.Marshal([2][]string{keys, channels})
+	return digest(encoded)
+}
+
+func utcTimePointer(value *time.Time) *time.Time {
+	if value == nil {
+		return nil
+	}
+	utc := value.UTC()
+	return &utc
+}
+
+func lockedRows(tx *gorm.DB) *gorm.DB {
+	return tx.Clauses(clause.Locking{Strength: "UPDATE"})
+}
+
+func runScope(tx *gorm.DB, key DeliveryRunKey) *gorm.DB {
+	return tx.Session(&gorm.Session{}).Where("tenant_id = ? AND job_id = ? AND job_run_id = ?", key.TenantID, key.JobID, key.RunID)
+}
+
+// JobRun.FinishedAt uses the existing driver's local DATETIME convention.
+// Capture the exact SQL wall value independently of how the current worker's
+// process timezone decodes it. The enrollment separately binds the UTC instant.
+func readRunFinishWall(tx *gorm.DB, key DeliveryRunKey) (string, error) {
+	var wall string
+	result := tx.Model(&models.JobRun{}).
+		Where("tenant_id = ? AND job_id = ? AND id = ? AND finished_at IS NOT NULL", key.TenantID, key.JobID, key.RunID).
+		Select("CAST(finished_at AS CHAR)").Scan(&wall)
+	if result.Error != nil || result.RowsAffected != 1 || wall == "" {
+		return "", ErrOutputScheduleUnavailable
+	}
+	return wall, nil
+}
+
+func readScheduledInventory(query *gorm.DB, key DeliveryRunKey) (models.NotificationDeliveryManifest, []models.NotificationDeliveryReceipt, error) {
+	var manifest models.NotificationDeliveryManifest
+	if err := runScope(query, key).Take(&manifest).Error; err != nil {
+		return manifest, nil, err
+	}
+	var receipts []models.NotificationDeliveryReceipt
+	err := runScope(query, key).Order("output_key ASC").Find(&receipts).Error
+	return manifest, receipts, err
+}
+
+// verifyScheduledInventory permits valid state transitions after enrollment.
+// Identity, channel, due time and attempt provenance must still fit the enrollment.
+func verifyScheduledInventory(manifest models.NotificationDeliveryManifest, receipts []models.NotificationDeliveryReceipt) ([]string, bool) {
+	var ids, keys []string
+	if manifest.ScheduleVersion != scheduledDeliveryVersion || manifest.RunFinishedAt == nil || manifest.RunFinishedWall == "" ||
+		json.Unmarshal([]byte(manifest.CapturedResultIDs), &ids) != nil ||
+		json.Unmarshal([]byte(manifest.RequiredOutputKeys), &keys) != nil ||
+		len(ids) == 0 || len(keys) != len(receipts) ||
+		!slices.IsSorted(ids) || !slices.IsSorted(keys) ||
+		manifest.ManifestHash != enrollmentDigest(manifest, ids, keys) {
+		return nil, false
+	}
+	for i, id := range ids {
+		if id == "" || (i > 0 && ids[i-1] == id) {
+			return nil, false
+		}
+	}
+	if manifest.Reason != "" {
+		return ids, manifest.DueAt == nil && len(keys) == 0 &&
+			manifest.ConfigurationHash == scheduledConfigurationHash(keys, []string{}) && enrollmentHeldReason(DeliveryReason(manifest.Reason))
+	}
+	if manifest.DueAt == nil || manifest.DueAt.Before(*manifest.RunFinishedAt) || len(keys) == 0 ||
+		(manifest.ScheduleMode != "instant" && manifest.ScheduleMode != "scheduled" && manifest.ScheduleMode != "cron") {
+		return nil, false
+	}
+	if manifest.ScheduleMode == "instant" && !manifest.DueAt.Equal(*manifest.RunFinishedAt) {
+		return nil, false
+	}
+	channels := make([]string, 0, len(receipts))
+	for i, row := range receipts {
+		if keys[i] != row.OutputKey || (i > 0 && keys[i-1] == keys[i]) ||
+			row.TenantID != manifest.TenantID || row.JobID != manifest.JobID || row.JobRunID != manifest.JobRunID ||
+			row.ManifestHash != manifest.ManifestHash || row.DueAt == nil || !row.DueAt.Equal(*manifest.DueAt) ||
+			(row.ChannelType != "email" && row.ChannelType != "telegram") {
+			return nil, false
+		}
+		channels = append(channels, row.ChannelType)
+	}
+	return ids, manifest.ConfigurationHash == scheduledConfigurationHash(keys, channels)
+}
+
+// EnrollFinalizedRun runs inside the finalizer transaction under the scoped job
+// and run locks. Nothing from this transaction initiates transport.
+func EnrollFinalizedRun(tx *gorm.DB, current models.Job, terminal models.JobRun) (RunEnrollment, error) {
+	tx = tx.Session(&gorm.Session{Logger: logger.Discard})
+	none := RunEnrollment{State: DeliveryStateNone}
+	if current.ID == "" || current.TenantID == "" || terminal.ID == "" ||
+		terminal.JobID != current.ID || terminal.TenantID != current.TenantID {
+		return RunEnrollment{}, ErrOutputScheduleUnavailable
+	}
+	if !current.IsActive || current.OutputSchedule == "none" || !deliverableRunStatus(terminal.Status) {
+		return none, nil
+	}
+	if terminal.FinishedAt == nil || terminal.FinishedAt.IsZero() {
+		return RunEnrollment{}, ErrOutputScheduleUnavailable
+	}
+	outputs, outputErr := scheduledOutputs(current)
+	if outputErr == nil && len(outputs) == 0 {
+		return none, nil
+	}
+	key := DeliveryRunKey{TenantID: current.TenantID, JobID: current.ID, RunID: terminal.ID}
+	// Check/lock the enrollment slots before locking the captured result rows.
+	if _, _, err := readScheduledInventory(lockedRows(tx), key); !errors.Is(err, gorm.ErrRecordNotFound) {
+		return RunEnrollment{}, ErrOutputScheduleUnavailable
+	}
+	var ids []string
+	if err := lockedRows(tx).Model(&models.JobResult{}).Where("tenant_id = ? AND job_run_id = ?", key.TenantID, key.RunID).
+		Order("id ASC").Pluck("id", &ids).Error; err != nil {
+		return RunEnrollment{}, ErrOutputScheduleUnavailable
+	}
+	if len(ids) == 0 {
+		return none, nil
+	}
+	finishWall, err := readRunFinishWall(tx, key)
+	if err != nil {
+		return RunEnrollment{}, err
+	}
+	finish := terminal.FinishedAt.UTC().Round(time.Millisecond)
+	mode := current.OutputSchedule
+	// GORM's former default was instant; an explicitly stored invalid legacy
+	// value is held, and its arbitrary text never enters the manifest.
+	if mode != "instant" && mode != "scheduled" && mode != "cron" {
+		mode = ""
+	}
+	manifest := models.NotificationDeliveryManifest{
+		ID: pkg.NewUUID(), TenantID: key.TenantID, JobID: key.JobID, JobRunID: key.RunID,
+		ScheduleVersion: scheduledDeliveryVersion, ScheduleMode: mode, OutputsRevision: jobOutputsVersion(current),
+		RunFinishedAt: &finish, RunFinishedWall: finishWall, CreatedAt: finish,
+	}
+	schedule, scheduleErr := ValidateOutputSchedule(OutputSchedule{Mode: current.OutputSchedule, At: current.OutputAt, Cron: current.OutputCron})
+	switch {
+	case outputErr != nil:
+		manifest.Reason = string(reasonInvalidOutputs)
+	case scheduleErr != nil:
+		manifest.Reason = string(reasonInvalidSchedule)
+	default:
+		zone, err := ReadOutputTimezone(tx.Statement.Context, tx, key.TenantID)
+		switch {
+		case errors.Is(err, ErrInvalidOutputTimezone):
+			manifest.Reason = string(reasonInvalidZone)
+		case err != nil:
+			return RunEnrollment{}, ErrOutputScheduleUnavailable
+		default:
+			manifest.OutputTimezone = zone.String()
+			due, err := schedule.DueAt(finish, zone)
+			if err != nil {
+				manifest.Reason = string(reasonInvalidSchedule)
+			} else {
+				manifest.DueAt = &due
+			}
+		}
+	}
+	keys := make([]string, 0, len(outputs))
+	channels := make([]string, 0, len(outputs))
+	if manifest.Reason != "" {
+		outputs = nil
+	}
+	for _, output := range outputs {
+		keys = append(keys, output.key)
+		channels = append(channels, output.entry.Type)
+	}
+	keyJSON, _ := json.Marshal(keys)
+	idsJSON, _ := json.Marshal(ids)
+	manifest.CapturedResultIDs, manifest.RequiredOutputKeys = string(idsJSON), string(keyJSON)
+	manifest.ConfigurationHash = scheduledConfigurationHash(keys, channels)
+	manifest.ManifestHash = enrollmentDigest(manifest, ids, keys)
+	if err := tx.Create(&manifest).Error; err != nil {
+		return RunEnrollment{}, ErrOutputScheduleUnavailable
+	}
+	for _, output := range outputs {
+		receipt := models.NotificationDeliveryReceipt{
+			ID: pkg.NewUUID(), TenantID: key.TenantID, JobID: key.JobID, JobRunID: key.RunID,
+			ManifestHash: manifest.ManifestHash, OutputKey: output.key, ChannelType: output.entry.Type,
+			DueAt: manifest.DueAt, Status: deliveryPending, CreatedAt: finish, UpdatedAt: finish,
+		}
+		if err := tx.Create(&receipt).Error; err != nil {
+			return RunEnrollment{}, ErrOutputScheduleUnavailable
+		}
+	}
+	state := DeliveryStatePending
+	if manifest.Reason != "" {
+		state = DeliveryStateHeld
+	}
+	enrollment := RunEnrollment{State: state, ScheduleMode: mode, ManifestHash: manifest.ManifestHash}
+	verified, err := VerifyRunEnrollment(tx, key, enrollment)
+	if err != nil || !verified {
+		return RunEnrollment{}, ErrOutputScheduleUnavailable
+	}
+	return enrollment, nil
+}
+
+func deliverableRunStatus(status string) bool { return status == "success" || status == "partial" }
+
+func VerifyRunEnrollment(tx *gorm.DB, key DeliveryRunKey, expected RunEnrollment) (bool, error) {
+	query := lockedRows(tx.Session(&gorm.Session{Logger: logger.Discard}))
+	manifest, receipts, err := readScheduledInventory(query, key)
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		if expected.State != DeliveryStateNone || expected.ManifestHash != "" || expected.ScheduleMode != "" {
+			return false, nil
+		}
+		if err := runScope(query, key).Order("output_key ASC").Find(&receipts).Error; err != nil {
+			return false, ErrOutputScheduleUnavailable
+		}
+		return len(receipts) == 0, nil
+	}
+	if err != nil {
+		return false, ErrOutputScheduleUnavailable
+	}
+	if manifest.ManifestHash != expected.ManifestHash || manifest.ScheduleMode != expected.ScheduleMode {
+		return false, nil
+	}
+	if _, valid := verifyScheduledInventory(manifest, receipts); !valid {
+		return false, nil
+	}
+	return (expected.State == DeliveryStateHeld && manifest.Reason != "") ||
+		(expected.State == DeliveryStatePending && manifest.Reason == ""), nil
 }
 
 func manifestHash(tenantID, jobID, runID, configHash string, resultIDs, outputKeys []string) string {

@@ -1,0 +1,98 @@
+{
+  "attempt": 2,
+  "authorizedExternalRequests": 0,
+  "binaries": {
+    "api.test": "bb39751c362263457c16b2b28801551e48dcb7c4d57670d950217777ab277521",
+    "engine.test": "316c393ba717d13642f6269a2df323d4b046907a99f2326f3cc5526891f67c24",
+    "notifications.test": "8663bd9f65b28058ebe96cfb75773f06f8fac2d444d9c38177edddcac8f96866"
+  },
+  "cleanup": [],
+  "compile": [
+    {
+      "argv": [
+        "pinned_go",
+        "test",
+        "-mod=readonly",
+        "-c",
+        "-o",
+        "<owned-bin>",
+        "./api",
+        "./engine",
+        "./notifications"
+      ],
+      "diagnostics": [],
+      "exit": 0,
+      "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 6.312,
+      "timedOut": false
+    }
+  ],
+  "dispatchCommit": "cf58cd6c6864e07195d99479ec509f889ae10e2b",
+  "error": "Frontend step failed reviewed F06 scope",
+  "finishedUtc": "2026-12-04T06:52:25.832436+00:00",
+  "fixtureStarts": 0,
+  "frontend": [
+    {
+      "argv": [
+        "pinned_node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--reporter=json",
+        "--retry=0",
+        "--pool=threads",
+        "--maxWorkers=1",
+        "--no-file-parallelism",
+        "--no-cache",
+        "src/__tests__/job-output-schedule.spec.ts",
+        "src/__tests__/job-outputs.spec.ts",
+        "src/__tests__/jobs-screens.spec.ts"
+      ],
+      "deniedNetworkAttempt": false,
+      "diagnostic": "FRONTEND_REPORT_MISSING_OR_MULTIPLE",
+      "exact": false,
+      "exit": 1,
+      "phase": "vitest",
+      "reportCount": 0,
+      "seconds": 0.078,
+      "stderrSha256": "b2c816063cc8de22e90df453e27ecf21a6eabc6344fb5227cca789167ba78f0a",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timedOut": false
+    }
+  ],
+  "frontendGuardSha256": "867af1fb9fb6e3902b15e2a856e46a7ba01df1aebe45566521bd9b811d24def7",
+  "frontendToolsSha256": "ed0fd1cddaf49e7cdacacd69690f3bf9317216e190941d885ba41aae89746c4d",
+  "harnessSha256": "069f9604ade2c4bcf5c2d46860163c62d45cddde6f511b5e711d2fd0e5524e1d",
+  "matrixSha256": "0b4266a5276360604b5828fc3db4ada02736319cef978872ef74a379dbfe9250",
+  "offlineBuildEnvironment": {
+    "CGO_ENABLED": "0",
+    "GOARCH": "amd64",
+    "GOAUTH": "off",
+    "GOENV": "off",
+    "GOFLAGS": "",
+    "GONOPROXY": "none",
+    "GOOS": "linux",
+    "GOPRIVATE": "",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOTOOLCHAIN": "local",
+    "GOVCS": "*:off",
+    "GOWORK": "off",
+    "TEST_TELEMETRY_DIR": "<owned-attempt>/telemetry"
+  },
+  "owner": "2c9f9b2ef7c4481eaa4a417123bd6126",
+  "packetSha256": "5297af1213ffefef6f703046209b04f63241adf325ef54208ba3448e17dda193",
+  "partialBinaryNames": [
+    "api.test",
+    "engine.test",
+    "notifications.test"
+  ],
+  "pass": false,
+  "postPinsMatch": true,
+  "runs": [],
+  "seedSha256": "c7de10a64bd4f3ae4ee73944037c8755b3279b3e76600ff182859f2c2744e65a",
+  "sourceFileCount": 455,
+  "sourcePinsSha256": "86e0cc930d0a11932a896d74de1cabd88b66fa4d9f7e2c1613d74c5924210bc7",
+  "specSha256": "a82ffa02fc0276447cf97a48c97ebe6f51a2e19cadb249d3ce495124bd538b1e",
+  "startedUtc": "2026-12-04T06:52:08.110687+00:00",
+  "tranche": "CCMAI-RUNTIME-169"
+}

@@ -7,9 +7,11 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"strings"
 
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db/models"
+	"gorm.io/gorm"
 )
 
 // OutputConfig represents a single output destination from job.outputs JSON.
@@ -41,24 +43,12 @@ func (d *Dispatcher) SendJobResults(ctx context.Context, requestedJob models.Job
 		return err
 	}
 
-	var summary map[string]interface{}
-	_ = json.Unmarshal([]byte(set.run.Summary), &summary)
-	total := int(getFloat(summary, "conversations_analyzed"))
-	passed := int(getFloat(summary, "conversations_passed"))
-	failed := total - passed
-	issues := int(getFloat(summary, "issues_found"))
-	subject := fmt.Sprintf("[Customer Care Monitor AI] %s - %d issues found", set.job.Name, issues)
-	link := fmt.Sprintf("%s/%s/jobs/%s", d.getBaseURL(set.job.TenantID), set.job.TenantID, set.job.ID)
-
+	baseURL := d.getBaseURL(set.job.TenantID)
 	for _, output := range set.outputs {
 		if err := ctx.Err(); err != nil {
 			return errors.New("notification delivery canceled before all outputs were attempted")
 		}
-		defaultBody := d.buildNotificationBody(set.job, set.results, output.Identity.Type)
-		body := defaultBody
-		if output.Config.Template == "custom" && output.Config.CustomTemplate != "" {
-			body = d.renderCustomTemplate(output.Config.CustomTemplate, set.job.Name, total, passed, failed, issues, defaultBody, link)
-		}
+		subject, body := d.renderDelivery(set.job, set.run, set.results, output.Identity.Type, output.Config, baseURL)
 		claim, err := claimDeliveryOutput(set, output, subject, body)
 		if err != nil {
 			return err
@@ -87,6 +77,21 @@ func (d *Dispatcher) SendJobResults(ctx context.Context, requestedJob models.Job
 		return err
 	}
 	return updateRunNotifiedAt(set)
+}
+
+func (d *Dispatcher) renderDelivery(job models.Job, run models.JobRun, results []models.JobResult, channel string, cfg OutputConfig, baseURL string) (string, string) {
+	var summary map[string]interface{}
+	_ = json.Unmarshal([]byte(run.Summary), &summary)
+	total := int(getFloat(summary, "conversations_analyzed"))
+	passed := int(getFloat(summary, "conversations_passed"))
+	issues := int(getFloat(summary, "issues_found"))
+	subject := fmt.Sprintf("[Customer Care Monitor AI] %s - %d issues found", job.Name, issues)
+	body := d.buildNotificationBody(job, results, channel)
+	if cfg.Template == "custom" && cfg.CustomTemplate != "" {
+		link := fmt.Sprintf("%s/%s/jobs/%s", baseURL, job.TenantID, job.ID)
+		body = d.renderCustomTemplate(cfg.CustomTemplate, job.Name, total, passed, total-passed, issues, body, link)
+	}
+	return subject, body
 }
 
 func (d *Dispatcher) createNotifier(cfg OutputConfig) (Notifier, error) {
@@ -173,9 +178,13 @@ func trimSpace(s string) string {
 }
 
 func (d *Dispatcher) getBaseURL(tenantID string) string {
+	return deliveryBaseURL(db.DB, tenantID)
+}
+
+func deliveryBaseURL(database *gorm.DB, tenantID string) string {
 	// Priority 1: tenant setting from DB
 	var setting models.AppSetting
-	if err := db.DB.Where("tenant_id = ? AND setting_key = ?", tenantID, "app_url").First(&setting).Error; err == nil && setting.ValuePlain != "" {
+	if err := database.Where("tenant_id = ? AND setting_key = ?", tenantID, "app_url").First(&setting).Error; err == nil && setting.ValuePlain != "" {
 		return setting.ValuePlain
 	}
 	// Priority 2: environment variable
@@ -187,32 +196,15 @@ func (d *Dispatcher) getBaseURL(tenantID string) string {
 }
 
 func (d *Dispatcher) renderCustomTemplate(tmpl, jobName string, total, passed, failed, issues int, content, link string) string {
-	result := tmpl
-	replacements := map[string]string{
-		"{{job_name}}": jobName,
-		"{{total}}":    fmt.Sprintf("%d", total),
-		"{{passed}}":   fmt.Sprintf("%d", passed),
-		"{{failed}}":   fmt.Sprintf("%d", failed),
-		"{{issues}}":   fmt.Sprintf("%d", issues),
-		"{{content}}":  content,
-		"{{link}}":     link,
-	}
-	for k, v := range replacements {
-		for {
-			idx := -1
-			for i := 0; i <= len(result)-len(k); i++ {
-				if result[i:i+len(k)] == k {
-					idx = i
-					break
-				}
-			}
-			if idx < 0 {
-				break
-			}
-			result = result[:idx] + v + result[idx+len(k):]
-		}
-	}
-	return result
+	return strings.NewReplacer(
+		"{{job_name}}", jobName,
+		"{{total}}", fmt.Sprintf("%d", total),
+		"{{passed}}", fmt.Sprintf("%d", passed),
+		"{{failed}}", fmt.Sprintf("%d", failed),
+		"{{issues}}", fmt.Sprintf("%d", issues),
+		"{{content}}", content,
+		"{{link}}", link,
+	).Replace(tmpl)
 }
 
 func getFloat(m map[string]interface{}, key string) float64 {

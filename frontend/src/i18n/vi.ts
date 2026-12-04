@@ -1,4 +1,8 @@
 export default {
+  output_cron_expression: "Lịch gửi (năm trường)",
+  output_timezone_hint: "Giờ theo {zone}",
+  output_timezone_unavailable: "Chưa thể tải múi giờ của không gian làm việc. Vui lòng thử lại sau.",
+  output_schedule_invalid: "Vui lòng kiểm tra lịch gửi và múi giờ. Chọn thời điểm chỉ xuất hiện một lần.",
   demo_import_title: "Bắt đầu với dữ liệu mẫu",
   demo_import_description: "Nhập dữ liệu mẫu để trải nghiệm các tính năng.",
   demo_import_action: "Nhập dữ liệu mẫu",

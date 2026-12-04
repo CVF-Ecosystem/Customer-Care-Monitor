@@ -2,7 +2,7 @@
 
 ACTIVE preparation grants no implementation or fixture effects before independent exact action review, activation, gates, committed continuity and Root release.
 
-Status: ACTIVE
+Status: BLOCKED_WITH_REASON
 Tranche: CCMAI-RUNTIME-169
 Risk: R2
 Worker: Assigned R169 backend and frontend IMPLEMENTATION_WORKERs
@@ -95,17 +95,17 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
       "decision": "Admit only F06 after exact source, action, F01/F03 repair criteria and accepted F05 integration review."
     }
   },
-  "phase": "DISPATCH",
+  "phase": "REVIEW",
   "action": {
-    "kind": "IMPLEMENT",
+    "kind": "REVIEW",
     "selected": [
       "F06"
     ],
-    "owner": "Assigned R169 backend and frontend IMPLEMENTATION_WORKERs",
-    "budgetMinutes": 320,
-    "output": "docs/reviews/R169_F06_SCHEDULED_OUTPUT_WORKER_RETURN_2026-12-04.md",
-    "stop": "Stop on known identity or transaction violation, incorrect timezone/output outcomes, drift, unapproved effects, missing witnesses, unknown cleanup or elapsed cap.",
-    "next": "Independent R2 review of scheduled obligations, catch-up/unknown/cancel boundaries, compatibility and resource cleanup."
+    "owner": "Independent R169 R2 REVIEWER",
+    "output": "docs/reviews/R169_F06_ATTEMPT_02_UNMET_2026-12-04.md",
+    "budgetMinutes": 15,
+    "stop": "Stop on receipt, source, scope or causal evidence mismatch.",
+    "next": "Independently review causal assessment and a bounded recovery action before dependent effects."
   },
   "rows": [
     {
@@ -235,10 +235,10 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
     },
     {
       "id": "F06",
-      "state": "NOT_STARTED",
-      "gap": "Native and UI per-run scheduling, due claims and resumed holds await exact activation.",
+      "state": "BLOCKED",
+      "gap": "Corrected compile passed; UI launcher failed before a report. F06 completed recovery is UNMET and requires independent causal assessment.",
       "owner": "Assigned R169 backend and frontend IMPLEMENTATION_WORKERs",
-      "destination": "Return scoped source and all exact worker evidence to independent review.",
+      "destination": "Preserve both attempts; review launcher cause and exact resumed verification before dependent effects.",
       "evidence": []
     },
     {
@@ -252,11 +252,11 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   ],
   "supportingWork": [],
   "conclusions": {
-    "tranche": "PENDING",
-    "trancheSummary": "F06 scheduled-output and failure semantics await exact release, effects and independent outcome.",
+    "tranche": "BLOCKED",
+    "trancheSummary": "R169 attempt 2 is UNMET pending independently reviewed causal assessment.",
     "trancheEvidence": [],
-    "product": "PENDING",
-    "productSummary": "F01, F02, F04 and F05 retain scoped outcomes. Keep F03 held and F06/F07 separately governed.",
+    "product": "BLOCKED",
+    "productSummary": "F03 and F06 remain blocked; F07 remains separately open.",
     "acceptance": [],
     "owner": "Root ORCHESTRATOR"
   }
@@ -266,3 +266,7 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
 ## Reviewed same-scope compile recovery
 
 Initial attempt 1 receipt `docs/reviews/probes/r169_f06_20261204/worker_attempt_01_receipt.json` SHA-256 `97c9460e5e651d0f7f210f41ad5b0d77457cbd50b0276c143e9e27a6f7e8b378`: one offline compile exited 1 after 43.625 seconds at two undefined `logger` references in `backend/notifications/delivery_manifest.go`; no frontend, typecheck, database, listener or external effect began. Retain its original source manifest and receipt. A separately independently reviewed same-scope correction adds only the existing `gorm.io/gorm/logger` import. Root explicitly authorizes at most one corrected compile using the exact same pinned verifier and ordinal 2 after a fresh source inventory, independent exact candidate and action review, activation, gates, committed continuity and release. If successful, use the still-unspent original one UI batch, one typecheck and one native campaign through that same invocation. No separate diagnostic compile, additional runner, SMTP, provider, install, external network, retry or scope widening is implied. Existing 320 worker and 150 reviewer minute caps remain cumulative. This is the initial candidate failure; no completed repair outcome is inferred until the corrected attempt returns.
+
+## Attempt 2 blocked disposition
+
+Attempt 2 corrected compile passed, then the UI launcher failed before a report; exact receipt and causal facts are retained in `docs/reviews/R169_F06_ATTEMPT_02_UNMET_2026-12-04.md`. No typecheck, DB or SMTP effect began. This blocked packet grants no further implementation or runtime. A separately reviewed causal assessment and action are required.

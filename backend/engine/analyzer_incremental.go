@@ -14,6 +14,7 @@ import (
 
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db/models"
+	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/notifications"
 )
 
 // CCMAI-RUNTIME-025 (F03): ordinary unlimited incremental analysis decides what to analyze by
@@ -29,6 +30,7 @@ var (
 	analyzerNow                = time.Now
 	ordinaryFinalizeRetryDelay = 2 * time.Second
 	sendJobNotifications       = defaultSendJobNotifications
+	runFinalizerTransaction    = func(query *gorm.DB, fn func(*gorm.DB) error) error { return query.Transaction(fn) }
 )
 
 const ordinaryFinalizeAttempts = 3
@@ -170,9 +172,25 @@ func finalizerDB() *gorm.DB {
 // attempt fails it makes a best-effort error mark on the run without touching the checkpoint and
 // returns the failure, so the caller neither reports success nor sends notifications.
 func finalizeOrdinaryRun(run *models.JobRun, job models.Job, runStatus, errorMessage, summary string, finishedAt time.Time, checkpoint *time.Time) error {
+	_, err := finalizeRunWithDelivery(run, job, runStatus, errorMessage, summary, finishedAt, checkpoint)
+	return err
+}
+
+type finalizedRunDelivery struct {
+	job        models.Job
+	enrollment notifications.RunEnrollment
+}
+
+func finalizeRunWithDelivery(run *models.JobRun, job models.Job, runStatus, errorMessage, summary string, finishedAt time.Time, checkpoint *time.Time) (finalizedRunDelivery, error) {
 	// Match the database's datetime(3) precision for exact read-back verification;
 	// completion time keeps milliseconds, independently of the second checkpoint.
-	persistedFinish := finishedAt.Round(time.Millisecond)
+	persistedFinish := finishedAt.UTC().Round(time.Millisecond)
+	terminal := *run
+	terminal.Status, terminal.FinishedAt, terminal.ErrorMessage, terminal.Summary = runStatus, &persistedFinish, errorMessage, summary
+	updates := map[string]interface{}{"last_run_status": runStatus, "updated_at": persistedFinish}
+	if checkpoint != nil {
+		updates["last_run_at"] = checkpoint
+	}
 	var lastErr error
 	for attempt := 0; attempt < ordinaryFinalizeAttempts; attempt++ {
 		if attempt > 0 {
@@ -183,13 +201,17 @@ func finalizeOrdinaryRun(run *models.JobRun, job models.Job, runStatus, errorMes
 		// these statements. Statement errors inside the closure are already mapped
 		// to sentinels; the session boundary also contains any driver error that
 		// gorm.DB.Transaction returns from Begin/Commit/Rollback itself.
-		txErr := finalizerDB().Transaction(func(tx *gorm.DB) error {
+		var finalized finalizedRunDelivery
+		var readyToCommit bool
+		query := finalizerDB()
+		txErr := runFinalizerTransaction(query, func(tx *gorm.DB) error {
 			// Lock order: Job parent first, then the run (CCMAI-RUNTIME-028; same order as admission
 			// and the destructive guards).
-			var lockedJob []models.Job
-			if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).Select("id").
-				Where("id = ? AND tenant_id = ?", job.ID, job.TenantID).
-				Find(&lockedJob).Error; err != nil {
+			if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).
+				Where("id = ? AND tenant_id = ?", job.ID, job.TenantID).Take(&finalized.job).Error; err != nil {
+				if errors.Is(err, gorm.ErrRecordNotFound) {
+					return errFinalizeMissing
+				}
 				return errFinalizeWrite
 			}
 			var lockedRun []models.JobRun
@@ -200,7 +222,7 @@ func finalizeOrdinaryRun(run *models.JobRun, job models.Job, runStatus, errorMes
 				Find(&lockedRun).Error; err != nil {
 				return errFinalizeWrite
 			}
-			if len(lockedRun) != 1 || len(lockedJob) != 1 {
+			if len(lockedRun) != 1 {
 				return errFinalizeMissing
 			}
 			res := tx.Model(&models.JobRun{}).
@@ -214,13 +236,6 @@ func finalizeOrdinaryRun(run *models.JobRun, job models.Job, runStatus, errorMes
 			if res.Error != nil || res.RowsAffected > 1 {
 				return errFinalizeWrite
 			}
-			updates := map[string]interface{}{
-				"last_run_status": runStatus,
-				"updated_at":      persistedFinish,
-			}
-			if checkpoint != nil {
-				updates["last_run_at"] = checkpoint
-			}
 			res = tx.Model(&models.Job{}).Where("id = ? AND tenant_id = ?", job.ID, job.TenantID).Updates(updates)
 			if res.Error != nil || res.RowsAffected > 1 {
 				return errFinalizeWrite
@@ -228,37 +243,43 @@ func finalizeOrdinaryRun(run *models.JobRun, job models.Job, runStatus, errorMes
 			// MySQL may report zero changed rows for an already-identical job update.
 			// Accept that only if both locked records actually contain the intended
 			// terminal values; a trigger can silently suppress even a one-row write.
-			var verified int64
-			if err := tx.Model(&models.JobRun{}).
-				Where("id = ? AND tenant_id = ? AND job_id = ?", run.ID, job.TenantID, job.ID).
-				Where("status = ? AND finished_at = ? AND error_message = ?", runStatus, persistedFinish, errorMessage).
-				Where("summary = CAST(? AS JSON)", summary).
-				Count(&verified).Error; err != nil || verified != 1 {
+			if !matchesFinalizedRun(tx, terminal, updates) {
 				return errFinalizeWrite
 			}
-			verified = 0
-			if err := tx.Model(&models.Job{}).
-				Where("id = ? AND tenant_id = ?", job.ID, job.TenantID).
-				Where(updates).Count(&verified).Error; err != nil || verified != 1 {
-				return errFinalizeWrite
+			finalized.enrollment = notifications.RunEnrollment{State: notifications.DeliveryStateNone}
+			if finalized.job.JobType != "intervention" {
+				enrollment, err := notifications.EnrollFinalizedRun(tx, finalized.job, terminal)
+				if err != nil {
+					return errFinalizeWrite
+				}
+				finalized.enrollment = enrollment
 			}
+			readyToCommit = true
 			return nil
 		})
+		if txErr == nil {
+			return finalized, nil
+		}
+		if readyToCommit {
+			committed, retry := readFinalizedRun(query, terminal, updates, finalized.enrollment)
+			if committed {
+				return finalized, nil
+			}
+			if !retry {
+				lastErr = errFinalizeWrite
+				break
+			}
+		}
 		// Normalize any unknown transaction-boundary error (e.g. raw BEGIN/COMMIT/
 		// ROLLBACK driver text from gorm.DB.Transaction) to the terminal-write
 		// sentinel. Statement errors inside the closure already return sentinels.
 		switch {
-		case txErr == nil:
-			lastErr = nil
 		case errors.Is(txErr, errFinalizeMissing):
 			lastErr = errFinalizeMissing
 		default:
 			// Unknown driver or boundary error: contains raw text that must not
 			// reach logs or the returned error wrapper.
 			lastErr = errFinalizeWrite
-		}
-		if lastErr == nil {
-			return nil
 		}
 		// Log only bounded trusted correlation; never format lastErr or any raw
 		// driver error object into the message.
@@ -280,5 +301,46 @@ func finalizeOrdinaryRun(run *models.JobRun, job models.Job, runStatus, errorMes
 		// Log only the run ID; do not format the raw driver error.
 		log.Printf("[analyzer] fallback error mark failed for run %s: write error", run.ID)
 	}
-	return fmt.Errorf("finalize job run: %w", lastErr)
+	return finalizedRunDelivery{}, fmt.Errorf("finalize job run: %w", lastErr)
+}
+
+func matchesFinalizedRun(tx *gorm.DB, run models.JobRun, jobUpdates map[string]interface{}) bool {
+	var verified int64
+	if err := tx.Model(&models.JobRun{}).
+		Where("id = ? AND tenant_id = ? AND job_id = ?", run.ID, run.TenantID, run.JobID).
+		Where("status = ? AND finished_at = ? AND error_message = ?", run.Status, run.FinishedAt, run.ErrorMessage).
+		Where("summary = CAST(? AS JSON)", run.Summary).Count(&verified).Error; err != nil || verified != 1 {
+		return false
+	}
+	verified = 0
+	err := tx.Model(&models.Job{}).Where("id = ? AND tenant_id = ?", run.JobID, run.TenantID).
+		Where(jobUpdates).Count(&verified).Error
+	return err == nil && verified == 1
+}
+
+func readFinalizedRun(query *gorm.DB, run models.JobRun, jobUpdates map[string]interface{}, enrollment notifications.RunEnrollment) (committed, retry bool) {
+	err := query.Transaction(func(tx *gorm.DB) error {
+		var lockedJob models.Job
+		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).Select("id").
+			Where("id = ? AND tenant_id = ?", run.JobID, run.TenantID).Take(&lockedJob).Error; err != nil {
+			return err
+		}
+		var lockedRun models.JobRun
+		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).Select("id", "status").
+			Where("id = ? AND tenant_id = ? AND job_id = ?", run.ID, run.TenantID, run.JobID).Take(&lockedRun).Error; err != nil {
+			return err
+		}
+		if lockedRun.Status == "running" {
+			var err error
+			retry, err = notifications.VerifyRunEnrollment(tx, notifications.DeliveryRunKey{TenantID: run.TenantID, JobID: run.JobID, RunID: run.ID}, notifications.RunEnrollment{State: "none"})
+			return err
+		}
+		if !matchesFinalizedRun(tx, run, jobUpdates) {
+			return nil
+		}
+		var err error
+		committed, err = notifications.VerifyRunEnrollment(tx, notifications.DeliveryRunKey{TenantID: run.TenantID, JobID: run.JobID, RunID: run.ID}, enrollment)
+		return err
+	})
+	return err == nil && committed, err == nil && retry
 }

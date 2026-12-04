@@ -42,6 +42,7 @@ type r091DeliverySMTPPlan struct {
 	defaultDataReply    string
 	holdAfterData       *r091SMTPGate
 	closeConnectionQuit bool
+	expectedAuth        string
 }
 
 type r091DeliverySMTPServer struct {
@@ -56,7 +57,62 @@ type r091DeliverySMTPServer struct {
 	mu               sync.Mutex
 	conns            []net.Conn
 	count            int
+	acceptedCount    int
+	matchedAuthCount int
 	recipients       map[string]int
+}
+
+type f06SMTPMeasure struct {
+	starts   int
+	active   int
+	peak     int
+	sessions int
+}
+
+var f06SMTPMeasurements = struct {
+	sync.Mutex
+	tests map[string]*f06SMTPMeasure
+}{tests: make(map[string]*f06SMTPMeasure)}
+
+func f06MeasureListener(t *testing.T) func(int) {
+	name := t.Name()
+	switch name {
+	case "TestF06ScheduledDeliveryCampaign", "TestR091DeliveryUnknownAndCrashLeftSendingAreNotRetried",
+		"TestR091DeliveryClaimsOutputOnceUnderConcurrentNotify", "TestR161OutputDeliverySMTP":
+	default:
+		return func(int) {}
+	}
+	f06SMTPMeasurements.Lock()
+	measure := f06SMTPMeasurements.tests[name]
+	if measure == nil {
+		measure = &f06SMTPMeasure{}
+		f06SMTPMeasurements.tests[name] = measure
+		t.Cleanup(func() {
+			f06SMTPMeasurements.Lock()
+			defer f06SMTPMeasurements.Unlock()
+			delete(f06SMTPMeasurements.tests, name)
+			if measure.active != 0 {
+				t.Error("synthetic SMTP listeners did not all close")
+			}
+			if name == "TestF06ScheduledDeliveryCampaign" {
+				fmt.Printf("F06-SINK %d %d %d\n", measure.starts, measure.peak, measure.sessions)
+			}
+		})
+	}
+	measure.starts++
+	measure.active++
+	measure.peak = max(measure.peak, measure.active)
+	activeAtStart := measure.active
+	f06SMTPMeasurements.Unlock()
+	return func(sessions int) {
+		f06SMTPMeasurements.Lock()
+		defer f06SMTPMeasurements.Unlock()
+		measure.active--
+		measure.sessions += sessions
+		if name != "TestF06ScheduledDeliveryCampaign" {
+			fmt.Printf("F06-RETAINED-SMTP %s %d %d\n", name, activeAtStart, sessions)
+		}
+	}
 }
 
 func r091StartDeliverySMTP(t *testing.T, plans ...r091DeliverySMTPPlan) *r091DeliverySMTPServer {
@@ -99,7 +155,11 @@ func r091StartDeliverySMTP(t *testing.T, plans ...r091DeliverySMTPPlan) *r091Del
 		}
 		handlers.Wait()
 	}()
-	t.Cleanup(func() { s.closeAndJoin(t) })
+	finishMeasure := f06MeasureListener(t)
+	t.Cleanup(func() {
+		s.closeAndJoin(t)
+		finishMeasure(s.connectionCount())
+	})
 	return s
 }
 
@@ -111,9 +171,18 @@ func (s *r091DeliverySMTPServer) connectionCount() int {
 	return s.count
 }
 
+func (s *r091DeliverySMTPServer) outcomeCounts() (sessions, accepted, matchedAuth int) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.count, s.acceptedCount, s.matchedAuthCount
+}
+
 func (s *r091DeliverySMTPServer) serve(conn net.Conn, attempt int, plan r091DeliverySMTPPlan) {
 	defer conn.Close()
-	s.connected <- attempt
+	select {
+	case s.connected <- attempt:
+	default:
+	}
 	if plan.noGreeting {
 		_, _ = io.Copy(io.Discard, conn)
 		return
@@ -161,6 +230,11 @@ func (s *r091DeliverySMTPServer) serve(conn net.Conn, attempt int, plan r091Deli
 				return
 			}
 		case strings.HasPrefix(upper, "AUTH "):
+			if plan.expectedAuth != "" && command == plan.expectedAuth {
+				s.mu.Lock()
+				s.matchedAuthCount++
+				s.mu.Unlock()
+			}
 			if !write("235 synthetic authentication accepted\r\n") {
 				return
 			}
@@ -182,7 +256,10 @@ func (s *r091DeliverySMTPServer) serve(conn net.Conn, attempt int, plan r091Deli
 					break
 				}
 			}
-			s.dataReady <- recipient
+			select {
+			case s.dataReady <- recipient:
+			default:
+			}
 			if plan.holdAfterData != nil {
 				if !s.waitForGateOrClientClose(conn, r, plan.holdAfterData, attempt) {
 					return
@@ -206,7 +283,13 @@ func (s *r091DeliverySMTPServer) serve(conn net.Conn, attempt int, plan r091Deli
 				return
 			}
 			if strings.HasPrefix(reply, "250") {
-				s.accepted <- recipient
+				s.mu.Lock()
+				s.acceptedCount++
+				s.mu.Unlock()
+				select {
+				case s.accepted <- recipient:
+				default:
+				}
 			}
 		case upper == "QUIT":
 			if plan.closeConnectionQuit {
@@ -251,6 +334,7 @@ func (s *r091DeliverySMTPServer) closeAndJoin(t *testing.T) {
 	_ = s.listener.Close()
 	for _, plan := range s.plans {
 		plan.holdAfterData.release()
+		plan.holdCommand.release()
 	}
 	s.mu.Lock()
 	conns := append([]net.Conn(nil), s.conns...)

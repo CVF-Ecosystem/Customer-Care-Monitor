@@ -1,4 +1,8 @@
 export default {
+  output_cron_expression: "Delivery schedule (five fields)",
+  output_timezone_hint: "Time in {zone}",
+  output_timezone_unavailable: "Workspace time zone is unavailable. Try again later.",
+  output_schedule_invalid: "Check the delivery schedule and workspace time zone. Choose a time that occurs once.",
   demo_import_title: "Get started with sample data",
   demo_import_description: "Import sample data to explore the features.",
   demo_import_action: "Import sample data",

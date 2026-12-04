@@ -77,6 +77,14 @@ func CreateJob(c *gin.Context) {
 	}
 
 	tenantID := middleware.GetTenantID(c)
+	ctx := c.Request.Context()
+	schedule, err := checkedOutputSchedule(ctx, db.DB, tenantID, notifications.OutputSchedule{
+		Mode: req.OutputSchedule, Cron: req.OutputCron, At: req.OutputAt,
+	})
+	if err != nil {
+		writeOutputScheduleError(c, err)
+		return
+	}
 	outputs, err := notifications.NewJobOutputs(req.Outputs)
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid_job_outputs"})
@@ -109,9 +117,9 @@ func CreateJob(c *gin.Context) {
 		AIModel:         req.AIModel,
 		Outputs:         outputs,
 		OutputsVersion:  pkg.NewUUID(),
-		OutputSchedule:  req.OutputSchedule,
-		OutputCron:      req.OutputCron,
-		OutputAt:        req.OutputAt,
+		OutputSchedule:  schedule.Mode,
+		OutputCron:      schedule.Cron,
+		OutputAt:        schedule.At,
 		ScheduleType:    req.ScheduleType,
 		ScheduleCron:    req.ScheduleCron,
 		IsActive:        true,
@@ -190,6 +198,61 @@ var allowedJobUpdateFields = map[string]bool{
 }
 
 var errJobInputUnavailable = errors.New("job_input_channel_unavailable")
+
+func checkedOutputSchedule(ctx context.Context, query *gorm.DB, tenantID string, schedule notifications.OutputSchedule) (notifications.OutputSchedule, error) {
+	normalized, err := notifications.ValidateOutputSchedule(schedule)
+	if err != nil || normalized.Mode != "cron" {
+		return normalized, err
+	}
+	zone, err := notifications.ReadOutputTimezone(ctx, query, tenantID)
+	if err == nil {
+		_, err = normalized.DueAt(time.Now().UTC(), zone)
+	}
+	return normalized, err
+}
+
+func writeOutputScheduleError(c *gin.Context, err error) {
+	if errors.Is(err, notifications.ErrOutputScheduleUnavailable) {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "output_schedule_unavailable"})
+		return
+	}
+	c.JSON(http.StatusBadRequest, gin.H{"error": "invalid_output_schedule"})
+}
+
+func mergeOutputSchedule(current models.Job, raw map[string]json.RawMessage) (notifications.OutputSchedule, bool, error) {
+	mode, modeEdited := raw["output_schedule"]
+	cron, cronEdited := raw["output_cron"]
+	at, atEdited := raw["output_at"]
+	schedule := notifications.OutputSchedule{Mode: current.OutputSchedule, Cron: current.OutputCron, At: current.OutputAt}
+	if modeEdited {
+		var value *string
+		if json.Unmarshal(mode, &value) != nil || value == nil {
+			return schedule, true, notifications.ErrInvalidOutputSchedule
+		}
+		schedule.Mode = *value
+		if !cronEdited && schedule.Mode != "cron" {
+			schedule.Cron = ""
+		}
+		if !atEdited && schedule.Mode != "scheduled" {
+			schedule.At = nil
+		}
+	}
+	if cronEdited {
+		var value *string
+		if json.Unmarshal(cron, &value) != nil || value == nil {
+			return schedule, true, notifications.ErrInvalidOutputSchedule
+		}
+		schedule.Cron = *value
+	}
+	if atEdited {
+		var value *time.Time
+		if json.Unmarshal(at, &value) != nil {
+			return schedule, true, notifications.ErrInvalidOutputSchedule
+		}
+		schedule.At = value
+	}
+	return schedule, modeEdited || cronEdited || atEdited, nil
+}
 
 // parseJobInputIDs retains list order for storage and handles the historical
 // update payload that wrapped a JSON array in a string.
@@ -291,6 +354,9 @@ func UpdateJob(c *gin.Context) {
 	}
 	fixtureLocked := errors.New("intervention_fixture_locked")
 	query := db.DB.WithContext(c.Request.Context()).Session(&gorm.Session{Logger: logger.Discard})
+	_, editAnalysisType := req["schedule_type"]
+	_, editAnalysisCron := req["schedule_cron"]
+	var reloadAnalysis bool
 	err := query.Transaction(func(tx *gorm.DB) error {
 		if editInputs {
 			if _, err := lockDemoTenant(tx, tenantID); err != nil {
@@ -304,6 +370,19 @@ func UpdateJob(c *gin.Context) {
 		}
 		if current.JobType == "intervention" {
 			return fixtureLocked
+		}
+		after := current
+		schedule, editSchedule, err := mergeOutputSchedule(current, raw)
+		if err != nil {
+			return err
+		}
+		if editSchedule {
+			schedule, err = checkedOutputSchedule(c.Request.Context(), tx, tenantID, schedule)
+			if err != nil {
+				return err
+			}
+			after.OutputSchedule, after.OutputCron, after.OutputAt = schedule.Mode, schedule.Cron, schedule.At
+			req["output_schedule"], req["output_cron"], req["output_at"] = schedule.Mode, schedule.Cron, schedule.At
 		}
 		if editInputs {
 			stored, storedErr := parseJobInputIDs([]byte(current.InputChannelIDs), true)
@@ -325,15 +404,30 @@ func UpdateJob(c *gin.Context) {
 			if err != nil {
 				return err
 			}
-			req["outputs"] = revised
-			req["outputs_version"] = pkg.NewUUID()
+			after.Outputs, after.OutputsVersion = revised, pkg.NewUUID()
+			req["outputs"], req["outputs_version"] = after.Outputs, after.OutputsVersion
 		}
-		req["updated_at"] = time.Now()
+		updatedAt := time.Now().UTC()
+		req["updated_at"] = updatedAt
 		result := tx.Model(&models.Job{}).Where("id = ? AND tenant_id = ?", jobID, tenantID).Updates(req)
-		if result.Error == nil && editOutputs && result.RowsAffected != 1 {
+		if result.Error != nil {
+			return result.Error
+		}
+		if editOutputs && result.RowsAffected != 1 {
 			return notifications.ErrJobOutputConflict
 		}
-		return result.Error
+		if editAnalysisType || editAnalysisCron {
+			var persisted models.Job
+			if err := tx.Select("schedule_type", "schedule_cron").
+				Where("id = ? AND tenant_id = ?", jobID, tenantID).Take(&persisted).Error; err != nil {
+				return err
+			}
+			reloadAnalysis = persisted.ScheduleType != current.ScheduleType || persisted.ScheduleCron != current.ScheduleCron
+		}
+		if editOutputs || current.OutputSchedule != after.OutputSchedule && after.OutputSchedule == "none" {
+			return notifications.CancelPendingForJobEdit(tx, current, after, updatedAt)
+		}
+		return nil
 	})
 	switch {
 	case err == nil:
@@ -352,6 +446,9 @@ func UpdateJob(c *gin.Context) {
 	case errors.Is(err, notifications.ErrInvalidJobOutputs):
 		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid_job_outputs"})
 		return
+	case errors.Is(err, notifications.ErrInvalidOutputSchedule), errors.Is(err, notifications.ErrInvalidOutputTimezone), errors.Is(err, notifications.ErrOutputScheduleUnavailable):
+		writeOutputScheduleError(c, err)
+		return
 	case errors.Is(err, notifications.ErrJobOutputsUnavailable):
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "job_outputs_unavailable"})
 		return
@@ -360,13 +457,7 @@ func UpdateJob(c *gin.Context) {
 		return
 	}
 
-	// Reload cron jobs if schedule changed
-	if _, ok := req["schedule_type"]; ok {
-		if sched := engine.GetDefaultScheduler(); sched != nil {
-			sched.ReloadJobs()
-		}
-	}
-	if _, ok := req["schedule_cron"]; ok {
+	if reloadAnalysis {
 		if sched := engine.GetDefaultScheduler(); sched != nil {
 			sched.ReloadJobs()
 		}
@@ -397,13 +488,16 @@ func DeleteJob(c *gin.Context) {
 		}
 		var runs []models.JobRun
 		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).
-			Where("job_id = ? AND tenant_id = ?", jobID, tenantID).
+			Where("job_id = ? AND tenant_id = ?", jobID, tenantID).Order("id ASC").
 			Find(&runs).Error; err != nil {
 			return fmt.Errorf("lock job runs: %w", err)
 		}
 		runIDs := make([]string, len(runs))
 		for i, r := range runs {
 			runIDs[i] = r.ID
+		}
+		if err := notifications.CancelPendingForRunRemoval(tx, tenantID, jobID, runIDs, notifications.ReasonJobDeleted, time.Now().UTC()); err != nil {
+			return err
 		}
 		if len(runIDs) > 0 {
 			if err := tx.Where("job_run_id IN ? AND tenant_id = ?", runIDs, tenantID).Delete(&models.JobResult{}).Error; err != nil {
@@ -481,6 +575,9 @@ func ClearJobResults(c *gin.Context) {
 		for _, run := range runs {
 			runIDs = append(runIDs, run.ID)
 		}
+		if err := notifications.CancelPendingForRunRemoval(tx, tenantID, jobID, runIDs, notifications.ReasonResultsRemoved, time.Now().UTC()); err != nil {
+			return err
+		}
 		if len(runIDs) > 0 {
 			if err := tx.Where("job_run_id IN ? AND tenant_id = ?", runIDs, tenantID).Delete(&models.JobResult{}).Error; err != nil {
 				return err
@@ -528,13 +625,16 @@ func ClearJobRuns(c *gin.Context) {
 		}
 		var runs []models.JobRun
 		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).
-			Where("job_id = ? AND tenant_id = ?", jobID, tenantID).
+			Where("job_id = ? AND tenant_id = ?", jobID, tenantID).Order("id ASC").
 			Find(&runs).Error; err != nil {
 			return fmt.Errorf("lock job runs: %w", err)
 		}
 		runIDs := make([]string, len(runs))
 		for i, r := range runs {
 			runIDs[i] = r.ID
+		}
+		if err := notifications.CancelPendingForRunRemoval(tx, tenantID, jobID, runIDs, notifications.ReasonResultsRemoved, time.Now().UTC()); err != nil {
+			return err
 		}
 		if len(runIDs) > 0 {
 			if err := tx.Where("job_run_id IN ? AND tenant_id = ?", runIDs, tenantID).Delete(&models.JobResult{}).Error; err != nil {
@@ -835,10 +935,33 @@ func ListJobRuns(c *gin.Context) {
 	jobID := c.Param("jobId")
 
 	var runs []models.JobRun
-	db.DB.Where("job_id = ? AND tenant_id = ?", jobID, tenantID).
-		Order("started_at DESC").Limit(50).Find(&runs)
-
-	c.JSON(http.StatusOK, runs)
+	ctx := c.Request.Context()
+	if err := db.DB.WithContext(ctx).Where("job_id = ? AND tenant_id = ?", jobID, tenantID).
+		Order("started_at DESC").Limit(50).Find(&runs).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "job_runs_unavailable"})
+		return
+	}
+	ids := make([]string, len(runs))
+	for i, run := range runs {
+		ids[i] = run.ID
+	}
+	states, err := notifications.ListDeliveryStates(ctx, db.DB, tenantID, jobID, ids)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "job_runs_unavailable"})
+		return
+	}
+	type publicRun struct {
+		models.JobRun
+		Delivery *notifications.RunDeliveryState `json:"delivery,omitempty"`
+	}
+	result := make([]publicRun, len(runs))
+	for i, run := range runs {
+		result[i].JobRun = run
+		if state, ok := states[run.ID]; ok {
+			result[i].Delivery = &state
+		}
+	}
+	c.JSON(http.StatusOK, result)
 }
 
 func TestOutput(c *gin.Context) {

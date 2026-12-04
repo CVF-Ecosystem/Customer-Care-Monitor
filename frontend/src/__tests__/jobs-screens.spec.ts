@@ -48,6 +48,7 @@ let failJob = false
 
 function setup() {
   apiGet.mockImplementation((url: string) => {
+    if (url === '/tenants/t1') return Promise.resolve({ data: { output_timezone: 'Asia/Ho_Chi_Minh' } })
     if (url.endsWith('/jobs')) return failJobs ? Promise.reject(new Error('x')) : Promise.resolve({ data: jobs })
     if (url.endsWith('/jobs/j1')) return failJob ? Promise.reject(new Error('x')) : Promise.resolve({ data: { ...jobs[0], rules_content: 'R', rules_config: '[]', outputs: '[]' } })
     if (url.endsWith('/channels')) return Promise.resolve({ data: channels })

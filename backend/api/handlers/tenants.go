@@ -5,10 +5,11 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/gin-gonic/gin"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/api/middleware"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db/models"
+	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/notifications"
+	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 )
 
@@ -58,7 +59,15 @@ func GetTenant(c *gin.Context) {
 		c.JSON(http.StatusNotFound, gin.H{"error": "workspace_not_found"})
 		return
 	}
-	c.JSON(http.StatusOK, workspaceResponse(workspace))
+	response := struct {
+		TenantResponse
+		OutputTimezone *string `json:"output_timezone"`
+	}{TenantResponse: workspaceResponse(workspace)}
+	if zone, err := notifications.ReadOutputTimezone(c.Request.Context(), db.DB, workspace.ID); err == nil {
+		name := zone.String()
+		response.OutputTimezone = &name
+	}
+	c.JSON(http.StatusOK, response)
 }
 
 func UpdateTenant(c *gin.Context) {

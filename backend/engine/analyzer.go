@@ -376,7 +376,7 @@ complete:
 		cp := scanStart.Truncate(time.Second)
 		checkpoint = &cp
 	}
-	finalizeErr := finalizeOrdinaryRun(&run, job, runStatus, run.ErrorMessage, string(summaryJSON), finishedAt, checkpoint)
+	terminal, finalizeErr := finalizeRunWithDelivery(&run, job, runStatus, run.ErrorMessage, string(summaryJSON), finishedAt, checkpoint)
 	if err := finalizeErr; err != nil {
 		owner.terminalFailed()
 		preparationGap("final_terminal")
@@ -400,10 +400,12 @@ complete:
 		fmt.Sprintf("Job '%s': %d analyzed, %d passed, %d issues, %d errors", job.Name, analyzedCount, passCount, issuesFound, errorCount),
 		run.ErrorMessage, "")
 
-	// Send notifications via configured outputs (telegram, email, etc.). A cancelled run sends
-	// none (CCMAI-RUNTIME-028); the slot stays held until this returns.
-	if analyzedCount > 0 && job.OutputSchedule != "none" && runStatus != "cancelled" {
-		if err := sendJobNotifications(ctx, job, run); err != nil {
+	// The fast path shares the durable claim with the scheduler and can only
+	// inspect the just-finalized instant run. The existing observer also sees
+	// an instant completion with no outputs, which has no claimable receipts.
+	if analyzedCount > 0 && terminal.job.IsActive && terminal.job.JobType != "intervention" && terminal.job.OutputSchedule == "instant" &&
+		(runStatus == "success" || runStatus == "partial") && terminal.enrollment.State != notifications.DeliveryStateHeld {
+		if err := sendJobNotifications(ctx, terminal.job, run); err != nil {
 			log.Printf("[analyzer] notification error for job %s: %v", job.Name, err)
 			db.LogActivity(job.TenantID, "", "system", "notification.error", "job", job.ID, "", err.Error(), "")
 		}
@@ -413,7 +415,9 @@ complete:
 }
 
 func defaultSendJobNotifications(ctx context.Context, job models.Job, run models.JobRun) error {
-	return notifications.NewDispatcher().SendJobResults(ctx, job, run)
+	return notifications.NewDispatcher().SendDueRun(ctx, db.DB, notifications.DeliveryRunKey{
+		TenantID: job.TenantID, JobID: job.ID, RunID: run.ID,
+	}, analyzerNow().UTC())
 }
 
 func (a *Analyzer) getProvider(ctx context.Context, job models.Job) (ai.AIProvider, aisettings.Snapshot, error) {

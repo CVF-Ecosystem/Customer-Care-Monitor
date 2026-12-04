@@ -64,11 +64,16 @@
         {
           "path": "docs/reviews/probes/r167_f03_identity_20261204/repair_attempt_unmet.json",
           "sha256": "bf538a17f8e065b6914215a13baa8e00ed540e1a0e7e3769df2459c3a33731b8"
+        },
+        {
+          "path": "docs/reviews/probes/r169_f06_20261204/repair_attempt_02_unmet.json",
+          "sha256": "29861a17dd132abb367927c9ab87e6ab809dde06984c064be48b3eecea1e161f"
         }
       ],
       "affectedCriteria": [
         "F01",
-        "F03"
+        "F03",
+        "F06"
       ],
       "audit": null
     }

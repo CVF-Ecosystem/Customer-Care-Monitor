@@ -6,20 +6,31 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"sync"
 	"time"
 
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/config"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db/models"
+	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/notifications"
 	"github.com/go-co-op/gocron/v2"
 )
 
 // Scheduler manages periodic tasks: channel sync, job analysis, output delivery.
 type Scheduler struct {
-	scheduler  gocron.Scheduler
-	syncEngine *SyncEngine
-	cfg        *config.Config
+	scheduler      gocron.Scheduler
+	syncEngine     *SyncEngine
+	cfg            *config.Config
+	deliveryMu     sync.Mutex
+	deliveryCancel context.CancelFunc
 }
+
+const (
+	deliveryTaskName     = "due-output-delivery"
+	deliveryInterval     = 5 * time.Second
+	deliverySweepTimeout = 20 * time.Second
+	deliverySweepLimit   = 12
+)
 
 // defaultScheduler is the global scheduler instance, accessible from handlers.
 var defaultScheduler *Scheduler
@@ -30,6 +41,10 @@ var defaultScheduler *Scheduler
 var (
 	newScheduledAnalyzer = NewAnalyzer
 	afterSyncJobFinished = func(jobID string) {}
+	deliveryNow          = time.Now
+	deliverySweep        = func(ctx context.Context, sweep notifications.DueSweep) error {
+		return notifications.NewDispatcher().SweepDue(ctx, db.DB, sweep)
+	}
 )
 
 // SetDefaultScheduler sets the global scheduler (called once from main).
@@ -93,6 +108,9 @@ func (s *Scheduler) Start() {
 
 	// Load and schedule cron-based analysis jobs
 	s.loadCronJobs()
+	if err := s.registerDeliveryTask(); err != nil {
+		log.Print("[scheduler] unable to register due output delivery")
+	}
 
 	s.scheduler.Start()
 	log.Println("[scheduler] started")
@@ -100,10 +118,53 @@ func (s *Scheduler) Start() {
 
 // Stop gracefully shuts down the scheduler.
 func (s *Scheduler) Stop() {
+	s.stopDeliveryTask()
 	if err := s.scheduler.Shutdown(); err != nil {
 		log.Printf("[scheduler] shutdown error: %v", err)
 	}
 	log.Println("[scheduler] stopped")
+}
+
+func (s *Scheduler) registerDeliveryTask() error {
+	s.deliveryMu.Lock()
+	defer s.deliveryMu.Unlock()
+	if s.deliveryCancel != nil {
+		return nil
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	startedAt := deliveryNow().UTC()
+	_, err := s.scheduler.NewJob(gocron.DurationJob(deliveryInterval),
+		gocron.NewTask(func() { s.deliveryTick(ctx, startedAt) }),
+		gocron.WithName(deliveryTaskName),
+		gocron.WithStartAt(gocron.WithStartImmediately()),
+		gocron.WithSingletonMode(gocron.LimitModeReschedule))
+	if err != nil {
+		cancel()
+		return err
+	}
+	s.deliveryCancel = cancel
+	return nil
+}
+
+func (s *Scheduler) stopDeliveryTask() {
+	s.deliveryMu.Lock()
+	defer s.deliveryMu.Unlock()
+	if s.deliveryCancel != nil {
+		s.deliveryCancel()
+	}
+}
+
+func (s *Scheduler) deliveryTick(ctx context.Context, startedAt time.Time) {
+	if ctx.Err() != nil {
+		return
+	}
+	bounded, cancel := context.WithTimeout(ctx, deliverySweepTimeout)
+	defer cancel()
+	if err := deliverySweep(bounded, notifications.DueSweep{
+		Now: deliveryNow().UTC(), StartedAt: startedAt, Limit: deliverySweepLimit,
+	}); err != nil && ctx.Err() == nil {
+		log.Print("[scheduler] due output delivery incomplete")
+	}
 }
 
 func (s *Scheduler) syncAllChannelsTask() {

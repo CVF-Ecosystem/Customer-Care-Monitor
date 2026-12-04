@@ -96,15 +96,17 @@
   "reviewEvidence": [
     "docs/reviews/R169_F06_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md"
   ],
-  "disposition": "ACTIVE_ACTION_REVIEW_PENDING",
+  "disposition": "F06_REPAIR_UNMET_CAUSAL_ASSESSMENT_REQUIRED",
   "freeze": "OPEN",
   "history": [
     "WORK_ORDER",
-    "BUILD"
+    "BUILD",
+    "REVIEW_PENDING",
+    "CHANGES_REQUIRED"
   ],
   "parentTranche": "CCMAI-RUNTIME-168",
-  "status": "BUILD",
-  "phase": "BUILD",
+  "status": "CHANGES_REQUIRED",
+  "phase": "REVIEW",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "ACTIVE"
+  "workOrderStatus": "BLOCKED_WITH_REASON"
 }

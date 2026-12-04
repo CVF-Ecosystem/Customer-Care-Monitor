@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
+    "sha256": "a3014c3bebd79ecd873e45f97011d40f02446968f905b8e029de8a1ce0d2caae",
+    "criteria": [
+      "F06"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-169.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "The exact blocked F06 review preserves both original attempts and all affected repair history. It grants no more source or runtime effects.",
+  "evidence": {
+    "path": "docs/reviews/R169_F06_BLOCKED_ACTION_INDEPENDENT_REVIEW_2026-12-04.md",
+    "sha256": "b973b10b7380ba33fef22143b1c487fc25a7bd712f6eef9347b25753c6df8aa4"
+  }
+}

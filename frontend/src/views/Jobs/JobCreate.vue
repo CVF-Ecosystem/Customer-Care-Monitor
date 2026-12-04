@@ -60,7 +60,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useDisplay } from 'vuetify'
 import { useI18n } from 'vue-i18n'
@@ -71,6 +71,7 @@ import StepRules from '../../components/JobWizard/StepRules.vue'
 import StepOutput from '../../components/JobWizard/StepOutput.vue'
 import StepOutputSchedule from '../../components/JobWizard/StepOutputSchedule.vue'
 import StepConfirm from '../../components/JobWizard/StepConfirm.vue'
+import { outputTuple } from '../../utils/outputSchedule'
 
 const route = useRoute()
 const router = useRouter()
@@ -103,7 +104,7 @@ const canProceed = computed(() => {
     }
     case 5: {
       if (form.value.schedule_type === 'cron' && !form.value.schedule_cron.trim()) return false
-      if (form.value.output_schedule === 'cron' && !form.value.output_cron.trim()) return false
+      if (!outputTuple(form.value.output_schedule, form.value.output_cron, form.value.output_at, form.value.output_timezone)) return false
       return true
     }
     default: return true
@@ -116,6 +117,7 @@ const validationMessage = computed(() => {
     case 2: return t('validation_select_channel')
     case 3: return t('validation_enter_rules')
     case 4: return t('jw_output_invalid')
+    case 5: return t('output_schedule_invalid')
     default: return ''
   }
 })
@@ -135,9 +137,18 @@ const form = ref({
   output_schedule: 'instant',
   output_cron: '',
   output_at: '',
+  output_timezone: null as string | null,
   schedule_type: 'cron',
   schedule_cron: '0 7 * * *',
 })
+
+watch(tenantId, async (id, _previous, onCleanup) => {
+  let current = true
+  onCleanup(() => { current = false })
+  form.value.output_timezone = null
+  const zone = await jobStore.fetchOutputTimezone(id)
+  if (current) form.value.output_timezone = zone
+}, { immediate: true })
 
 const stepItems = computed(() => [
   { title: t('jw_step_type'), value: 1 },
@@ -152,17 +163,20 @@ async function submitJob() {
   creating.value = true
   createError.value = ''
   try {
+    const tuple = outputTuple(form.value.output_schedule, form.value.output_cron, form.value.output_at, form.value.output_timezone)
+    if (!tuple) { createError.value = t('output_schedule_invalid'); return }
+    const { output_timezone: _zone, ...fields } = form.value
     const payload = {
-      ...form.value,
+      ...fields,
       outputs: JSON.parse(form.value.outputs || '[]'),
       rules_config: form.value.job_type === 'classification' ? JSON.parse(form.value.rules_config) : undefined,
-      output_at: form.value.output_at || undefined,
+      ...tuple,
     }
     await jobStore.createJob(tenantId.value, payload)
     router.push(`/${tenantId.value}/jobs`)
   } catch (err: any) {
     const msg = err?.response?.data?.error
-    createError.value = msg ? t('jw_create_error', { msg }) : t('jw_create_error_generic')
+    createError.value = msg === 'invalid_output_schedule' ? t('output_schedule_invalid') : (msg ? t('jw_create_error', { msg }) : t('jw_create_error_generic'))
   } finally {
     creating.value = false
   }

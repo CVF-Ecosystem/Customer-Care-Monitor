@@ -48,6 +48,7 @@
         </v-expansion-panel>
       </v-expansion-panels>
 
+      <div v-if="scheduleError" class="jw-error" role="alert">{{ $t('output_schedule_invalid') }}</div>
       <div v-if="saveError" class="jw-error" role="alert" data-testid="jw-save-error">{{ $t(saveConflict ? 'jw_output_conflict' : 'jw_save_error') }} <v-btn v-if="saveConflict" variant="text" @click="load">{{ $t('jl_retry') }}</v-btn></div>
 
       <div class="jw-actions">
@@ -71,6 +72,7 @@ import StepInput from '../../components/JobWizard/StepInput.vue'
 import StepRules from '../../components/JobWizard/StepRules.vue'
 import StepOutput from '../../components/JobWizard/StepOutput.vue'
 import StepOutputSchedule from '../../components/JobWizard/StepOutputSchedule.vue'
+import { instantToWallMinute, outputTuple } from '../../utils/outputSchedule'
 
 const route = useRoute()
 const router = useRouter()
@@ -87,6 +89,9 @@ const saveConflict = ref(false)
 const showSuccess = ref(false)
 const openPanels = ref(['info'])
 const loadedName = ref('')
+const savedSchedule = ref({ mode: '', cron: '', wall: '' })
+const savedAnalysisSchedule = ref({ mode: '', cron: '' })
+const scheduleError = ref(false)
 
 const form = ref<Record<string, any>>({
   name: '',
@@ -117,6 +122,8 @@ async function load() {
   loadError.value = false
   try {
     const job = await jobStore.fetchJob(tenantId.value, jobId.value)
+    const zone = await jobStore.fetchOutputTimezone(tenantId.value)
+    const wall = job.output_at ? (instantToWallMinute(job.output_at, zone) || '') : ''
     // Map job data to form
     form.value = {
       name: job.name || '',
@@ -135,10 +142,14 @@ async function load() {
       output_edit_mode: true,
       output_schedule: job.output_schedule || 'instant',
       output_cron: job.output_cron || '',
-      output_at: job.output_at || '',
+      output_at: wall,
+      output_timezone: zone,
       schedule_type: job.schedule_type || 'cron',
       schedule_cron: job.schedule_cron || '0 7 * * *',
     }
+    savedSchedule.value = { mode: form.value.output_schedule, cron: form.value.output_cron, wall }
+    savedAnalysisSchedule.value = { mode: form.value.schedule_type, cron: form.value.schedule_cron }
+    scheduleError.value = false
     loadedName.value = job.name || ''
     saveError.value = false
     saveConflict.value = false
@@ -155,7 +166,11 @@ async function saveJob() {
   saving.value = true
   saveError.value = false
   saveConflict.value = false
+  scheduleError.value = false
   try {
+    const changed = form.value.output_schedule !== savedSchedule.value.mode || form.value.output_cron !== savedSchedule.value.cron || form.value.output_at !== savedSchedule.value.wall
+    const tuple = changed ? outputTuple(form.value.output_schedule, form.value.output_cron, form.value.output_at, form.value.output_timezone) : null
+    if (changed && !tuple) { scheduleError.value = true; return }
     const outputChange = form.value.outputs_dirty ? {
       outputs: JSON.parse(form.value.outputs || '[]').map(({ secret_configured, ...output }: Record<string, unknown>) => output),
       outputs_version: form.value.outputs_version,
@@ -170,17 +185,19 @@ async function saveJob() {
         ? form.value.input_channel_ids
         : JSON.parse(form.value.input_channel_ids || '[]'),
       ...outputChange,
-      output_schedule: form.value.output_schedule,
-      output_cron: form.value.output_cron,
-      output_at: form.value.output_at || null,
-      schedule_type: form.value.schedule_type,
-      schedule_cron: form.value.schedule_cron,
+      ...(tuple || {}),
+      ...(form.value.schedule_type !== savedAnalysisSchedule.value.mode ? { schedule_type: form.value.schedule_type } : {}),
+      ...(form.value.schedule_cron !== savedAnalysisSchedule.value.cron ? { schedule_cron: form.value.schedule_cron } : {}),
     })
     showSuccess.value = true
     setTimeout(() => router.push(`/${tenantId.value}/jobs/${jobId.value}`), 1500)
   } catch (err: any) {
-    saveConflict.value = err?.response?.status === 409
-    saveError.value = true
+    if (err?.response?.status === 400 && err?.response?.data?.error === 'invalid_output_schedule') {
+      scheduleError.value = true
+    } else {
+      saveConflict.value = err?.response?.status === 409
+      saveError.value = true
+    }
   } finally {
     saving.value = false
   }

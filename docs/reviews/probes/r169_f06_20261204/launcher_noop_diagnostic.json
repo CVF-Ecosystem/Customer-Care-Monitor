@@ -1,0 +1,30 @@
+{
+  "tranche": "CCMAI-RUNTIME-169",
+  "kind": "isolated_launcher_diagnostic",
+  "operator": "Root",
+  "originalReceiptSha256": "eb088d67e3d5bb90b67df86746a3dc8f8d373c54d929ec88bbb752c7e7bc593a",
+  "executable": "pinned Node",
+  "arguments": [
+    "-e",
+    ""
+  ],
+  "cwd": "frontend",
+  "environment": "same sanitized Windows environment as the original frontend invocation, with the exact local network-blocking preload",
+  "cases": [
+    {
+      "guardPath": "native absolute Windows separators",
+      "exit": 1,
+      "stderrSha256": "b2c816063cc8de22e90df453e27ecf21a6eabc6344fb5227cca789167ba78f0a",
+      "observed": "MODULE_NOT_FOUND; Node removed backslashes from the quoted NODE_OPTIONS path",
+      "matchesOriginalStderr": true
+    },
+    {
+      "guardPath": "absolute POSIX separators",
+      "exit": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "appCommands": 0,
+  "tests": 0,
+  "fixtures": 0
+}

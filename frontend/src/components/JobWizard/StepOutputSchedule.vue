@@ -23,7 +23,7 @@
         <v-radio value="cron" :label="$t('output_scheduled')" />
         <v-radio value="scheduled" :label="$t('output_once')" />
       </v-radio-group>
-      <CronPicker v-if="form.output_schedule === 'cron'" v-model="form.output_cron" class="ws-indent" />
+      <v-text-field v-if="form.output_schedule === 'cron'" v-model="form.output_cron" :label="$t('output_cron_expression')" variant="outlined" class="ws-indent" />
       <v-text-field
         v-if="form.output_schedule === 'scheduled'"
         v-model="form.output_at"
@@ -31,6 +31,8 @@
         type="datetime-local"
         variant="outlined"
         class="ws-indent"
+        :hint="form.output_timezone ? $t('output_timezone_hint', { zone: form.output_timezone }) : $t('output_timezone_unavailable')"
+        persistent-hint
       />
     </section>
   </div>

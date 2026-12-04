@@ -35,6 +35,7 @@ export interface JobRun {
   status: string
   summary: string
   error_message: string
+  delivery?: { state: 'pending' | 'sending' | 'sent' | 'cancelled' | 'held' | 'unknown'; due_at?: string; reason?: string }
 }
 
 export type SourceIntegrityStatus =
@@ -104,6 +105,13 @@ export const useJobStore = defineStore('jobs', () => {
   const jobRuns = ref<JobRun[]>([])
   const jobResults = ref<JobResult[]>([])
 
+  async function fetchOutputTimezone(tenantId: string): Promise<string | null> {
+    try {
+      const { data } = await api.get(`/tenants/${tenantId}`)
+      return typeof data?.output_timezone === 'string' ? data.output_timezone : null
+    } catch { return null }
+  }
+
   async function fetchJobs(tenantId: string) {
     const { data } = await api.get(`/tenants/${tenantId}/jobs`)
     jobs.value = data
@@ -165,5 +173,5 @@ export const useJobStore = defineStore('jobs', () => {
     jobResults.value = data
   }
 
-  return { jobs, currentJob, jobRuns, jobResults, fetchJobs, fetchJob, createJob, updateJob, deleteJob, triggerJob, testRunJob, cancelJobRun, fetchJobRuns, fetchJobResults, fetchAllJobResults }
+  return { jobs, currentJob, jobRuns, jobResults, fetchOutputTimezone, fetchJobs, fetchJob, createJob, updateJob, deleteJob, triggerJob, testRunJob, cancelJobRun, fetchJobRuns, fetchJobResults, fetchAllJobResults }
 })

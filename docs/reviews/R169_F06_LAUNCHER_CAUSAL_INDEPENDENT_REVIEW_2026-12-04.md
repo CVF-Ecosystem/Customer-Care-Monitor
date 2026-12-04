@@ -1,0 +1,14 @@
+# R169 F06 launcher causal review
+
+Risk: R2
+Worker: Assigned R169 backend and frontend IMPLEMENTATION_WORKERs
+Reviewer: Sol 6.2 High independent R2 REVIEWER
+Disposition: ACCEPTED for causal finding and narrow resume preparation. Exact action, source and activation review remain pending.
+
+Attempt 1 consumed one compile and stopped on the missing GORM logger import. Attempt 2 compiled all three Go binaries successfully in 6.312 seconds and then exited 1 at the Vitest launcher after 0.078 seconds without a report. It spent one Vitest invocation. The confirmed preload failure occurred before loading the application or running a selected case. No typecheck, native runner, MySQL, SMTP, external request or fixture cleanup ran. The archived attempt 2 receipt SHA-256 `eb088d67e3d5bb90b67df86746a3dc8f8d373c54d929ec88bbb752c7e7bc593a` matches its owned original byte for byte. Recomputed the 455 unchanged source pins and all three retained executable hashes. Both attempted compiles and the failed frontend launch remain accounted for.
+
+The reviewed verifier writes a native absolute Windows path inside the quoted `NODE_OPTIONS` preload argument. Root's separate no-op A/B control used the same pinned Node and sanitized preload environment. The native path reproduced the original stderr SHA-256 `b2c816063cc8de22e90df453e27ecf21a6eabc6344fb5227cca789167ba78f0a` and the missing-module diagnosis. The absolute forward-slash path exited 0 with empty stderr. The independently read diagnostic SHA-256 `741c927bd5f5ed157b9899c79d9991ec7d95d0ed2f0d81530ff185ad916189c6` records zero application commands, tests and fixtures. This is a distinct observed launcher cause. The original verifier review missed the Windows environment quoting. No product behavior can be inferred from the no-op.
+
+The import correction met its compile check. The completed recovery action's overall F06 outcome remains UNMET and is enrolled as `repair_attempt_02_unmet.json` normalized SHA-256 `29861a17dd132abb367927c9ab87e6ab809dde06984c064be48b3eecea1e161f`. All five earlier F01 and F03 repair records remain. Actual cumulative active and billing time are UNKNOWN. The measured execution and no-op observations remain separate.
+
+The narrow resume replaces the preload path spelling while retaining the exact guard and offline environment. It must prove original attempt 2 receipt and source custody, and verify all three exact binaries before and after read-only reuse. Use a fresh reserved run and no compile. After separate exact review, activation and Root release, at most one corrective Vitest invocation runs. Only its success allows the original unspent one typecheck and the original single local MySQL/SMTP campaign under the unchanged matrix and resource caps. Stop on report, guard, hash, runtime or cleanup divergence. F03 remains held and R172 owns absolute job configuration storage. No native or UI test was performed for this review.
