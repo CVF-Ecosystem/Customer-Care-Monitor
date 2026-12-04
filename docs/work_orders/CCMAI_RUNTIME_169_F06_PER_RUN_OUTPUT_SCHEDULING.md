@@ -1,6 +1,6 @@
 # R169 F06 legacy fixture and durable UI continuation
 
-Status: COMPLETE_PENDING_REVIEW
+Status: CLOSED
 Tranche: CCMAI-RUNTIME-169
 Risk: R2
 Worker: Assigned R169 legacy fixture REPAIR_WORKER
@@ -8,7 +8,7 @@ Reviewer: Independent R169 R2 REVIEWER
 Commit steward and closer: Root
 workOrderStatusGrammar: cvf.workOrderStatusGrammar@1.0.0
 
-No source or runtime before exact independent action review, activation, gates, committed continuity and separate Root releases. Integrated base `a4ccc51a50042e0bc72fab38ec88c2734035e12e` contains original immutable R169 seed and all prior failures. The exact 457-input baseline `docs/reviews/probes/r169_f06_20261204/legacy_successor_baseline.json` SHA `016e4148283c6b228d5fbaad86b9f81f47626cff0eb65f42a108c74ae5ba8970` matches `final_repair_source_pins.json`. Retained final native receipt SHA `f20d48d5e99409b01cec865875b9db9a3ac638824972f6ec42e6a67548bccd0d` records notifications 40/40, engine 21/21, API one failed leaf and parent; all owned fixture resources absent. The UI owner exited without a receipt: one Vitest opportunity charged, actual test and typecheck outcomes UNKNOWN. Preserve all eight repair records, original evidence and cumulative UNKNOWNs.
+This CLOSED review grants no further source or runtime effects. Integrated base `a4ccc51a50042e0bc72fab38ec88c2734035e12e` contains original immutable R169 seed and all prior failures. The exact 457-input baseline `docs/reviews/probes/r169_f06_20261204/legacy_successor_baseline.json` SHA `016e4148283c6b228d5fbaad86b9f81f47626cff0eb65f42a108c74ae5ba8970` matches `final_repair_source_pins.json`. Retained final native receipt SHA `f20d48d5e99409b01cec865875b9db9a3ac638824972f6ec42e6a67548bccd0d` records notifications 40/40, engine 21/21, API one failed leaf and parent; all owned fixture resources absent. The UI owner exited without a receipt: one Vitest opportunity charged, actual test and typecheck outcomes UNKNOWN. Preserve all eight repair records, original evidence and cumulative UNKNOWNs.
 
 Only worker path `backend/api/job_output_schedule_test.go`: in existing `legacy_invalid_schedule_visible` create, require both modern timestamp values, clear `output_at` and `output_at_utc_ms` together for that exact tenant/job, reload and assert raw columns and EffectiveOutputAt nil before enrollment and after unrelated edit. Preserve every existing hold, nil due, reason and privacy assertion. Independent source analysis proves the old fixture clears only the compatibility timestamp after R172 writes the canonical epoch; the failed historical composite operand remains UNKNOWN. No product, schema, notification fixture or other test edits.
 
@@ -59,17 +59,17 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
       "decision": "Admit one native-only and one separately gated offline UI evidence arm for unchanged F06 material."
     }
   },
-  "phase": "DISPATCH",
+  "phase": "REVIEW",
   "action": {
-    "kind": "IMPLEMENT",
+    "kind": "REVIEW",
     "selected": [
       "F06"
     ],
-    "owner": "Assigned R169 legacy fixture REPAIR_WORKER",
-    "budgetMinutes": 45,
-    "output": "docs/reviews/R169_F06_LEGACY_UI_WORKER_RETURN_2026-12-04.md",
-    "stop": "Stop on source or effect drift, unclassified diagnostics, unknown ownership or cleanup, timeout or cap exhaustion.",
-    "next": "Independently review exact one-file candidate and separately release bounded native and UI verification."
+    "owner": "Independent R169 R2 REVIEWER",
+    "output": "docs/reviews/R169_F06_LEGACY_UI_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+    "budgetMinutes": 15,
+    "stop": "Stop on source, receipt, evidence, range or cleanup mismatch.",
+    "next": "Preserve scoped F06 and seven-finding local remediation evidence; separate product release decisions remain open."
   },
   "rows": [
     {
@@ -207,14 +207,22 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
     },
     {
       "id": "F06",
-      "state": "BLOCKED",
-      "gap": "Native API legacy fixture failed; notification and engine passed; prior UI owner exited without receipt and subprocess effects unknown.",
-      "owner": "Assigned R169 legacy fixture REPAIR_WORKER",
-      "destination": "Review the one fixture change and separately verify focused native and durable UI arms.",
+      "state": "VERIFIED",
+      "gap": "Integrated native notification and engine, focused API legacy recheck, 22-case offline UI and typecheck independently passed; prior failed and unknown attempts preserved.",
+      "owner": "Root ORCHESTRATOR",
+      "destination": "Preserve scoped local F06 evidence and operational exclusions.",
       "evidence": [
         {
-          "path": "docs/reviews/probes/r169_f06_20261204/worker_resume_receipt.json",
-          "sha256": "b629622479f0051d40e76f62a11bc1881e0ffa73829173bbdf0ba40cc690f277"
+          "path": "docs/reviews/R169_F06_LEGACY_UI_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+          "sha256": "ef8cc969487064f79f62d9b0e6bfbb5077f8d229d393a19d757ae1bada24d6e8"
+        },
+        {
+          "path": "docs/reviews/R169_F06_LEGACY_UI_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+          "sha256": "5a86830e5c07e2bc315b5f79cfa314d85b6c9130af88ee2dcf18e8a8b58a746c"
+        },
+        {
+          "path": "docs/reviews/R169_F06_CR7_INTEGRATED_EVIDENCE_SYNTHESIS_2026-12-04.md",
+          "sha256": "d825c00439c8f37ca2325ffbf06ba8c74ac159893a9012965351212725aed00f"
         }
       ]
     },
@@ -238,12 +246,30 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   ],
   "supportingWork": [],
   "conclusions": {
-    "tranche": "PENDING",
-    "trancheSummary": "Focused F06 fixture and separate UI verification await review.",
-    "trancheEvidence": [],
-    "product": "PENDING",
-    "productSummary": "F06 remains held; previous scoped UTC and F07 outcomes remain accepted.",
-    "acceptance": [],
+    "tranche": "COMPLETE",
+    "trancheSummary": "R169 F06 scoped local flow independently reviewed and committed.",
+    "trancheEvidence": [
+      {
+        "path": "docs/reviews/R169_F06_LEGACY_UI_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+        "sha256": "ef8cc969487064f79f62d9b0e6bfbb5077f8d229d393a19d757ae1bada24d6e8"
+      },
+      {
+        "path": "docs/reviews/R169_F06_LEGACY_UI_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+        "sha256": "5a86830e5c07e2bc315b5f79cfa314d85b6c9130af88ee2dcf18e8a8b58a746c"
+      },
+      {
+        "path": "docs/reviews/R169_F06_CR7_INTEGRATED_EVIDENCE_SYNTHESIS_2026-12-04.md",
+        "sha256": "d825c00439c8f37ca2325ffbf06ba8c74ac159893a9012965351212725aed00f"
+      }
+    ],
+    "product": "COMPLETE",
+    "productSummary": "Seven CR7 code-review remedies have scoped local evidence on the integrated source; external provider, real delivery, vendor conformance, production migration and product release remain outside this conclusion.",
+    "acceptance": [
+      {
+        "path": "docs/reviews/R169_F06_CR7_INTEGRATED_EVIDENCE_SYNTHESIS_2026-12-04.md",
+        "sha256": "d825c00439c8f37ca2325ffbf06ba8c74ac159893a9012965351212725aed00f"
+      }
+    ],
     "owner": "Root ORCHESTRATOR"
   }
 }

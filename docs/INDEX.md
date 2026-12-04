@@ -5536,6 +5536,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - Independent F05 SPEC and seed review.: `docs/reviews/R168_F05_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md`
 - R168 F05 tranche state.: `CVF_SESSION/tranches/CCMAI-RUNTIME-168.json`
 - R169 exact F06 action.: `docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md`
+- Independent scoped CR7 seven-finding and cross-finding evidence synthesis.: `docs/reviews/R169_F06_CR7_INTEGRATED_EVIDENCE_SYNTHESIS_2026-12-04.md`
 - R169 F06 authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-169.json`
 - F06 per-run delivery SPEC.: `docs/specs/CR7_F06_PER_RUN_OUTPUT_SCHEDULING_2026-12-04.md`
 - Independent F06 SPEC, seed and criteria review.: `docs/reviews/R169_F06_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md`

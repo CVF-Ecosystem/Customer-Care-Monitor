@@ -76,6 +76,10 @@
         {
           "path": "docs/reviews/probes/r169_f06_20261204/final_fixture_repair_unmet.json",
           "sha256": "2041df5b531e05c73d2b5b5037d7dc5d4545b1e9455cf747005706805bacb8a5"
+        },
+        {
+          "path": "docs/reviews/probes/r169_f06_20261204/legacy_ui_repair_met.json",
+          "sha256": "1a55d1b6213e85bac9ecae510150011dc8c11377b4672f3105fd6e5a5c1032e1"
         }
       ],
       "affectedCriteria": [
@@ -83,10 +87,7 @@
         "F03",
         "F06"
       ],
-      "audit": {
-        "path": "docs/reviews/probes/r169_f06_20261204/legacy_ui_audit.json",
-        "sha256": "b9da8a13fb81b33ea06d3546ce41ba8b0554a8dd253e69b7b6404ce0ce844312"
-      }
+      "audit": null
     }
   }
 }

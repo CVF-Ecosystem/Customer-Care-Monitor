@@ -2,16 +2,18 @@
 
 Status: ACTIVE
 
+Tranche disposition: CLOSED / FROZEN. CR7 F01–F07 have scoped local remediation evidence; product release, live providers, real recipients, vendor conformance and production migration remain separately governed.
+
 ## Current State
 
-- Current mode: REVIEW
-- Active phase: REVIEW
+- Current mode: FREEZE
+- Active phase: FREEZE
 - Active role: Root ORCHESTRATOR / SESSION_SYNC_STEWARD; independent R169 R2 REVIEWER
 - Active tranche: CCMAI-RUNTIME-169
-- Next allowed move: CCMAI-RUNTIME-169 REVIEW_PENDING: independently review focused native and durable UI evidence, then prepare scoped material commit.
+- Next allowed move: CCMAI-RUNTIME-169 FREEZE: preserve seven scoped CR7 remediation outcomes and separately governed operational and release exclusions.
 - Parked operator checkpoint: OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS
 
-## Transition acknowledgment
+## Historical transition acknowledgments
 
 WORK_ORDER_AUTHOR rehydrated R168 scoped F05 FREEZE at `2b1eabd05f61645378f27ce9e2246d2511a7b55f`. Its independent terminal readback was reported to Root, with no separate tracked receipt. R169 seed first commit and common base `e1f060acc5302aa04ef47f2233ae2bd2e45d4a99`. Integrated 448 source inputs match the pinned post-F05 inventory. F03 product `svc.123` issue remains blocked; F01 scoped history and R171 fixture-only outcome are retained. Exact action must receive independent review, binding and Root release; candidate source and native fixture require further review before runtime.
 
@@ -55,3 +57,5 @@ Root releases the focused native API recheck against independently accepted c8b0
 Root separately releases durable offline UI after completed native recheck, exact frontend/tool custody and prelaunch owner-process census. Outer owner watchdog limited to 420s; hold any subsequent phase or acceptance if ownership is uncertain.
 
 Root reports focused native parent/child passed and durable UI 22/22 with typecheck passed; exact receipts and owner census await independent outcome review. Prior failures and unknown lost owner remain retained.
+
+Scoped F06 result and committed material ca89ea9843f8fcc679eb591d86c27d18b888efb4 independently accepted; ninth MET resolves F06 while preserving all eight earlier records and unknowns. Seven CR7 remedies have local evidence with integrated review and stated external/operational exclusions. Terminal binding pending.

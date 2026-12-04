@@ -1,0 +1,12 @@
+# R169 F06 focused API and durable UI committed readback
+
+Risk: R2
+Worker: Assigned R169 legacy fixture REPAIR_WORKER and Root durable UI launcher owner
+Reviewer: Sol 6.2 High independent R2 REVIEWER distinct from the fixture and launcher workers
+Disposition: PASS for the committed scoped local F06 remedy and support for integrated CR7 local completion after exact terminal review.
+
+Read back material `ca89ea9843f8fcc679eb591d86c27d18b888efb4`, direct parent `0294d1f224ef3f7bf9dde241c3621a574e358e30`, and blocked integration base `a4ccc51a50042e0bc72fab38ec88c2734035e12e`. The 28-path material delta and 43-path integrated range contain one backend or frontend source change, the authorized `backend/api/job_output_schedule_test.go` fixture with raw fingerprint `df1f16c925fe205e7e09daf669876f57146071ed877fae5af07b9e54512c54bd`. All 457 committed source inputs match the exact candidate, allowing only unchanged baseline blobs' Git newline normalization. The earlier notification fixture material stays intact. `git diff --check` for this committed range was clean.
+
+The raw archived focused source manifest and API/UI/census artifacts match their committed Git blobs after newline normalization. The committed hashes are `ae4c1bfe6be1a1713a3849f37f5c9c0f715266b0bc0153dc705f5c0357988006`, `c9d56ad2cf45963f076c0c99d2038f06f623f6d16f93d194b762d0b014c2e1e7`, `2d8faafe3fcab6d1488d5601be66bef6b6da609b87d87d3014d221433c1f72ca`, and `777d46dae3dd4c07b01802296c464d300ae29a7245b0cbce8068c8d413fa3497` respectively. The independent scoped outcome `ef8cc969487064f79f62d9b0e6bfbb5077f8d229d393a19d757ae1bada24d6e8` and trusted REVIEW_PENDING replay `0829376ec8e98dc4dc57a614465b180f1707bed943ad70faa24344fbbf8b2930` match raw committed blobs. The pinned local `pr-ci` check passed with the explicit base and head. APPL and ROUTE were explicitly N/A.
+
+The reviewed combination of prior engine and notification matrices, prior API passes, the corrected one-case API result, the exact 22 offline UI cases, local typecheck and R172 validates scoped F06. Scope and cross-finding integration with F01, F03/F05 and F02 are recorded in the [seven-criterion synthesis](R169_F06_CR7_INTEGRATED_EVIDENCE_SYNTHESIS_2026-12-04.md). Keep all eight earlier attempts, final native aggregate failure and unknown historical UI effects. A final MET entry closes only the local F06 criterion. No full current-suite, live provider, governance, rollout or production acceptance is implied. No reviewer execution effects occurred.

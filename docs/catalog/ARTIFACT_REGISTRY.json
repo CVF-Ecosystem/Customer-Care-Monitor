@@ -42920,6 +42920,13 @@
       "path": "docs/work_orders/CCMAI_RUNTIME_170_F07_INVITE_ATOMICITY.md",
       "status": "ACTIVE",
       "description": "R170 exact invitation action."
+    },
+    {
+      "id": "r169-cr7-integrated-synthesis-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R169_F06_CR7_INTEGRATED_EVIDENCE_SYNTHESIS_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent scoped CR7 seven-finding and cross-finding evidence synthesis."
     }
   ]
 }

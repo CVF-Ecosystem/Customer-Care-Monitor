@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
+    "sha256": "d9475c2f25a770e5d757dc3fd5837c719ac2cf5d286fe72ef6e57f8bfd9bd13b",
+    "criteria": [
+      "F06"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-169.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "Independent of R169 fixture and launcher workers. Reviewed exact CLOSED action, material range, retained repair history and scoped seven-finding closure against roadmap cross-finding evidence.",
+  "evidence": {
+    "path": "docs/reviews/R169_F06_LEGACY_UI_CLOSED_INDEPENDENT_REVIEW_2026-12-04.md",
+    "sha256": "44a1e994c92dd4ab12357bae4e51a7e484a06720a852ff8503e054121345b480"
+  }
+}
