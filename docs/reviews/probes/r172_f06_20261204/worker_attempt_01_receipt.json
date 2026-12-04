@@ -1,0 +1,226 @@
+{
+  "attempt": 1,
+  "authorizedExternalRequests": 0,
+  "binaries": {
+    "api.test": "fa7764da83471b7a40f1ee2129ee3a6be4131f2c84e8876ef4c2029d57ff6dbe"
+  },
+  "cleanup": [
+    {
+      "absent": true,
+      "kind": "container",
+      "name": "ccma-r172-f06-f1c64f14d6c6-api",
+      "removed": true
+    },
+    {
+      "absent": true,
+      "kind": "container",
+      "name": "ccma-r172-f06-f1c64f14d6c6-db",
+      "removed": true
+    },
+    {
+      "absent": true,
+      "kind": "network",
+      "name": "ccma-r172-f06-f1c64f14d6c6-net",
+      "removed": true
+    }
+  ],
+  "compile": [
+    {
+      "argv": [
+        "pinned_go",
+        "test",
+        "-mod=readonly",
+        "-c",
+        "-o",
+        "<owned-bin>",
+        "./api"
+      ],
+      "diagnostics": [],
+      "exit": 0,
+      "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 22.891,
+      "timedOut": false
+    }
+  ],
+  "databaseRunArgv": [
+    "run",
+    "--detach",
+    "--name",
+    "ccma-r172-f06-f1c64f14d6c6-db",
+    "--label",
+    "cvf.r172.f06-owner=f1c64f14d6c6414ea577b214cd1b8c70",
+    "--network",
+    "ccma-r172-f06-f1c64f14d6c6-net",
+    "--pull",
+    "never",
+    "--tmpfs",
+    "/var/lib/mysql",
+    "--env",
+    "MYSQL_ROOT_PASSWORD",
+    "--env",
+    "MYSQL_PASSWORD",
+    "--env",
+    "MYSQL_USER",
+    "--env",
+    "MYSQL_DATABASE",
+    "mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+    "--skip-log-bin"
+  ],
+  "dispatchCommit": "a2f08aaa57b520081bc9dca8dd74d6ddbf16fc34",
+  "finishedUtc": "2026-12-04T07:48:13.908933+00:00",
+  "fixture": {
+    "databaseId": "0486b28140d31c78b9373180efbf274df4f6b6f207185f0957426b7f24ffc847",
+    "imageId": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+    "internal": true,
+    "networkId": "feb788c8c072ed24b6004e3c1228819f6d0d8a2cbf825aa6baffaa185c13da53",
+    "publishedPorts": 0,
+    "tmpfs": "/var/lib/mysql"
+  },
+  "fixtureStarts": 1,
+  "harnessSha256": "3a92baa8c7defd3cbae55af32245c037dce97667b70bde807a3183d813a22ea8",
+  "localDocker": {
+    "context": "desktop-linux",
+    "endpoint": "npipe:////./pipe/dockerDesktopLinuxEngine",
+    "overridesUnset": true
+  },
+  "matrixSha256": "5f57861e80ee135bf8f355ce33040efb5483b3faeaed9d67d409446830ae8c26",
+  "nativeSeconds": 16.719,
+  "networkCreateArgv": [
+    "network",
+    "create",
+    "--driver",
+    "bridge",
+    "--internal",
+    "--label",
+    "cvf.r172.f06-owner=f1c64f14d6c6414ea577b214cd1b8c70",
+    "ccma-r172-f06-f1c64f14d6c6-net"
+  ],
+  "offlineBuildEnvironment": {
+    "CGO_ENABLED": "0",
+    "GOARCH": "amd64",
+    "GOAUTH": "off",
+    "GOENV": "off",
+    "GOFLAGS": "",
+    "GONOPROXY": "none",
+    "GOOS": "linux",
+    "GOPRIVATE": "",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOTOOLCHAIN": "local",
+    "GOVCS": "*:off",
+    "GOWORK": "off",
+    "TEST_TELEMETRY_DIR": "<owned-attempt>/telemetry"
+  },
+  "ownedResidualsAbsent": true,
+  "owner": "f1c64f14d6c6414ea577b214cd1b8c70",
+  "packetSha256": "5f9f4be901d74d123731b434b76d524077affdbc67be67e2126e630f53bc3e98",
+  "partialBinaryNames": [
+    "api.test"
+  ],
+  "pass": true,
+  "postPinsMatch": true,
+  "protectedAfterSha256": "a60afb8565b5737d81a86045a21398484893b8c84065e632f4e73f6a46be290e",
+  "protectedBeforeSha256": "a60afb8565b5737d81a86045a21398484893b8c84065e632f4e73f6a46be290e",
+  "protectedUnchanged": true,
+  "readinessAttempts": 9,
+  "runs": [
+    {
+      "caseEffects": [
+        [
+          "new_target_survives_driver_location",
+          2
+        ],
+        [
+          "legacy_nil_keeps_current_fallback",
+          2
+        ]
+      ],
+      "containerExit": 0,
+      "createArgv": [
+        "create",
+        "--name",
+        "ccma-r172-f06-f1c64f14d6c6-api",
+        "--label",
+        "cvf.r172.f06-owner=f1c64f14d6c6414ea577b214cd1b8c70",
+        "--network",
+        "container:0486b28140d31c78b9373180efbf274df4f6b6f207185f0957426b7f24ffc847",
+        "--pull",
+        "never",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges:true",
+        "--user",
+        "65532:65532",
+        "--workdir",
+        "/tmp",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,noexec,mode=1777,size=192m",
+        "--mount",
+        "type=bind,source=<owned-bin>,target=/tests,readonly",
+        "--env",
+        "TEST_DB_DSN",
+        "--entrypoint",
+        "/tests/api.test",
+        "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "-test.run=^TestR172AbsoluteOutputTargetAcrossMySQLLocations$",
+        "-test.v",
+        "-test.count=1",
+        "-test.parallel=1",
+        "-test.timeout=80s"
+      ],
+      "diagnostics": [],
+      "effectsMatch": true,
+      "exact": true,
+      "exit": 0,
+      "expectedCases": [
+        "TestR172AbsoluteOutputTargetAcrossMySQLLocations",
+        "TestR172AbsoluteOutputTargetAcrossMySQLLocations/legacy_nil_keeps_current_fallback",
+        "TestR172AbsoluteOutputTargetAcrossMySQLLocations/new_target_survives_driver_location"
+      ],
+      "failedOrSkippedCases": [],
+      "failureCount": 0,
+      "httpListenerReports": [
+        0
+      ],
+      "identity": {
+        "binaryMountReadOnly": true,
+        "id": "f4068814d63d6569079478b53fc190a5f4e19767edc4971ca3655c023cc0e7c8",
+        "imageId": "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "networkMode": "container:0486b28140d31c78b9373180efbf274df4f6b6f207185f0957426b7f24ffc847",
+        "nonRoot": true,
+        "readonlyRoot": true
+      },
+      "outputSha256": "66eaf03ed18bc257039c656a910fdfd154e1337e4065b356334b8139a715bd5c",
+      "package": "api",
+      "pass": true,
+      "passedCases": [
+        "TestR172AbsoluteOutputTargetAcrossMySQLLocations",
+        "TestR172AbsoluteOutputTargetAcrossMySQLLocations/legacy_nil_keeps_current_fallback",
+        "TestR172AbsoluteOutputTargetAcrossMySQLLocations/new_target_survives_driver_location"
+      ],
+      "seconds": 1.859,
+      "skipCount": 0,
+      "stderrSha256": "14ea5e6f4be9f97923e719293d265d59bbcd5dec068520df5410476c0bd68727",
+      "stdoutSha256": "f235b8aca32017d2e4206e1afe4cdf905428203647063657353d333406df6f5d",
+      "timedOut": false,
+      "unexpectedTestCount": 0,
+      "unsafeOutputCategories": [],
+      "witnesses": [
+        "distinct_overlap_offsets",
+        "epoch_survives_driver_location",
+        "legacy_explicit_write_promotes",
+        "legacy_nil_preserved",
+        "public_views_and_due_utc",
+        "rejected_edit_and_mode_clear"
+      ]
+    }
+  ],
+  "seedSha256": "9676eeb083b5e532af00bd76c83bfee98d1a8498cead16d0ef46d138bf96b2f5",
+  "sourceFileCount": 303,
+  "sourcePinsSha256": "c223d993098e4e2860120b85605039beb729b27453aff35933ce9b15b1aa7776",
+  "specSha256": "6d213d5777fe48d52326ad997e427d15de42b574348f1701409249942e13949b",
+  "startedUtc": "2026-12-04T07:47:31.095157+00:00",
+  "tranche": "CCMAI-RUNTIME-172"
+}

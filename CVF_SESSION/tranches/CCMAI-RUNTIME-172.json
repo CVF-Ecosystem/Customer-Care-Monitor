@@ -51,15 +51,16 @@
   "reviewEvidence": [
     "docs/reviews/R172_F06_SPEC_SEED_AND_AFFECTED_CRITERIA_INDEPENDENT_REVIEW_2026-12-04.md"
   ],
-  "disposition": "ACTION_CAUSAL_REVIEW_PENDING",
+  "disposition": "PENDING_INDEPENDENT_UTC_OUTCOME",
   "freeze": "OPEN",
   "history": [
     "WORK_ORDER",
-    "BUILD"
+    "BUILD",
+    "REVIEW_PENDING"
   ],
   "parentTranche": "CCMAI-RUNTIME-169",
-  "status": "BUILD",
-  "phase": "BUILD",
+  "status": "REVIEW_PENDING",
+  "phase": "REVIEW",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "ACTIVE"
+  "workOrderStatus": "COMPLETE_PENDING_REVIEW"
 }

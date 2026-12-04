@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "cvf.repairChainAssessment@1.0.0",
+  "milestoneId": "CR7",
+  "history": [
+    {
+      "path": "docs/reviews/probes/r161_f01_20261203/repair_attempt_unmet_normalized.json",
+      "sha256": "51a0957444b1c81da542607e5ec86900cfff505bac7bb05f6a7a812aec6352b1"
+    },
+    {
+      "path": "docs/reviews/probes/r161_f01_20261203/repair_attempt_resolved_scoped.json",
+      "sha256": "aad2cb646fb25131f3d1847801fd1e3260d2b88ab1d747ec3ab25b18f5ff4c26"
+    },
+    {
+      "path": "docs/reviews/probes/r164_f03_20261204/repair_attempt_unmet.json",
+      "sha256": "f96a29f9a41d414abbac7e0d93bbca38d730fc2dce6f72fa0d8dfd64927a418e"
+    },
+    {
+      "path": "docs/reviews/probes/r166_f03_ui_20261204/repair_attempt_unmet.json",
+      "sha256": "7174c5040f1c4ccbeebba64adf91c2bc2784370cd1951366f3ff3b5071d3e5cc"
+    },
+    {
+      "path": "docs/reviews/probes/r167_f03_identity_20261204/repair_attempt_unmet.json",
+      "sha256": "bf538a17f8e065b6914215a13baa8e00ed540e1a0e7e3769df2459c3a33731b8"
+    },
+    {
+      "path": "docs/reviews/probes/r169_f06_20261204/repair_attempt_02_unmet.json",
+      "sha256": "29861a17dd132abb367927c9ab87e6ab809dde06984c064be48b3eecea1e161f"
+    },
+    {
+      "path": "docs/reviews/probes/r173_f03_20261204/repair_attempt_met.json",
+      "sha256": "f456fe2823bb5a14dc2f9b38b09fdc7ca3db8c97c23987f413d11916cc71de14"
+    }
+  ],
+  "affectedCriteria": [
+    "F01",
+    "F03",
+    "F06"
+  ],
+  "failureBoundary": "R169 F06 repair UNMET; later guarded UI diagnostic failed and native VERIFY found two unknown notification assertions and effect mismatch, UI unrun. The separately source-supported absolute target representation is owner-approved; F03 repaired flow is accepted.",
+  "observedEvidence": [
+    {
+      "path": "docs/reviews/R169_F06_RESUME_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+      "sha256": "62bd5269662afb0bc97ff6f1b6524bb35d766395076331df684cdc79940b662d"
+    },
+    {
+      "path": "docs/reviews/R173_F03_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+      "sha256": "a1b35b46817a5c0ebfaed74b72535b8d4832840a836dfa0640d4b9758c0ca41f"
+    },
+    {
+      "path": "docs/reviews/R169_F06_NATIVE_ONLY_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+      "sha256": "14375ed07c81a2bf8fdd1e27f881a618ea7db72e3cd2b4f3ec45a1d5ab5fa7e9"
+    },
+    {
+      "path": "docs/reviews/probes/r169_f06_20261204/worker_native_only_receipt.json",
+      "sha256": "d726674f89bf92c30d06b443937e98e7e8d871ed052a6d4ad08b86f582de749d"
+    }
+  ],
+  "causeStatus": "PROVEN",
+  "causeOrHypothesis": "Source inspection supports the distinct MySQL datetime/loc=Local representation mismatch for future absolute targets. R169 notification assertion operands and guarded UI operation remain UNKNOWN and are not attributed to this representation.",
+  "remainingChain": [
+    "Pin exact committed R169/F03 source and outcome, re-inventory all dependencies and independent F01/F03/F06 boundaries.",
+    "After reviewed action and explicit release implement only five seeded UTC target paths; independently review exact candidate and native fixture before effect.",
+    "Run one no-SMTP two-case API/DB campaign and independently review F06 remaining scope."
+  ],
+  "discriminator": {
+    "question": "Can new or explicitly edited absolute output targets retain UTC milliseconds and public F01-safe projections across MySQL driver locations while untouched legacy rows retain fallback?",
+    "expected": "Exact two native subcases prove location, milliseconds, due, projection, reject/clear and legacy behavior with no SMTP and owned cleanup.",
+    "budgetMinutes": 90
+  },
+  "correctiveAction": "Five-path nullable epoch companion and accessor, preserving legacy fallback and F01 safe public projection; one separately reviewed local API fixture.",
+  "owner": "Root ORCHESTRATOR; Assigned F06 UTC persistence IMPLEMENTATION_WORKER; independent R2 REVIEWER",
+  "cumulativeMinutes": "UNKNOWN",
+  "additionalCeilingMinutes": 90,
+  "stopCondition": "Stop on source, SQL, schema, scope, pin, fixture or cleanup ambiguity; no retries.",
+  "reopenCondition": "Independently review exact final R169 disposition, baseline, action, fixture and machine assessment; commit activation and Root release.",
+  "disposition": "REPAIR_ADMITTED",
+  "admittedAction": {
+    "kind": "IMPLEMENT",
+    "selected": [
+      "F06"
+    ],
+    "owner": "Assigned F06 UTC persistence IMPLEMENTATION_WORKER",
+    "output": "docs/reviews/R172_F06_UTC_MILLIS_WORKER_RETURN_2026-12-04.md",
+    "packet": {
+      "path": "docs/work_orders/CCMAI_RUNTIME_172_F06_UTC_MILLIS.md",
+      "sha256": "37c69e9ef658b0ce5b38d2030dae487e32dc9825d485573804957a97871c88b6"
+    }
+  },
+  "review": {
+    "reviewer": "Independent R2 REVIEWER",
+    "decision": "ACCEPTED",
+    "evidence": [
+      {
+        "path": "docs/reviews/R172_F06_UTC_MILLIS_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+        "sha256": "fc030e44a957fc2775fc7855305540bd0c24113cdf3f92eb1a7c5260b86eb6a3"
+      }
+    ]
+  }
+}

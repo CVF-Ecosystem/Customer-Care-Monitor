@@ -106,6 +106,7 @@ func ProjectJob(job models.Job) (PublicJob, error) {
 		return PublicJob{}, ErrJobOutputsUnavailable
 	}
 	job.Outputs = ""
+	job.OutputAt = job.EffectiveOutputAt()
 	return PublicJob{Job: job, Outputs: string(encoded), OutputsVersion: jobOutputsVersion(job)}, nil
 }
 

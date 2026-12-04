@@ -1,6 +1,6 @@
 # R172 F06 UTC-millisecond persistence successor
 
-Status: ACTIVE
+Status: COMPLETE_PENDING_REVIEW
 Tranche: CCMAI-RUNTIME-172
 Risk: R2
 Worker: Assigned F06 UTC persistence IMPLEMENTATION_WORKER

@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_172_F06_UTC_MILLIS.md",
+    "sha256": "37c69e9ef658b0ce5b38d2030dae487e32dc9825d485573804957a97871c88b6",
+    "criteria": [
+      "F06"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-172.json",
+  "decision": "ACCEPTED",
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-ROUTE-01",
+  "observedInvocation": {
+    "path": "docs/reviews/probes/r172_f06_20261204/review_pre_activation_receipt.txt",
+    "sha256": "f16d65183cc911e89729752f1cc1b561c0d5d819797a7ef6b962af5c1d262b0d"
+  },
+  "observedOutcome": "NOT_APPLICABLE_WITH_REASON"
+}

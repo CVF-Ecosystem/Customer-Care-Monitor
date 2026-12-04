@@ -31,6 +31,7 @@ type Job struct {
 	OutputSchedule string     `gorm:"type:varchar(20);default:'instant'" json:"output_schedule"` // instant | scheduled | cron
 	OutputCron     string     `gorm:"type:varchar(100)" json:"output_cron"`
 	OutputAt       *time.Time `json:"output_at"`
+	OutputAtUTCMS  *int64     `gorm:"column:output_at_utc_ms;type:bigint" json:"-"`
 
 	// Analysis schedule
 	ScheduleType string `gorm:"type:varchar(20);default:'cron'" json:"schedule_type"` // cron | after_sync | manual
@@ -44,6 +45,15 @@ type Job struct {
 	UpdatedAt     time.Time  `gorm:"not null" json:"updated_at"`
 
 	Tenant Tenant `gorm:"foreignKey:TenantID" json:"tenant,omitempty"`
+}
+
+// EffectiveOutputAt reads the canonical instant and falls back to the decoded legacy datetime.
+func (j Job) EffectiveOutputAt() *time.Time {
+	if j.OutputAtUTCMS == nil {
+		return j.OutputAt
+	}
+	at := time.UnixMilli(*j.OutputAtUTCMS).UTC()
+	return &at
 }
 
 type JobRun struct {

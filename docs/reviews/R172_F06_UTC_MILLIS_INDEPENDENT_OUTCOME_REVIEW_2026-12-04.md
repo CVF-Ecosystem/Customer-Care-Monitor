@@ -1,0 +1,12 @@
+# R172 F06 UTC millisecond independent outcome review
+
+Risk: R2
+Worker: Assigned F06 UTC persistence IMPLEMENTATION_WORKER
+Reviewer: Sol 6.2 High independent R2 REVIEWER distinct from the repair worker
+Disposition: PASS for the scoped local R172 absolute target UTC persistence repair. F06 remains open.
+
+Archived receipt `docs/reviews/probes/r172_f06_20261204/worker_attempt_01_receipt.json` raw SHA-256 `d3e4751be65e79a52dc4c0b591b6e8e26335fab2ec3c4c6061df2937e8a72836` is byte-identical to the owned original. It binds ACTIVE `5f9f4be901d74d123731b434b76d524077affdbc67be67e2126e630f53bc3e98`, released HEAD `a2f08aaa57b520081bc9dca8dd74d6ddbf16fc34`, reviewed manifest `c223d993098e4e2860120b85605039beb729b27453aff35933ce9b15b1aa7776` and executed `api.test` SHA-256 `fa7764da83471b7a40f1ee2129ee3a6be4131f2c84e8876ef4c2029d57ff6dbe`. Recomputed all 303 backend source pins and binary custody after the run. One offline compile passed in 22.891 seconds. One isolated native campaign completed in 16.719 seconds. The single API runner exited 0 in 1.859 seconds and passed exactly three selected nodes including both named subcases, with zero skips and zero HTTP listeners. Six exact witnesses, owned resource cleanup 3/3, unchanged protected inventory and post-pins passed. The receipt reports zero authorized external requests.
+
+The result verifies exact .321-millisecond UTC targets across UTC and America/New_York driver locations, the one-hour DST overlap difference, mounted API and common MCP projection using existing redaction, untouched prior due and exact updated future due, omission/rejection/clear, and legacy null fallback and conversion. The final first subcase also rejects omitted scheduled transition on a stale instant target and verifies that an explicit accepted same-mode nonscheduled submission clears both columns. The test exercises mounted API and owned MySQL, using pending enrollment without SMTP transport. No reviewer runtime took place.
+
+Status-only review transition and exact audit rebinding are accepted with no new effects. Carry these results as scoped R172 evidence. Preserve all seven repair history entries and clear the spent R172 audit at terminal review. A criterion-level F06 MET entry would incorrectly clear the unresolved hold. R169 notification verification, unlocalized guarded UI and unrun UI/typecheck remain unresolved. No production migration, provider behavior, deployment, or complete F06 or CR7 claim follows.

@@ -377,7 +377,7 @@ func EnrollFinalizedRun(tx *gorm.DB, current models.Job, terminal models.JobRun)
 		ScheduleVersion: scheduledDeliveryVersion, ScheduleMode: mode, OutputsRevision: jobOutputsVersion(current),
 		RunFinishedAt: &finish, RunFinishedWall: finishWall, CreatedAt: finish,
 	}
-	schedule, scheduleErr := ValidateOutputSchedule(OutputSchedule{Mode: current.OutputSchedule, At: current.OutputAt, Cron: current.OutputCron})
+	schedule, scheduleErr := ValidateOutputSchedule(OutputSchedule{Mode: current.OutputSchedule, At: current.EffectiveOutputAt(), Cron: current.OutputCron})
 	switch {
 	case outputErr != nil:
 		manifest.Reason = string(reasonInvalidOutputs)

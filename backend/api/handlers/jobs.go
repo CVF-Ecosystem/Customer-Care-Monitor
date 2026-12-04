@@ -120,6 +120,7 @@ func CreateJob(c *gin.Context) {
 		OutputSchedule:  schedule.Mode,
 		OutputCron:      schedule.Cron,
 		OutputAt:        schedule.At,
+		OutputAtUTCMS:   absoluteOutputMillis(schedule.At),
 		ScheduleType:    req.ScheduleType,
 		ScheduleCron:    req.ScheduleCron,
 		IsActive:        true,
@@ -161,6 +162,7 @@ func CreateJob(c *gin.Context) {
 
 	// The database can apply defaults to ordinary job fields during insert.
 	job.Outputs = ""
+	job.OutputAt = job.EffectiveOutputAt()
 	public.Job = job
 	c.JSON(http.StatusCreated, public)
 }
@@ -223,7 +225,7 @@ func mergeOutputSchedule(current models.Job, raw map[string]json.RawMessage) (no
 	mode, modeEdited := raw["output_schedule"]
 	cron, cronEdited := raw["output_cron"]
 	at, atEdited := raw["output_at"]
-	schedule := notifications.OutputSchedule{Mode: current.OutputSchedule, Cron: current.OutputCron, At: current.OutputAt}
+	schedule := notifications.OutputSchedule{Mode: current.OutputSchedule, Cron: current.OutputCron, At: current.EffectiveOutputAt()}
 	if modeEdited {
 		var value *string
 		if json.Unmarshal(mode, &value) != nil || value == nil {
@@ -251,7 +253,18 @@ func mergeOutputSchedule(current models.Job, raw map[string]json.RawMessage) (no
 		}
 		schedule.At = value
 	}
+	if schedule.Mode == "scheduled" && current.OutputSchedule != "scheduled" && !atEdited {
+		return schedule, true, notifications.ErrInvalidOutputSchedule
+	}
 	return schedule, modeEdited || cronEdited || atEdited, nil
+}
+
+func absoluteOutputMillis(at *time.Time) *int64 {
+	if at == nil {
+		return nil
+	}
+	ms := at.UnixMilli()
+	return &ms
 }
 
 // parseJobInputIDs retains list order for storage and handles the historical
@@ -381,8 +394,14 @@ func UpdateJob(c *gin.Context) {
 			if err != nil {
 				return err
 			}
-			after.OutputSchedule, after.OutputCron, after.OutputAt = schedule.Mode, schedule.Cron, schedule.At
-			req["output_schedule"], req["output_cron"], req["output_at"] = schedule.Mode, schedule.Cron, schedule.At
+			after.OutputSchedule, after.OutputCron = schedule.Mode, schedule.Cron
+			req["output_schedule"], req["output_cron"] = schedule.Mode, schedule.Cron
+			_, editTarget := raw["output_at"]
+			_, editMode := raw["output_schedule"]
+			if editTarget || editMode && schedule.Mode != "scheduled" {
+				after.OutputAt, after.OutputAtUTCMS = schedule.At, absoluteOutputMillis(schedule.At)
+				req["output_at"], req["output_at_utc_ms"] = after.OutputAt, after.OutputAtUTCMS
+			}
 		}
 		if editInputs {
 			stored, storedErr := parseJobInputIDs([]byte(current.InputChannelIDs), true)
