@@ -1,6 +1,6 @@
 # R170 F07 invite atomicity and password byte limit
 
-Status: ACTIVE
+Status: CLOSED
 
 ## Current State
 

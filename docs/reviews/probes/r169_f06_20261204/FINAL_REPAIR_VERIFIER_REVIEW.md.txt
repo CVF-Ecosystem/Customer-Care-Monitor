@@ -1,0 +1,49 @@
+# R169 final integrated repair verifier
+
+Draft for independent exact review. Root retains the canonical ACTIVE packet and REPAIR_ADMITTED audit. This verifier changes no historical receipts or guard. Its native and UI arms reserve separate fixed slots under the same released packet; each returns its own outcome. Record both even when an earlier bounded assertion fails. This draft grants no effects.
+
+## Pins and custody
+
+After the R172 and R170 material dispositions, capture the full checkout inventory using the existing read-only R169 helper from the project root. The resulting baseline SHA and actual integrated commit must be literal in the new ACTIVE packet. After source release and the two-file fixture edit, capture the full candidate separately. The verifier compares current whole backend/frontend input hashes to the candidate and verifies that only the two named notification fixtures differ from the integrated baseline. It independently checks tracked/untracked file changes against that base and exact dispatch HEAD. Preserve and verify all four historical attempt/diagnostic receipt bytes.
+
+```powershell
+$p = '.cvf/runtime/r169-f06-prepare'
+python -B -c "from pathlib import Path; import subprocess,sys; p=Path('.cvf/runtime/r169-f06-prepare'); (p/'final_repair_baseline.json').write_bytes(subprocess.check_output([sys.executable,'-B',str(p/'verify_f06.py'),'--inventory'],timeout=45))"
+python -B -c "from pathlib import Path; import subprocess,sys; p=Path('.cvf/runtime/r169-f06-prepare'); (p/'final_repair_source_pins.json').write_bytes(subprocess.check_output([sys.executable,'-B',str(p/'verify_f06.py'),'--inventory'],timeout=45))"
+Get-FileHash "$p/final_repair_baseline.json","$p/final_repair_source_pins.json"
+```
+
+Use the baseline command before implementation and candidate command after the separate source release and exact fixture changes. Read back R172's committed UTC persistence and R170's separate invite boundary before admitting the baseline. Independently verify the existing R173 F03 settings and fixture bytes in both inventories. No product source or dependency change belongs to this repair.
+
+## Commands after exact review and Root release
+
+Set the placeholders from the committed ACTIVE packet, integrated baseline and frozen exact candidate. Define shared arguments once. Bind the actual native terminal receipt hash only after its owned run returns.
+
+```powershell
+$repairPins = @(
+  '--tranche', 'CCMAI-RUNTIME-169',
+  '--dispatch-commit', '<released HEAD>',
+  '--integrated-base-commit', '<post-R172 and post-R170 integrated commit>',
+  '--packet-path', 'docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md',
+  '--packet-sha256', '<raw ACTIVE SHA>',
+  '--spec-path', 'docs/specs/CR7_F06_PER_RUN_OUTPUT_SCHEDULING_2026-12-04.md',
+  '--spec-sha256', 'a82ffa02fc0276447cf97a48c97ebe6f51a2e19cadb249d3ce495124bd538b1e',
+  '--seed-sha256', 'c7de10a64bd4f3ae4ee73944037c8755b3279b3e76600ff182859f2c2744e65a',
+  '--harness-sha256', '684dfaa601ebf0e2f1ac247e6241a5f4e5944ab173908565b4d6513504c558c5',
+  '--matrix-sha256', '0b4266a5276360604b5828fc3db4ada02736319cef978872ef74a379dbfe9250',
+  '--baseline-sha256', '<exact integrated inventory SHA>',
+  '--source-sha256', '<exact reviewed candidate inventory SHA>'
+)
+python -B .cvf/runtime/r169-f06-prepare/verify_f06_final_repair.py --arm native @repairPins
+python -B .cvf/runtime/r169-f06-prepare/verify_f06_final_repair.py --arm ui @repairPins `
+  --frontend-tools-sha256 ed0fd1cddaf49e7cdacacd69690f3bf9317216e190941d885ba41aae89746c4d `
+  --native-receipt-sha256 <terminal native receipt SHA>
+```
+
+The native arm makes one offline compile (240s) of the existing three Go packages. Then it starts at most one fresh checked no-pull internal MySQL/SMTP fixture and at most three original package runners under the original matrix and time caps. There are at most 14 selected top-level tests, 62 named native subcases, two restart child starts, 17 new SMTP sessions, six retained SMTP sessions, six listener starts and peak two. The 1,140-second fixture cap includes 300 seconds reserved for cleanup. Record the three package manifests, run outcomes and diagnostics separately; retain completed prefix evidence before any stop. Receipt: ignored `final-native-<owner>/receipt.json`, protected by exclusive `final-native.lock`.
+
+A named native failure allows further package checks only when the complete expected case set terminated, every failed leaf has a pinned test location or matrix diagnostic, runner exit is ordinary and SMTP/child spend is known and within the package envelope. Failed cases can lack a semantic witness; they remain failed. Positively identify aggregate listener sessions independent of per-case effect rows and require the child-bearing case's report. Keep retained SMTP reports exact. Stop on skipped/missing/unclassified cases, timeout, unaccounted counters or exceeded cap, unexpected locality, pin mismatch or ambiguous ownership. Positive native results require the original full result and effect matrix. The receipt records a separate `localEffectsKnown` field after verification of pins, cleanup and protected-resource identity. It also supports a classified completed offline source compile failure with zero native starts, where the independent UI arm need not consume the unused fixture.
+
+The UI arm checks that local effects have been accounted for, the native resources are gone, and executable custody remains verified if a native fixture started. Native assertion success and `effectsMatch` are unnecessary if the bounded local effect proof held. The armed guard SHA is `cf44fc06266d8656a5f543b7cf04ab28ca274452bbc0f6ca730245227e1153b0`, the same exact contract with only two in-memory localhost promise lookup shapes. The original guard and receipts remain unchanged. Use the original 22-case offline Vitest argv and cap (150s) plus at most one independently authorized typecheck (120s). Keep test names and pinned assertion coordinates or fixed diagnostic codes, raw-output digests, and sanitized guard primitive/address classes only. Allow typecheck after complete recognized Vitest assertions when no guard, pin, scope, or timeout deviation occurred. Stop after unknown/partial/guarded launcher results. Recheck source, tool, guard, packet and terminal native receipt pins before typecheck and at the end. The two UI phases and native phase have separate pass fields. Receipt: ignored `final-ui-<owner>/receipt.json`, protected by exclusive `final-ui.lock`.
+
+No retry, install, publication, browser, new provider call, external recipient or external network. Retain original failure history and cumulative R169 ceiling including UNKNOWNs. The final verifier does not convert a failed selected case, failed typecheck or unproven fixture result into acceptance.

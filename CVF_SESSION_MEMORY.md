@@ -2,7 +2,15 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "FREEZE", "activePhase": "FREEZE", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R170_F07_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-170", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-169", "parked": true} -->
+
+## Current R169 final fixture repair — 2026-12-04
+
+- Current mode: BUILD
+- Active phase: BUILD
+- Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md
+
+CCMAI-RUNTIME-169 BUILD: independently bind the exact fixture repair action, then Root may release source-only repair.
 
 ## Current R170 F07 — 2026-12-04
 
@@ -353,11 +361,11 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: FREEZE
-- Active phase: FREEZE
-- Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R170_F07_2026-12-04.md
+- Current mode: BUILD
+- Active phase: BUILD
+- Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md
 
-CCMAI-RUNTIME-170 FREEZE: preserve scoped F07 acceptance and prepare separately governed R169 F06 delivery repair.
+CCMAI-RUNTIME-169 BUILD: independently bind the exact fixture repair action, then Root may release source-only repair.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 

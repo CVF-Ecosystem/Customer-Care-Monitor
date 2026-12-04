@@ -24,32 +24,8 @@
   "claimBoundary": "Local application behavior only, with real DB and synthetic SMTP sink. No live governance, product closure, actual external acceptance or production readiness.",
   "bootstrapException": false,
   "workerAllowedPaths": [
-    "backend/api/handlers/jobs.go",
-    "backend/api/handlers/tenants.go",
-    "backend/db/models/notification_delivery.go",
-    "backend/engine/analyzer.go",
-    "backend/engine/analyzer_incremental.go",
-    "backend/engine/scheduler.go",
-    "backend/notifications/delivery_attempt.go",
-    "backend/notifications/delivery_manifest.go",
-    "backend/notifications/dispatcher.go",
-    "backend/notifications/output_schedule.go",
-    "backend/notifications/scheduled_delivery.go",
     "backend/notifications/scheduled_delivery_test.go",
-    "backend/engine/scheduled_delivery_test.go",
-    "backend/api/job_output_schedule_test.go",
-    "backend/go.mod",
-    "backend/notifications/dispatcher_delivery_test.go",
-    "frontend/src/components/JobWizard/StepOutputSchedule.vue",
-    "frontend/src/views/Jobs/JobCreate.vue",
-    "frontend/src/views/Jobs/JobEdit.vue",
-    "frontend/src/stores/jobs.ts",
-    "frontend/src/utils/outputSchedule.ts",
-    "frontend/src/i18n/en.ts",
-    "frontend/src/i18n/vi.ts",
-    "frontend/src/__tests__/job-output-schedule.spec.ts",
-    "frontend/src/__tests__/job-outputs.spec.ts",
-    "frontend/src/__tests__/jobs-screens.spec.ts"
+    "backend/notifications/dispatcher_delivery_test.go"
   ],
   "allowedPaths": [
     "backend/api/handlers/jobs.go",
@@ -91,12 +67,10 @@
     "docs/reviews/probes/r169_f06_20261204/**"
   ],
   "scope": "Per-run output scheduling across job forms and mounted API, Analyzer finalization and native owned notification due claims. Legacy receipts and F01 identity and secret management retain their contract.",
-  "baseCommit": "234e71de2488da555a3769cdd20f42868a4b6afd",
+  "baseCommit": "7d09f58950253394dd3acd42c9f5ec45aff8104c",
   "buildCommit": null,
-  "reviewEvidence": [
-    "docs/reviews/R169_F06_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md"
-  ],
-  "disposition": "F06_NATIVE_DIAGNOSTIC_BLOCKED",
+  "reviewEvidence": [],
+  "disposition": "PENDING",
   "freeze": "OPEN",
   "history": [
     "WORK_ORDER",
@@ -108,12 +82,13 @@
     "CHANGES_REQUIRED",
     "BUILD",
     "REVIEW_PENDING",
-    "CHANGES_REQUIRED"
+    "CHANGES_REQUIRED",
+    "BUILD"
   ],
   "parentTranche": "CCMAI-RUNTIME-168",
-  "status": "CHANGES_REQUIRED",
-  "phase": "REVIEW",
+  "status": "BUILD",
+  "phase": "BUILD",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "BLOCKED_WITH_REASON",
+  "workOrderStatus": "ACTIVE",
   "x-originalBaseCommit": "e1f060acc5302aa04ef47f2233ae2bd2e45d4a99"
 }

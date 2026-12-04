@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
+    "sha256": "903318f0a1be2359fcae5c4d00a99c5075bcee0ae8cdf3fe8347c604bc08bbea",
+    "criteria": [
+      "F06"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-169.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "Independent of both R169 implementation and fixture repair worker. Reviewed exact corrected packet, retained causality, two-file repair, separate effect releases and finite capacity. No reviewer product or runtime effects.",
+  "evidence": {
+    "path": "docs/reviews/R169_F06_FINAL_REPAIR_EXACT_PACKET_REVIEW_2026-12-04.md",
+    "sha256": "4a2be25d3cb4195947d3a042131784641dd43e32722cc65d82fa50a3b4550508"
+  }
+}

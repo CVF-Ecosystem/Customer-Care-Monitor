@@ -1,14 +1,14 @@
 # R169 F06 per-run output scheduling
 
-Status: BLOCKED_WITH_REASON
+Status: ACTIVE
 
 ## Current State
 
-- Current mode: REVIEW
-- Active phase: REVIEW
-- Active role: Root ORCHESTRATOR / SESSION_SYNC_STEWARD; Sol independent REVIEWER
+- Current mode: BUILD
+- Active phase: BUILD
+- Active role: Root ORCHESTRATOR / WORK_ORDER_AUTHOR; independent R169 R2 REVIEWER
 - Active tranche: CCMAI-RUNTIME-169
-- Next allowed move: CCMAI-RUNTIME-169 CHANGES_REQUIRED: retain scoped native failures and unrun UI; prepare separately approved R172 UTC target repair.
+- Next allowed move: CCMAI-RUNTIME-169 BUILD: independently bind the exact fixture repair action, then Root may release source-only repair.
 - Parked operator checkpoint: OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS
 
 ## Transition acknowledgment
@@ -36,3 +36,7 @@ WORK_ORDER_AUTHOR rehydrated scoped F03 terminal `234e71de2488da555a3769cdd20f42
 Root releases the reviewed native-only arm at 122aac14205b9ee8eee0b2182b3b57a998aa8874 after exact trusted replay 0a80859ce1406ece0e65faedecc2efdccbaf942c553d73b4dac55533c75f8748. Native verifies its retained binaries and cleanup. Root checks the actual receipt before any separate UI release on the same commit.
 
 One native diagnostic fixture: API 15/15, engine 21/21, notifications 37/40 with two unclassified failures and effect mismatch; cleanup 5/5. UI arm unrun. No new repair history; spent diagnostic audit cleared.
+
+## Final fixture repair transition
+
+WORK_ORDER_AUTHOR rehydrated R170 terminal 7d09f58950253394dd3acd42c9f5ec45aff8104c and scoped R172 UTC outcome. Original R169 seed first committed e1f060acc5302aa04ef47f2233ae2bd2e45d4a99 remains unchanged. The 457-input baseline is 4e565f6e1060f4722ea91fca42894286a6816b94d7d4fead0d91c486226c3d59. Two fixture paths only; no implementation or runtime before exact independent review and Root release. Earlier failures and seven repair histories retained.

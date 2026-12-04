@@ -275,8 +275,8 @@
   },
   "schemaVersion": "1.0",
   "projectName": "Customer-Care-Monitor-AI",
-  "currentMode": "FREEZE",
-  "activePhase": "FREEZE",
+  "currentMode": "BUILD",
+  "activePhase": "BUILD",
   "phaseModel": [
     "INTAKE",
     "DESIGN",
@@ -286,11 +286,11 @@
     "REVIEW",
     "FREEZE"
   ],
-  "activeTranche": "CCMAI-RUNTIME-170",
-  "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R170_F07_2026-12-04.md",
-  "nextAllowedMove": "CCMAI-RUNTIME-170 FREEZE: preserve scoped F07 acceptance and prepare separately governed R169 F06 delivery repair.",
+  "activeTranche": "CCMAI-RUNTIME-169",
+  "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md",
+  "nextAllowedMove": "CCMAI-RUNTIME-169 BUILD: independently bind the exact fixture repair action, then Root may release source-only repair.",
   "parkedOperatorCheckpoint": "OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS: Facebook account and Zalo OA account setup/credentials/connectivity/live tests parked until owner resumes; prior local acceptance preserved.",
-  "activeRole": "Root ORCHESTRATOR / SESSION_SYNC_STEWARD; independent R2 REVIEWER",
+  "activeRole": "Root ORCHESTRATOR / WORK_ORDER_AUTHOR; independent R169 R2 REVIEWER",
   "updatedAt": "2026-12-01",
   "x-resolvedCoreCommit": "15e39450853184eb65dbde73398c69c3171a6241",
   "x-ownerRoadmapDiscipline": {

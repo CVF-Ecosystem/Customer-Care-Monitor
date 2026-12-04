@@ -7322,9 +7322,9 @@
     {
       "id": "continuity-initial-handoff",
       "family": "continuity",
-      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R170_F07_2026-12-04.md",
+      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md",
       "status": "ACTIVE",
-      "description": "Current R170 F07 invitation atomicity handoff."
+      "description": "Current R169 F06 final fixture repair handoff."
     },
     {
       "id": "r060-work-order",
