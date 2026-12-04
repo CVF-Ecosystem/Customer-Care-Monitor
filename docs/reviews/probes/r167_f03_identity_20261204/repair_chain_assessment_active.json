@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "cvf.repairChainAssessment@1.0.0",
+  "milestoneId": "CR7",
+  "history": [
+    {
+      "path": "docs/reviews/probes/r161_f01_20261203/repair_attempt_unmet_normalized.json",
+      "sha256": "51a0957444b1c81da542607e5ec86900cfff505bac7bb05f6a7a812aec6352b1"
+    },
+    {
+      "path": "docs/reviews/probes/r161_f01_20261203/repair_attempt_resolved_scoped.json",
+      "sha256": "aad2cb646fb25131f3d1847801fd1e3260d2b88ab1d747ec3ab25b18f5ff4c26"
+    },
+    {
+      "path": "docs/reviews/probes/r164_f03_20261204/repair_attempt_unmet.json",
+      "sha256": "f96a29f9a41d414abbac7e0d93bbca38d730fc2dce6f72fa0d8dfd64927a418e"
+    },
+    {
+      "path": "docs/reviews/probes/r166_f03_ui_20261204/repair_attempt_unmet.json",
+      "sha256": "7174c5040f1c4ccbeebba64adf91c2bc2784370cd1951366f3ff3b5071d3e5cc"
+    }
+  ],
+  "affectedCriteria": [
+    "F01",
+    "F03"
+  ],
+  "failureBoundary": "R164 and R166 completed F03 repairs remain UNMET; R166 empty-userinfo hard negative is another instance of lossy browser URL normalization, not a new root cause. Third repair requires recorded REVIEW_COST_ESCALATION_REQUIRED; owner explicitly approved one additional offline UI batch. F01 historical repair was resolved and is retained.",
+  "observedEvidence": [
+    {
+      "path": "docs/reviews/R167_F03_RAW_IDENTITY_CAUSAL_ASSESSMENT_2026-12-04.md",
+      "sha256": "c0c72875bfdf3c0497b04bb7c151c6d32d4aece7e4c8727219498a8b5d1d5ef1"
+    },
+    {
+      "path": "docs/reviews/R166_F03_UI_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+      "sha256": "d8c9a0951822771b1fb9e2de994a535f673663d6af2651afe85a7db35ea606dd"
+    },
+    {
+      "path": "docs/reviews/probes/r166_f03_ui_20261204/empty_userinfo_self_check.json",
+      "sha256": "b0c8f3c8f99a7110c391beef3ad7ab217a0ab84dffd314285586298c834722bc"
+    }
+  ],
+  "causeStatus": "PROVEN",
+  "causeOrHypothesis": "Observed browser normalization removes raw empty userinfo, permitting unsafe equality while backend rejects userinfo. Missing prior hard-negative inventory is a hypothesis, not a new independent root cause. No application request to the edited destination or cross-tenant write was observed.",
+  "remainingChain": [
+    "Independently review the exact bounded raw-to-saved-server-identity action, original history, escalation and owner-approved single extra batch.",
+    "After committed reviewed activation and Root release, edit only Settings.vue and focused test, then run exactly one offline UI batch and at most one remaining typecheck.",
+    "Independently review raw equivalences, fresh-key changed destination, source pins and retained native evidence; stop on any failure.",
+    "Root decides scoped F03 disposition; F04–F07 and other holds remain separately owned."
+  ],
+  "discriminator": {
+    "question": "Can raw UI destination comparisons reject lossy userinfo/numeric/encoded authority forms without blocking proven saved-target equivalences or fresh-key setup?",
+    "expected": "One extra offline focused UI batch covers empty/nonempty userinfo, numeric/IDN/encoded hosts, malformed paths, safe equivalences, fresh-key setup and guarded saved effective identity, zero skips; optional one typecheck and 290 backend pins unchanged.",
+    "budgetMinutes": 30
+  },
+  "correctiveAction": "One narrowly scoped UI repair comparing raw drafts against trusted saved server effective URL variants, separating saved-target identity from validation and fresh-key save; two paths, one owner-approved additional UI batch, no backend/native/provider effects.",
+  "owner": "Root ORCHESTRATOR; Terra frontend REPAIR_WORKER; independent R2 REVIEWER",
+  "cumulativeMinutes": "UNKNOWN",
+  "additionalCeilingMinutes": 30,
+  "stopCondition": "Stop on exact packet/audit mismatch, source or backend pin drift, unreviewed path/effect, failed or skipped check, reviewer capacity uncertainty or 30 worker minutes. A failed completed repair requires a new independently reviewed assessment and authority.",
+  "reopenCondition": "Independent acceptance of exact action and machine assessment, activation/gates, committed continuity and explicit Root release; further failure remains blocked.",
+  "disposition": "REPAIR_ADMITTED",
+  "admittedAction": {
+    "kind": "IMPLEMENT",
+    "selected": [
+      "F03"
+    ],
+    "owner": "Terra frontend REPAIR_WORKER",
+    "output": "docs/reviews/R167_F03_RAW_IDENTITY_WORKER_RETURN_2026-12-04.md",
+    "packet": {
+      "path": "docs/work_orders/CCMAI_RUNTIME_167_F03_RAW_IDENTITY_REPAIR.md",
+      "sha256": "87d290c3b5a2f647e5f0262fa615cb0a146b4de78097b1ae4afe9f2bedbeaaca"
+    }
+  },
+  "review": {
+    "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+    "decision": "ACCEPTED",
+    "evidence": [
+      {
+        "path": "docs/reviews/R167_F03_ACTIVE_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md",
+        "sha256": "80559df2b1e33abd1b89f2a2bdd7ee829c7d64d6439dde897fca543921358e2a"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+# R167 F03 independent ACTIVE action and causal audit review
+
+Date: 2026-12-04
+Risk: R2
+Worker: Terra frontend REPAIR_WORKER
+Reviewer: Sol 6.2 High independent R2 REVIEWER
+Disposition: ACCEPTED_FOR_MACHINE_BINDING_AND_STATIC_ACTIVATION_REVIEW
+
+I accept the exact ACTIVE packet raw SHA-256 `7d60247a2e9f4cab53b5aa0d3f28bf56cc5890778af8e07ae2a1e31351215b54` and LF-normalized SHA-256 `87d290c3b5a2f647e5f0262fa615cb0a146b4de78097b1ae4afe9f2bedbeaaca`, and the proposed machine assessment raw SHA-256 `6d054f32a3da60b82d5c0df3060cc6bc723eb20e2dbd61d040265a90b6dcfabc` with its reviewer evidence rebound to this record. The four history entries match the existing CR7 registry. R164 and R166 remain UNMET, the F01 scoped resolution is retained, and the observed lossy comparison is the same causal mechanism that triggered escalation. The earlier test inventory explanation remains a hypothesis. [ACTIVE work order](../work_orders/CCMAI_RUNTIME_167_F03_RAW_IDENTITY_REPAIR.md) · [Causal assessment](R167_F03_RAW_IDENTITY_CAUSAL_ASSESSMENT_2026-12-04.md) · [CR7 registry](../milestone-coverage-authority.json)
+
+The action stays within the two seeded frontend paths. The owner granted one extra offline UI batch, the fourth cumulative, with at most one remaining original typecheck. The 30-minute worker allocation fits the conservatively bounded 161m16s cumulative worker window. Compile and fixture counts remain 2/3 and 1/3. I checked all 290 inherited backend source hashes and matched the native receipt, guide and i18n pins. Actual role time and billing remain UNKNOWN. [Seed](../../CVF_SESSION/authority/CCMAI-RUNTIME-167.json) · [Backend pins](probes/r164_f03_20261204/worker_repair_source_pins.json) · [Native receipt](probes/r164_f03_20261204/worker_corrected_native_receipt.json)
+
+For independent review capacity, the R164 conservative interval charge of 51m08s excludes three completed-turn standby intervals (01:28:29.013–01:30:36.717, 01:43:33–01:49:56.659, and 01:55:19–02:01:14 UTC) and adds a 2-minute initial SPEC cushion, yielding 38m42s rounded up. R166 retains the full conservative 22m22s review charge plus 3m44s of escalation review. R167 charges 9m29s up to 02:55:00 UTC. The cumulative bound is 74m17s at that time, leaving 15m43s of the original 90 minutes. Reserve at most 10 additional reviewer wall minutes for activation, outcome and closure, with standby during worker execution. The per-turn recorded subtotal of 28m14s supports the accounting without replacing the conservative bounds. Limit and uncertainty remain stop conditions.
+
+The UI check must compare raw drafts with the guarded server effective base from GET and PUT. Userinfo rejection applies to the authority delimiter, including empty userinfo. Numeric, IDN and encoded negative cases should exercise a saved comparison that browser normalization would otherwise collapse. The matrix also preserves exact unusual saved targets, same-target model-only saves, proven variants and legitimate initial or changed setup with a freshly entered key. Guarded PUT must prove the returned effective base controls later saved-key actions. Existing tenant and async checks remain required.
+
+This review supports exact machine binding and activation. Committed continuity and explicit Root release still precede any repair or UI execution. F04–F07 remain open and R165 remains parked. No implementation or runtime effect occurred in this review.

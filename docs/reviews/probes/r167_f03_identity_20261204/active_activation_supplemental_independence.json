@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_167_F03_RAW_IDENTITY_REPAIR.md",
+    "sha256": "7d60247a2e9f4cab53b5aa0d3f28bf56cc5890778af8e07ae2a1e31351215b54",
+    "criteria": [
+      "F03"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-167.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "Exact F03 offline UI action uses reviewed local controls and inherited native source pins. The held R152 pack and the parked R165 action supply no implementation, effect or acceptance dependency.",
+  "evidence": {
+    "path": "docs/reviews/R167_F03_ACTIVE_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md",
+    "sha256": "80559df2b1e33abd1b89f2a2bdd7ee829c7d64d6439dde897fca543921358e2a"
+  }
+}

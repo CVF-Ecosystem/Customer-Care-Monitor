@@ -1,0 +1,15 @@
+# R167 F03 raw destination identity seed and causal review
+
+Date: 2026-12-04
+Risk: R2
+Worker: Assigned frontend REPAIR_WORKER
+Reviewer: Sol 6.2 High independent R2 REVIEWER
+Disposition: ACCEPTED_FOR_SEED_COMMIT_AND_EXACT_ACTION_PREPARATION
+
+Reviewed the dispatcher seed SHA-256 `5afab7389d8dee91b6164db1e2bc2bacd5f9c9f963ce25bf7a4cce6636390e02` and exact causal narrative SHA-256 `ea253ef994f5779927c2b087499a836eb9c13da2bf951eabf88f213236a1dbab` against committed F03 baseline `677d50275a4c1ce565c6992e51a5629afc44511f`. The subsequent R165 commit added only its authority seed. R167 worker scope is `frontend/src/views/Settings.vue` and `frontend/src/__tests__/ai-settings-binding.spec.ts`. [Seed](../../CVF_SESSION/authority/CCMAI-RUNTIME-167.json) · [Causal assessment](R167_F03_RAW_IDENTITY_CAUSAL_ASSESSMENT_2026-12-04.md)
+
+The observed empty-userinfo omission is another case of the prior lossy browser normalization, separate from the repaired async loading state. Both completed R164 and R166 repairs remain UNMET. The proposed action retains `REVIEW_COST_ESCALATION_REQUIRED` and uses the owner's explicit grant for the fourth cumulative offline UI batch. The separate original typecheck remains available once. Conservative worker wall accounting yields at most 161m16s under the 180m ceiling. Actual active time and billing remain UNKNOWN. R164 backend effects remain 2/3 compile batches and 1/3 fixtures, with all 290 prior backend hashes and the native receipt to be retained. [R166 disposition](R166_F03_UI_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md) · [CR7 registry](../milestone-coverage-authority.json)
+
+The causal discriminator uses the server-provided effective base from guarded GET and PUT responses. Exact saved values and narrow, demonstrably equivalent raw variants can retain the key. Edited userinfo, numeric or encoded authority aliases, IDN/punycode aliases and ambiguous paths cannot gain equivalence through browser parsing. Missing effective identity disables saved-key actions and reuse. A legitimate first setup or changed destination with a freshly entered key remains saveable, and model-only retention remains available for the proven same destination. Both backend response projections already carry the effective base. [Settings source](../../frontend/src/views/Settings.vue) · [Server settings projection](../../backend/api/handlers/settings.go) · [Destination parser](../../backend/ai/destination.go)
+
+The exact action review must reconcile the concrete test matrix and input pins. Check the component's controls and outbound save payload for missing identity, a legitimate changed endpoint with fresh key and the server-authorized identity after save, along with all raw negatives, positive equivalences and prior async guards. Seed preparation has no product-edit or execution admission. The committed seed, bound machine assessment, exact action and activation reviews, gates, and Root release precede implementation and verification. This was a static review.

@@ -66,7 +66,10 @@
         "F01",
         "F03"
       ],
-      "audit": null
+      "audit": {
+        "path": "docs/reviews/probes/r167_f03_identity_20261204/repair_chain_assessment_active.json",
+        "sha256": "98fddb74a3fce0cc44b4a3560cde32767c4ef1ad38178d443210959889862894"
+      }
     }
   }
 }

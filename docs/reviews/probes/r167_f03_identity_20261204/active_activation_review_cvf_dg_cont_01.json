@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_167_F03_RAW_IDENTITY_REPAIR.md",
+    "sha256": "7d60247a2e9f4cab53b5aa0d3f28bf56cc5890778af8e07ae2a1e31351215b54",
+    "criteria": [
+      "F03"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-167.json",
+  "decision": "ACCEPTED",
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-CONT-01",
+  "observedInvocation": {
+    "path": "docs/reviews/probes/r167_f03_identity_20261204/active_pre_activation_receipt.txt",
+    "sha256": "e9eaa022c994415060f2070e29983cecd85fda8efa58563b0f820bc33042f2a5"
+  },
+  "observedOutcome": "PASS"
+}

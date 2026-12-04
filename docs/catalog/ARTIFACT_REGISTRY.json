@@ -5,6 +5,69 @@
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
       {
+        "id": "r167-active-audit-review-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/R167_F03_ACTIVE_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md",
+        "status": "ACTIVE",
+        "description": "Independent exact F03 raw identity action and renewed causal assessment review."
+      },
+      {
+        "id": "r167-active-assessment-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/probes/r167_f03_identity_20261204/repair_chain_assessment_active.json",
+        "status": "ACTIVE",
+        "description": "Reviewed renewed F03 causal audit bound to exact action."
+      },
+      {
+        "id": "r167-active-audit-review-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/R167_F03_ACTIVE_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md",
+        "status": "ACTIVE",
+        "description": "Independent exact third F03 repair action and causal review."
+      },
+      {
+        "id": "r167-active-causal-assessment-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/probes/r167_f03_identity_20261204/repair_chain_assessment_active.json",
+        "status": "ACTIVE",
+        "description": "F03 renewed causal audit bound to reviewed action."
+      },
+      {
+        "id": "r167-seed-20261204",
+        "family": "continuity",
+        "path": "CVF_SESSION/authority/CCMAI-RUNTIME-167.json",
+        "status": "ACTIVE",
+        "description": "Committed narrow F03 raw destination identity repair seed."
+      },
+      {
+        "id": "r167-tranche-20261204",
+        "family": "continuity",
+        "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-167.json",
+        "status": "ACTIVE",
+        "description": "R167 action and review state."
+      },
+      {
+        "id": "r167-causal-narrative-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/R167_F03_RAW_IDENTITY_CAUSAL_ASSESSMENT_2026-12-04.md",
+        "status": "ACTIVE",
+        "description": "Observed F03 raw identity causal assessment."
+      },
+      {
+        "id": "r167-causal-seed-review-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/R167_F03_RAW_IDENTITY_SEED_AND_CAUSAL_INDEPENDENT_REVIEW_2026-12-04.md",
+        "status": "ACTIVE",
+        "description": "Independent R167 seed and causal review."
+      },
+      {
+        "id": "r167-order-20261204",
+        "family": "continuity",
+        "path": "docs/work_orders/CCMAI_RUNTIME_167_F03_RAW_IDENTITY_REPAIR.md",
+        "status": "ACTIVE",
+        "description": "F03 raw destination identity action awaiting review and activation."
+      },
+      {
         "id": "r166-worker-return-20261204",
         "family": "continuity",
         "path": "docs/reviews/R166_F03_UI_REPAIR_WORKER_RETURN_2026-12-04.md",
@@ -7203,9 +7266,9 @@
     {
       "id": "continuity-initial-handoff",
       "family": "continuity",
-      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R166_F03_UI_2026-12-04.md",
+      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R167_F03_IDENTITY_2026-12-04.md",
       "status": "ACTIVE",
-      "description": "Current R166 F03 UI causal-repair handoff."
+      "description": "Current R167 F03 raw identity causal-repair handoff."
     },
     {
       "id": "r060-work-order",
