@@ -1,0 +1,576 @@
+{
+  "attempt": 1,
+  "authorizedExternalRequests": 0,
+  "binaries": {
+    "ccma-f04": "e7e6d02b3b8fcc5358e0883140780c321900e1b0b1f25dd238881502082e02ed",
+    "cli.test": "94ed6052e7d87207309a63b43f38cea0e1b3c4ca2bf4df2e78d3b7816358d0ae",
+    "storage.test": "4f3a2ca72055a37a7f16cddc520e21339771aa00899d97caf1da90b62f67f52f"
+  },
+  "cleanup": [
+    {
+      "absent": true,
+      "kind": "container",
+      "name": "ccma-r165-f04-6e5f66dc60b4-cli",
+      "removed": true
+    },
+    {
+      "absent": true,
+      "kind": "container",
+      "name": "ccma-r165-f04-6e5f66dc60b4-storage",
+      "removed": true
+    },
+    {
+      "absent": true,
+      "kind": "container",
+      "name": "ccma-r165-f04-6e5f66dc60b4-db",
+      "removed": true
+    },
+    {
+      "absent": true,
+      "kind": "network",
+      "name": "ccma-r165-f04-6e5f66dc60b4-net",
+      "removed": true
+    }
+  ],
+  "cliMatrixSha256": "57eecb71770bc060a46f8a42b4e32b2f42dfcbcee69a396a4127fc769bf16de0",
+  "compile": [
+    {
+      "argv": [
+        "pinned_go",
+        "build",
+        "-mod=readonly",
+        "-trimpath",
+        "-o",
+        "bin/ccma-f04",
+        "."
+      ],
+      "diagnostics": [],
+      "exit": 0,
+      "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 83.015,
+      "timedOut": false
+    },
+    {
+      "argv": [
+        "pinned_go",
+        "test",
+        "-mod=readonly",
+        "-c",
+        "-o",
+        "bin",
+        "./storage",
+        "./cli"
+      ],
+      "diagnostics": [],
+      "exit": 0,
+      "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 14.61,
+      "timedOut": false
+    }
+  ],
+  "databaseRunArgv": [
+    "run",
+    "--detach",
+    "--name",
+    "ccma-r165-f04-6e5f66dc60b4-db",
+    "--label",
+    "cvf.r165.f04-owner=6e5f66dc60b44c92942a5a43f529716e",
+    "--network",
+    "ccma-r165-f04-6e5f66dc60b4-net",
+    "--pull",
+    "never",
+    "--tmpfs",
+    "/var/lib/mysql",
+    "--env",
+    "MYSQL_ROOT_PASSWORD",
+    "--env",
+    "MYSQL_PASSWORD",
+    "--env",
+    "MYSQL_USER",
+    "--env",
+    "MYSQL_DATABASE",
+    "mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+    "--skip-log-bin"
+  ],
+  "dispatchCommit": "ac868aca901a1f5d59c050998c27186bedb11936",
+  "error": "Native runner failed the exact R165 matrix",
+  "finishedUtc": "2026-12-04T03:35:07.419560+00:00",
+  "fixture": {
+    "databaseId": "e42c7f1bbdd243f9f5360a261aa8c360b2351624d159e62d5680687f305acfa6",
+    "imageId": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+    "internal": true,
+    "networkId": "aad67bb4dd60479c09c12f227820f226943c9dc20f33fba368195b2ac711bce8",
+    "publishedPorts": 0,
+    "tmpfs": "/var/lib/mysql"
+  },
+  "fixtureStarts": 1,
+  "harnessSha256": "591d865b198976092d900f4f544ac618751c2e5cb4656646b37a2052eef1bf4c",
+  "localDocker": {
+    "context": "desktop-linux",
+    "endpoint": "npipe:////./pipe/dockerDesktopLinuxEngine",
+    "overridesUnset": true
+  },
+  "nativeSeconds": 33.984,
+  "networkCreateArgv": [
+    "network",
+    "create",
+    "--driver",
+    "bridge",
+    "--internal",
+    "--label",
+    "cvf.r165.f04-owner=6e5f66dc60b44c92942a5a43f529716e",
+    "ccma-r165-f04-6e5f66dc60b4-net"
+  ],
+  "offlineBuildEnvironment": {
+    "CGO_ENABLED": "0",
+    "GOARCH": "amd64",
+    "GOAUTH": "off",
+    "GOENV": "off",
+    "GOFLAGS": "",
+    "GONOPROXY": "none",
+    "GOOS": "linux",
+    "GOPRIVATE": "",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOTOOLCHAIN": "local",
+    "GOVCS": "*:off",
+    "GOWORK": "off",
+    "TEST_TELEMETRY_DIR": "<owned-attempt>/telemetry"
+  },
+  "ownedResidualsAbsent": true,
+  "owner": "6e5f66dc60b44c92942a5a43f529716e",
+  "packetSha256": "38256f2faa15a39a86882e103edf8bbedb8cb30c7f1aadc87ae858f3f25d6270",
+  "partialBinaryNames": [
+    "ccma-f04",
+    "cli.test",
+    "storage.test"
+  ],
+  "pass": false,
+  "postPinsMatch": true,
+  "protectedAfterSha256": "a60afb8565b5737d81a86045a21398484893b8c84065e632f4e73f6a46be290e",
+  "protectedBeforeSha256": "a60afb8565b5737d81a86045a21398484893b8c84065e632f4e73f6a46be290e",
+  "protectedUnchanged": true,
+  "readinessAttempts": 9,
+  "runs": [
+    {
+      "caseEffects": [],
+      "childPeakReports": [],
+      "containerExit": 0,
+      "createArgv": [
+        "create",
+        "--name",
+        "ccma-r165-f04-6e5f66dc60b4-storage",
+        "--label",
+        "cvf.r165.f04-owner=6e5f66dc60b44c92942a5a43f529716e",
+        "--network",
+        "container:e42c7f1bbdd243f9f5360a261aa8c360b2351624d159e62d5680687f305acfa6",
+        "--pull",
+        "never",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges:true",
+        "--user",
+        "65532:65532",
+        "--workdir",
+        "/tmp",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,noexec,mode=1777,size=192m",
+        "--mount",
+        "type=bind,source=<owned-bin>,target=/tests,readonly",
+        "--entrypoint",
+        "/tests/storage.test",
+        "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "-test.run=^(TestChanKhoaTroRaNgoai|TestChepDeKhiDungLuongLech|TestChepNguocVeMayChu|TestChepTiepSauKhiDungGiuaChung|TestChuyenFileVaChayLaiKhongChepThua|TestDiVaVeKhongMatFile|TestDocDuPhongVeNoiCu|TestGhepMaCongTyVaoKhoa|TestKhongXoaKhiChepHong|TestLocalUsageChanMaCongTyDanRaNgoai|TestLocalUsageDemDungDungLuongVaSoFile|TestNoiCatTrenDia|TestR165F04StorageVerificationFaults|TestXemTruocKhongDungGiVaoDuLieu|TestXoaDiaChiXoaFileDaChacChanCoONoiMoi)$",
+        "-test.v",
+        "-test.count=1",
+        "-test.parallel=1",
+        "-test.timeout=120s"
+      ],
+      "effectsMatch": true,
+      "exact": true,
+      "exit": 0,
+      "expectedCases": [
+        "TestChanKhoaTroRaNgoai",
+        "TestChepDeKhiDungLuongLech",
+        "TestChepNguocVeMayChu",
+        "TestChepTiepSauKhiDungGiuaChung",
+        "TestChuyenFileVaChayLaiKhongChepThua",
+        "TestDiVaVeKhongMatFile",
+        "TestDocDuPhongVeNoiCu",
+        "TestGhepMaCongTyVaoKhoa",
+        "TestKhongXoaKhiChepHong",
+        "TestLocalUsageChanMaCongTyDanRaNgoai",
+        "TestLocalUsageDemDungDungLuongVaSoFile",
+        "TestNoiCatTrenDia",
+        "TestR165F04StorageVerificationFaults",
+        "TestR165F04StorageVerificationFaults/cancellation",
+        "TestR165F04StorageVerificationFaults/multi_chunk",
+        "TestR165F04StorageVerificationFaults/reserved_lock_excluded",
+        "TestR165F04StorageVerificationFaults/root_escape",
+        "TestR165F04StorageVerificationFaults/unsupported_lock",
+        "TestR165F04StorageVerificationFaults/up_down_and_ordinary_share_lock",
+        "TestXemTruocKhongDungGiVaoDuLieu",
+        "TestXoaDiaChiXoaFileDaChacChanCoONoiMoi"
+      ],
+      "failureCount": 0,
+      "identity": {
+        "binaryMountReadOnly": true,
+        "id": "38188b7ae667d5b35c0cd6ddf840d2fe1154f168de7c7add3638f3a125703996",
+        "imageId": "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "networkMode": "container:e42c7f1bbdd243f9f5360a261aa8c360b2351624d159e62d5680687f305acfa6",
+        "nonRoot": true,
+        "readonlyRoot": true
+      },
+      "listenerReports": [],
+      "outputSha256": "108816a2be950768f5ed352c36dbc8da124306b2919d5a92779a93f0ccc033ab",
+      "package": "storage",
+      "pass": true,
+      "passedCases": [
+        "TestChanKhoaTroRaNgoai",
+        "TestChepDeKhiDungLuongLech",
+        "TestChepNguocVeMayChu",
+        "TestChepTiepSauKhiDungGiuaChung",
+        "TestChuyenFileVaChayLaiKhongChepThua",
+        "TestDiVaVeKhongMatFile",
+        "TestDocDuPhongVeNoiCu",
+        "TestGhepMaCongTyVaoKhoa",
+        "TestKhongXoaKhiChepHong",
+        "TestLocalUsageChanMaCongTyDanRaNgoai",
+        "TestLocalUsageDemDungDungLuongVaSoFile",
+        "TestNoiCatTrenDia",
+        "TestR165F04StorageVerificationFaults",
+        "TestR165F04StorageVerificationFaults/cancellation",
+        "TestR165F04StorageVerificationFaults/multi_chunk",
+        "TestR165F04StorageVerificationFaults/reserved_lock_excluded",
+        "TestR165F04StorageVerificationFaults/root_escape",
+        "TestR165F04StorageVerificationFaults/unsupported_lock",
+        "TestR165F04StorageVerificationFaults/up_down_and_ordinary_share_lock",
+        "TestXemTruocKhongDungGiVaoDuLieu",
+        "TestXoaDiaChiXoaFileDaChacChanCoONoiMoi"
+      ],
+      "seconds": 0.735,
+      "sharedLockWitness": true,
+      "skipCount": 0,
+      "timedOut": false,
+      "unexpectedTestCount": 0,
+      "witnesses": []
+    },
+    {
+      "caseEffects": [
+        [
+          "preview_equal_size_conflict",
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "preview_size_conflict",
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "preview_read_error",
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "preview_symlink",
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "unattested_missing_key",
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "attested_create_verify",
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          "rerun_no_put",
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "precondition_race_equal",
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          "precondition_race_conflict",
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          "remote_read_error",
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "remote_truncated",
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          "unsupported_condition",
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          "source_changed",
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "source_replaced",
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "ordinary_writer_lock",
+          1,
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          "migration_lock",
+          2,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          "interruption_and_resume",
+          2,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          "down_delete_rejected",
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "attestation_requires_tenant",
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "down_attestation_rejected",
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "confirmation_cancel",
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "tenant_isolation",
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          "down_preserves_remote",
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "childPeakReports": [
+        [
+          "cli",
+          2
+        ]
+      ],
+      "containerExit": 1,
+      "createArgv": [
+        "create",
+        "--name",
+        "ccma-r165-f04-6e5f66dc60b4-cli",
+        "--label",
+        "cvf.r165.f04-owner=6e5f66dc60b44c92942a5a43f529716e",
+        "--network",
+        "container:e42c7f1bbdd243f9f5360a261aa8c360b2351624d159e62d5680687f305acfa6",
+        "--pull",
+        "never",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges:true",
+        "--user",
+        "65532:65532",
+        "--workdir",
+        "/tmp",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,noexec,mode=1777,size=192m",
+        "--mount",
+        "type=bind,source=<owned-bin>,target=/tests,readonly",
+        "--env",
+        "TEST_DB_DSN",
+        "--env",
+        "CCMAI_R165_CLI_BINARY",
+        "--entrypoint",
+        "/tests/cli.test",
+        "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "-test.run=^(TestR165F04NativeMigrateFiles)$",
+        "-test.v",
+        "-test.count=1",
+        "-test.parallel=1",
+        "-test.timeout=290s"
+      ],
+      "effectsMatch": false,
+      "exact": false,
+      "exit": 1,
+      "expectedCases": [
+        "TestR165F04NativeMigrateFiles",
+        "TestR165F04NativeMigrateFiles/attestation_requires_tenant",
+        "TestR165F04NativeMigrateFiles/attested_create_verify",
+        "TestR165F04NativeMigrateFiles/confirmation_cancel",
+        "TestR165F04NativeMigrateFiles/down_attestation_rejected",
+        "TestR165F04NativeMigrateFiles/down_delete_rejected",
+        "TestR165F04NativeMigrateFiles/down_preserves_remote",
+        "TestR165F04NativeMigrateFiles/interruption_and_resume",
+        "TestR165F04NativeMigrateFiles/migration_lock",
+        "TestR165F04NativeMigrateFiles/ordinary_writer_lock",
+        "TestR165F04NativeMigrateFiles/precondition_race_conflict",
+        "TestR165F04NativeMigrateFiles/precondition_race_equal",
+        "TestR165F04NativeMigrateFiles/preview_equal_size_conflict",
+        "TestR165F04NativeMigrateFiles/preview_read_error",
+        "TestR165F04NativeMigrateFiles/preview_same",
+        "TestR165F04NativeMigrateFiles/preview_size_conflict",
+        "TestR165F04NativeMigrateFiles/preview_symlink",
+        "TestR165F04NativeMigrateFiles/remote_read_error",
+        "TestR165F04NativeMigrateFiles/remote_truncated",
+        "TestR165F04NativeMigrateFiles/rerun_no_put",
+        "TestR165F04NativeMigrateFiles/source_changed",
+        "TestR165F04NativeMigrateFiles/source_replaced",
+        "TestR165F04NativeMigrateFiles/tenant_isolation",
+        "TestR165F04NativeMigrateFiles/unattested_missing_key",
+        "TestR165F04NativeMigrateFiles/unsupported_condition"
+      ],
+      "failureCount": 2,
+      "identity": {
+        "binaryMountReadOnly": true,
+        "id": "57652a6a93707f5f9ddacccc7d9e943d9ca8802c800fb9c9af2273ac968a3556",
+        "imageId": "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "networkMode": "container:e42c7f1bbdd243f9f5360a261aa8c360b2351624d159e62d5680687f305acfa6",
+        "nonRoot": true,
+        "readonlyRoot": true
+      },
+      "listenerReports": [
+        [
+          "cli",
+          1,
+          1
+        ]
+      ],
+      "outputSha256": "1820cb0aec8fd0146f4418994791d27371eb9301a2f9d50a7a7463b03060da8c",
+      "package": "cli",
+      "pass": false,
+      "passedCases": [
+        "TestR165F04NativeMigrateFiles/attestation_requires_tenant",
+        "TestR165F04NativeMigrateFiles/attested_create_verify",
+        "TestR165F04NativeMigrateFiles/confirmation_cancel",
+        "TestR165F04NativeMigrateFiles/down_attestation_rejected",
+        "TestR165F04NativeMigrateFiles/down_delete_rejected",
+        "TestR165F04NativeMigrateFiles/down_preserves_remote",
+        "TestR165F04NativeMigrateFiles/interruption_and_resume",
+        "TestR165F04NativeMigrateFiles/migration_lock",
+        "TestR165F04NativeMigrateFiles/ordinary_writer_lock",
+        "TestR165F04NativeMigrateFiles/precondition_race_conflict",
+        "TestR165F04NativeMigrateFiles/precondition_race_equal",
+        "TestR165F04NativeMigrateFiles/preview_equal_size_conflict",
+        "TestR165F04NativeMigrateFiles/preview_read_error",
+        "TestR165F04NativeMigrateFiles/preview_size_conflict",
+        "TestR165F04NativeMigrateFiles/preview_symlink",
+        "TestR165F04NativeMigrateFiles/remote_read_error",
+        "TestR165F04NativeMigrateFiles/remote_truncated",
+        "TestR165F04NativeMigrateFiles/rerun_no_put",
+        "TestR165F04NativeMigrateFiles/source_changed",
+        "TestR165F04NativeMigrateFiles/source_replaced",
+        "TestR165F04NativeMigrateFiles/tenant_isolation",
+        "TestR165F04NativeMigrateFiles/unattested_missing_key",
+        "TestR165F04NativeMigrateFiles/unsupported_condition"
+      ],
+      "seconds": 18.484,
+      "sharedLockWitness": false,
+      "skipCount": 0,
+      "timedOut": false,
+      "unexpectedTestCount": 0,
+      "witnesses": []
+    }
+  ],
+  "sourceFileCount": 297,
+  "sourcePinsSha256": "93c07f3edc33235cfe913e8cd690eda484fef0b43ca0520011f09d89f06e632d",
+  "specSha256": "59722ba160a11d9cb40bae8aabc762047dd6167c5d4b66f0135efb0a5543d809",
+  "startedUtc": "2026-12-04T03:32:54.110283+00:00"
+}

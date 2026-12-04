@@ -2,7 +2,7 @@
 
 This ACTIVE packet is preparation for independent exact action review and activation. It grants no implementation or fixture effect before Root release.
 
-Status: ACTIVE
+Status: COMPLETE_PENDING_REVIEW
 Tranche: CCMAI-RUNTIME-165
 Risk: R2
 Worker: Assigned storage and native fixture IMPLEMENTATION_WORKER

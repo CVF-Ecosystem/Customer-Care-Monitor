@@ -104,6 +104,35 @@ func (s *s3Store) Put(ctx context.Context, key string, r io.Reader, size int64, 
 	return err
 }
 
+// PutIfAbsent creates a canonical object in one conditional single PUT.
+func (s *s3Store) PutIfAbsent(ctx context.Context, key string, r io.Reader, size int64, contentType string) error {
+	if size < 0 || size > maxConditionalUpload {
+		return errUnsupportedCondition
+	}
+	name, err := s.objectName(key)
+	if err != nil {
+		return err
+	}
+	opts := minio.PutObjectOptions{ContentType: contentType, DisableMultipart: true}
+	opts.SetMatchETagExcept("*")
+	// Expose only Read so the SDK cannot rewind and retry an ambiguous PUT.
+	_, err = s.client.PutObject(ctx, s.bucket, name, struct{ io.Reader }{r}, size, opts)
+	if err == nil {
+		return nil
+	}
+	response := minio.ToErrorResponse(err)
+	switch {
+	case response.StatusCode == http.StatusPreconditionFailed:
+		return errConditionNotMet
+	case response.StatusCode == http.StatusNotImplemented,
+		response.StatusCode == http.StatusBadRequest,
+		response.Code == "NotImplemented", response.Code == "InvalidRequest":
+		return errors.Join(errUnsupportedCondition, err)
+	default:
+		return err
+	}
+}
+
 func (s *s3Store) Get(ctx context.Context, key string) (io.ReadCloser, string, int64, error) {
 	name, err := s.objectName(key)
 	if err != nil {

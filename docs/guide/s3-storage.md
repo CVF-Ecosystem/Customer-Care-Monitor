@@ -8,8 +8,8 @@ nhanh, chạy lâu là đầy ổ. Chuyển sang S3 để khỏi phải nâng �
 **Cấu hình riêng cho từng công ty.** Công ty này để trên S3, công ty kia vẫn lưu trên máy chủ,
 không ảnh hưởng nhau — mỗi bên một bucket của riêng mình.
 
-Dùng được với mọi dịch vụ tương thích S3: AWS S3, Cloudflare R2, DigitalOcean Spaces, MinIO tự
-dựng, hay dịch vụ object storage trong nước. Không phải khai báo gì thêm cho từng nhà cung cấp.
+Tính năng lưu trữ dùng giao thức tương thích S3. Khi di chuyển tệp, hãy đối chiếu các điều kiện
+ghi có điều kiện và bảo trì bên dưới với dịch vụ, endpoint và bucket đang dùng.
 
 ## Xem đang dùng bao nhiêu
 
@@ -82,61 +82,76 @@ Log sẽ ghi:
 chạy migrate-files -up để chuyển lên sau
 ```
 
-Ảnh vẫn hiển thị bình thường trong lúc đó vì CQA đọc S3 trước rồi tìm tiếp trên máy chủ. Xử lý
-xong sự cố thì chạy `migrate-files -up -apply` để dọn phần ghi tạm lên S3.
+Ảnh vẫn hiển thị bình thường trong lúc đó vì CQA đọc S3 trước rồi tìm tiếp trên máy chủ. Sau khi xử
+lý sự cố, xem trước các tệp còn trên đĩa rồi làm theo quy trình chép dưới đây.
 
 ## Chuyển file cũ lên S3
 
-Chạy trên máy chủ, trong thư mục chứa `docker-compose.yml`, khi dịch vụ `app` đang chạy. Xem trước, không đụng gì:
+Chạy trên máy chủ trong thư mục chứa `docker-compose.yml`. Lấy mã workspace từ URL của workspace
+hiện tại và thay `<tenant-id>` trong các ví dụ. Bắt đầu bằng bản xem trước khi dịch vụ `app` đang chạy:
 
 ```bash
-docker compose exec app /app/cqa-server migrate-files
+docker compose exec app /app/cqa-server migrate-files -up -tenant <tenant-id>
 ```
 
-Lệnh chạy cho mọi công ty đã bật S3, in ra số file trên máy chủ, dung lượng và phần còn phải
-chép. Thêm `-tenant <mã công ty>` nếu chỉ muốn làm một công ty.
+Xem trước chỉ đọc để tính số tệp, số byte và phần còn phải chép. Mã thoát khác 0 báo có xung đột
+hoặc tệp không thể kiểm tra. Nếu object đích có cùng tên, lệnh đọc lại nội dung và đối chiếu số
+byte cùng SHA-256. Hai bản khác nhau được giữ lại để người vận hành đối chiếu.
 
-Chép thật:
+Để chép tệp chưa có trên S3, trước hết xác nhận dịch vụ đang dùng áp dụng nguyên tử
+`If-None-Match: *` cho thao tác tạo object. Sau khi đã xác nhận khả năng đó cho endpoint và bucket
+của workspace, chạy:
 
 ```bash
-docker compose exec app /app/cqa-server migrate-files -apply
+docker compose exec app /app/cqa-server migrate-files -up -apply -tenant <tenant-id> -attest-conditional-create
 ```
 
-Lệnh có hai chiều, không ghi gì thì mặc định là chiều lên:
-
-| Lệnh | Chiều |
-|---|---|
-| `migrate-files -up -apply` | Máy chủ → S3 |
-| `migrate-files -down -apply` | S3 → máy chủ |
-
-- Chạy lại bao nhiêu lần cũng được: file đã có trên S3 đúng dung lượng thì bỏ qua
-- Đứt giữa chừng thì chạy lại, nó chép tiếp phần còn thiếu chứ không làm lại từ đầu
-- Chép xong mỗi file đều đối chiếu dung lượng, lệch thì tính là hỏng và **giữ nguyên bản trên đĩa**
+- Cờ xác nhận chỉ dùng theo chiều lên với `-apply` và một `-tenant` cụ thể. Bản xem trước và đối
+  chiếu object đã có không cần cờ này. Lượt chép thiếu xác nhận giữ nguyên tệp chưa có object và
+  báo lỗi cho tệp đó.
+- Mỗi object mới được ghi bằng một PUT có điều kiện, tối đa 5 GiB. Một số dịch vụ có thể áp dụng
+  mức thấp hơn. Lệnh giữ bản trên đĩa nếu vượt giới hạn, dịch vụ từ chối thao tác, hoặc kết quả
+  đọc lại không rõ ràng. Phép kiểm tra kết nối trong Cài đặt chỉ kiểm tra ghi, đọc và xoá thử, nên
+  cần xác nhận riêng khả năng tạo có điều kiện trước khi dùng cờ.
+- Nếu object xuất hiện đồng thời, lệnh đọc lại bản đang có để xác minh. Lệnh không ghi đè bản khác
+  nội dung. Khi chạy lại sau gián đoạn, các bản trùng nội dung đã đọc và xác minh được bỏ qua.
 
 ## Thu hồi dung lượng đĩa
 
-Bước xoá tách riêng, cố ý không làm chung với bước chép. Chờ vài ngày, mở vài cuộc chat cũ xem
-ảnh hiện bình thường, rồi mới:
+Bước này chỉ thực hiện khi đã sao lưu, kiểm tra khả năng phục hồi, và giữ độc quyền ghi vào tệp
+cục bộ và object S3 trong phạm vi chuyển. Dừng mọi bản đang chạy của ứng dụng, kể cả bản cũ hoặc
+tiến trình đồng bộ. Dừng công cụ ghi trực tiếp vào ổ đĩa và các dịch vụ có thể sửa hoặc xoá object
+trên S3. Khoá theo tệp chỉ phối hợp các tiến trình ứng dụng cùng sử dụng một thư mục gốc và hệ
+thống tệp hỗ trợ khoá. Nếu chưa bảo đảm được các điều kiện này, hãy giữ bản trên đĩa.
+
+Ví dụ với cấu hình Compose mặc định, giữ cơ sở dữ liệu đang chạy và dùng cùng volume lưu trữ:
 
 ```bash
-docker compose exec app /app/cqa-server migrate-files -apply -delete-local
+docker compose stop app
+docker compose run --rm --no-deps app migrate-files -up -apply -delete-local -tenant <tenant-id>
 ```
 
-Lệnh hỏi xác nhận, gõ `XOA` mới chạy. Trước khi xoá **từng file**, nó kiểm lại file đó có thật
-trên S3 và đúng dung lượng — file nào chưa chép được thì không bao giờ bị xoá.
+Nhập `XOA` để xác nhận. Cờ `-yes` chỉ bỏ câu hỏi này. Trước khi xoá từng tệp, lệnh đọc lại object
+đích và kiểm tra lại danh tính, số byte và SHA-256 của tệp nguồn trong lúc giữ khoá. Tệp nguồn bị
+thay thế, kể cả khi bản thay thế có cùng nội dung, vẫn được giữ lại. Lỗi đọc, lỗi khoá hoặc xung
+đột cũng giữ lại tệp liên quan.
+
+Đối chiếu số tệp đã xoá, số byte đã đọc, các nhóm lỗi và mã thoát trước khi kết thúc bảo trì.
+Nếu còn tệp chưa có trên S3, xử lý riêng bước chép và xác minh rồi mới chạy lại bước thu hồi.
+Khi đã xử lý hoặc chấp nhận giữ lại các tệp lỗi, có thể mở lại ứng dụng bằng `docker compose start app`.
 
 ## Quay lại lưu trên máy chủ
 
-Thứ tự đúng, làm theo là không mất gì:
+Chép tệp về và xác minh lại trước khi đổi cấu hình:
 
 1. **Chép file về trước:**
    ```bash
-   docker compose exec app /app/cqa-server migrate-files -down -apply
+   docker compose exec app /app/cqa-server migrate-files -down -apply -tenant <tenant-id>
    ```
 2. Kiểm tra vài cuộc chat cũ, ảnh vẫn hiện bình thường
 3. Tắt công tắc trong **Cài đặt > Lưu trữ file**, xác nhận ở hộp thoại
-4. Muốn dọn bucket thì xoá bằng giao diện của nhà cung cấp — CQA cố ý không có lệnh xoá file
-   trên bucket
+4. Giữ bản sao dự phòng đến khi đã kiểm tra đầy đủ. Chiều xuống giữ nguyên object trên S3 và từ
+   chối `-delete-local` hoặc `-attest-conditional-create`
 
 Tắt trước rồi mới nhớ ra chưa chép cũng không sao: **thông tin S3 được giữ lại** sau khi tắt, nên
 `migrate-files -down -apply` vẫn chạy được bình thường, chép xong là ảnh hiện lại.

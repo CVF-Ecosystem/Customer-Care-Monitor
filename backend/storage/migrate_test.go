@@ -2,6 +2,7 @@ package storage
 
 import (
 	"context"
+	"io"
 	"os"
 	"path/filepath"
 	"testing"
@@ -28,7 +29,7 @@ func TestXemTruocKhongDungGiVaoDuLieu(t *testing.T) {
 		"t1/c1/a.jpg": "anh mot",
 		"t1/c2/b.png": "anh hai",
 	})
-	dst := newMemStore("s3")
+	dst := newMigrationStore()
 
 	st, err := MigrateLocalToRemote(context.Background(), dst, dir, MigrateOptions{}, nil)
 	if err != nil {
@@ -54,10 +55,10 @@ func TestChuyenFileVaChayLaiKhongChepThua(t *testing.T) {
 		"t1/c2/b.png": "anh hai",
 		"t2/c3/c.gif": "anh ba",
 	})
-	dst := newMemStore("s3")
+	dst := newMigrationStore()
 	ctx := context.Background()
 
-	st, err := MigrateLocalToRemote(ctx, dst, dir, MigrateOptions{Apply: true}, nil)
+	st, err := MigrateLocalToRemote(ctx, dst, dir, MigrateOptions{Apply: true, AttestConditionalCreate: true}, nil)
 	if err != nil {
 		t.Fatalf("loi: %v", err)
 	}
@@ -73,7 +74,7 @@ func TestChuyenFileVaChayLaiKhongChepThua(t *testing.T) {
 	}
 
 	// Chạy lại: không chép thêm gì
-	st2, err := MigrateLocalToRemote(ctx, dst, dir, MigrateOptions{Apply: true}, nil)
+	st2, err := MigrateLocalToRemote(ctx, dst, dir, MigrateOptions{Apply: true, AttestConditionalCreate: true}, nil)
 	if err != nil {
 		t.Fatalf("loi: %v", err)
 	}
@@ -87,7 +88,7 @@ func TestChepTiepSauKhiDungGiuaChung(t *testing.T) {
 		"t1/c1/a.jpg": "anh mot",
 		"t1/c1/b.jpg": "anh hai",
 	})
-	dst := newMemStore("s3")
+	dst := newMigrationStore()
 	ctx := context.Background()
 
 	// Giả lập lượt trước mới chép được một file
@@ -95,7 +96,7 @@ func TestChepTiepSauKhiDungGiuaChung(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	st, err := MigrateLocalToRemote(ctx, dst, dir, MigrateOptions{Apply: true}, nil)
+	st, err := MigrateLocalToRemote(ctx, dst, dir, MigrateOptions{Apply: true, AttestConditionalCreate: true}, nil)
 	if err != nil {
 		t.Fatalf("loi: %v", err)
 	}
@@ -106,7 +107,7 @@ func TestChepTiepSauKhiDungGiuaChung(t *testing.T) {
 
 func TestChepDeKhiDungLuongLech(t *testing.T) {
 	dir := dungThuMucCoFile(t, map[string]string{"t1/c1/a.jpg": "noi dung day du"})
-	dst := newMemStore("s3")
+	dst := newMigrationStore()
 	ctx := context.Background()
 
 	// Bản trên nơi mới bị cụt, ví dụ lượt trước đứt giữa chừng
@@ -114,15 +115,15 @@ func TestChepDeKhiDungLuongLech(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	st, err := MigrateLocalToRemote(ctx, dst, dir, MigrateOptions{Apply: true}, nil)
+	st, err := MigrateLocalToRemote(ctx, dst, dir, MigrateOptions{Apply: true, AttestConditionalCreate: true}, nil)
 	if err != nil {
 		t.Fatalf("loi: %v", err)
 	}
-	if st.Copied != 1 {
-		t.Errorf("phai chep de ban cut, chep %d", st.Copied)
+	if st.Copied != 0 || st.Conflicts != 1 || st.Failed != 1 || dst.puts != 0 {
+		t.Fatalf("expected conflict without PUT, stats=%+v puts=%d", st, dst.puts)
 	}
-	if got := string(dst.files["t1/c1/a.jpg"]); got != "noi dung day du" {
-		t.Errorf("ban tren noi moi van cut: %q", got)
+	if got := string(dst.files["t1/c1/a.jpg"]); got != "cut" {
+		t.Errorf("conflicting remote object changed: %q", got)
 	}
 }
 
@@ -131,10 +132,10 @@ func TestXoaDiaChiXoaFileDaChacChanCoONoiMoi(t *testing.T) {
 		"t1/c1/a.jpg": "anh mot",
 		"t1/c1/b.jpg": "anh hai",
 	})
-	dst := newMemStore("s3")
+	dst := newMigrationStore()
 	ctx := context.Background()
 
-	st, err := MigrateLocalToRemote(ctx, dst, dir, MigrateOptions{Apply: true, DeleteLocal: true}, nil)
+	st, err := MigrateLocalToRemote(ctx, dst, dir, MigrateOptions{Apply: true, AttestConditionalCreate: true, DeleteLocal: true}, nil)
 	if err != nil {
 		t.Fatalf("loi: %v", err)
 	}
@@ -158,10 +159,10 @@ func TestXoaDiaChiXoaFileDaChacChanCoONoiMoi(t *testing.T) {
 // Nơi mới hỏng thì tuyệt đối không được xoá file trên đĩa.
 func TestKhongXoaKhiChepHong(t *testing.T) {
 	dir := dungThuMucCoFile(t, map[string]string{"t1/c1/a.jpg": "anh mot"})
-	dst := &memStoreHong{newMemStore("s3")}
+	dst := &migrationStore{memStore: newMemStore("s3"), putErr: io.ErrUnexpectedEOF}
 	ctx := context.Background()
 
-	st, err := MigrateLocalToRemote(ctx, dst, dir, MigrateOptions{Apply: true, DeleteLocal: true}, nil)
+	st, err := MigrateLocalToRemote(ctx, dst, dir, MigrateOptions{Apply: true, AttestConditionalCreate: true, DeleteLocal: true}, nil)
 	if err != nil {
 		t.Fatalf("loi: %v", err)
 	}
@@ -182,13 +183,13 @@ func TestKhongXoaKhiChepHong(t *testing.T) {
 func TestGhepMaCongTyVaoKhoa(t *testing.T) {
 	congTy := "e3abe5bb-4ade-418d-ae49-aec20434019c"
 	dir := dungThuMucCoFile(t, map[string]string{
-		"conv-x/tep.txt":   "noi dung",
-		"conv-y/anh/a.jpg": "anh long nhau",
+		congTy + "/conv-x/tep.txt":   "noi dung",
+		congTy + "/conv-y/anh/a.jpg": "anh long nhau",
 	})
-	dst := newMemStore("s3")
+	dst := newMigrationStore()
 
-	st, err := MigrateLocalToRemote(context.Background(), dst, dir,
-		MigrateOptions{Apply: true, KeyPrefix: congTy}, nil)
+	st, err := MigrateLocalToRemote(context.Background(), dst, filepath.Join(dir, congTy),
+		MigrateOptions{Apply: true, AttestConditionalCreate: true, KeyPrefix: congTy}, nil)
 	if err != nil {
 		t.Fatalf("loi: %v", err)
 	}
@@ -200,7 +201,7 @@ func TestGhepMaCongTyVaoKhoa(t *testing.T) {
 		congTy + "/conv-y/anh/a.jpg",
 	} {
 		if _, ok := dst.files[khoa]; !ok {
-			t.Errorf("thieu khoa %q; dang co: %v", khoa, khoaCo(dst))
+			t.Errorf("thieu khoa %q; dang co: %v", khoa, khoaCo(dst.memStore))
 		}
 	}
 }
@@ -217,7 +218,7 @@ func khoaCo(m *memStore) []string {
 
 func TestChepNguocVeMayChu(t *testing.T) {
 	congTy := "cong-ty-a"
-	src := newMemStore("s3")
+	src := newMigrationStore()
 	ctx := context.Background()
 	for k, v := range map[string]string{
 		congTy + "/conv-1/a.jpg":  "anh mot",
@@ -231,7 +232,7 @@ func TestChepNguocVeMayChu(t *testing.T) {
 	dir := t.TempDir()
 
 	// Xem trước: không ghi gì xuống đĩa
-	st, err := MigrateRemoteToLocal(ctx, src, dir, MigrateOptions{KeyPrefix: congTy}, nil)
+	st, err := MigrateRemoteToLocal(ctx, src, filepath.Join(dir, congTy), MigrateOptions{KeyPrefix: congTy}, nil)
 	if err != nil {
 		t.Fatalf("loi: %v", err)
 	}
@@ -243,7 +244,7 @@ func TestChepNguocVeMayChu(t *testing.T) {
 	}
 
 	// Chép thật
-	st, err = MigrateRemoteToLocal(ctx, src, dir, MigrateOptions{Apply: true, KeyPrefix: congTy}, nil)
+	st, err = MigrateRemoteToLocal(ctx, src, filepath.Join(dir, congTy), MigrateOptions{Apply: true, KeyPrefix: congTy}, nil)
 	if err != nil {
 		t.Fatalf("loi: %v", err)
 	}
@@ -251,7 +252,7 @@ func TestChepNguocVeMayChu(t *testing.T) {
 		t.Fatalf("chep %d file, muon 2", st.Copied)
 	}
 	// Đường dẫn trên đĩa không lặp lại mã công ty
-	noiDung, err := os.ReadFile(filepath.Join(dir, "conv-1", "a.jpg"))
+	noiDung, err := os.ReadFile(filepath.Join(dir, congTy, "conv-1", "a.jpg"))
 	if err != nil {
 		t.Fatalf("khong tim thay file da chep: %v", err)
 	}
@@ -264,7 +265,7 @@ func TestChepNguocVeMayChu(t *testing.T) {
 	}
 
 	// Chạy lại không chép thừa
-	st, err = MigrateRemoteToLocal(ctx, src, dir, MigrateOptions{Apply: true, KeyPrefix: congTy}, nil)
+	st, err = MigrateRemoteToLocal(ctx, src, filepath.Join(dir, congTy), MigrateOptions{Apply: true, KeyPrefix: congTy}, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -285,11 +286,11 @@ func TestDiVaVeKhongMatFile(t *testing.T) {
 	dir := dungThuMucCoFile(t, map[string]string{
 		congTy + "/conv/a.jpg": "anh goc",
 	})
-	remote := newMemStore("s3")
+	remote := newMigrationStore()
 
 	// Lên S3 rồi xoá bản trên đĩa
 	if _, err := MigrateLocalToRemote(ctx, remote, filepath.Join(dir, congTy),
-		MigrateOptions{Apply: true, DeleteLocal: true, KeyPrefix: congTy}, nil); err != nil {
+		MigrateOptions{Apply: true, AttestConditionalCreate: true, DeleteLocal: true, KeyPrefix: congTy}, nil); err != nil {
 		t.Fatal(err)
 	}
 	if soFile(t, dir) != 0 {
@@ -318,6 +319,9 @@ func soFile(t *testing.T, dir string) int {
 	t.Helper()
 	n := 0
 	_ = filepath.WalkDir(dir, func(_ string, d os.DirEntry, err error) error {
+		if err == nil && d.IsDir() && d.Name() == storageLockDir {
+			return filepath.SkipDir
+		}
 		if err == nil && !d.IsDir() {
 			n++
 		}
