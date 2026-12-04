@@ -1,10 +1,10 @@
 {
   "x-r165F04": {
-    "status": "BUILD_PREPARATION",
-    "outcome": "Independent F04 storage action and fixture pending exact review and activation; F03 remains held",
-    "workOrder": "docs/work_orders/CCMAI_RUNTIME_165_F04_VERIFIED_STORAGE_MIGRATION.md",
-    "seedCommit": "6615df17c8aa9e62638819dc8dcbcbda73832075",
-    "productAcceptance": false
+    "status": "FROZEN_SCOPED_LOCAL",
+    "materialCommit": "ff02f105e27d327f31fc91beccd7a3be9b3a95a5",
+    "outcomeReview": "docs/reviews/R165_F04_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+    "vendorConformance": "UNKNOWN",
+    "f03": "BLOCKED"
   },
   "x-r167F03Identity": {
     "status": "CHANGES_REQUIRED",
@@ -517,7 +517,7 @@
   },
   "projectName": "Customer-Care-Monitor-AI",
   "overallStatus": "IN_PROGRESS",
-  "currentPhase": "REVIEW",
+  "currentPhase": "FREEZE",
   "completedCapabilities": [
     "R118 REVIEW_PASS SOURCE_COMPONENT_ONLY at7f74a75f93671973bcfe55b5cb491076c0d2bdf9: current proposal pointer/lineage binding, safe legacy fallback and proposal-less data actions, VN/EN WAIT_DATA history. Root24tests/app typecheckPASS, original byte archive/source pins verified; changed-screen UI proof NOT_RUN/FREEZE OPEN. docs/reviews/R118_INDEPENDENT_UI_SOURCE_REVIEW_2026-10-18.md",
     "R117 bounded WAIT_DATA backend real synthetic flow independently accepted: new same-case proposal after source revision, faithful realAlibaba340/297tokens, synthetic CONFIRM persisted, one call/debit, native11top11nested+engine1PASS. Exact owned owner-authorized restart/finalstop and operational protected equality observed; original interruption/cleanupHOLD retained. Current UI/fullM2/M3/pilot/release remain OPEN. docs/reviews/R117_FINAL_INDEPENDENT_REVIEW_2026-10-18.md",

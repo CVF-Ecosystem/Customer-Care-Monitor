@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_165_F04_VERIFIED_STORAGE_MIGRATION.md",
+    "sha256": "8d495b98c83abc5385cf5ef0bc46e09714f23eff095485a41987159547e2f22a",
+    "criteria": [
+      "F04"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-165.json",
+  "decision": "ACCEPTED",
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-ROUTE-01",
+  "observedInvocation": {
+    "path": "docs/reviews/probes/r165_f04_20261204/closed_pre_activation_receipt.txt",
+    "sha256": "80a378571af90402e1f8c7a08c55dc6324f10ba21d51ba3df7bbe98bd3a53269"
+  },
+  "observedOutcome": "NOT_APPLICABLE_WITH_REASON"
+}

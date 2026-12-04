@@ -4,11 +4,11 @@ Status: ACTIVE
 
 ## Current State
 
-- Current mode: REVIEW
-- Active phase: REVIEW
+- Current mode: FREEZE
+- Active phase: FREEZE
 - Active role: Root ORCHESTRATOR / SESSION_SYNC_STEWARD; Sol independent REVIEWER
 - Active tranche: CCMAI-RUNTIME-165
-- Next allowed move: CCMAI-RUNTIME-165 REVIEW_PENDING: independently review the scoped storage source and both native attempts; preserve F03 review cost hold and prior holds.
+- Next allowed move: CCMAI-RUNTIME-165 FREEZE: retain the independently reviewed local F04 outcome and prepare separate R171 fixture-only verification; F03 and other holds remain.
 - Parked operator checkpoint: OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS
 
 ## Transition acknowledgment
@@ -26,3 +26,5 @@ Root released exactly native attempt 1 at ac868aca901a1f5d59c050998c27186bedb119
 Root authorizes the second R165 attempt on ac868aca901a1f5d59c050998c27186bedb11936 after independent exact review of the one-line fixture expectation. Source manifest 52507b9d28c2b09d74aef8862704659af64c1d2ed3bdfa3e7cca635236df675f. First receipt ffe22fa08390c3f68c27ebf511e01bf078e80b5e6d2d8cc0bbfa9e65a161cbe0 remains retained.
 
 Attempt 2 receipt SHA `f60519f238aa8956aa1400608ea69141318c07b3a5071df505abab50db0850d1` reports pass; original attempt 1 failure retained. Root read back receipt after worker turn; independent outcome review remains pending.
+
+Scoped F04 material ff02f105 independently accepted; attempt 1 failed and attempt 2 passed, with both receipts retained; committed readback `docs/reviews/R165_F04_COMMITTED_MATERIAL_READBACK_2026-12-04.md` SHA `4d30b521a7e3b99dd2c1724a5387348f9317036643f9a1b8c0c386ecf622b906`. Three binary hashes matched; worker return wording said two. F03 remains blocked. CLOSED action and activation require independent terminal review before commit.

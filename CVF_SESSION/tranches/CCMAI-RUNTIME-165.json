@@ -62,21 +62,24 @@
   "claimBoundary": "F04 bounded local evidence only; remote vendor conformance and full product remain open.",
   "bootstrapException": false,
   "baseCommit": "5c3cc11446f9b932ed65f6ee5a023953912b32ea",
-  "buildCommit": null,
+  "buildCommit": "ff02f105e27d327f31fc91beccd7a3be9b3a95a5",
   "reviewEvidence": [
-    "docs/reviews/R165_F04_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md",
-    "docs/reviews/R165_F04_REPAIR_CRITERIA_INDEPENDENCE_2026-12-04.md"
+    "docs/reviews/R165_F04_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+    "docs/reviews/R165_F04_COMMITTED_MATERIAL_READBACK_2026-12-04.md"
   ],
-  "disposition": "PENDING_INDEPENDENT_OUTCOME_REVIEW",
-  "freeze": "OPEN",
+  "disposition": "REVIEW_PASS",
+  "freeze": "FROZEN",
   "history": [
     "WORK_ORDER",
     "BUILD",
-    "REVIEW_PENDING"
+    "REVIEW_PENDING",
+    "REVIEW_PASS",
+    "FROZEN"
   ],
   "parentTranche": "CCMAI-RUNTIME-167",
-  "status": "REVIEW_PENDING",
-  "phase": "REVIEW",
+  "status": "FROZEN",
+  "phase": "FREEZE",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "COMPLETE_PENDING_REVIEW"
+  "workOrderStatus": "CLOSED",
+  "closer": "Root CLOSER / SESSION_SYNC_STEWARD"
 }

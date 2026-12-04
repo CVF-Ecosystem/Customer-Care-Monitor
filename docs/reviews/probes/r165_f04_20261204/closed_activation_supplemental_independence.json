@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_165_F04_VERIFIED_STORAGE_MIGRATION.md",
+    "sha256": "8d495b98c83abc5385cf5ef0bc46e09714f23eff095485a41987159547e2f22a",
+    "criteria": [
+      "F04"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-165.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "Exact terminal F04 review is limited to committed local storage evidence. It has no acceptance, authority or effects dependency on the held supplemental pack, F01 repair or held F03 work.",
+  "evidence": {
+    "path": "docs/reviews/R165_F04_CLOSED_TERMINAL_INDEPENDENT_REVIEW_2026-12-04.md",
+    "sha256": "312c27328d37edcad5f61c3660f1d2169f66d7a72bb2a9446f32d0fc6e63a592"
+  }
+}

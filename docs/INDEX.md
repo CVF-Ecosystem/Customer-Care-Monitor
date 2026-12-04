@@ -5497,6 +5497,8 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - F03 tranche work-order state.: `CVF_SESSION/tranches/CCMAI-RUNTIME-164.json`
 - Independent exact F04 action and fixture scope review.: `docs/reviews/R165_F04_ACTIVE_ACTION_INDEPENDENT_REVIEW_2026-12-04.md`
 - F04 independence from F01 and held F03 repair criteria.: `docs/reviews/R165_F04_REPAIR_CRITERIA_INDEPENDENCE_2026-12-04.md`
+- Independent committed F04 material readback.: `docs/reviews/R165_F04_COMMITTED_MATERIAL_READBACK_2026-12-04.md`
+- Independent scoped F04 material outcome review.: `docs/reviews/R165_F04_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md`
 - F04 storage action pending exact review and activation.: `docs/work_orders/CCMAI_RUNTIME_165_F04_VERIFIED_STORAGE_MIGRATION.md`
 - Committed F04 verified storage migration authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-165.json`
 - Independent F04 SPEC and seed review.: `docs/reviews/R165_F04_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md`

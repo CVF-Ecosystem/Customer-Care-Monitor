@@ -42675,6 +42675,20 @@
       "path": "docs/reviews/R165_F04_ACTIVE_ACTION_INDEPENDENT_REVIEW_2026-12-04.md",
       "status": "ACTIVE",
       "description": "Independent exact F04 action and fixture scope review."
+    },
+    {
+      "id": "r165-material-review-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R165_F04_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent scoped F04 material outcome review."
+    },
+    {
+      "id": "r165-material-readback-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R165_F04_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent committed F04 material readback."
     }
   ]
 }

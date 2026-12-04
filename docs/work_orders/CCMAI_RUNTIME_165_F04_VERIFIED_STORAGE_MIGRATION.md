@@ -1,8 +1,8 @@
 # R165 — F04 verified storage migration
 
-This ACTIVE packet is preparation for independent exact action review and activation. It grants no implementation or fixture effect before Root release.
+This CLOSED packet records independent review of committed material. It grants no further implementation or fixture effects.
 
-Status: COMPLETE_PENDING_REVIEW
+Status: CLOSED
 Tranche: CCMAI-RUNTIME-165
 Risk: R2
 Worker: Assigned storage and native fixture IMPLEMENTATION_WORKER
@@ -90,17 +90,17 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
       "decision": "Admit F04 only and preserve every unresolved criterion and hold."
     }
   },
-  "phase": "DISPATCH",
+  "phase": "REVIEW",
   "action": {
-    "kind": "IMPLEMENT",
+    "kind": "REVIEW",
     "selected": [
       "F04"
     ],
-    "owner": "Assigned storage and native fixture IMPLEMENTATION_WORKER",
-    "output": "docs/reviews/R165_F04_VERIFIED_STORAGE_WORKER_RETURN_2026-12-04.md",
-    "budgetMinutes": 180,
-    "stop": "Stop on unapproved source, authority, unsupported locking, unsafe target, byte or identity ambiguity, failed check, unknown cleanup, or exhausted effect or time cap.",
-    "next": "Independent R2 source and fixture outcome review against the exact storage CLI contract."
+    "owner": "Independent R2 REVIEWER",
+    "output": "docs/reviews/R165_F04_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+    "budgetMinutes": 15,
+    "stop": "Stop on material, source, evidence, range, cleanup or continuity mismatch.",
+    "next": "Retain scoped F04 outcome and prepare separate R171 fixture-only verification."
   },
   "rows": [
     {
@@ -188,11 +188,20 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
     },
     {
       "id": "F04",
-      "state": "NOT_STARTED",
-      "gap": "Verified migration, lock coordination and safe deletion await released implementation and exact native evidence.",
-      "owner": "Assigned storage and native fixture IMPLEMENTATION_WORKER",
-      "destination": "Build scoped source and prove storage CLI outcomes against pinned native fixture, then return for independent review.",
-      "evidence": []
+      "state": "VERIFIED",
+      "gap": "Scoped Linux synthetic storage migration accepted; vendor conformance and other substrates remain unverified.",
+      "owner": "Root ORCHESTRATOR",
+      "destination": "Preserve committed local outcome and operator maintenance and attestation boundaries.",
+      "evidence": [
+        {
+          "path": "docs/reviews/R165_F04_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+          "sha256": "8b95018e4ccd47e1069682adf4dea175bf1288570ef7842834dd071119c05d5e"
+        },
+        {
+          "path": "docs/reviews/R165_F04_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+          "sha256": "4d30b521a7e3b99dd2c1724a5387348f9317036643f9a1b8c0c386ecf622b906"
+        }
+      ]
     },
     {
       "id": "F05",
@@ -221,13 +230,26 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   ],
   "supportingWork": [],
   "conclusions": {
-    "tranche": "PENDING",
-    "trancheSummary": "R165 exact storage implementation and evidence await reviewed dispatch and independent outcome review.",
-    "trancheEvidence": [],
-    "product": "PENDING",
-    "productSummary": "F01 and F02 have scoped accepted evidence. F03 retains its governed disposition, and F04 through F07 remain separately open.",
+    "tranche": "COMPLETE",
+    "trancheSummary": "F04 scoped storage material independently reviewed and committed.",
+    "trancheEvidence": [
+      {
+        "path": "docs/reviews/R165_F04_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+        "sha256": "8b95018e4ccd47e1069682adf4dea175bf1288570ef7842834dd071119c05d5e"
+      },
+      {
+        "path": "docs/reviews/R165_F04_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+        "sha256": "4d30b521a7e3b99dd2c1724a5387348f9317036643f9a1b8c0c386ecf622b906"
+      }
+    ],
+    "product": "BLOCKED",
+    "productSummary": "F03 remains blocked; F05 through F07 remain open. F04 vendor conformance remains unverified.",
     "acceptance": [],
     "owner": "Root ORCHESTRATOR"
   }
 }
 ```
+
+## Terminal disposition
+
+Scoped local Linux F04 material `ff02f105e27d327f31fc91beccd7a3be9b3a95a5` independently accepted and read back. The second receipt records three matched binary hashes; the earlier worker return incorrectly says two, and remains unchanged. The initial failed attempt and correction, both fixture campaigns and compile batches remain retained. Vendor conformance, other substrates, F03 and F05–F07 remain open.
