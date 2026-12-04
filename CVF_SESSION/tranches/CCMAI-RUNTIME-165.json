@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0",
+  "trancheId": "CCMAI-RUNTIME-165",
+  "authorityKind": "DISPATCHER_OWNED_F04_VERIFIED_STORAGE_MIGRATION",
+  "riskCeiling": "R2",
+  "roles": {
+    "workOrderAuthor": "Root ORCHESTRATOR / WORK_ORDER_AUTHOR",
+    "implementationWorker": "Assigned storage and native fixture IMPLEMENTATION_WORKER",
+    "reviewer": "Independent R2 REVIEWER",
+    "commitSteward": "Root COMMIT_STEWARD",
+    "closer": "Root CLOSER / SESSION_SYNC_STEWARD"
+  },
+  "workerAllowedPaths": [
+    "backend/storage/migrate.go",
+    "backend/storage/local.go",
+    "backend/storage/migrate_lock.go",
+    "backend/storage/migrate_lock_linux.go",
+    "backend/storage/migrate_lock_windows.go",
+    "backend/storage/migrate_lock_unsupported.go",
+    "backend/storage/s3.go",
+    "backend/storage/migrate_test.go",
+    "backend/storage/migrate_s3_contract_test.go",
+    "backend/cli/migrate_files.go",
+    "backend/cli/migrate_files_test.go",
+    "backend/cli/migrate_files_s3_native_test.go",
+    "docs/guide/s3-storage.md"
+  ],
+  "allowedPaths": [
+    "backend/storage/migrate.go",
+    "backend/storage/local.go",
+    "backend/storage/migrate_lock.go",
+    "backend/storage/migrate_lock_linux.go",
+    "backend/storage/migrate_lock_windows.go",
+    "backend/storage/migrate_lock_unsupported.go",
+    "backend/storage/s3.go",
+    "backend/storage/migrate_test.go",
+    "backend/storage/migrate_s3_contract_test.go",
+    "backend/cli/migrate_files.go",
+    "backend/cli/migrate_files_test.go",
+    "backend/cli/migrate_files_s3_native_test.go",
+    "docs/guide/s3-storage.md",
+    ".cvf/workspace-activation.json",
+    "CVF_SESSION/**",
+    "CVF_SESSION_MEMORY.md",
+    "IMPLEMENTATION_STATUS.json",
+    "docs/INDEX.md",
+    "docs/catalog/ARTIFACT_REGISTRY.json",
+    "docs/milestone-coverage-authority.json",
+    "docs/specs/CR7_F04_VERIFIED_STORAGE_MIGRATION_2026-12-04.md",
+    "docs/work_orders/CCMAI_RUNTIME_165_F04_VERIFIED_STORAGE_MIGRATION.md",
+    "docs/reviews/R165_*.md",
+    "docs/reviews/probes/r165_f04_20261204/**"
+  ],
+  "prohibitedEffects": [
+    "No real provider, production/customer data, production storage paths or credentials, remote Docker, unapproved network, browser, deployment or publication.",
+    "Synthetic isolated fixture resources only after exact action review, activation, gates and release; no F03 fixture sharing or budget reset.",
+    "No secret values in evidence; workers do not commit or edit authority seeds; synthetic protocol fixture does not prove real vendor conformance."
+  ],
+  "workOrder": "docs/work_orders/CCMAI_RUNTIME_165_F04_VERIFIED_STORAGE_MIGRATION.md",
+  "ownerAuthorization": "Owner approved CR7 remediation roadmap and delegated independent F04 work; tenant-scoped conditional-create attestation and maintenance boundaries require exact reviewed action before any execution.",
+  "scope": "F04 upward verified file migration and safe deletion under documented maintenance boundary, actual CLI and synthetic local protocol evidence.",
+  "claimBoundary": "F04 bounded local evidence only; remote vendor conformance and full product remain open.",
+  "bootstrapException": false,
+  "baseCommit": "5c3cc11446f9b932ed65f6ee5a023953912b32ea",
+  "buildCommit": null,
+  "reviewEvidence": [
+    "docs/reviews/R165_F04_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md",
+    "docs/reviews/R165_F04_REPAIR_CRITERIA_INDEPENDENCE_2026-12-04.md"
+  ],
+  "disposition": "ACTIVE_INDEPENDENT_ACTION_REVIEW_PENDING",
+  "freeze": "OPEN",
+  "history": [
+    "WORK_ORDER",
+    "BUILD"
+  ],
+  "parentTranche": "CCMAI-RUNTIME-167",
+  "status": "BUILD",
+  "phase": "BUILD",
+  "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
+  "workOrderStatus": "ACTIVE"
+}

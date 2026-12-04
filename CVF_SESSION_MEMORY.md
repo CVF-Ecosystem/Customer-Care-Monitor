@@ -2,7 +2,15 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "REVIEW", "activePhase": "REVIEW", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R167_F03_IDENTITY_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-167", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R165_F04_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-165", "parked": true} -->
+
+## Current R165 F04 storage — 2026-12-04
+
+- Current mode: BUILD
+- Active phase: BUILD
+- Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R165_F04_2026-12-04.md
+
+CCMAI-RUNTIME-165 BUILD preparation: independently review and activate exact F04 storage action and fixture before Root release; preserve F03 review cost hold and all prior holds.
 
 ## Current R167 F03 raw identity — 2026-12-04
 
@@ -289,11 +297,11 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: REVIEW
-- Active phase: REVIEW
-- Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R167_F03_IDENTITY_2026-12-04.md
+- Current mode: BUILD
+- Active phase: BUILD
+- Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R165_F04_2026-12-04.md
 
-CCMAI-RUNTIME-167 CHANGES_REQUIRED: retain third unmet F03 repair and REVIEW_COST_ESCALATION_REQUIRED; independently audit fixture failure and exact saved-address boundary before dependent work; F04 may proceed independently.
+CCMAI-RUNTIME-165 BUILD preparation: independently review and activate exact F04 storage action and fixture before Root release; preserve F03 review cost hold and all prior holds.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 

@@ -17,7 +17,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Historical pre-message F02 evidence/FREEZE assessment; next-step recommendation superseded by the post-R032 assessment.: `docs/reviews/F02_REMAINING_EVIDENCE_AND_FREEZE_ASSESSMENT_2026-10-02.md`
 - Historical post-R032 assessment/proposal; owner delegates local closure decisions, now executed under R033; live remains OPEN.: `docs/reviews/F02_POST_R032_EVIDENCE_AND_LOCAL_FREEZE_PROPOSAL_2026-10-03.md`
-- Current R167 F03 raw identity causal-repair handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R167_F03_IDENTITY_2026-12-04.md`
+- Current R165 F04 storage migration handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R165_F04_2026-12-04.md`
 - Downstream gate learning intake for CVF parent assessment and transfer; source evidence and deferred disposition.: `docs/reviews/learnings/CCMAI_TO_CVF_DOWNSTREAM_GATE_LEARNING_INTAKE_2026-10-01.md`
 - Owner-agreed shared finding/learning folder convention: immediate project learning and CVF parent intake.: `docs/reviews/learnings/README.md`
 - Shared learning: repair acknowledgment, continuity synchronization, mutation validity and evidence honesty; read before BUILD/REPAIR.: `docs/reviews/learnings/feedback_cvf_repair_workflow.md`
@@ -5495,6 +5495,12 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - F03 destination-bound AI settings SPEC, independently reviewed.: `docs/specs/CR7_F03_AI_DESTINATION_BINDING_2026-12-04.md`
 - Independent F03 SPEC and seed review.: `docs/reviews/R164_F03_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md`
 - F03 tranche work-order state.: `CVF_SESSION/tranches/CCMAI-RUNTIME-164.json`
+- F04 independence from F01 and held F03 repair criteria.: `docs/reviews/R165_F04_REPAIR_CRITERIA_INDEPENDENCE_2026-12-04.md`
+- F04 storage action pending exact review and activation.: `docs/work_orders/CCMAI_RUNTIME_165_F04_VERIFIED_STORAGE_MIGRATION.md`
+- Committed F04 verified storage migration authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-165.json`
+- Independent F04 SPEC and seed review.: `docs/reviews/R165_F04_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md`
+- Independently reviewed F04 storage SPEC.: `docs/specs/CR7_F04_VERIFIED_STORAGE_MIGRATION_2026-12-04.md`
+- R165 F04 action preparation.: `CVF_SESSION/tranches/CCMAI-RUNTIME-165.json`
 - Independent exact ACTIVE UI action and causal assessment review.: `docs/reviews/R166_F03_ACTIVE_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md`
 - F03 causal assessment bound to exact ACTIVE action.: `docs/reviews/probes/r166_f03_ui_20261204/repair_chain_assessment_active.json`
 - F03 UI causal repair pending reviewed audit and activation.: `docs/work_orders/CCMAI_RUNTIME_166_F03_UI_CAUSAL_REPAIR.md`

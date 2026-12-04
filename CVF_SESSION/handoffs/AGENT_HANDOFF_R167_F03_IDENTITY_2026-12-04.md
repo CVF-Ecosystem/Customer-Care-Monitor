@@ -1,6 +1,6 @@
 # R167 F03 raw destination identity causal repair
 
-Status: ACTIVE
+Status: BLOCKED_WITH_REASON
 
 ## Current State
 

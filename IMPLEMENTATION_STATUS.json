@@ -1,4 +1,5 @@
 {
+  "x-r165F04": {"status":"BUILD_PREPARATION", "outcome":"Independent F04 storage action and fixture pending exact review and activation; F03 remains held", "workOrder":"docs/work_orders/CCMAI_RUNTIME_165_F04_VERIFIED_STORAGE_MIGRATION.md", "seedCommit":"6615df17c8aa9e62638819dc8dcbcbda73832075", "productAcceptance":false},
   "x-r167F03Identity": {"status":"CHANGES_REQUIRED", "outcome":"Fourth UI batch 24/25 failed due stale test PUT mock; independent static review separately found exact server-authorized URL browser-parser boundary. Third F03 repair unmet, UI 4/4 and typecheck 3/3 consumed, causal audit and bounded authority required", "workOrder":"docs/work_orders/CCMAI_RUNTIME_167_F03_RAW_IDENTITY_REPAIR.md", "seedCommit":"ba9cc5fe24e497f1726c1e6a083dcbaeb8bf8951", "productAcceptance":false},
   "x-r166F03UI": {"status":"CHANGES_REQUIRED", "outcome":"R166 completed UI repair remains unmet on empty userinfo; 3/3 UI batches exhausted; REVIEW_COST_ESCALATION_REQUIRED and independent causal assessment before dependent work", "workOrder":"docs/work_orders/CCMAI_RUNTIME_166_F03_UI_CAUSAL_REPAIR.md", "seedCommit":"208b13a2495ad76b1c6ec1b700a5e1bb8e0c86ba", "productAcceptance":false},
   "x-r164F03": {"status":"CHANGES_REQUIRED", "outcome":"Completed F03 repair did not satisfy integrated UI acceptance; failed repair enrolled in CR7 repairControls; independently reviewed causal audit required before dependent implementation", "workOrder":"docs/work_orders/CCMAI_RUNTIME_164_F03_AI_DESTINATION_BINDING.md", "seedCommit":"3f23bea5f9a15e3da90230457e7e160dc0526544", "productAcceptance":false},
@@ -223,7 +224,7 @@
   },
   "projectName": "Customer-Care-Monitor-AI",
   "overallStatus": "IN_PROGRESS",
-  "currentPhase": "REVIEW",
+  "currentPhase": "BUILD",
   "completedCapabilities": [
     "R118 REVIEW_PASS SOURCE_COMPONENT_ONLY at7f74a75f93671973bcfe55b5cb491076c0d2bdf9: current proposal pointer/lineage binding, safe legacy fallback and proposal-less data actions, VN/EN WAIT_DATA history. Root24tests/app typecheckPASS, original byte archive/source pins verified; changed-screen UI proof NOT_RUN/FREEZE OPEN. docs/reviews/R118_INDEPENDENT_UI_SOURCE_REVIEW_2026-10-18.md",
     "R117 bounded WAIT_DATA backend real synthetic flow independently accepted: new same-case proposal after source revision, faithful realAlibaba340/297tokens, synthetic CONFIRM persisted, one call/debit, native11top11nested+engine1PASS. Exact owned owner-authorized restart/finalstop and operational protected equality observed; original interruption/cleanupHOLD retained. Current UI/fullM2/M3/pilot/release remain OPEN. docs/reviews/R117_FINAL_INDEPENDENT_REVIEW_2026-10-18.md",
@@ -2202,7 +2203,7 @@
     "freeze": "OPEN",
     "independentReviewCommit": "937cf893948ca7ec505c27519f32c04d3ce40b1c"
   },
-  "activeTranche": "CCMAI-RUNTIME-167",
+  "activeTranche": "CCMAI-RUNTIME-165",
   "x-portableCvfAdoption": {
     "status": "REVIEW_PASS_BOUNDED_STATIC_PACKAGE",
     "workOrder": "docs/work_orders/CCMAI_GOV_002.md",

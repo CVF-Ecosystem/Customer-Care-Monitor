@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_165_F04_VERIFIED_STORAGE_MIGRATION.md",
+    "sha256": "38256f2faa15a39a86882e103edf8bbedb8cb30c7f1aadc87ae858f3f25d6270",
+    "criteria": [
+      "F04"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-165.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "Exact F04 action uses reviewed local storage CLI and independently owned synthetic protocol evidence. The held R152 pack and F01 and F03 repair criteria supply no implementation, effects or acceptance dependency.",
+  "evidence": {
+    "path": "docs/reviews/R165_F04_ACTIVE_ACTION_INDEPENDENT_REVIEW_2026-12-04.md",
+    "sha256": "2477fbcc2752340000450dfd54af69b062299b0c8b21b273d7dbad827af5d923"
+  }
+}

@@ -4,160 +4,202 @@
   "updatedAt": "2026-12-03",
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
-      {
-        "id": "r167-worker-return-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/R167_F03_RAW_IDENTITY_WORKER_RETURN_2026-12-04.md",
-        "status": "ACTIVE",
-        "description": "F03 raw identity worker return; fourth UI batch retained failing."
-      },
-      {
-        "id": "r167-outcome-review-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/R167_F03_RAW_IDENTITY_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
-        "status": "ACTIVE",
-        "description": "Independent review of failed fixture assertion and scoped F03 hold."
-      },
-      {
-        "id": "r167-exact-url-static-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/R167_F03_EXACT_SAVED_URL_STATIC_FINDING_2026-12-04.md",
-        "status": "ACTIVE",
-        "description": "Independent static exact saved URL parser boundary."
-      },
-      {
-        "id": "r167-repair-unmet-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/probes/r167_f03_identity_20261204/repair_attempt_unmet.json",
-        "status": "ACTIVE",
-        "description": "Third F03 unmet repair enrolled; review cost escalation retained."
-      },
-      {
-        "id": "r167-active-audit-review-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/R167_F03_ACTIVE_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md",
-        "status": "ACTIVE",
-        "description": "Independent exact third F03 repair action and causal review."
-      },
-      {
-        "id": "r167-active-causal-assessment-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/probes/r167_f03_identity_20261204/repair_chain_assessment_active.json",
-        "status": "ACTIVE",
-        "description": "F03 renewed causal audit bound to reviewed action."
-      },
-      {
-        "id": "r167-seed-20261204",
-        "family": "continuity",
-        "path": "CVF_SESSION/authority/CCMAI-RUNTIME-167.json",
-        "status": "ACTIVE",
-        "description": "Committed narrow F03 raw destination identity repair seed."
-      },
-      {
-        "id": "r167-tranche-20261204",
-        "family": "continuity",
-        "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-167.json",
-        "status": "ACTIVE",
-        "description": "R167 action and review state."
-      },
-      {
-        "id": "r167-causal-narrative-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/R167_F03_RAW_IDENTITY_CAUSAL_ASSESSMENT_2026-12-04.md",
-        "status": "ACTIVE",
-        "description": "Observed F03 raw identity causal assessment."
-      },
-      {
-        "id": "r167-causal-seed-review-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/R167_F03_RAW_IDENTITY_SEED_AND_CAUSAL_INDEPENDENT_REVIEW_2026-12-04.md",
-        "status": "ACTIVE",
-        "description": "Independent R167 seed and causal review."
-      },
-      {
-        "id": "r167-order-20261204",
-        "family": "continuity",
-        "path": "docs/work_orders/CCMAI_RUNTIME_167_F03_RAW_IDENTITY_REPAIR.md",
-        "status": "ACTIVE",
-        "description": "F03 raw destination identity action awaiting review and activation."
-      },
-      {
-        "id": "r166-worker-return-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/R166_F03_UI_REPAIR_WORKER_RETURN_2026-12-04.md",
-        "status": "ACTIVE",
-        "description": "F03 UI repair return and self-identified empty-userinfo gap."
-      },
-      {
-        "id": "r166-unmet-review-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/R166_F03_UI_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
-        "status": "ACTIVE",
-        "description": "Independent F03 UI repair outcome remains unmet."
-      },
-      {
-        "id": "r166-repair-unmet-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/probes/r166_f03_ui_20261204/repair_attempt_unmet.json",
-        "status": "ACTIVE",
-        "description": "Second F03 failed repair enrolled; review cost escalation required."
-      },
-      {
-        "id": "r166-active-audit-review-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/R166_F03_ACTIVE_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md",
-        "status": "ACTIVE",
-        "description": "Independent exact ACTIVE UI action and causal assessment review."
-      },
-      {
-        "id": "r166-active-causal-assessment-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/probes/r166_f03_ui_20261204/repair_chain_assessment_active.json",
-        "status": "ACTIVE",
-        "description": "F03 causal assessment bound to exact ACTIVE action."
-      },
-      {
-        "id": "r166-ready-audit-review-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/R166_F03_DISPATCH_READY_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md",
-        "status": "ACTIVE",
-        "description": "Independent exact R166 action and causal assessment review."
-      },
-      {
-        "id": "r166-ready-causal-assessment-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/probes/r166_f03_ui_20261204/repair_chain_assessment_ready.json",
-        "status": "ACTIVE",
-        "description": "Reviewed F03 causal assessment bound to exact READY action."
-      },
-      {
-        "id": "r166-seed-20261204",
-        "family": "continuity",
-        "path": "CVF_SESSION/authority/CCMAI-RUNTIME-166.json",
-        "status": "ACTIVE",
-        "description": "Committed narrow F03 UI causal repair seed."
-      },
-      {
-        "id": "r166-tranche-20261204",
-        "family": "continuity",
-        "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-166.json",
-        "status": "ACTIVE",
-        "description": "R166 causal repair work-order state."
-      },
-      {
-        "id": "r166-seed-review-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/R166_F03_UI_CAUSAL_REPAIR_SEED_INDEPENDENT_REVIEW_2026-12-04.md",
-        "status": "ACTIVE",
-        "description": "Independent narrow R166 authority review."
-      },
-      {
-        "id": "r166-order-20261204",
-        "family": "continuity",
-        "path": "docs/work_orders/CCMAI_RUNTIME_166_F03_UI_CAUSAL_REPAIR.md",
-        "status": "ACTIVE",
-        "description": "F03 UI causal repair pending reviewed audit and activation."
-      },
+    {
+      "id": "r165-seed-20261204",
+      "family": "continuity",
+      "path": "CVF_SESSION/authority/CCMAI-RUNTIME-165.json",
+      "status": "ACTIVE",
+      "description": "Committed F04 verified storage migration authority."
+    },
+    {
+      "id": "r165-tranche-20261204",
+      "family": "continuity",
+      "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-165.json",
+      "status": "ACTIVE",
+      "description": "R165 F04 action preparation."
+    },
+    {
+      "id": "r165-spec-20261204",
+      "family": "continuity",
+      "path": "docs/specs/CR7_F04_VERIFIED_STORAGE_MIGRATION_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independently reviewed F04 storage SPEC."
+    },
+    {
+      "id": "r165-seed-review-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R165_F04_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent F04 SPEC and seed review."
+    },
+    {
+      "id": "r165-independence-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R165_F04_REPAIR_CRITERIA_INDEPENDENCE_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "F04 independence from F01 and held F03 repair criteria."
+    },
+    {
+      "id": "r165-order-20261204",
+      "family": "continuity",
+      "path": "docs/work_orders/CCMAI_RUNTIME_165_F04_VERIFIED_STORAGE_MIGRATION.md",
+      "status": "ACTIVE",
+      "description": "F04 storage action pending exact review and activation."
+    },
+    {
+      "id": "r167-worker-return-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R167_F03_RAW_IDENTITY_WORKER_RETURN_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "F03 raw identity worker return; fourth UI batch retained failing."
+    },
+    {
+      "id": "r167-outcome-review-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R167_F03_RAW_IDENTITY_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent review of failed fixture assertion and scoped F03 hold."
+    },
+    {
+      "id": "r167-exact-url-static-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R167_F03_EXACT_SAVED_URL_STATIC_FINDING_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent static exact saved URL parser boundary."
+    },
+    {
+      "id": "r167-repair-unmet-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/probes/r167_f03_identity_20261204/repair_attempt_unmet.json",
+      "status": "ACTIVE",
+      "description": "Third F03 unmet repair enrolled; review cost escalation retained."
+    },
+    {
+      "id": "r167-active-audit-review-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R167_F03_ACTIVE_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent exact third F03 repair action and causal review."
+    },
+    {
+      "id": "r167-active-causal-assessment-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/probes/r167_f03_identity_20261204/repair_chain_assessment_active.json",
+      "status": "ACTIVE",
+      "description": "F03 renewed causal audit bound to reviewed action."
+    },
+    {
+      "id": "r167-seed-20261204",
+      "family": "continuity",
+      "path": "CVF_SESSION/authority/CCMAI-RUNTIME-167.json",
+      "status": "ACTIVE",
+      "description": "Committed narrow F03 raw destination identity repair seed."
+    },
+    {
+      "id": "r167-tranche-20261204",
+      "family": "continuity",
+      "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-167.json",
+      "status": "ACTIVE",
+      "description": "R167 action and review state."
+    },
+    {
+      "id": "r167-causal-narrative-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R167_F03_RAW_IDENTITY_CAUSAL_ASSESSMENT_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Observed F03 raw identity causal assessment."
+    },
+    {
+      "id": "r167-causal-seed-review-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R167_F03_RAW_IDENTITY_SEED_AND_CAUSAL_INDEPENDENT_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent R167 seed and causal review."
+    },
+    {
+      "id": "r167-order-20261204",
+      "family": "continuity",
+      "path": "docs/work_orders/CCMAI_RUNTIME_167_F03_RAW_IDENTITY_REPAIR.md",
+      "status": "ACTIVE",
+      "description": "F03 raw destination identity action awaiting review and activation."
+    },
+    {
+      "id": "r166-worker-return-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R166_F03_UI_REPAIR_WORKER_RETURN_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "F03 UI repair return and self-identified empty-userinfo gap."
+    },
+    {
+      "id": "r166-unmet-review-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R166_F03_UI_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent F03 UI repair outcome remains unmet."
+    },
+    {
+      "id": "r166-repair-unmet-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/probes/r166_f03_ui_20261204/repair_attempt_unmet.json",
+      "status": "ACTIVE",
+      "description": "Second F03 failed repair enrolled; review cost escalation required."
+    },
+    {
+      "id": "r166-active-audit-review-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R166_F03_ACTIVE_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent exact ACTIVE UI action and causal assessment review."
+    },
+    {
+      "id": "r166-active-causal-assessment-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/probes/r166_f03_ui_20261204/repair_chain_assessment_active.json",
+      "status": "ACTIVE",
+      "description": "F03 causal assessment bound to exact ACTIVE action."
+    },
+    {
+      "id": "r166-ready-audit-review-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R166_F03_DISPATCH_READY_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent exact R166 action and causal assessment review."
+    },
+    {
+      "id": "r166-ready-causal-assessment-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/probes/r166_f03_ui_20261204/repair_chain_assessment_ready.json",
+      "status": "ACTIVE",
+      "description": "Reviewed F03 causal assessment bound to exact READY action."
+    },
+    {
+      "id": "r166-seed-20261204",
+      "family": "continuity",
+      "path": "CVF_SESSION/authority/CCMAI-RUNTIME-166.json",
+      "status": "ACTIVE",
+      "description": "Committed narrow F03 UI causal repair seed."
+    },
+    {
+      "id": "r166-tranche-20261204",
+      "family": "continuity",
+      "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-166.json",
+      "status": "ACTIVE",
+      "description": "R166 causal repair work-order state."
+    },
+    {
+      "id": "r166-seed-review-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R166_F03_UI_CAUSAL_REPAIR_SEED_INDEPENDENT_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent narrow R166 authority review."
+    },
+    {
+      "id": "r166-order-20261204",
+      "family": "continuity",
+      "path": "docs/work_orders/CCMAI_RUNTIME_166_F03_UI_CAUSAL_REPAIR.md",
+      "status": "ACTIVE",
+      "description": "F03 UI causal repair pending reviewed audit and activation."
+    },
     {
       "id": "r164-causal-independent-review-20261204",
       "family": "continuity",
@@ -165,97 +207,97 @@
       "status": "ACTIVE",
       "description": "Independent F03 causal narrative review; successor admission pending."
     },
-      {
-        "id": "r164-independent-outcome-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/R164_F03_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
-        "status": "ACTIVE",
-        "description": "Independent F03 review finding unmet UI acceptance after repair."
-      },
-      {
-        "id": "r164-repair-unmet-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/probes/r164_f03_20261204/repair_attempt_unmet.json",
-        "status": "ACTIVE",
-        "description": "Enrolled F03 failed completed repair; source and evidence retained."
-      },
-      {
-        "id": "r164-causal-assessment-draft-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/R164_F03_CAUSAL_ASSESSMENT_DRAFT_2026-12-04.md",
-        "status": "ACTIVE",
-        "description": "Draft causal analysis and bounded UI continuation; no execution admission."
-      },
-      {
-        "id": "r164-consolidated-return-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/R164_F03_CONSOLIDATED_RETURN_2026-12-04.md",
-        "status": "ACTIVE",
-        "description": "Root-accounted F03 native and frontend receipts; independent review pending."
-      },
-      {
-        "id": "r164-native-corrected-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/probes/r164_f03_20261204/worker_corrected_native_receipt.json",
-        "status": "ACTIVE",
-        "description": "Corrected F03 synthetic native campaign with scoped cleanup."
-      },
-      {
-        "id": "r164-initial-repair-review-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/R164_F03_INITIAL_COMPILE_AND_REPAIR_INDEPENDENT_REVIEW_2026-12-04.md",
-        "status": "ACTIVE",
-        "description": "Independent review of initial compile failure and one consolidated repair."
-      },
-      {
-        "id": "r164-ready-review-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/R164_F03_DISPATCH_READY_INDEPENDENT_REVIEW_2026-12-04.md",
-        "status": "ACTIVE",
-        "description": "Independent exact F03 dispatch-ready action and fixture review."
-      },
-      {
-        "id": "r163-frozen-closure-readback-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/R163_F02_R116_COMMITTED_CLOSURE_READBACK_2026-12-04.md",
-        "status": "ACTIVE",
-        "description": "Independent committed R163 closure readback."
-      },
-      {
-        "id": "r164-seed-20261204",
-        "family": "continuity",
-        "path": "CVF_SESSION/authority/CCMAI-RUNTIME-164.json",
-        "status": "ACTIVE",
-        "description": "Committed bounded F03 authority seed."
-      },
-      {
-        "id": "r164-tranche-20261204",
-        "family": "continuity",
-        "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-164.json",
-        "status": "ACTIVE",
-        "description": "F03 tranche work-order state."
-      },
-      {
-        "id": "r164-spec-20261204",
-        "family": "continuity",
-        "path": "docs/specs/CR7_F03_AI_DESTINATION_BINDING_2026-12-04.md",
-        "status": "ACTIVE",
-        "description": "F03 destination-bound AI settings SPEC, independently reviewed."
-      },
-      {
-        "id": "r164-spec-review-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/R164_F03_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md",
-        "status": "ACTIVE",
-        "description": "Independent F03 SPEC and seed review."
-      },
-      {
-        "id": "r164-order-20261204",
-        "family": "continuity",
-        "path": "docs/work_orders/CCMAI_RUNTIME_164_F03_AI_DESTINATION_BINDING.md",
-        "status": "ACTIVE",
-        "description": "F03 bounded work order pending exact action and fixture review."
-      },
+    {
+      "id": "r164-independent-outcome-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R164_F03_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent F03 review finding unmet UI acceptance after repair."
+    },
+    {
+      "id": "r164-repair-unmet-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/probes/r164_f03_20261204/repair_attempt_unmet.json",
+      "status": "ACTIVE",
+      "description": "Enrolled F03 failed completed repair; source and evidence retained."
+    },
+    {
+      "id": "r164-causal-assessment-draft-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R164_F03_CAUSAL_ASSESSMENT_DRAFT_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Draft causal analysis and bounded UI continuation; no execution admission."
+    },
+    {
+      "id": "r164-consolidated-return-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R164_F03_CONSOLIDATED_RETURN_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Root-accounted F03 native and frontend receipts; independent review pending."
+    },
+    {
+      "id": "r164-native-corrected-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/probes/r164_f03_20261204/worker_corrected_native_receipt.json",
+      "status": "ACTIVE",
+      "description": "Corrected F03 synthetic native campaign with scoped cleanup."
+    },
+    {
+      "id": "r164-initial-repair-review-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R164_F03_INITIAL_COMPILE_AND_REPAIR_INDEPENDENT_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent review of initial compile failure and one consolidated repair."
+    },
+    {
+      "id": "r164-ready-review-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R164_F03_DISPATCH_READY_INDEPENDENT_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent exact F03 dispatch-ready action and fixture review."
+    },
+    {
+      "id": "r163-frozen-closure-readback-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R163_F02_R116_COMMITTED_CLOSURE_READBACK_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent committed R163 closure readback."
+    },
+    {
+      "id": "r164-seed-20261204",
+      "family": "continuity",
+      "path": "CVF_SESSION/authority/CCMAI-RUNTIME-164.json",
+      "status": "ACTIVE",
+      "description": "Committed bounded F03 authority seed."
+    },
+    {
+      "id": "r164-tranche-20261204",
+      "family": "continuity",
+      "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-164.json",
+      "status": "ACTIVE",
+      "description": "F03 tranche work-order state."
+    },
+    {
+      "id": "r164-spec-20261204",
+      "family": "continuity",
+      "path": "docs/specs/CR7_F03_AI_DESTINATION_BINDING_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "F03 destination-bound AI settings SPEC, independently reviewed."
+    },
+    {
+      "id": "r164-spec-review-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R164_F03_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent F03 SPEC and seed review."
+    },
+    {
+      "id": "r164-order-20261204",
+      "family": "continuity",
+      "path": "docs/work_orders/CCMAI_RUNTIME_164_F03_AI_DESTINATION_BINDING.md",
+      "status": "ACTIVE",
+      "description": "F03 bounded work order pending exact action and fixture review."
+    },
     {
       "id": "r163-closed-action-review-20261204",
       "family": "continuity",
@@ -270,48 +312,48 @@
       "status": "ACTIVE",
       "description": "Independent committed R163 material readback; scoped F02 and R116 evidence."
     },
-      {
-        "id": "r163-worker-return-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/R163_F02_R116_WORKER_RETURN_2026-12-04.md",
-        "status": "ACTIVE",
-        "description": "R163 source and synthetic native verification worker return; independent review required."
-      },
-      {
-        "id": "r163-independent-review-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/R163_F02_R116_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
-        "status": "ACTIVE",
-        "description": "Independent scoped F02 and R116 material review; final committed readback pending."
-      },
-      {
-        "id": "r163-native-receipt-20261204",
-        "family": "continuity",
-        "path": "docs/reviews/probes/r163_f02_r116_20261204/worker_native_receipt.json",
-        "status": "ACTIVE",
-        "description": "R163 native scoped tests, SQL controls and fixture cleanup receipt."
-      },
-      {
-        "id": "r163-successor-authority-20261204",
-        "family": "continuity",
-        "path": "CVF_SESSION/authority/CCMAI-RUNTIME-163.json",
-        "status": "ACTIVE",
-        "description": "Committed successor authority for bounded F02 repair and R116 test-only compatibility."
-      },
-  {
-        "id": "r163-successor-tranche-20261204",
-        "family": "continuity",
-        "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-163.json",
-        "status": "ACTIVE",
-        "description": "R163 governed successor tranche in WORK_ORDER."
-      },
-      {
-        "id": "r163-successor-order-20261204",
-        "family": "continuity",
-        "path": "docs/work_orders/CCMAI_RUNTIME_163_F02_R116_SUCCESSOR.md",
-        "status": "ACTIVE",
-        "description": "Draft bounded F02 repair and R116 test-only successor; no execution admitted."
-      },
+    {
+      "id": "r163-worker-return-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R163_F02_R116_WORKER_RETURN_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "R163 source and synthetic native verification worker return; independent review required."
+    },
+    {
+      "id": "r163-independent-review-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R163_F02_R116_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent scoped F02 and R116 material review; final committed readback pending."
+    },
+    {
+      "id": "r163-native-receipt-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/probes/r163_f02_r116_20261204/worker_native_receipt.json",
+      "status": "ACTIVE",
+      "description": "R163 native scoped tests, SQL controls and fixture cleanup receipt."
+    },
+    {
+      "id": "r163-successor-authority-20261204",
+      "family": "continuity",
+      "path": "CVF_SESSION/authority/CCMAI-RUNTIME-163.json",
+      "status": "ACTIVE",
+      "description": "Committed successor authority for bounded F02 repair and R116 test-only compatibility."
+    },
+    {
+      "id": "r163-successor-tranche-20261204",
+      "family": "continuity",
+      "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-163.json",
+      "status": "ACTIVE",
+      "description": "R163 governed successor tranche in WORK_ORDER."
+    },
+    {
+      "id": "r163-successor-order-20261204",
+      "family": "continuity",
+      "path": "docs/work_orders/CCMAI_RUNTIME_163_F02_R116_SUCCESSOR.md",
+      "status": "ACTIVE",
+      "description": "Draft bounded F02 repair and R116 test-only successor; no execution admitted."
+    },
     {
       "id": "r162-final-blocked-review-20261203",
       "family": "continuity",
@@ -7280,9 +7322,9 @@
     {
       "id": "continuity-initial-handoff",
       "family": "continuity",
-      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R167_F03_IDENTITY_2026-12-04.md",
+      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R165_F04_2026-12-04.md",
       "status": "ACTIVE",
-      "description": "Current R167 F03 raw identity causal-repair handoff."
+      "description": "Current R165 F04 storage migration handoff."
     },
     {
       "id": "r060-work-order",
@@ -42626,6 +42668,13 @@
       "path": "docs/reviews/probes/r139_integrated_20261021/core_freshness_20261104/.gitattributes",
       "status": "ACTIVE",
       "description": "Preserve original raw evidence/candidate bytes in this finite probe; no global attribute or executable scope change."
+    },
+    {
+      "id": "r165-active-review-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R165_F04_ACTIVE_ACTION_INDEPENDENT_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent exact F04 action and fixture scope review."
     }
   ]
 }
