@@ -1,0 +1,343 @@
+"""Resume the R169 bounded verification with the three exact attempt-02 binaries."""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import time
+from types import SimpleNamespace
+import uuid
+
+HERE = Path(__file__).resolve().parent
+ORIGINAL = HERE / "verify_f06.py"
+ORIGINAL_SHA = "069f9604ade2c4bcf5c2d46860163c62d45cddde6f511b5e711d2fd0e5524e1d"
+RECEIPT_SHA = "eb088d67e3d5bb90b67df86746a3dc8f8d373c54d929ec88bbb752c7e7bc593a"
+PREVIOUS = HERE / "attempt-02-2c9f9b2ef7c4481eaa4a417123bd6126"
+ARCHIVE = HERE.parents[2] / "docs/reviews/probes/r169_f06_20261204"
+PACKET = "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md"
+BINDINGS = ("ROOT", "MATRIX", "FRONTEND_TOOLS", "BUILD_SYSTEM_ENV", "OFFLINE", "NODE", "FRONTEND",
+            "ENTRIES", "OWNER_LABEL", "PACKAGES", "SCHEMA", "USER", "OUTPUTS", "sha", "digest", "load_json",
+            "release_inputs", "load_helpers", "verify_matrix", "wait_ready", "protected_digest", "run_package",
+            "frontend_tool_inventory", "frontend_report", "typecheck_diagnostics")
+
+sys.dont_write_bytecode = True
+if ORIGINAL.is_symlink() or hashlib.sha256(ORIGINAL.read_bytes()).hexdigest() != ORIGINAL_SHA:
+    raise SystemExit("Reviewed original verifier drift")
+module_spec = importlib.util.spec_from_file_location("r169_original_verifier", ORIGINAL)
+base = importlib.util.module_from_spec(module_spec)
+module_spec.loader.exec_module(base)
+globals().update({name: getattr(base, name) for name in BINDINGS})
+
+
+def resume_inputs(previous, fixture, args):
+    fixture.check(args.packet_path == PACKET, "Wrong R169 resume packet")
+    fixture.check(sha(Path(__file__)) == args.harness_sha256, "Resume verifier byte pin drift")
+    original_args = SimpleNamespace(**{**vars(args), "harness_sha256": ORIGINAL_SHA})
+    source = release_inputs(previous, fixture, original_args)
+    text = (ROOT / PACKET).read_text(encoding="utf-8-sig")
+    fixture.check(Path(__file__).name in text and RECEIPT_SHA in text, "ACTIVE packet lacks exact resume binding")
+    paths = [ARCHIVE / "worker_attempt_02_receipt.json", PREVIOUS / "receipt.json"]
+    fixture.check(all(path.is_file() and not path.is_symlink() and sha(path) == RECEIPT_SHA for path in paths),
+                  "Attempt-02 receipt drift")
+    diagnostic = ARCHIVE / "launcher_noop_diagnostic.json"
+    fixture.check(sha(diagnostic) == "741c927bd5f5ed157b9899c79d9991ec7d95d0ed2f0d81530ff185ad916189c6",
+                  "Independent launcher diagnosis drift")
+    pin_archive = ARCHIVE / "worker_attempt_02_source_pins.json"
+    fixture.check(sha(pin_archive) == args.source_sha256, "Attempt-02 archived source pin drift")
+    retained = load_json(paths[0])
+    fields = {"seed_sha256": "seedSha256", "spec_sha256": "specSha256", "source_sha256": "sourcePinsSha256",
+              "matrix_sha256": "matrixSha256", "frontend_tools_sha256": "frontendToolsSha256",
+              "frontend_guard_sha256": "frontendGuardSha256"}
+    fixture.check(all(getattr(args, arg) == retained[key] for arg, key in fields.items())
+                  and retained["attempt"] == 2 and retained["postPinsMatch"] is True
+                  and retained["harnessSha256"] == ORIGINAL_SHA and retained["owner"] == PREVIOUS.name.split("-")[-1]
+                  and len(retained["compile"]) == 1 and retained["compile"][0]["exit"] == 0
+                  and retained["compile"][0]["timedOut"] is False
+                  and retained["fixtureStarts"] == 0 and not retained["runs"] and not retained["cleanup"]
+                  and retained["authorizedExternalRequests"] == 0 and retained["pass"] is False
+                  and len(retained["frontend"]) == 1 and retained["frontend"][0]["phase"] == "vitest"
+                  and retained["frontend"][0]["reportCount"] == 0 and retained["frontend"][0]["exit"] == 1
+                  and retained["frontend"][0]["deniedNetworkAttempt"] is False,
+                  "Attempt-02 completion or pin contract drift")
+    fixture.check(set(retained["binaries"]) == OUTPUTS and all(
+        (PREVIOUS / "bin" / name).is_file() and not (PREVIOUS / "bin" / name).is_symlink()
+        and sha(PREVIOUS / "bin" / name) == want for name, want in retained["binaries"].items()),
+        "Attempt-02 retained binary drift")
+    return source, retained
+
+
+def save_receipt(output, evidence):
+    temporary = output / "receipt.tmp"
+    temporary.write_text(json.dumps(evidence, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    temporary.replace(output / "receipt.json")
+
+
+def vitest_failure_summary(stdout, stderr, expected, record):
+    rows = record.get("knownCaseResults", [])
+    wanted = Counter((name, title) for name, titles in expected.items() for title in titles)
+    complete = (record.get("unexpectedEntries") == 0 and Counter((name, title) for name, title, _ in rows) == wanted
+                and all(status in {"passed", "failed"} for _, _, status in rows)
+                and any(status == "failed" for _, _, status in rows))
+    failures = {(name, title) for name, title, status in rows if status == "failed"}
+    diagnostics = []
+    valid_report = False
+    for line in stdout.decode("utf-8", errors="replace").splitlines():
+        if not line.startswith("{") or '"testResults"' not in line:
+            continue
+        try:
+            report = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(report, dict) or not isinstance(report.get("testResults"), list):
+            continue
+        files = report["testResults"]
+        file_names = []
+        for file in files:
+            if (isinstance(file, dict) and isinstance(file.get("name"), str)
+                    and not file.get("message") and isinstance(file.get("assertionResults"), list)
+                    and file["assertionResults"]):
+                absolute = Path(file["name"])
+                if absolute.is_absolute() and absolute.resolve().is_relative_to(FRONTEND):
+                    file_names.append(absolute.resolve().relative_to(FRONTEND).as_posix())
+        valid_report = (len(files) == len(expected) and Counter(file_names) == Counter(expected.keys())
+                        and report.get("success") is False and report.get("numTotalTests") == len(wanted)
+                        and report.get("numFailedTests") == len(failures)
+                        and report.get("numPassedTests") == len(wanted) - len(failures)
+                        and report.get("numPendingTests") == report.get("numTodoTests") == 0
+                        and not stderr.strip())
+        for file in files:
+            if not isinstance(file, dict) or not isinstance(file.get("name"), str):
+                continue
+            path = Path(file["name"]).resolve()
+            if not path.is_relative_to(FRONTEND):
+                continue
+            name = path.relative_to(FRONTEND).as_posix()
+            cases = file.get("assertionResults")
+            for case in cases if isinstance(cases, list) else []:
+                if not isinstance(case, dict) or not isinstance(case.get("title"), str):
+                    continue
+                title = case["title"]
+                if (name, title) not in failures or case.get("status") != "failed":
+                    continue
+                row = {"path": "frontend/" + name, "test": title, "category": "UNCLASSIFIED_TEST_FAILURE"}
+                location = case.get("location")
+                if isinstance(location, dict) and all(type(location.get(key)) is int and 0 < location[key] < 1000000
+                                                     for key in ("line", "column")):
+                    row.update(line=location["line"], column=location["column"])
+                messages = case.get("failureMessages")
+                if isinstance(messages, list):
+                    for message in messages[:4]:
+                        if not isinstance(message, str):
+                            continue
+                        error = re.match(r"^([A-Za-z]+Error|Error):", message)
+                        if error and error[1] in {"AssertionError", "TypeError", "ReferenceError", "RangeError",
+                                                  "SyntaxError", "AggregateError", "Error"}:
+                            row["category"] = error[1]
+                        location = re.search(re.escape(name) + r":([0-9]{1,6}):([0-9]{1,6})(?![0-9])",
+                                             message.replace("\\", "/"))
+                        if location:
+                            row.update(line=int(location[1]), column=int(location[2]))
+                            break
+                diagnostics.append(row)
+                if len(diagnostics) == 22:
+                    break
+            if len(diagnostics) == 22:
+                break
+        break
+    if not rows and b"Cannot find module" in stderr and b"offline_frontend.cjs" in stderr:
+        diagnostics.append({"category": "NODE_PRELOAD_NOT_FOUND"})
+    assertions = Counter((row["path"], row["test"]) for row in diagnostics
+                         if row.get("category") == "AssertionError")
+    recognized = assertions == Counter(("frontend/" + name, title) for name, title in failures)
+    return {"completeNamedFailure": complete and valid_report and recognized, "diagnostics": diagnostics}
+
+
+def complete_typecheck_diagnostics(stdout, stderr, source):
+    pattern = re.compile(r"^(src/[A-Za-z0-9_./-]+)\([0-9]{1,6},[0-9]{1,6}\): error TS[0-9]{4}:")
+    lines = (stdout + b"\n" + stderr).decode("utf-8", errors="replace").replace("\\", "/").splitlines()
+    nonempty = [line for line in lines if line.strip()]
+    return 0 < len(nonempty) <= 20 and all(
+        (header := pattern.match(line)) and "frontend/" + header[1] in source for line in nonempty)
+
+
+
+def run_frontend_resume(fixture, matrix, source, evidence, output):
+    env = {key: value for key, value in os.environ.items() if key.upper() in BUILD_SYSTEM_ENV}
+    env.update(TZ="America/Los_Angeles", NO_COLOR="1", npm_config_offline="true",
+               NODE_OPTIONS=f'--require "{OFFLINE.as_posix()}"')
+    expected = matrix["frontendTests"]
+    limits = matrix["limits"]
+    commands = (
+        ("vitest", limits["frontendSeconds"], ("run", "--reporter=json", "--retry=0", "--pool=threads",
+                                              "--maxWorkers=1", "--no-file-parallelism", "--no-cache", *sorted(expected))),
+        ("typecheck", limits["typecheckSeconds"], ("--noEmit", "-p", "tsconfig.app.json")),
+    )
+    for phase, duration, arguments in commands:
+        command = [ENTRIES[phase], *arguments]
+        record = {"phase": phase, "argv": ["pinned_node", "node_modules/" + command[0], *arguments],
+                  "exit": None, "timedOut": False}
+        evidence["frontend"].append(record)
+        began = time.monotonic()
+        try:
+            result = subprocess.run([str(NODE), *record["argv"][1:]], cwd=FRONTEND, env=env,
+                                    capture_output=True, timeout=duration, check=False)
+            record["exit"] = result.returncode
+            stdout, stderr = result.stdout, result.stderr
+        except subprocess.TimeoutExpired as error:
+            record["timedOut"] = True
+            stdout, stderr = error.stdout or b"", error.stderr or b""
+        record.update(seconds=round(time.monotonic() - began, 3), stdoutSha256=digest(stdout), stderrSha256=digest(stderr),
+                      deniedNetworkAttempt=b"F06_FRONTEND_NETWORK_ATTEMPT" in (stdout + stderr))
+        if phase == "vitest":
+            record.update(frontend_report(stdout, expected))
+            record.update(vitest_failure_summary(stdout, stderr, expected, record))
+        else:
+            record.update(diagnostics=typecheck_diagnostics(stdout, stderr, source), exact=True,
+                          completeKnownTypecheckFailure=complete_typecheck_diagnostics(stdout, stderr, source))
+        record["pass"] = (record["exit"] == 0 and record["exact"] and not record["timedOut"]
+                          and not record["deniedNetworkAttempt"])
+        save_receipt(output, evidence)
+        known_failure = (record["exit"] == 1 and record.get("completeNamedFailure") is True
+                         or record["exit"] in {1, 2} and record.get("completeKnownTypecheckFailure") is True)
+        fixture.check(record["pass"] or (known_failure and not record["timedOut"]
+                      and not record["deniedNetworkAttempt"]), "Frontend step failed reviewed F06 resume scope")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("dispatch-commit", "tranche", "packet-path", "packet-sha256", "spec-path", "spec-sha256",
+                 "seed-sha256", "harness-sha256", "matrix-sha256", "source-sha256", "frontend-tools-sha256",
+                 "frontend-guard-sha256"):
+        parser.add_argument("--" + name, required=True)
+    args = parser.parse_args()
+    previous, fixture = load_helpers()
+    start = None
+    binaries = None
+    protected = None
+    created = {}
+    owner = uuid.uuid4().hex
+    prefix = f"ccma-r169-f06-{owner[:12]}"
+    network, database = prefix + "-net", prefix + "-db"
+    names = {package: prefix + "-" + package for package in PACKAGES}
+    fixture.check(not list(HERE.glob("resume-02-*")), "Attempt ordinal already recorded")
+    output = HERE / f"resume-02-{owner}"
+    lock = HERE / "resume-02.lock"
+    source, retained = resume_inputs(previous, fixture, args)
+    matrix = load_json(MATRIX)
+    verify_matrix(fixture, matrix)
+    limits = matrix["limits"]
+    with lock.open("x", encoding="ascii") as reservation:
+        reservation.write(owner + "\n")
+    output.mkdir()
+    evidence = {
+        "resumeOfAttempt": 2, "previousReceiptSha256": RECEIPT_SHA, "originalHarnessSha256": ORIGINAL_SHA, "startedUtc": datetime.now(timezone.utc).isoformat(), "owner": owner,
+        "dispatchCommit": args.dispatch_commit, "packetSha256": args.packet_sha256, "specSha256": args.spec_sha256, "seedSha256": args.seed_sha256, "tranche": args.tranche,
+        "harnessSha256": args.harness_sha256, "matrixSha256": args.matrix_sha256, "sourcePinsSha256": args.source_sha256,
+        "frontendToolsSha256": args.frontend_tools_sha256, "frontendGuardSha256": args.frontend_guard_sha256,
+        "compile": [], "runs": [], "frontend": [], "cleanup": [], "fixtureStarts": 0, "authorizedExternalRequests": 0,
+    }
+    try:
+        evidence["sourceFileCount"] = len(source)
+        fixture.check(frontend_tool_inventory(fixture) == load_json(FRONTEND_TOOLS), "Local frontend dependencies drifted")
+        binaries = output / "bin"
+        binaries.mkdir()
+        evidence["binaries"] = retained["binaries"]
+        for name, checksum in evidence["binaries"].items():
+            shutil.copyfile(PREVIOUS / "bin" / name, binaries / name)
+            fixture.check(sha(binaries / name) == checksum, "Restored binary drift")
+        save_receipt(output, evidence)
+        run_frontend_resume(fixture, matrix, source, evidence, output)
+        fixture.check(resume_inputs(previous, fixture, args)[0] == source, "Pre-fixture source drift")
+        evidence["localDocker"] = fixture.verify_local_docker()
+        mysql = fixture.inspect("image", fixture.MYSQL)
+        runner = fixture.inspect("image", fixture.RUNNER)
+        fixture.check(mysql["Id"] == fixture.MYSQL.split("@")[1] and runner["Id"] == fixture.RUNNER
+                      and all(image["Os"] == "linux" and image["Architecture"] == "amd64" for image in (mysql, runner)),
+                      "Pinned Linux amd64 fixture images unavailable")
+        fixture.check("," not in str(binaries), "Unexpected comma in binary mount path")
+        fixture.check(network not in fixture.names("network") and not ({database, *names.values()} & fixture.names("container")),
+                      "Fresh fixture resource name collided")
+        protected = protected_digest(fixture, owner)
+        evidence["protectedBeforeSha256"] = protected
+        start = time.monotonic()
+        fixture.docker_deadline = start + limits["nativeSeconds"] - limits["cleanupReserveSeconds"]
+        evidence["fixtureStarts"] = 1
+        evidence["networkCreateArgv"] = ["network", "create", "--driver", "bridge", "--internal",
+                                         "--label", f"{OWNER_LABEL}={owner}", network]
+        created[network] = fixture.checked_docker(*evidence["networkCreateArgv"])
+        net = fixture.inspect("network", created[network])
+        fixture.require_owned(net, "network", network, owner)
+        fixture.check(net["Id"] == created[network] and net["Internal"] and net["Driver"] == "bridge"
+                      and not net.get("Containers"), "Fresh network isolation drift")
+        password = uuid.uuid4().hex
+        db_env = {"MYSQL_ROOT_PASSWORD": uuid.uuid4().hex, "MYSQL_PASSWORD": password,
+                  "MYSQL_USER": USER, "MYSQL_DATABASE": SCHEMA}
+        cmd = ["run", "--detach", "--name", database, "--label", f"{OWNER_LABEL}={owner}",
+               "--network", network, "--pull", "never", "--tmpfs", "/var/lib/mysql"]
+        for key in db_env:
+            cmd.extend(("--env", key))
+        cmd.extend((fixture.MYSQL, "--skip-log-bin"))
+        evidence["databaseRunArgv"] = cmd
+        created[database] = fixture.checked_docker(*cmd, env=dict(os.environ, **db_env))
+        ids = (created[network], created[database])
+        evidence["fixture"] = fixture.fixture_identity(network, database, owner, ids, mysql["Id"])
+        evidence["readinessAttempts"] = wait_ready(fixture, database, limits["dbReadinessSeconds"])
+        db_test_env = {"TEST_DB_DSN": f"{USER}:{password}@tcp(127.0.0.1:3306)/{SCHEMA}?charset=utf8mb4&parseTime=true&loc=UTC"}
+        for package in PACKAGES:
+            env = db_test_env
+            fixture.fixture_identity(network, database, owner, ids, mysql["Id"])
+            try:
+                run_package(fixture, package, ids[1], owner, names[package], binaries, matrix, env, evidence, created, source)
+            finally:
+                save_receipt(output, evidence)
+        fixture.fixture_identity(network, database, owner, ids, mysql["Id"])
+    except fixture.VerifyError as error:
+        evidence["error"] = str(error)
+    except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt) as error:
+        evidence["errorType"] = type(error).__name__
+    finally:
+        if start is not None:
+            fixture.docker_deadline = start + limits["nativeSeconds"]
+            for kind, name in [*(("container", item) for item in reversed(names.values())), ("container", database), ("network", network)]:
+                evidence["cleanup"].append(fixture.cleanup(kind, name, owner, created.get(name)))
+            try:
+                evidence["ownedResidualsAbsent"] = not any(
+                    fixture.listing(kind, f"label={OWNER_LABEL}={owner}") for kind in ("container", "network"))
+                evidence["protectedAfterSha256"] = protected_digest(fixture, owner)
+                evidence["protectedUnchanged"] = protected == evidence["protectedAfterSha256"]
+            except (fixture.VerifyError, OSError, ValueError, KeyError, subprocess.SubprocessError):
+                evidence["ownedResidualsAbsent"] = False
+            evidence["nativeSeconds"] = round(time.monotonic() - start, 3)
+        if binaries is not None:
+            try:
+                evidence["postPinsMatch"] = resume_inputs(previous, fixture, args)[0] == source and all(
+                    sha(binaries / file) == checksum for file, checksum in evidence["binaries"].items()) and (
+                        frontend_tool_inventory(fixture) == load_json(FRONTEND_TOOLS))
+            except (fixture.VerifyError, OSError, ValueError, KeyError, subprocess.SubprocessError):
+                evidence["postPinsMatch"] = False
+        evidence["finishedUtc"] = datetime.now(timezone.utc).isoformat()
+        evidence["pass"] = ("error" not in evidence and "errorType" not in evidence
+                            and len(evidence["runs"]) == 3 and len(evidence["frontend"]) == 2
+                            and all(row.get("pass") for row in [*evidence["frontend"], *evidence["runs"]])
+                            and evidence.get("postPinsMatch") is True and evidence.get("protectedUnchanged") is True
+                            and evidence.get("ownedResidualsAbsent") is True and len(evidence["cleanup"]) == 5
+                            and all(entry["absent"] for entry in evidence["cleanup"])
+                            and evidence.get("nativeSeconds", float("inf")) <= limits["nativeSeconds"])
+        path = output / "receipt.json"
+        save_receipt(output, evidence)
+        print(f"F06 {'PASS' if evidence['pass'] else 'BLOCKED'} {path.relative_to(ROOT)}")
+    return 0 if evidence["pass"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

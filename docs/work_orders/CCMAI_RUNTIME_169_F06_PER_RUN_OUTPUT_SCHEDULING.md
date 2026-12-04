@@ -2,7 +2,7 @@
 
 ACTIVE preparation grants no implementation or fixture effects before independent exact action review, activation, gates, committed continuity and Root release.
 
-Status: BLOCKED_WITH_REASON
+Status: ACTIVE
 Tranche: CCMAI-RUNTIME-169
 Risk: R2
 Worker: Assigned R169 backend and frontend IMPLEMENTATION_WORKERs
@@ -40,17 +40,15 @@ The seed allows 16 backend and ten frontend paths. Use the existing F01 output m
 
 The worker contract `F06-INTEGRATION.md` SHA-256 `82677020dd1f964b6c417bbb1c3321efd5df5b6dae336ac6087b7aad186108ce` fixes exported signatures, transaction and lock ownership, F01 outputs merge and wire projection. Commit readback `F05_TO_F06_REBIND.md` SHA-256 `a0e4f6c898555743f7d41ac4b6ea0d175dd1bce8bbcc190960897ffb0a796d4f` records the exact integrated boundary. Archive both ignored inputs as part of independent review if used in the eventual packet.
 
-## Exact action and stop
+## Exact resumed verification action and stop
 
-- `.cvf/runtime/r169-f06-prepare/verify_f06.py` SHA-256 `069f9604ade2c4bcf5c2d46860163c62d45cddde6f511b5e711d2fd0e5524e1d`; `matrix.json` SHA-256 `0b4266a5276360604b5828fc3db4ada02736319cef978872ef74a379dbfe9250`; `VERIFIER_REVIEW.md` SHA-256 `e1c3ab0f4726c5563f59c938e6da0111bfee5c9eee0d38654274b1fc504f2345`; frontend preload `offline_frontend.cjs` SHA-256 `867af1fb9fb6e3902b15e2a856e46a7ba01df1aebe45566521bd9b811d24def7`. Verify local frontend install inventory `FRONTEND_TOOLS.json` SHA-256 `ed0fd1cddaf49e7cdacacd69690f3bf9317216e190941d885ba41aae89746c4d`. Archive exact reviewed inputs under `docs/reviews/probes/r169_f06_20261204/`. Use the verifier's pinned R163 helper SHA-256 `f9a428aa6ae4ca845bdda3a62eb699cf4ca268e936072fe21e690a1e0ef93ce8` and its pinned R162 helper `acfc1dfa3edf26a2a3a5091c5d6e220ccca0548389280a189553fd5c3a7b6139` with fresh R169 ownership.
-- One offline Go compile in at most 240 seconds, with local Go binary SHA-256 `c2f0bc63168a96e854e6e5dd32493cc00a415ddcd4bf94580e302c103b23adfe`, `go test -mod=readonly -c -o <owned-empty-bin> ./api ./engine ./notifications`. One offline direct Node focused Vitest invocation in at most 150 seconds, and one Vue typecheck in at most 120 seconds. Use reviewed `C:/nvm4w/nodejs/node.exe` SHA-256 `39d45b5933f339d3ebdebd76474893dab5d7da1038920f65cf5bbcf0f20f3636`. No npm install, browser or external calls. Pin frontend paths and toolchain, guard Node network modules, and retain 22 exact Vitest titles and bounded diagnostics.
-- One newly owned internal-only bridge, one tmpfs MySQL, three sequential unprivileged read-only-mounted native runners. Verify present Linux amd64 image IDs MySQL 8.0.46 `sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b` and runner `sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a`, and use only the checked Docker Desktop Linux named pipe with no pulls or host ports. The fixed matrix requires 14 native top-level cases, 62 named subcases, no skips, 17 new SMTP sessions, six retained SMTP sessions, six total loopback listener starts and peak two. Two joined children are allowed only for the one owned restart case. Durable markers, native row data, dynamic listener/effect counts and accepted DATA witnesses must agree. Run no broad test discovery, provider, browser or production actions.
-- Native limit 1140 seconds with 300 seconds reserved for owned cleanup and verification, up to 60 seconds DB readiness and 160/210/310 seconds outer runner limits for api/engine/notifications. Go test deadlines are ten seconds shorter. The remaining 100 seconds allow active setup and identity checks. Use the maintained test/audit scope and stop on unauthorized effect, path/clock/schema/pin drift, unexpected/missing/failed test or witness, unverified cleanup or exhausted time/effect ceiling. Record compile and run effects, source and binary digests, exact fixture IDs, owned cleanup and scoped classified failure details. Never retain raw recipients, tokens, provider payload, SQL or SMTP frames.
-- From project root after explicit release use `python -B .cvf/runtime/r169-f06-prepare/verify_f06.py --attempt <released-ordinal> --tranche CCMAI-RUNTIME-169 --dispatch-commit <released-head> --packet-path docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md --packet-sha256 <raw-active-sha> --spec-path docs/specs/CR7_F06_PER_RUN_OUTPUT_SCHEDULING_2026-12-04.md --spec-sha256 a82ffa02fc0276447cf97a48c97ebe6f51a2e19cadb249d3ce495124bd538b1e --seed-sha256 c7de10a64bd4f3ae4ee73944037c8755b3279b3e76600ff182859f2c2744e65a --harness-sha256 069f9604ade2c4bcf5c2d46860163c62d45cddde6f511b5e711d2fd0e5524e1d --matrix-sha256 0b4266a5276360604b5828fc3db4ada02736319cef978872ef74a379dbfe9250 --source-sha256 <candidate-manifest-sha> --frontend-tools-sha256 ed0fd1cddaf49e7cdacacd69690f3bf9317216e190941d885ba41aae89746c4d --frontend-guard-sha256 867af1fb9fb6e3902b15e2a856e46a7ba01df1aebe45566521bd9b811d24def7`.
+This ACTIVE packet authorizes a separately reviewed diagnostic continuation, not source editing or a new compile. The prior R169 action and both original receipts remain committed at `465ffbc565a85fdd9a08273e3a6dec8b872b1b61`; its completed repair was UNMET. Initial compile failed at missing logger; corrected compile passed; UI launch then failed before reporting. The retained Node no-op diagnostic `docs/reviews/probes/r169_f06_20261204/launcher_noop_diagnostic.json` raw SHA `741c927bd5f5ed157b9899c79d9991ec7d95d0ed2f0d81530ff185ad916189c6` supports Windows preload-path parsing as cause. No UI test result, typecheck, MySQL or SMTP was observed. Keep every original effect, source pin and UNKNOWN.
 
-Proposed cumulative worker limit 320 measured minutes across backend and frontend. Proposed independent reviewer allocation 150 measured minutes, including pre-effect exact candidate audit, SMTP and DB dependencies and terminal outcome. Two compile invocations total: the first failed before frontend or fixture effects; one separately reviewed corrected compile is admitted. The original one frontend batch, one typecheck and one native campaign remain unspent and are admitted only after the corrected compile succeeds. A failed operation consumes its attempted invocation. Allow 20 minutes of source/receipt-only diagnostics within the worker cap. Any additional effect or independent replay requires separately scoped authority carrying previous allocations and uncertainties. Review return-time closeability and consolidated next decision. If a completed repair fails, record the actual outcome and independently accepted causal audit before dependent implementation. No automatic replay, production migration or product-wide signoff.
+Use exact independently reviewed `.cvf/runtime/r169-f06-prepare/verify_f06_resume.py` SHA-256 `6807be631dec4d0057b6670017abd4583635055497af6f535be9f14f5ca571c1` and `RESUME_REVIEW.md` SHA-256 `6b4f64d5976849802244b8af30766354f0d8ede56e6da77466c583c993278a9a`; archive those bytes. The adapter requires historical receipt raw SHA `eb088d67e3d5bb90b67df86746a3dc8f8d373c54d929ec88bbb752c7e7bc593a`, 455-source manifest `86e0cc930d0a11932a896d74de1cabd88b66fa4d9f7e2c1613d74c5924210bc7`, original verifier `069f9604ade2c4bcf5c2d46860163c62d45cddde6f511b5e711d2fd0e5524e1d`, matrix `0b4266a5276360604b5828fc3db4ada02736319cef978872ef74a379dbfe9250`, exact SPEC/seed, guard, tools, three precompiled binary hashes and owner-controlled attempt-2 directory. Verify original receipt and bytes before and after the resumed action; copy binaries to a fresh owned directory for read-only mounts. No source mutation, compilation or reuse of original runtime resources.
 
-Core `../.Controlled-Vibe-Framework-CVF` at `5e31218cb0942839d075a324f8696e84b004d7ee`, CORE_ONLY / PINNED_CORE. Profile `cvf.downstreamGateProfile@1.4.0`, lock SHA-256 `113d319324457d19d6e494ec7b2bdcf103447029daf8ce7c7a393ab108fdbb7e`. Trusted profile, runner and bundle SHA-256 `cef123ab02f3c4610e14c8b610ef9f2c00d8312d28ff8b72bd3968cb70d09998`, `6b608a8a138f54b5dfc0462f5845fcf6a5bc916270ada5b0bf6d6909a153b3bd`, `234e1cccd3a5f69ce2809a515c802c67825cacefe92435290068b343f14901c3`. Manifest/policy SHA-256 `3f96c33251cfa054d06fbb5d28fdc774b9a6ec78eceecd2caa5d134ae385769b`, `50de7545834e44bd3ea6b53c80fc60eb853d78cc6793c18f286bd3a78b2578d3`. Apply independent exact action review, workspace doctor, trusted pre-dispatch controls, exact activation and committed BUILD continuity before effects. Preserve R139, R151, R154/RC-01, VN-15 and Facebook/Zalo OA holds.
+After exact independent action, adapter and causal review, workspace activation and gates, committed continuity and Root release, run the exact command in `RESUME_REVIEW.md` with released HEAD and current packet SHA. One offline Vitest invocation, at most one typecheck, and at most the original one fresh owned native fixture are admitted; no SMTP or other effect beyond the original matrix. A complete exact Vitest file/case inventory containing only recognized bounded assertion failures can continue to typecheck and native; a typecheck may continue only when every nonblank diagnostic is a bounded pinned-source TypeScript error header. Any unrecognized, duplicate/missing/partial output, startup error, timeout, network/pin or guard error stops. Known UI or typecheck failure remains a FAIL for aggregate outcome. Native stops on matrix or locality divergence; keep per-phase incremental evidence and prior independent results. No extra compile, retry, provider, browser, external recipient, package install or deployment. Use the reviewed adapter's process and cleanup deadlines.
+
+Preserve the original 320 measured worker / 150 reviewer minute ceilings including prior work; Root records conservative remaining capacity before release. One additional bounded UI launch is admitted as part of this action; original typecheck and native fixture remain unspent. Stop on any pin drift, ordinal reuse, unknown output, exhausted capacity, unauthorized effect or cleanup ambiguity. Independent outcome review must decide actual F06 state; no product or live governance claim follows. Core pinned `5e31218cb0942839d075a324f8696e84b004d7ee`; original gate, toolchain and image pins remain those of the committed predecessor.
 
 ## Gate-To-Role Closeability Contract
 
@@ -95,17 +93,19 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
       "decision": "Admit only F06 after exact source, action, F01/F03 repair criteria and accepted F05 integration review."
     }
   },
-  "phase": "REVIEW",
+  "phase": "DISPATCH",
   "action": {
-    "kind": "REVIEW",
+    "kind": "VERIFY",
     "selected": [
       "F06"
     ],
-    "owner": "Independent R169 R2 REVIEWER",
-    "output": "docs/reviews/R169_F06_ATTEMPT_02_UNMET_2026-12-04.md",
-    "budgetMinutes": 15,
-    "stop": "Stop on receipt, source, scope or causal evidence mismatch.",
-    "next": "Independently review causal assessment and a bounded recovery action before dependent effects."
+    "owner": "Assigned R169 backend and frontend IMPLEMENTATION_WORKERs",
+    "output": "docs/reviews/R169_F06_RESUME_WORKER_RETURN_2026-12-04.md",
+    "budgetMinutes": 40,
+    "stop": "Stop on source/binary/packet drift, unknown output, unauthorized effect, exhausted cap or cleanup ambiguity.",
+    "next": "Independent review of the resumed UI, typecheck and native evidence.",
+    "question": "Can the pinned R169 candidate complete the reviewed local UI, typecheck and native evidence after correcting only the launcher path?",
+    "sourceBoundary": "Previously compiled three binaries and exact 455 source inputs, guarded local UI, one fresh isolated MySQL fixture and original scoped SMTP matrix."
   },
   "rows": [
     {
@@ -252,11 +252,11 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   ],
   "supportingWork": [],
   "conclusions": {
-    "tranche": "BLOCKED",
-    "trancheSummary": "R169 attempt 2 is UNMET pending independently reviewed causal assessment.",
+    "tranche": "PENDING",
+    "trancheSummary": "Resumed diagnostic awaits independent release and outcome review.",
     "trancheEvidence": [],
-    "product": "BLOCKED",
-    "productSummary": "F03 and F06 remain blocked; F07 remains separately open.",
+    "product": "PENDING",
+    "productSummary": "F03 and F06 remain held pending separately reviewed results; F07 remains open.",
     "acceptance": [],
     "owner": "Root ORCHESTRATOR"
   }
@@ -269,4 +269,4 @@ Initial attempt 1 receipt `docs/reviews/probes/r169_f06_20261204/worker_attempt_
 
 ## Attempt 2 blocked disposition
 
-Attempt 2 corrected compile passed, then the UI launcher failed before a report; exact receipt and causal facts are retained in `docs/reviews/R169_F06_ATTEMPT_02_UNMET_2026-12-04.md`. No typecheck, DB or SMTP effect began. This blocked packet grants no further implementation or runtime. A separately reviewed causal assessment and action are required.
+Attempt 2 corrected compile passed, then the UI launcher failed before a report; exact receipt and causal facts are retained in `docs/reviews/R169_F06_ATTEMPT_02_UNMET_2026-12-04.md`. No typecheck, DB or SMTP effect began. The committed blocked predecessor granted no further implementation or runtime. This successor remains subject to the separately reviewed causal assessment, exact activation and Root release.
