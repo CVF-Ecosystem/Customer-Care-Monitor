@@ -235,19 +235,26 @@ func TestF06OutputScheduleRoutesAndReadback(t *testing.T) {
 	t.Run("legacy_invalid_schedule_visible", func(t *testing.T) {
 		f := newF06API(t)
 		job := f.create("scheduled", "", instant, 9)
-		f06APICheck(t, db.DB.Model(&job).Update("output_at", nil).Error == nil, "SETUP")
+		f06APICheck(t, job.OutputAt != nil && job.OutputAtUTCMS != nil, "SETUP")
+		cleared := db.DB.Model(&models.Job{}).Where("tenant_id = ? AND id = ?", f.tenantID, job.ID).
+			Updates(map[string]any{"output_at": nil, "output_at_utc_ms": nil})
+		f06APICheck(t, cleared.Error == nil && cleared.RowsAffected == 1, "SETUP")
 		job = f.job(job.ID)
+		f06APICheck(t, job.OutputSchedule == "scheduled" && job.OutputAt == nil && job.OutputAtUTCMS == nil &&
+			job.EffectiveOutputAt() == nil, "SETUP")
 		run := f.scheduledRun(job, time.Date(2026, 11, 27, 6, 0, 0, 0, time.UTC))
 		f.update(job, map[string]any{"description": "legacy unaffected"}, http.StatusOK)
 		stored := f.job(job.ID)
-		f06APICheck(t, stored.OutputSchedule == "scheduled" && stored.OutputAt == nil, "PERSISTENCE")
+		f06APICheck(t, stored.OutputSchedule == "scheduled" && stored.OutputAt == nil && stored.OutputAtUTCMS == nil &&
+			stored.EffectiveOutputAt() == nil, "PERSISTENCE")
 		res := f.request(http.MethodGet, f.jobs()+"/"+job.ID+"/runs", f.ownerID, nil, "")
 		var rows []struct {
 			ID       string                         `json:"id"`
 			Delivery notifications.RunDeliveryState `json:"delivery"`
 		}
 		f06APICheck(t, res.Code == http.StatusOK && json.Unmarshal(res.Body.Bytes(), &rows) == nil && len(rows) == 1 && rows[0].ID == run.ID &&
-			rows[0].Delivery.State == notifications.DeliveryStateHeld && rows[0].Delivery.DueAt == nil && rows[0].Delivery.Reason != "" &&
+			rows[0].Delivery.State == notifications.DeliveryStateHeld && rows[0].Delivery.DueAt == nil &&
+			rows[0].Delivery.Reason == notifications.DeliveryReason("invalid_output_schedule") &&
 			!strings.Contains(res.Body.String(), "manifest_hash") && !strings.Contains(res.Body.String(), "output_key") && !strings.Contains(res.Body.String(), "smtp_pass"), "PROJECTION")
 	})
 	if !t.Failed() {

@@ -4,11 +4,11 @@ Status: ACTIVE
 
 ## Current State
 
-- Current mode: BUILD
-- Active phase: BUILD
-- Active role: Root ORCHESTRATOR / WORK_ORDER_AUTHOR; independent R169 R2 REVIEWER
+- Current mode: REVIEW
+- Active phase: REVIEW
+- Active role: Root ORCHESTRATOR / SESSION_SYNC_STEWARD; independent R169 R2 REVIEWER
 - Active tranche: CCMAI-RUNTIME-169
-- Next allowed move: CCMAI-RUNTIME-169 BUILD: independently bind the focused legacy fixture and durable UI action, then Root may release source-only repair.
+- Next allowed move: CCMAI-RUNTIME-169 REVIEW_PENDING: independently review focused native and durable UI evidence, then prepare scoped material commit.
 - Parked operator checkpoint: OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS
 
 ## Transition acknowledgment
@@ -50,3 +50,8 @@ Root releases the independently scoped offline UI arm after terminal native rece
 Final repair native receipt f20d48d5 retained: notifications 40/40, engine 21/21; API legacy case failed. UI owner exited without receipt; Vitest spent, typecheck usage UNKNOWN. Independent source assessment preserves actual composite operand UNKNOWN. F06 remains BLOCKED; next focused native and durable UI continuations require separate reviewed action.
 
 WORK_ORDER_AUTHOR rehydrated blocked material a4ccc51a50042e0bc72fab38ec88c2734035e12e with eight history entries. Exact successor action proposes one legacy API fixture path and separate focused native/UI arms; no source or runtime before independent binding and Root release. Prior UI owner outcome remains UNKNOWN.
+Root rehydrated and releases the single legacy invalid fixture correction at 0294d1f224ef3f7bf9dde241c3621a574e358e30 after doctor 29/29, independent action review and trusted replay. Native/UI arms await independent frozen review.
+Root releases the focused native API recheck against independently accepted c8b04480066f86a5cc986d13ca6f392cac07a153d5d6dca962217c2cfcf4cfda at 0294d1f224ef3f7bf9dde241c3621a574e358e30.
+Root separately releases durable offline UI after completed native recheck, exact frontend/tool custody and prelaunch owner-process census. Outer owner watchdog limited to 420s; hold any subsequent phase or acceptance if ownership is uncertain.
+
+Root reports focused native parent/child passed and durable UI 22/22 with typecheck passed; exact receipts and owner census await independent outcome review. Prior failures and unknown lost owner remain retained.

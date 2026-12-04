@@ -1,0 +1,19 @@
+{
+  "owner": "41a2638a8a174590b8a68b33e5adf904",
+  "head": "0294d1f224ef3f7bf9dde241c3621a574e358e30",
+  "launcherPid": 31676,
+  "wrapperPid": 31676,
+  "startedUtc": "2026-12-04T08:49:08.8012132Z",
+  "endCensusUtc": "2026-12-04T08:50:29.0647487Z",
+  "priorMatchingProcessCount": 0,
+  "postMatchingProcessCount": 0,
+  "phasePids": [
+    26280,
+    13996
+  ],
+  "jobProcessCountsZero": [
+    true,
+    true
+  ],
+  "receiptSha256": "2bd76659a1f98a9c43eab964b6de0f9e87fdea7728e76ac78cfc540ad43cb4d9"
+}

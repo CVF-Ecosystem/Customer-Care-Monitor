@@ -1,0 +1,196 @@
+{
+  "externalRequestsAuthorized": 0,
+  "finishedUtc": "2026-12-04T08:50:14.338681+00:00",
+  "frontend": [
+    {
+      "argv": [
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--reporter=json",
+        "--retry=0",
+        "--pool=threads",
+        "--maxWorkers=1",
+        "--no-file-parallelism",
+        "--no-cache",
+        "src/__tests__/job-output-schedule.spec.ts",
+        "src/__tests__/job-outputs.spec.ts",
+        "src/__tests__/jobs-screens.spec.ts"
+      ],
+      "completeNamedFailure": false,
+      "deniedNetworkAttempt": false,
+      "diagnostics": [],
+      "exact": true,
+      "exit": 0,
+      "guardDenials": [],
+      "inMemoryLocalhostLookups": {
+        "DEFAULT": 2,
+        "VERBATIM": 2
+      },
+      "knownCaseResults": [
+        [
+          "src/__tests__/job-output-schedule.spec.ts",
+          "create_one_time_workspace_zone",
+          "passed"
+        ],
+        [
+          "src/__tests__/job-output-schedule.spec.ts",
+          "edit_reload_one_time",
+          "passed"
+        ],
+        [
+          "src/__tests__/job-output-schedule.spec.ts",
+          "midnight_and_custom_cron_preserved",
+          "passed"
+        ],
+        [
+          "src/__tests__/job-output-schedule.spec.ts",
+          "dst_gap_and_overlap_rejected",
+          "passed"
+        ],
+        [
+          "src/__tests__/job-output-schedule.spec.ts",
+          "all_modes_canonical_fields",
+          "passed"
+        ],
+        [
+          "src/__tests__/job-output-schedule.spec.ts",
+          "timezone_unavailable_no_guess",
+          "passed"
+        ],
+        [
+          "src/__tests__/job-output-schedule.spec.ts",
+          "analysis_fields_unchanged",
+          "passed"
+        ],
+        [
+          "src/__tests__/job-output-schedule.spec.ts",
+          "stale_f01_output_version_still_conflicts",
+          "passed"
+        ],
+        [
+          "src/__tests__/job-outputs.spec.ts",
+          "loads saved outputs without filling credential fields and retains IDs while editing",
+          "passed"
+        ],
+        [
+          "src/__tests__/job-outputs.spec.ts",
+          "shows saved credentials without claiming a saved email was tested",
+          "passed"
+        ],
+        [
+          "src/__tests__/job-outputs.spec.ts",
+          "clears the conflict after retry and saves changes against the refreshed version",
+          "passed"
+        ],
+        [
+          "src/__tests__/job-outputs.spec.ts",
+          "normalizes SMTP port and permits an unauthenticated new email output",
+          "passed"
+        ],
+        [
+          "src/__tests__/job-outputs.spec.ts",
+          "ignores a delayed send result when the target has changed",
+          "passed"
+        ],
+        [
+          "src/__tests__/job-outputs.spec.ts",
+          "omits outputs when saving other fields and sends IDs and version for an output change",
+          "passed"
+        ],
+        [
+          "src/__tests__/jobs-screens.spec.ts",
+          "reads the three CronPicker shapes and never guesses others",
+          "passed"
+        ],
+        [
+          "src/__tests__/jobs-screens.spec.ts",
+          "counts channels, unknown when malformed (never 0)",
+          "passed"
+        ],
+        [
+          "src/__tests__/jobs-screens.spec.ts",
+          "list shows type, schedule in words, channel count, Vietnamese run labels and dd/mm/yyyy (UX-12/13/14)",
+          "passed"
+        ],
+        [
+          "src/__tests__/jobs-screens.spec.ts",
+          "delete asks first, names the cascade, and only deletes on confirm",
+          "passed"
+        ],
+        [
+          "src/__tests__/jobs-screens.spec.ts",
+          "list load error shows an alert and retries",
+          "passed"
+        ],
+        [
+          "src/__tests__/jobs-screens.spec.ts",
+          "edit: a failed load shows no form and no Save, so defaults can never overwrite the job",
+          "passed"
+        ],
+        [
+          "src/__tests__/jobs-screens.spec.ts",
+          "email output explains the missing test support and keeps the gate closed",
+          "passed"
+        ],
+        [
+          "src/__tests__/jobs-screens.spec.ts",
+          "create: the disabled Next says why, and revisiting the output step keeps an untested output untested",
+          "passed"
+        ]
+      ],
+      "ordinaryExit": true,
+      "ownedProcessesAbsent": true,
+      "pass": true,
+      "phase": "vitest",
+      "pid": 26280,
+      "seconds": 9.64,
+      "startedUtc": "2026-12-04T08:49:14.903078+00:00",
+      "status": "TERMINAL",
+      "stderrSha256": "2597c3284b92070470dfdd6e47e1fef00d0d5de1588fe5ff8d0d7416f0457a8c",
+      "stdoutSha256": "7feb9583472cf22f990475abe995eb2c3d812c8dbc1c8cd4ede7b9b3235f210c",
+      "timedOut": false,
+      "unclassifiedGuardMarkers": 0,
+      "unexpectedEntries": 0
+    },
+    {
+      "argv": [
+        "node_modules/vue-tsc/bin/vue-tsc.js",
+        "--noEmit",
+        "-p",
+        "tsconfig.app.json"
+      ],
+      "deniedNetworkAttempt": false,
+      "diagnostics": [],
+      "exact": true,
+      "exit": 0,
+      "guardDenials": [],
+      "inMemoryLocalhostLookups": {},
+      "ordinaryExit": true,
+      "ownedProcessesAbsent": true,
+      "pass": true,
+      "phase": "typecheck",
+      "pid": 13996,
+      "seconds": 42.937,
+      "startedUtc": "2026-12-04T08:49:27.992360+00:00",
+      "status": "TERMINAL",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timedOut": false,
+      "unclassifiedGuardMarkers": 0
+    }
+  ],
+  "frontendFilesMatched": 153,
+  "frontendToolsSha256": "ed0fd1cddaf49e7cdacacd69690f3bf9317216e190941d885ba41aae89746c4d",
+  "guardSha256": "cf44fc06266d8656a5f543b7cf04ab28ca274452bbc0f6ca730245227e1153b0",
+  "harnessSha256": "b39c1c12b098fc708c029b620c948379351bb47d0dc9dc87f07f5791136c867c",
+  "head": "0294d1f224ef3f7bf9dde241c3621a574e358e30",
+  "nativeReceiptSha256": "f20d48d5e99409b01cec865875b9db9a3ac638824972f6ec42e6a67548bccd0d",
+  "owner": "41a2638a8a174590b8a68b33e5adf904",
+  "packetSha256": "051471768f20646e9c75e71274080a1933e44e061a98a5f1f6dc6ee363023bff",
+  "parentPid": 31676,
+  "pass": true,
+  "postPinsMatch": true,
+  "retainedSourceSha256": "016e4148283c6b228d5fbaad86b9f81f47626cff0eb65f42a108c74ae5ba8970",
+  "scope": "F06_DURABLE_OFFLINE_UI",
+  "startedUtc": "2026-12-04T08:49:14.903078+00:00"
+}

@@ -1,6 +1,6 @@
 # R169 F06 legacy fixture and durable UI continuation
 
-Status: ACTIVE
+Status: COMPLETE_PENDING_REVIEW
 Tranche: CCMAI-RUNTIME-169
 Risk: R2
 Worker: Assigned R169 legacy fixture REPAIR_WORKER

@@ -2,15 +2,15 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-169", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "REVIEW", "activePhase": "REVIEW", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-169", "parked": true} -->
 
 ## Current R169 final fixture repair — 2026-12-04
 
-- Current mode: BUILD
-- Active phase: BUILD
+- Current mode: REVIEW
+- Active phase: REVIEW
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md
 
-CCMAI-RUNTIME-169 BUILD: independently bind the focused legacy fixture and durable UI action, then Root may release source-only repair.
+CCMAI-RUNTIME-169 REVIEW_PENDING: independently review focused native and durable UI evidence, then prepare scoped material commit.
 
 ## Current R170 F07 — 2026-12-04
 
@@ -30,8 +30,8 @@ CCMAI-RUNTIME-172 FREEZE: preserve scoped UTC target result and held R169 delive
 
 ## Current R169 verification — 2026-12-04
 
-- Current mode: BUILD
-- Active phase: BUILD
+- Current mode: REVIEW
+- Active phase: REVIEW
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md
 
 CCMAI-RUNTIME-169 CHANGES_REQUIRED: retain scoped native failures and unrun UI; prepare separately approved R172 UTC target repair.
@@ -46,8 +46,8 @@ CCMAI-RUNTIME-173 FREEZE: preserve scoped F03 result and prior history; address 
 
 ## Current R169 F06 — 2026-12-04
 
-- Current mode: BUILD
-- Active phase: BUILD
+- Current mode: REVIEW
+- Active phase: REVIEW
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md
 
 CCMAI-RUNTIME-169 CHANGES_REQUIRED: retain guarded diagnostic failure and F06 hold; prepare separately approved R173 F03 repair.
@@ -361,11 +361,11 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: BUILD
-- Active phase: BUILD
+- Current mode: REVIEW
+- Active phase: REVIEW
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md
 
-CCMAI-RUNTIME-169 BUILD: independently bind the focused legacy fixture and durable UI action, then Root may release source-only repair.
+CCMAI-RUNTIME-169 REVIEW_PENDING: independently review focused native and durable UI evidence, then prepare scoped material commit.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 

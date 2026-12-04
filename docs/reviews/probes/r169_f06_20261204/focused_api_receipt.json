@@ -1,0 +1,207 @@
+{
+  "authorizedExternalRequests": 0,
+  "baselineCommit": "a4ccc51a50042e0bc72fab38ec88c2734035e12e",
+  "baselineSourceSha256": "016e4148283c6b228d5fbaad86b9f81f47626cff0eb65f42a108c74ae5ba8970",
+  "binaries": {
+    "api.test": "5beb9ba4e0c32d50ab3cfc50ae564fafe9c5d182ec46a0493d2ef60fae4e379e"
+  },
+  "cleanup": [
+    {
+      "absent": true,
+      "kind": "container",
+      "name": "ccma-r169-f06-api-bb01c81b3c4e-api",
+      "removed": true
+    },
+    {
+      "absent": true,
+      "kind": "container",
+      "name": "ccma-r169-f06-api-bb01c81b3c4e-db",
+      "removed": true
+    },
+    {
+      "absent": true,
+      "kind": "network",
+      "name": "ccma-r169-f06-api-bb01c81b3c4e-net",
+      "removed": true
+    }
+  ],
+  "compile": [
+    {
+      "argv": [
+        "pinned_go",
+        "test",
+        "-mod=readonly",
+        "-c",
+        "-o",
+        "<owned-bin>/api.test",
+        "./api"
+      ],
+      "diagnostics": [],
+      "exit": 0,
+      "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 4.297,
+      "timedOut": false
+    }
+  ],
+  "databaseRunArgv": [
+    "run",
+    "--detach",
+    "--name",
+    "ccma-r169-f06-api-bb01c81b3c4e-db",
+    "--label",
+    "cvf.r169.f06-owner=bb01c81b3c4e43e2b677b81809ee89b4",
+    "--network",
+    "ccma-r169-f06-api-bb01c81b3c4e-net",
+    "--pull",
+    "never",
+    "--tmpfs",
+    "/var/lib/mysql",
+    "--env",
+    "MYSQL_ROOT_PASSWORD",
+    "--env",
+    "MYSQL_PASSWORD",
+    "--env",
+    "MYSQL_USER",
+    "--env",
+    "MYSQL_DATABASE",
+    "mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+    "--skip-log-bin"
+  ],
+  "dispatchCommit": "0294d1f224ef3f7bf9dde241c3621a574e358e30",
+  "finishedUtc": "2026-12-04T08:49:02.134651+00:00",
+  "fixture": {
+    "databaseId": "ed52fe46944d66ef5b1f4bc4c1a39d7e37bb4ea669ff28c97e3f566dc2ddfce3",
+    "imageId": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+    "internal": true,
+    "networkId": "f2a0462fab16fb7ff0820b4abee539b9edb1734d305827cc1cb2b9bc2e40c069",
+    "publishedPorts": 0,
+    "tmpfs": "/var/lib/mysql"
+  },
+  "fixtureStarts": 1,
+  "harnessSha256": "358c2adeaba32bebfa7c5fdb292b6af2bf75c1bc81cea37c83cbca939a5fc5cb",
+  "localDocker": {
+    "context": "desktop-linux",
+    "endpoint": "npipe:////./pipe/dockerDesktopLinuxEngine",
+    "overridesUnset": true
+  },
+  "matrixSha256": "0b4266a5276360604b5828fc3db4ada02736319cef978872ef74a379dbfe9250",
+  "nativeSeconds": 13.828,
+  "networkCreateArgv": [
+    "network",
+    "create",
+    "--driver",
+    "bridge",
+    "--internal",
+    "--label",
+    "cvf.r169.f06-owner=bb01c81b3c4e43e2b677b81809ee89b4",
+    "ccma-r169-f06-api-bb01c81b3c4e-net"
+  ],
+  "offlineBuildEnvironment": {
+    "CGO_ENABLED": "0",
+    "GOARCH": "amd64",
+    "GOAUTH": "off",
+    "GOENV": "off",
+    "GOFLAGS": "",
+    "GONOPROXY": "none",
+    "GOOS": "linux",
+    "GOPRIVATE": "",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOTOOLCHAIN": "local",
+    "GOVCS": "*:off",
+    "GOWORK": "off",
+    "TEST_TELEMETRY_DIR": "<owned-attempt>/telemetry"
+  },
+  "ownedResidualsAbsent": true,
+  "owner": "bb01c81b3c4e43e2b677b81809ee89b4",
+  "packetSha256": "051471768f20646e9c75e71274080a1933e44e061a98a5f1f6dc6ee363023bff",
+  "pass": true,
+  "postPinsMatch": true,
+  "priorNativeReceiptSha256": "f20d48d5e99409b01cec865875b9db9a3ac638824972f6ec42e6a67548bccd0d",
+  "protectedAfterSha256": "a60afb8565b5737d81a86045a21398484893b8c84065e632f4e73f6a46be290e",
+  "protectedBeforeSha256": "a60afb8565b5737d81a86045a21398484893b8c84065e632f4e73f6a46be290e",
+  "protectedUnchanged": true,
+  "readinessAttempts": 9,
+  "runs": [
+    {
+      "cleanExit": true,
+      "containerExit": 0,
+      "createArgv": [
+        "create",
+        "--name",
+        "ccma-r169-f06-api-bb01c81b3c4e-api",
+        "--label",
+        "cvf.r169.f06-owner=bb01c81b3c4e43e2b677b81809ee89b4",
+        "--network",
+        "container:ed52fe46944d66ef5b1f4bc4c1a39d7e37bb4ea669ff28c97e3f566dc2ddfce3",
+        "--pull",
+        "never",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges:true",
+        "--user",
+        "65532:65532",
+        "--workdir",
+        "/tmp",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,noexec,mode=1777,size=192m",
+        "--mount",
+        "type=bind,source=<owned-bin>,target=/tests,readonly",
+        "--env",
+        "TEST_DB_DSN",
+        "--entrypoint",
+        "/tests/api.test",
+        "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "-test.run=^TestF06OutputScheduleRoutesAndReadback$/^legacy_invalid_schedule_visible$",
+        "-test.v",
+        "-test.count=1",
+        "-test.parallel=1",
+        "-test.timeout=85s"
+      ],
+      "diagnostics": [],
+      "exact": true,
+      "exit": 0,
+      "expectedCases": [
+        "TestF06OutputScheduleRoutesAndReadback",
+        "TestF06OutputScheduleRoutesAndReadback/legacy_invalid_schedule_visible"
+      ],
+      "expectedTransportMarkersAbsent": true,
+      "failedOrSkippedCases": [],
+      "failureCount": 0,
+      "identity": {
+        "binaryMountReadOnly": true,
+        "id": "c2b12148312a0454398e3196fe8c8cd6c7f79e9b2ad07ada644f5f5661f38d2c",
+        "imageId": "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "networkMode": "container:ed52fe46944d66ef5b1f4bc4c1a39d7e37bb4ea669ff28c97e3f566dc2ddfce3",
+        "nonRoot": true,
+        "readonlyRoot": true
+      },
+      "outputSha256": "de05421ea1984eca9d426c9f8e8aa3805c1fb6d04b3a33729d40a0169e2b7ed1",
+      "package": "api",
+      "parentWitnessMarkers": [
+        "jobs_writer_reads_workspace_zone",
+        "saved_tuple_validation_and_privacy"
+      ],
+      "pass": true,
+      "passedCases": [
+        "TestF06OutputScheduleRoutesAndReadback",
+        "TestF06OutputScheduleRoutesAndReadback/legacy_invalid_schedule_visible"
+      ],
+      "seconds": 1.047,
+      "skipCount": 0,
+      "stderrSha256": "1cb39cb85c8e0b8b2a62b8e54c8d52aae02a6d1819a6288aacfd5a4452dfdba8",
+      "stdoutSha256": "653d8d58000e2363aefe58a10d0e26069be810ca70675a34ee24f6a607494bb5",
+      "timedOut": false,
+      "unexpectedTestCount": 0
+    }
+  ],
+  "scope": "F06_API_ONLY_RECHECK",
+  "seedSha256": "c7de10a64bd4f3ae4ee73944037c8755b3279b3e76600ff182859f2c2744e65a",
+  "sourceFileCount": 457,
+  "sourcePinsSha256": "c8b04480066f86a5cc986d13ca6f392cac07a153d5d6dca962217c2cfcf4cfda",
+  "specSha256": "a82ffa02fc0276447cf97a48c97ebe6f51a2e19cadb249d3ce495124bd538b1e",
+  "startedUtc": "2026-12-04T08:48:42.352490+00:00",
+  "tranche": "CCMAI-RUNTIME-169"
+}

@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
+    "sha256": "32e67d4306fc1efb691073ed605e89c3bf599bf3a3197bd10c23f08170774ba1",
+    "criteria": [
+      "F06"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-169.json",
+  "decision": "ACCEPTED",
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-COV-01",
+  "observedInvocation": {
+    "path": "docs/reviews/probes/r169_f06_20261204/legacy_ui_review_pre_activation_receipt.txt",
+    "sha256": "1368971479c876fa14a0b90876e4895fa22f28c7db6698422de25af0579c5377"
+  },
+  "observedOutcome": "PASS"
+}

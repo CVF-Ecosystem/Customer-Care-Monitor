@@ -79,7 +79,7 @@
     "output": "docs/reviews/R169_F06_LEGACY_UI_WORKER_RETURN_2026-12-04.md",
     "packet": {
       "path": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
-      "sha256": "20104ccbe569dada8629ad95d8e1e31991271a5f9ecb9d834e401a9c0e4e6b23"
+      "sha256": "0a99c41452b02127c490402458526acec38518c45aec9c8e89a0db9b38b937a2"
     }
   },
   "review": {
@@ -87,8 +87,8 @@
     "decision": "ACCEPTED",
     "evidence": [
       {
-        "path": "docs/reviews/R169_F06_LEGACY_UI_ACTIVE_INDEPENDENT_REVIEW_2026-12-04.md",
-        "sha256": "b56119be106aaa82bbbf9e01dab83c39e98e127911630289bfb4db705ca0014a"
+        "path": "docs/reviews/R169_F06_LEGACY_UI_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+        "sha256": "ef8cc969487064f79f62d9b0e6bfbb5077f8d229d393a19d757ae1bada24d6e8"
       }
     ]
   }

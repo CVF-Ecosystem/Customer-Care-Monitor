@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
+    "sha256": "32e67d4306fc1efb691073ed605e89c3bf599bf3a3197bd10c23f08170774ba1",
+    "criteria": [
+      "F06"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-169.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "Independent of R169 fixture and launcher workers. Reviewed owned focused API/guarded UI outcomes, status-only action and exact audit evidence rebind. No reviewer runtime effect.",
+  "evidence": {
+    "path": "docs/reviews/R169_F06_LEGACY_UI_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+    "sha256": "ef8cc969487064f79f62d9b0e6bfbb5077f8d229d393a19d757ae1bada24d6e8"
+  }
+}
