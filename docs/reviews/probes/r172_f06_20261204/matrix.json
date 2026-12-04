@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "ccma.r172.absoluteOutputTargetMatrix@1.0.0",
+  "test": "TestR172AbsoluteOutputTargetAcrossMySQLLocations",
+  "cases": {
+    "new_target_survives_driver_location": 2,
+    "legacy_nil_keeps_current_fallback": 2
+  },
+  "caseColumn": "checkedDriverLocations",
+  "witnesses": [
+    "epoch_survives_driver_location",
+    "distinct_overlap_offsets",
+    "public_views_and_due_utc",
+    "rejected_edit_and_mode_clear",
+    "legacy_nil_preserved",
+    "legacy_explicit_write_promotes"
+  ],
+  "diagnosticCodes": [
+    "SETUP",
+    "SCHEDULE_FIELDS",
+    "EPOCH_STORAGE",
+    "LEGACY_FALLBACK",
+    "PROJECTION",
+    "DUE",
+    "OTHER_ASSERTION"
+  ],
+  "limits": {
+    "compileSeconds": 180,
+    "nativeSeconds": 600,
+    "cleanupReserveSeconds": 240,
+    "dbReadinessSeconds": 60,
+    "apiRunnerSeconds": 90,
+    "httpListenerStarts": 0
+  }
+}

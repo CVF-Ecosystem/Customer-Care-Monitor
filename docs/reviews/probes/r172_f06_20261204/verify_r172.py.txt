@@ -1,0 +1,488 @@
+"""R172 absolute output target evidence runner. Execution requires independent ACTIVE review and Root release."""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path, PurePosixPath
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import uuid
+
+
+HERE = Path(__file__).resolve().parent
+RUNTIME = HERE.parent
+ROOT = HERE.parents[2]
+DELEGATE = RUNTIME / "r162-dec4-repair/verify_combined.py"
+DELEGATE_SHA = "f9a428aa6ae4ca845bdda3a62eb699cf4ca268e936072fe21e690a1e0ef93ce8"
+GO = RUNTIME / "toolchain/go/bin/go.exe"
+GO_SHA = "c2f0bc63168a96e854e6e5dd32493cc00a415ddcd4bf94580e302c103b23adfe"
+MATRIX = HERE / "matrix.json"
+SOURCE_PINS = HERE / "source_pins.json"
+OWNER_LABEL = "cvf.r172.f06-owner"
+SCHEMA = "r172f06"
+USER = "r172worker"
+MOUNT_TMP = "rw,nosuid,nodev,noexec,mode=1777,size=192m"
+RUNNER_USER = "65532:65532"
+SHA40 = re.compile(r"[a-f0-9]{40}")
+SHA64 = re.compile(r"[a-f0-9]{64}")
+RUN_LINE = re.compile(r"^=== RUN[ \t]+(Test[A-Za-z0-9_]+(?:/[^\r\n]+)?)$", re.MULTILINE)
+RESULT_LINE = re.compile(r"^[ \t]*--- (PASS|FAIL|SKIP): (Test[A-Za-z0-9_]+(?:/[^\r\n]+)?) \([0-9.]+s\)$", re.MULTILINE)
+CASE_LINE = re.compile(r"^R172-CASE ([a-z0-9_]+) ([0-9]{1,2})$", re.MULTILINE)
+LISTENER_LINE = re.compile(r"^R172-HTTP-LISTENERS ([0-9]{1,2})$", re.MULTILINE)
+WITNESS_LINE = re.compile(r"^R172-WITNESS ([a-z0-9_]+)$", re.MULTILINE)
+DIAGNOSTIC_LINE = re.compile(r"^R172-DIAG ([a-z0-9_]+) ([A-Z_]{1,36})$", re.MULTILINE)
+OUTPUT_MARKERS = {
+    "SYNTHETIC_SECRET": re.compile(r"R172Fixture9|R172FaultMarker"),
+    "BCRYPT_HASH": re.compile(r"[$]2[aby][$][0-9]{2}[$][./A-Za-z0-9]{53}"),
+    "JWT": re.compile(r"eyJ[A-Za-z0-9_-]{6,}[.]eyJ[A-Za-z0-9_-]{6,}[.][A-Za-z0-9_-]{16,}"),
+    "DB_DSN": re.compile(r"@tcp[(]"),
+}
+OUTPUTS = {"api.test"}
+BUILD_SYSTEM_ENV = {"SYSTEMROOT", "WINDIR", "COMSPEC", "SYSTEMDRIVE", "PATH", "PATHEXT", "TEMP", "TMP",
+                    "USERPROFILE", "LOCALAPPDATA", "APPDATA"}
+
+
+def sha(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def digest(blob: bytes) -> str:
+    return hashlib.sha256(blob).hexdigest()
+
+
+def load_json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def load_helpers():
+    if sha(DELEGATE) != DELEGATE_SHA:
+        raise RuntimeError("Reviewed R163 helpers changed")
+    spec = importlib.util.spec_from_file_location("reviewed_r163_helpers", DELEGATE)
+    if spec is None or spec.loader is None:
+        raise RuntimeError("Reviewed R163 helpers unavailable")
+    sys.dont_write_bytecode = True
+    previous = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(previous)
+    fixture = previous.load_fixture()
+    previous.OWNER_LABEL = fixture.OWNERSHIP = OWNER_LABEL
+    return previous, fixture
+
+
+def source_inventory(previous, fixture):
+    backend = ROOT / "backend"
+    paths = list(backend.rglob("*.go")) + [backend / "go.mod", backend / "go.sum"]
+    fixture.check(all(path.is_file() and not path.is_symlink()
+                      and path.resolve().is_relative_to(backend.resolve()) for path in paths),
+                  "Unsafe Go compiler input")
+    tracked = {path for path in previous.git("ls-files", "-z", "--cached", "--others", "--exclude-standard",
+                                            "--", "backend").split("\0")
+               if path.endswith(".go") or path in {"backend/go.mod", "backend/go.sum"}}
+    fixture.check(tracked == {path.relative_to(ROOT).as_posix() for path in paths},
+                  "Untracked ignored or missing Go compiler inputs")
+    return {path.relative_to(ROOT).as_posix(): sha(path) for path in paths}
+
+
+def release_artifact(fixture, value, directory):
+    rel = PurePosixPath(value)
+    where = PurePosixPath(directory)
+    path = ROOT.joinpath(*rel.parts)
+    fixture.check(rel.parent == where and re.fullmatch(r"[A-Za-z0-9_/-]+[.]md", value) is not None
+                  and not path.is_symlink() and path.resolve().is_relative_to(ROOT / directory),
+                  "Wrong release artifact path")
+    return path
+
+
+def release_inputs(previous, fixture, args):
+    fixture.check(Path.cwd().resolve() == ROOT and HERE.is_relative_to(RUNTIME), "Wrong project or verifier directory")
+    fixture.check(bool(SHA40.fullmatch(args.dispatch_commit)) and previous.git("rev-parse", "HEAD").strip() == args.dispatch_commit,
+                  "Dispatch commit drift")
+    fixture.check(args.tranche == "CCMAI-RUNTIME-172", "Unbound R172 tranche")
+    spec = release_artifact(fixture, args.spec_path, "docs/specs")
+    packet = release_artifact(fixture, args.packet_path, "docs/work_orders")
+    seed = ROOT / "CVF_SESSION/authority" / (args.tranche + ".json")
+    pins = {GO: GO_SHA, spec: args.spec_sha256, seed: args.seed_sha256, packet: args.packet_sha256,
+            MATRIX: args.matrix_sha256, HERE / "verify_r172.py": args.harness_sha256, SOURCE_PINS: args.source_sha256}
+    fixture.check(all(SHA64.fullmatch(want) and path.is_file() and not path.is_symlink() and sha(path) == want
+                      for path, want in pins.items()), "Release byte pin drift")
+    fixture.check(re.findall(r"^Status:.*$", packet.read_text(encoding="utf-8-sig"), re.MULTILINE) == ["Status: ACTIVE"],
+                  "Released R172 work order is not exact ACTIVE")
+    state = load_json(ROOT / "CVF_SESSION/ACTIVE_SESSION_STATE.json")
+    authority = load_json(seed)
+    fixture.check(state.get("currentMode") == "BUILD" and state.get("activePhase") == "BUILD"
+                  and state.get("activeTranche") == args.tranche and authority["trancheId"] == args.tranche
+                  and authority["workOrder"] == args.packet_path, "R172 BUILD authority or continuity is not active")
+    allowed = set(authority["workerAllowedPaths"])
+    changed = set(previous.git("diff", "--name-only", "--no-renames", "-z", "HEAD", "--", "backend").split("\0"))
+    changed.update(previous.git("ls-files", "--others", "--exclude-standard", "-z", "--", "backend").split("\0"))
+    changed.discard("")
+    fixture.check(changed <= allowed, "Backend changes exceed the R172 seed")
+    source = source_inventory(previous, fixture)
+    fixture.check(source == load_json(SOURCE_PINS), "Candidate source inventory drift")
+    fixture.check({"backend/api/job_output_absolute_target_test.go", "backend/api/handlers/jobs.go",
+                   "backend/db/models/job.go", "backend/notifications/job_outputs.go",
+                   "backend/notifications/delivery_manifest.go"} <= source.keys(), "Candidate fixture source is incomplete")
+    return source
+
+
+def verify_matrix(fixture, matrix):
+    limits = matrix["limits"]
+    fixture.check(matrix["schemaVersion"] == "ccma.r172.absoluteOutputTargetMatrix@1.0.0"
+                  and matrix["test"] == "TestR172AbsoluteOutputTargetAcrossMySQLLocations"
+                  and matrix["cases"] == {"new_target_survives_driver_location": 2, "legacy_nil_keeps_current_fallback": 2}
+                  and len(matrix["witnesses"]) == len(set(matrix["witnesses"])) == 6, "Wrong fixture matrix shape")
+    fixture.check(limits == {"compileSeconds": 180, "nativeSeconds": 600, "cleanupReserveSeconds": 240,
+                             "dbReadinessSeconds": 60, "apiRunnerSeconds": 90, "httpListenerStarts": 0},
+                  "Native budget drift")
+
+
+def safe_diagnostics(blob, source):
+    """Return only reviewed compile categories and pinned file coordinates."""
+    rows = []
+    diagnostic = re.compile(r"^(?:\./)?([A-Za-z0-9_./-]+\.go):(\d+):(\d+): (.{1,500})$")
+    package = re.compile(r"^# github\.com/CVF-Ecosystem/Customer-Care-Monitor/backend(?:/([A-Za-z0-9_/-]+))?(?: \[[^\r\n]{1,200}\])?$")
+    package_dir = ""
+    patterns = (
+        ("unused_import", r"imported and not used"),
+        ("unused_variable", r"declared and not used"),
+        ("undefined", r"^undefined:"),
+        ("redeclared", r"redeclared"),
+        ("syntax_error", r"syntax error"),
+        ("type_mismatch", r"cannot use|mismatched types|does not implement"),
+        ("signature_mismatch", r"not enough arguments|too many arguments|assignment mismatch"),
+    )
+    for raw in blob.decode("utf-8", errors="replace").splitlines():
+        context = package.fullmatch(raw)
+        if context:
+            package_dir = context[1] or ""
+        match = diagnostic.fullmatch(raw.replace("\\", "/"))
+        if match:
+            file = "backend/" + match[1]
+            if file not in source and package_dir and "/" not in match[1]:
+                file = f"backend/{package_dir}/{match[1]}"
+            if file not in source or ".." in PurePosixPath(file).parts:
+                continue
+            kind = next((label for label, pattern in patterns if re.search(pattern, match[4])), "other_source_error")
+            rows.append({"path": file, "line": int(match[2]), "column": int(match[3]), "category": kind})
+        elif any(hint in raw for hint in ("module lookup disabled", "module lookup disabled by GOPROXY",
+                                           "import lookup disabled by -mod=readonly", "missing go.sum entry")):
+            rows.append({"category": "offline_dependency_unavailable"})
+        if len(rows) == 20:
+            break
+    return rows
+
+
+def compile_binaries(fixture, output, source, duration, evidence):
+    binaries = output / "bin"
+    binaries.mkdir()
+    telemetry = output / "telemetry"
+    telemetry.mkdir()
+    (telemetry / "mode").write_text("off\n", encoding="ascii")
+    offline = {"GOPROXY": "off", "GOSUMDB": "off", "GOTOOLCHAIN": "local", "GOENV": "off", "GOWORK": "off",
+               "GOFLAGS": "", "GOPRIVATE": "", "GONOPROXY": "none", "GOAUTH": "off", "GOVCS": "*:off",
+               "GOOS": "linux", "GOARCH": "amd64", "CGO_ENABLED": "0", "TEST_TELEMETRY_DIR": str(telemetry)}
+    evidence["offlineBuildEnvironment"] = dict(offline, TEST_TELEMETRY_DIR="<owned-attempt>/telemetry")
+    env = {key: value for key, value in os.environ.items() if key.upper() in BUILD_SYSTEM_ENV}
+    env.update(offline)
+    argv = ["test", "-mod=readonly", "-c", "-o", str(binaries), "./api"]
+    shown = [arg if arg != str(binaries) else "<owned-bin>" for arg in argv]
+    record = {"argv": ["pinned_go", *shown], "exit": None, "timedOut": False}
+    evidence["compile"].append(record)
+    started = time.monotonic()
+    try:
+        result = subprocess.run([str(GO), *argv], cwd=ROOT / "backend", env=env,
+                                capture_output=True, timeout=duration, check=False)
+    except subprocess.TimeoutExpired as error:
+        combined = (error.stderr or b"") + (error.stdout or b"")
+        record.update(timedOut=True, seconds=round(time.monotonic() - started, 3), outputSha256=digest(combined),
+                      diagnostics=safe_diagnostics(combined, source))
+        raise
+    combined = result.stderr + result.stdout
+    record.update(exit=result.returncode, seconds=round(time.monotonic() - started, 3),
+                  outputSha256=digest(combined), diagnostics=safe_diagnostics(combined, source))
+    evidence["partialBinaryNames"] = sorted(path.name for path in binaries.iterdir() if path.name in OUTPUTS)
+    fixture.check(result.returncode == 0, "Offline compile returned nonzero")
+    fixture.check({path.name for path in binaries.iterdir()} == OUTPUTS
+                  and all(path.is_file() and not path.is_symlink() for path in binaries.iterdir()), "Unexpected compile output")
+    evidence["binaries"] = {path.name: sha(path) for path in binaries.iterdir()}
+    return binaries
+
+
+def wait_ready(fixture, database, duration):
+    command = ('exec env MYSQL_PWD="$MYSQL_PASSWORD" mysql --protocol=tcp --host=127.0.0.1 '
+               '--user=r172worker --database=r172f06 --batch --skip-column-names --execute="SELECT DATABASE(), VERSION()"')
+    deadline = time.monotonic() + duration
+    attempts = 0
+    while time.monotonic() < deadline:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            break
+        result = fixture.docker("exec", database, "sh", "-c", command, timeout=min(remaining, 5))
+        attempts += 1
+        if result.returncode == 0:
+            fixture.check(result.stdout.strip() == "r172f06\t8.0.46", "Unexpected MySQL schema or version")
+            return attempts
+        fixture.check(result.returncode == 1, "MySQL readiness probe failed to execute")
+        time.sleep(min(1, max(0, deadline - time.monotonic())))
+    raise fixture.VerifyError("Fresh isolated MySQL did not become ready")
+
+
+def protected_digest(fixture, owner):
+    items = {}
+    for kind in ("container", "network"):
+        own = {entry["ID"] for entry in fixture.listing(kind, f"label={OWNER_LABEL}={owner}")}
+        items[kind] = sorted((entry["ID"], entry.get("State", "")) for entry in fixture.listing(kind) if entry["ID"] not in own)
+    return digest(json.dumps(items, sort_keys=True).encode())
+
+
+def verify_runner(fixture, metadata, name, owner, identifier, database_id, binaries, argv, injected):
+    fixture.require_owned(metadata, "container", name, owner)
+    cfg, host = metadata["Config"], metadata["HostConfig"]
+    fixture.check(metadata["Id"] == identifier and metadata["Image"] == fixture.RUNNER
+                  and metadata["State"]["Status"] == "created" and not metadata["State"]["Running"],
+                  "Runner identity or state drift")
+    fixture.check(host["NetworkMode"] == "container:" + database_id and host["ReadonlyRootfs"]
+                  and not any(host.get(key) for key in ("PortBindings", "PublishAllPorts", "Privileged", "Devices", "ExtraHosts"))
+                  and {cap.upper() for cap in host.get("CapDrop", ())} == {"ALL"}
+                  and set(host.get("SecurityOpt", ())) == {"no-new-privileges:true"}
+                  and host["Tmpfs"] == {"/tmp": MOUNT_TMP}, "Runner isolation drift")
+    fixture.check(cfg["Entrypoint"] == [argv[0]] and cfg["Cmd"] == argv[1:] and cfg["User"] == RUNNER_USER
+                  and cfg["WorkingDir"] == "/tmp", "Runner entrypoint or user drift")
+    mounts = [mount for mount in metadata["Mounts"] if mount["Type"] != "tmpfs"]
+    fixture.check(len(mounts) == 1 and mounts[0]["Type"] == "bind" and not mounts[0]["RW"]
+                  and mounts[0]["Destination"] == "/tests"
+                  and mounts[0]["Source"].replace("\\", "/").casefold().endswith(
+                      f"/r172-f06-prepare/{binaries.parent.name}/bin".casefold()), "Runner binary mount drift")
+    env = dict(entry.split("=", 1) for entry in cfg["Env"])
+    fixture.check(all(env.get(key) == value for key, value in injected.items())
+                  and all(key in injected for key in env if key == "TEST_DB_DSN" or key.startswith("CCMAI_"))
+                  and not any(value for key, value in env.items() if key.casefold() in
+                              {"http_proxy", "https_proxy", "all_proxy", "ftp_proxy"}), "Runner fixture environment drift")
+    return {"id": identifier, "imageId": metadata["Image"], "networkMode": host["NetworkMode"],
+            "binaryMountReadOnly": True, "readonlyRoot": True, "nonRoot": True}
+
+
+def check_result(matrix, output, expected, source):
+    starts = RUN_LINE.findall(output)
+    results = RESULT_LINE.findall(output)
+    passed = [name for status, name in results if status == "PASS"]
+    failures = [name for status, name in results if status in {"FAIL", "SKIP"} and name in expected]
+    exact = (Counter(starts) == Counter(passed) == Counter(expected) and len(results) == len(expected)
+             and "PASS" in output.splitlines())
+    rows = [(name, int(count)) for name, count in CASE_LINE.findall(output)]
+    listeners = [int(count) for count in LISTENER_LINE.findall(output)]
+    witnesses = WITNESS_LINE.findall(output)
+    codes = DIAGNOSTIC_LINE.findall(output)
+    records = {"R172-CASE ": rows, "R172-HTTP-LISTENERS ": listeners, "R172-WITNESS ": witnesses, "R172-DIAG ": codes}
+    syntax = all(sum(line.startswith(prefix) for line in output.splitlines()) == len(entries)
+                 for prefix, entries in records.items())
+    effects_match = (Counter(rows) == Counter(matrix["cases"].items())
+                     and listeners == [matrix["limits"]["httpListenerStarts"]]
+                     and Counter(witnesses) == Counter(matrix["witnesses"]) and not codes)
+    safety = sorted(name for name, pattern in OUTPUT_MARKERS.items() if pattern.search(output))
+    diagnostics = [{"case": name, "category": code} for name, code in codes
+                   if name in matrix["cases"] and code in matrix["diagnosticCodes"]][:20]
+    package_files = {PurePosixPath(path).name: path for path in source
+                     if PurePosixPath(path).parent.as_posix() == "backend/api" and path.endswith("_test.go")}
+    current = None
+    for raw in output.splitlines():
+        started = RUN_LINE.fullmatch(raw)
+        if started:
+            current = started[1]
+        position = re.match(r"^[ \t]+([A-Za-z0-9_]+_test[.]go):([0-9]{1,6}):", raw)
+        if (position and current in failures and position[1] in package_files and len(diagnostics) < 20):
+            diagnostics.append({"test": current, "path": package_files[position[1]], "line": int(position[2]),
+                                "category": "TEST_ASSERTION_LOCATION"})
+    return {
+        "exact": exact, "effectsMatch": effects_match and syntax and not safety, "unsafeOutputCategories": safety, "passedCases": sorted(set(passed) & expected),
+        "failedOrSkippedCases": sorted(set(failures)), "diagnostics": diagnostics,
+        "unexpectedTestCount": sum(name not in expected for name in starts),
+        "failureCount": sum(status == "FAIL" for status, _ in results),
+        "skipCount": sum(status == "SKIP" for status, _ in results),
+        "caseEffects": [row for row in rows if row[0] in matrix["cases"]],
+        "httpListenerReports": listeners[:4], "witnesses": sorted(set(witnesses) & set(matrix["witnesses"])),
+    }
+
+
+def run_api(fixture, database_id, owner, name, binaries, matrix, env, evidence, created, source):
+    duration = matrix["limits"]["apiRunnerSeconds"]
+    top = {matrix["test"]}
+    subcases = [f"{matrix['test']}/{case}" for case in matrix["cases"]]
+    test_argv = ["/tests/api.test", "-test.run=^" + matrix["test"] + "$",
+                 "-test.v", "-test.count=1", "-test.parallel=1", f"-test.timeout={duration - 10}s"]
+    create = ["create", "--name", name, "--label", f"{OWNER_LABEL}={owner}", "--network", "container:" + database_id,
+              "--pull", "never", "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges:true",
+              "--user", RUNNER_USER, "--workdir", "/tmp", "--tmpfs", "/tmp:" + MOUNT_TMP,
+              "--mount", f"type=bind,source={binaries},target=/tests,readonly"]
+    for key in env:
+        create.extend(("--env", key))
+    create += ["--entrypoint", test_argv[0], fixture.RUNNER, *test_argv[1:]]
+    saved_create = [arg.replace(str(binaries), "<owned-bin>") for arg in create]
+    record = {"package": "api", "createArgv": saved_create, "expectedCases": sorted(top | set(subcases)),
+              "exit": None, "timedOut": False}
+    evidence["runs"].append(record)
+    identifier = fixture.checked_docker(*create, env=dict(os.environ, **env))
+    created[name] = identifier
+    record["identity"] = verify_runner(fixture, fixture.inspect("container", identifier), name, owner, identifier,
+                                       database_id, binaries, test_argv, env)
+    fixture.check(all(sha(binaries / file) == checksum for file, checksum in evidence["binaries"].items()),
+                  "Binary drift before runner start")
+    start = time.monotonic()
+    try:
+        run = fixture.docker("start", "--attach", identifier, timeout=duration)
+        record["exit"] = run.returncode
+        streams = (run.stdout, run.stderr)
+    except subprocess.TimeoutExpired as error:
+        record["timedOut"] = True
+        streams = (error.stdout, error.stderr)
+    stdout, stderr = (x if isinstance(x, bytes) else (x or "").encode("utf-8") for x in streams)
+    output = stdout.decode("utf-8", errors="replace") + "\n" + stderr.decode("utf-8", errors="replace")
+    record.update(seconds=round(time.monotonic() - start, 3), outputSha256=digest(stdout + stderr),
+                  stdoutSha256=digest(stdout), stderrSha256=digest(stderr),
+                  **check_result(matrix, output, top | set(subcases), source))
+    fixture.check(not record["timedOut"], "Native runner timed out")
+    state = fixture.inspect("container", identifier)["State"]
+    record["containerExit"] = state["ExitCode"]
+    record["pass"] = (record["exit"] == record["containerExit"] == 0 and record["exact"] and record["effectsMatch"]
+                      and state["Status"] == "exited" and not state["Running"] and not state["OOMKilled"])
+    fixture.check(record["pass"], "Native runner failed the exact R172 matrix")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--inventory", action="store_true", help="Read-only generator for reviewed source_pins.json")
+    parser.add_argument("--dispatch-commit")
+    parser.add_argument("--tranche")
+    parser.add_argument("--packet-path")
+    parser.add_argument("--packet-sha256")
+    parser.add_argument("--spec-path")
+    parser.add_argument("--spec-sha256")
+    parser.add_argument("--seed-sha256")
+    parser.add_argument("--harness-sha256")
+    parser.add_argument("--matrix-sha256")
+    parser.add_argument("--source-sha256")
+    parser.add_argument("--attempt", type=int)
+    args = parser.parse_args()
+    if not args.inventory and (not all((args.attempt, args.dispatch_commit, args.tranche, args.packet_path,
+                                         args.packet_sha256, args.spec_path, args.spec_sha256, args.seed_sha256,
+                                         args.harness_sha256, args.matrix_sha256, args.source_sha256))
+                               or not 1 <= args.attempt <= 99):
+        parser.error("Execution requires all release pins and an authorized unused attempt number")
+    previous, fixture = load_helpers()
+    if args.inventory:
+        fixture.check(Path.cwd().resolve() == ROOT, "Run inventory from the project root")
+        print(json.dumps(source_inventory(previous, fixture), sort_keys=True, indent=2))
+        return 0
+
+    start = None
+    binaries = None
+    protected = None
+    created = {}
+    owner = uuid.uuid4().hex
+    prefix = f"ccma-r172-f06-{owner[:12]}"
+    network, database = prefix + "-net", prefix + "-db"
+    api = prefix + "-api"
+    fixture.check(not list(HERE.glob(f"attempt-{args.attempt:02d}-*")), "Attempt ordinal already recorded")
+    output = HERE / f"attempt-{args.attempt:02d}-{owner}"
+    lock = HERE / f"ordinal-{args.attempt:02d}.lock"
+    source = release_inputs(previous, fixture, args)
+    matrix = load_json(MATRIX)
+    verify_matrix(fixture, matrix)
+    limits = matrix["limits"]
+    with lock.open("x", encoding="ascii") as reservation:
+        reservation.write(owner + "\n")
+    output.mkdir()
+    evidence = {
+        "attempt": args.attempt, "startedUtc": datetime.now(timezone.utc).isoformat(), "owner": owner,
+        "dispatchCommit": args.dispatch_commit, "packetSha256": args.packet_sha256, "specSha256": args.spec_sha256, "seedSha256": args.seed_sha256, "tranche": args.tranche,
+        "harnessSha256": args.harness_sha256, "matrixSha256": args.matrix_sha256, "sourcePinsSha256": args.source_sha256,
+        "compile": [], "runs": [], "cleanup": [], "fixtureStarts": 0, "authorizedExternalRequests": 0,
+    }
+    try:
+        evidence["sourceFileCount"] = len(source)
+        binaries = compile_binaries(fixture, output, source, limits["compileSeconds"], evidence)
+        fixture.check(release_inputs(previous, fixture, args) == source, "Postcompile source drift")
+        evidence["localDocker"] = fixture.verify_local_docker()
+        mysql = fixture.inspect("image", fixture.MYSQL)
+        runner = fixture.inspect("image", fixture.RUNNER)
+        fixture.check(mysql["Id"] == fixture.MYSQL.split("@")[1] and runner["Id"] == fixture.RUNNER
+                      and all(image["Os"] == "linux" and image["Architecture"] == "amd64" for image in (mysql, runner)),
+                      "Pinned Linux amd64 fixture images unavailable")
+        fixture.check("," not in str(binaries), "Unexpected comma in binary mount path")
+        fixture.check(network not in fixture.names("network") and not ({database, api} & fixture.names("container")),
+                      "Fresh fixture resource name collided")
+        protected = protected_digest(fixture, owner)
+        evidence["protectedBeforeSha256"] = protected
+        start = time.monotonic()
+        fixture.docker_deadline = start + limits["nativeSeconds"] - limits["cleanupReserveSeconds"]
+        evidence["fixtureStarts"] = 1
+        evidence["networkCreateArgv"] = ["network", "create", "--driver", "bridge", "--internal",
+                                         "--label", f"{OWNER_LABEL}={owner}", network]
+        created[network] = fixture.checked_docker(*evidence["networkCreateArgv"])
+        net = fixture.inspect("network", created[network])
+        fixture.require_owned(net, "network", network, owner)
+        fixture.check(net["Id"] == created[network] and net["Internal"] and net["Driver"] == "bridge"
+                      and not net.get("Containers"), "Fresh network isolation drift")
+        password = uuid.uuid4().hex
+        db_env = {"MYSQL_ROOT_PASSWORD": uuid.uuid4().hex, "MYSQL_PASSWORD": password,
+                  "MYSQL_USER": USER, "MYSQL_DATABASE": SCHEMA}
+        cmd = ["run", "--detach", "--name", database, "--label", f"{OWNER_LABEL}={owner}",
+               "--network", network, "--pull", "never", "--tmpfs", "/var/lib/mysql"]
+        for key in db_env:
+            cmd.extend(("--env", key))
+        cmd.extend((fixture.MYSQL, "--skip-log-bin"))
+        evidence["databaseRunArgv"] = cmd
+        created[database] = fixture.checked_docker(*cmd, env=dict(os.environ, **db_env))
+        ids = (created[network], created[database])
+        evidence["fixture"] = fixture.fixture_identity(network, database, owner, ids, mysql["Id"])
+        evidence["readinessAttempts"] = wait_ready(fixture, database, limits["dbReadinessSeconds"])
+        api_env = {"TEST_DB_DSN": f"{USER}:{password}@tcp(127.0.0.1:3306)/{SCHEMA}?charset=utf8mb4&parseTime=true&loc=UTC"}
+        fixture.fixture_identity(network, database, owner, ids, mysql["Id"])
+        run_api(fixture, ids[1], owner, api, binaries, matrix, api_env, evidence, created, source)
+        fixture.fixture_identity(network, database, owner, ids, mysql["Id"])
+    except fixture.VerifyError as error:
+        evidence["error"] = str(error)
+    except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt) as error:
+        evidence["errorType"] = type(error).__name__
+    finally:
+        if start is not None:
+            fixture.docker_deadline = start + limits["nativeSeconds"]
+            for kind, name in [("container", api), ("container", database), ("network", network)]:
+                evidence["cleanup"].append(fixture.cleanup(kind, name, owner, created.get(name)))
+            try:
+                evidence["ownedResidualsAbsent"] = not any(
+                    fixture.listing(kind, f"label={OWNER_LABEL}={owner}") for kind in ("container", "network"))
+                evidence["protectedAfterSha256"] = protected_digest(fixture, owner)
+                evidence["protectedUnchanged"] = protected == evidence["protectedAfterSha256"]
+            except (fixture.VerifyError, OSError, ValueError, KeyError, subprocess.SubprocessError):
+                evidence["ownedResidualsAbsent"] = False
+            evidence["nativeSeconds"] = round(time.monotonic() - start, 3)
+        if binaries is not None:
+            try:
+                evidence["postPinsMatch"] = release_inputs(previous, fixture, args) == source and all(
+                    sha(binaries / file) == checksum for file, checksum in evidence["binaries"].items())
+            except (fixture.VerifyError, OSError, ValueError, KeyError, subprocess.SubprocessError):
+                evidence["postPinsMatch"] = False
+        evidence["finishedUtc"] = datetime.now(timezone.utc).isoformat()
+        evidence["pass"] = ("error" not in evidence and "errorType" not in evidence
+                            and len(evidence["runs"]) == 1 and all(run.get("pass") for run in evidence["runs"])
+                            and evidence.get("postPinsMatch") is True and evidence.get("protectedUnchanged") is True
+                            and evidence.get("ownedResidualsAbsent") is True and len(evidence["cleanup"]) == 3
+                            and all(entry["absent"] for entry in evidence["cleanup"])
+                            and evidence.get("nativeSeconds", float("inf")) <= limits["nativeSeconds"])
+        path = output / "receipt.json"
+        path.write_text(json.dumps(evidence, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        print(f"R172 {'PASS' if evidence['pass'] else 'BLOCKED'} {path.relative_to(ROOT)}")
+    return 0 if evidence["pass"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

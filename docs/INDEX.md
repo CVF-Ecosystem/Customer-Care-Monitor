@@ -17,7 +17,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - Active session/phase/role state.: `CVF_SESSION/ACTIVE_SESSION_STATE.json`
 - Historical pre-message F02 evidence/FREEZE assessment; next-step recommendation superseded by the post-R032 assessment.: `docs/reviews/F02_REMAINING_EVIDENCE_AND_FREEZE_ASSESSMENT_2026-10-02.md`
 - Historical post-R032 assessment/proposal; owner delegates local closure decisions, now executed under R033; live remains OPEN.: `docs/reviews/F02_POST_R032_EVIDENCE_AND_LOCAL_FREEZE_PROPOSAL_2026-10-03.md`
-- Current R169 F06 verification handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md`
+- Current R172 F06 UTC target handoff.: `CVF_SESSION/handoffs/AGENT_HANDOFF_R172_F06_UTC_2026-12-04.md`
 - Downstream gate learning intake for CVF parent assessment and transfer; source evidence and deferred disposition.: `docs/reviews/learnings/CCMAI_TO_CVF_DOWNSTREAM_GATE_LEARNING_INTAKE_2026-10-01.md`
 - Owner-agreed shared finding/learning folder convention: immediate project learning and CVF parent intake.: `docs/reviews/learnings/README.md`
 - Shared learning: repair acknowledgment, continuity synchronization, mutation validity and evidence honesty; read before BUILD/REPAIR.: `docs/reviews/learnings/feedback_cvf_repair_workflow.md`
@@ -5544,6 +5544,11 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - R171 fixture failure causal assessment.: `docs/reviews/R171_F03_TEST_FIXTURE_CAUSAL_ASSESSMENT_2026-12-04.md`
 - R171 fixture-only authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-171.json`
 - R171 verification state.: `CVF_SESSION/tranches/CCMAI-RUNTIME-171.json`
+- R172 exact UTC target action.: `docs/work_orders/CCMAI_RUNTIME_172_F06_UTC_MILLIS.md`
+- Independent R172 SPEC and criteria review.: `docs/reviews/R172_F06_SPEC_SEED_AND_AFFECTED_CRITERIA_INDEPENDENT_REVIEW_2026-12-04.md`
+- R172 UTC target authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-172.json`
+- F06 absolute output target SPEC.: `docs/specs/CR7_F06_ABSOLUTE_OUTPUT_TARGET_2026-12-04.md`
+- R172 UTC target tranche state.: `CVF_SESSION/tranches/CCMAI-RUNTIME-172.json`
 - R173 exact F03 repair action.: `docs/work_orders/CCMAI_RUNTIME_173_F03_EXACT_SAVED_IDENTITY.md`
 - R173 exact saved identity causal assessment.: `docs/reviews/R173_F03_EXACT_SAVED_IDENTITY_CAUSAL_ASSESSMENT_2026-12-04.md`
 - R173 F03 repair authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-173.json`

@@ -7322,9 +7322,9 @@
     {
       "id": "continuity-initial-handoff",
       "family": "continuity",
-      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md",
+      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R172_F06_UTC_2026-12-04.md",
       "status": "ACTIVE",
-      "description": "Current R169 F06 verification handoff."
+      "description": "Current R172 F06 UTC target handoff."
     },
     {
       "id": "r060-work-order",
@@ -42850,6 +42850,41 @@
       "path": "docs/work_orders/CCMAI_RUNTIME_173_F03_EXACT_SAVED_IDENTITY.md",
       "status": "ACTIVE",
       "description": "R173 exact F03 repair action."
+    },
+    {
+      "id": "r172-seed-20261204",
+      "family": "continuity",
+      "path": "CVF_SESSION/authority/CCMAI-RUNTIME-172.json",
+      "status": "ACTIVE",
+      "description": "R172 UTC target authority."
+    },
+    {
+      "id": "r172-tranche-20261204",
+      "family": "continuity",
+      "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-172.json",
+      "status": "ACTIVE",
+      "description": "R172 UTC target tranche state."
+    },
+    {
+      "id": "r172-spec-20261204",
+      "family": "continuity",
+      "path": "docs/specs/CR7_F06_ABSOLUTE_OUTPUT_TARGET_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "F06 absolute output target SPEC."
+    },
+    {
+      "id": "r172-review-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R172_F06_SPEC_SEED_AND_AFFECTED_CRITERIA_INDEPENDENT_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent R172 SPEC and criteria review."
+    },
+    {
+      "id": "r172-action-20261204",
+      "family": "continuity",
+      "path": "docs/work_orders/CCMAI_RUNTIME_172_F06_UTC_MILLIS.md",
+      "status": "ACTIVE",
+      "description": "R172 exact UTC target action."
     }
   ]
 }
