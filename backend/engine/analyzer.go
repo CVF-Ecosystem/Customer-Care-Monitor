@@ -6,7 +6,6 @@ import (
 	"errors"
 	"fmt"
 	"log"
-	"strings"
 	"time"
 
 	"gorm.io/gorm/clause"
@@ -440,22 +439,14 @@ func (a *Analyzer) saveResults(runID string, snap *conversationSnapshot, jobType
 	count := 0
 	passed := false
 
-	// Strip markdown code fences (```json ... ```) that AI sometimes wraps around JSON
-	aiResponse = strings.TrimSpace(aiResponse)
-	if strings.HasPrefix(aiResponse, "```") {
-		// Remove opening fence (```json or ```)
-		if idx := strings.Index(aiResponse, "\n"); idx != -1 {
-			aiResponse = aiResponse[idx+1:]
-		}
-		// Remove closing fence
-		if idx := strings.LastIndex(aiResponse, "```"); idx != -1 {
-			aiResponse = aiResponse[:idx]
-		}
-		aiResponse = strings.TrimSpace(aiResponse)
-	}
-	if err := validateAIResult(jobType, []byte(aiResponse)); err != nil {
+	payload := resultPayload([]byte(aiResponse))
+	if err := validateResultIdentity(payload, conversationID, false); err != nil {
 		return 0, false, err
 	}
+	if err := validateAIResult(jobType, payload); err != nil {
+		return 0, false, err
+	}
+	aiResponse = string(payload)
 
 	var qcResult struct {
 		Verdict    string `json:"verdict"`
@@ -727,13 +718,26 @@ func (a *Analyzer) runBatchMode(owner *JobRunOwner, provider ai.AIProvider, job 
 		}
 		batch := prepared[i:end]
 
-		// Build batch items
+		// Bind the expected order to the same prepared snapshots used to
+		// construct both the provider request and eventual publication.
 		items := make([]ai.BatchItem, len(batch))
+		expectedIDs := make([]string, len(batch))
+		members := make([]models.Conversation, len(batch))
+		var preparationErr error
 		for j, b := range batch {
+			if b.Snap == nil || b.Snap.Manifest.ConversationID != b.Conv.ID {
+				preparationErr = fmt.Errorf("prepared snapshot does not match input at position %d", j)
+				break
+			}
 			items[j] = ai.BatchItem{
 				ConversationID: b.Conv.ID,
 				Transcript:     b.Snap.Transcript,
 			}
+			expectedIDs[j] = items[j].ConversationID
+			members[j] = b.Conv
+		}
+		if preparationErr == nil {
+			preparationErr = validateExpectedIDs(expectedIDs)
 		}
 
 		// No new provider invocation after an accepted cancellation.
@@ -741,19 +745,23 @@ func (a *Analyzer) runBatchMode(owner *JobRunOwner, provider ai.AIProvider, job 
 			cancelled = true
 			return
 		}
-		// Call AI batch
-		members := make([]models.Conversation, len(batch))
-		for j, b := range batch {
-			members[j] = b.Conv
+		var aiResp ai.AIResponse
+		var callErr error
+		if preparationErr == nil {
+			execution.begin("BATCH", members)
+			aiResp, callErr = provider.AnalyzeChatBatch(ctx, systemPrompt, items)
+			execution.returned(callErr)
 		}
-		execution.begin("BATCH", members)
-		aiResp, err := provider.AnalyzeChatBatch(ctx, systemPrompt, items)
-		execution.returned(err)
-		if err != nil {
+		switch {
+		case preparationErr != nil:
+			log.Printf("[analyzer-batch] rejected prepared batch starting at %d: %v", i, preparationErr)
+			errorCount += len(batch)
+			batchHadError = true
+		case callErr != nil:
 			log.Printf("[analyzer-batch] AI call failed for batch starting at %d", i)
 			errorCount += len(batch)
 			batchHadError = true
-		} else {
+		default:
 			// Log AI usage
 			cost, priceKnown := ai.CalculateCost(aiResp.Model, aiResp.InputTokens, aiResp.OutputTokens)
 			execution.observeUsage(aiResp.InputTokens, aiResp.OutputTokens, cost, priceKnown)
@@ -776,23 +784,7 @@ func (a *Analyzer) runBatchMode(owner *JobRunOwner, provider ai.AIProvider, job 
 			execution.usageBegin()
 			execution.usageReturned(db.DB.Create(&usageLog).Error)
 
-			// Parse batch response — expect JSON array
-			content := strings.TrimSpace(aiResp.Content)
-			if strings.HasPrefix(content, "```") {
-				if idx := strings.Index(content, "\n"); idx != -1 {
-					content = content[idx+1:]
-				}
-				if idx := strings.LastIndex(content, "```"); idx != -1 {
-					content = content[:idx]
-				}
-				content = strings.TrimSpace(content)
-			}
-
-			expectedIDs := make([]string, len(batch))
-			for j, b := range batch {
-				expectedIDs[j] = b.Conv.ID
-			}
-			batchResults, parseErr := parseBatchResults(expectedIDs, []byte(content))
+			batchResults, parseErr := parseBatchResults(expectedIDs, []byte(aiResp.Content))
 			execution.parsed(parseErr)
 			if parseErr != nil {
 				log.Printf("[analyzer-batch] rejected batch starting at %d: %v", i, parseErr)

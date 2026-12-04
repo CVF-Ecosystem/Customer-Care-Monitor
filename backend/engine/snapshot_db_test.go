@@ -81,7 +81,7 @@ func (p *refProvider) AnalyzeChatBatch(_ context.Context, _ string, items []ai.B
 	}
 	out := make([]json.RawMessage, len(items))
 	for i := range items {
-		out[i] = qcFailWithRef(p.refFor(transcripts, i))
+		out[i] = bindSyntheticBatchResult(qcFailWithRef(p.refFor(transcripts, i)), items[i].ConversationID)
 	}
 	b, _ := json.Marshal(out)
 	return ai.AIResponse{Content: string(b), Model: "test-double", Provider: "test-double"}, nil

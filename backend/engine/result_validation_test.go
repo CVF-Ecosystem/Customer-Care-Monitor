@@ -1,6 +1,9 @@
 package engine
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestValidateAIResultRejectsIncompleteOrFabricatedEvidence(t *testing.T) {
 	tests := []struct {
@@ -32,20 +35,44 @@ func TestParseBatchResultsPreservesConversationBinding(t *testing.T) {
 		body  string
 		valid bool
 	}{
-		{"matching ids", []string{"a", "b"}, `[{"conversation_id":"a"},{"conversation_id":"b"}]`, true},
-		{"ordered without ids", []string{"a", "b"}, `[{},{}]`, true},
-		{"swapped ids", []string{"a", "b"}, `[{"conversation_id":"b"},{"conversation_id":"a"}]`, false},
-		{"missing result", []string{"a", "b"}, `[{}]`, false},
-		{"extra result", []string{"a"}, `[{},{}]`, false},
-		{"object for multiple chats", []string{"a", "b"}, `{}`, false},
-		{"object for one chat", []string{"a"}, `{"conversation_id":"a"}`, true},
+		{"matching_ids", []string{"a", "b"}, `[{"conversation_id":"a"},{"conversation_id":"b"}]`, true},
+		{"ordered_without_ids", []string{"a", "b"}, `[{},{}]`, false},
+		{"swapped_ids", []string{"a", "b"}, `[{"conversation_id":"b"},{"conversation_id":"a"}]`, false},
+		{"missing_result", []string{"a", "b"}, `[{"conversation_id":"a"}]`, false},
+		{"extra_result", []string{"a"}, `[{},{}]`, false},
+		{"object_for_multiple_chats", []string{"a", "b"}, `{}`, false},
+		{"object_for_one_chat", []string{"a"}, `{"conversation_id":"a"}`, true},
+		{"invalid_json", []string{"a", "b"}, `[{"conversation_id": provider-controlled-secret}]`, false},
+		{"trailing_json", []string{"a", "b"}, `[{"conversation_id":"a"},{"conversation_id":"b"}] {"x":"provider-controlled-secret"}`, false},
+		{"empty_expected", nil, `[]`, false},
+		{"empty_expected_member", []string{"a", ""}, `[{"conversation_id":"a"},{"conversation_id":""}]`, false},
+		{"duplicate_expected_members", []string{"a", "a"}, `[{"conversation_id":"a"},{"conversation_id":"a"}]`, false},
+		{"single_escaped_key", []string{"a", "b"}, `[{"conversation_\u0069d":"a"},{"conversation_id":"b"}]`, true},
+		{"duplicate_escaped_after_literal", []string{"a", "b"}, `[{"conversation_id":"a"},{"conversation_id":"b","conversation_\u0069d":"b"}]`, false},
+		{"duplicate_literal_after_escaped", []string{"a", "b"}, `[{"conversation_id":"a"},{"conversation_\u0069d":"b","conversation_id":"b"}]`, false},
+		{"nested_key_only", []string{"a", "b"}, `[{"conversation_id":"a"},{"nested":{"conversation_id":"b"}}]`, false},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			_, err := parseBatchResults(tc.ids, []byte(tc.body))
+			results, err := parseBatchResults(tc.ids, []byte(tc.body))
 			if (err == nil) != tc.valid {
 				t.Fatalf("valid=%v, got error=%v", tc.valid, err)
 			}
+			if !tc.valid && (results != nil || strings.Contains(err.Error(), "provider-controlled-secret")) {
+				t.Fatal("rejected response exposed result bytes or a provider-controlled diagnostic")
+			}
 		})
 	}
+	t.Run("raw_membership", func(t *testing.T) {
+		first := `{"conversation_id" : "a", "review":"first"}`
+		second := `{"review":"second", "conversation_\u0069d":"b","other":{"conversation_id":"nested"}}`
+		body := "```json\n[" + first + ",\n " + second + "]\n```"
+		results, err := parseBatchResults([]string{"a", "b"}, []byte(body))
+		if err != nil || len(results) != 2 || string(results[0]) != first || string(results[1]) != second {
+			t.Fatalf("fenced response changed raw member bytes or order: %v", err)
+		}
+		if trailing, err := parseBatchResults([]string{"a", "b"}, []byte(body+" {}")); err == nil || trailing != nil {
+			t.Fatal("fenced response accepted trailing JSON")
+		}
+	})
 }

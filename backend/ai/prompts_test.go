@@ -106,3 +106,30 @@ func TestPromptsRequireEvidenceRefs(t *testing.T) {
 		}
 	}
 }
+
+func TestCR7F05BatchPromptRequiresOrderedIDs(t *testing.T) {
+	items := []BatchItem{
+		{ConversationID: "input-b", Transcript: "First transcript"},
+		{ConversationID: "input-a", Transcript: "Second transcript"},
+	}
+	transcript := FormatBatchTranscript(items)
+	first := strings.Index(transcript, "=== CUỘC HỘI THOẠI 1 (ID: input-b) ===\nFirst transcript")
+	second := strings.Index(transcript, "=== CUỘC HỘI THOẠI 2 (ID: input-a) ===\nSecond transcript")
+	if first < 0 || second <= first {
+		t.Fatal("batch input headings lost their exact ID or position")
+	}
+	for _, base := range []string{BuildQCPrompt("rule", ""), BuildClassificationPrompt("[]")} {
+		wrapped := WrapBatchPrompt(base, len(items))
+		for _, want := range []string{
+			base,
+			"JSON ARRAY chứa 2 phần tử",
+			"1 cuộc hội thoại theo đúng thứ tự",
+			`đúng một trường "conversation_id"`,
+			"sao chép nguyên văn ID từ tiêu đề",
+		} {
+			if !strings.Contains(wrapped, want) {
+				t.Fatalf("missing ordered batch prompt contract %q", want)
+			}
+		}
+	}
+}

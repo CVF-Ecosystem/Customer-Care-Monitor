@@ -1,7 +1,9 @@
 package engine
 
 import (
+	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"strings"
 )
@@ -78,28 +80,110 @@ func validateAIResult(jobType string, payload []byte) error {
 	}
 }
 
-// parseBatchResults binds every response to the conversation sent at the same
-// position. A model-supplied ID may confirm that binding, never override it.
-func parseBatchResults(expectedIDs []string, payload []byte) ([]json.RawMessage, error) {
-	var results []json.RawMessage
-	if err := json.Unmarshal(payload, &results); err != nil {
-		if len(expectedIDs) != 1 {
-			return nil, fmt.Errorf("batch response must be a JSON array: %w", err)
+// resultPayload accepts the Markdown wrapper used by both Analyzer modes.
+func resultPayload(payload []byte) []byte {
+	payload = bytes.TrimSpace(payload)
+	if bytes.HasPrefix(payload, []byte("```")) && bytes.HasSuffix(payload, []byte("```")) {
+		if _, body, ok := bytes.Cut(payload, []byte("\n")); ok {
+			return bytes.TrimSpace(bytes.TrimSuffix(body, []byte("```")))
 		}
+	}
+	return payload
+}
+
+func validateExpectedIDs(expectedIDs []string) error {
+	if len(expectedIDs) == 0 {
+		return errors.New("result binding requires at least one input")
+	}
+	seen := make(map[string]struct{}, len(expectedIDs))
+	for _, id := range expectedIDs {
+		if strings.TrimSpace(id) == "" {
+			return errors.New("result binding input ID is empty")
+		}
+		if _, duplicate := seen[id]; duplicate {
+			return errors.New("result binding input IDs are duplicated")
+		}
+		seen[id] = struct{}{}
+	}
+	return nil
+}
+
+// validateResultIdentity inspects the unmodified top-level key sequence.
+// Decoder.Token unescapes key spellings before duplicate and alias checks.
+func validateResultIdentity(raw []byte, expectedID string, required bool) error {
+	if strings.TrimSpace(expectedID) == "" {
+		return errors.New("result binding input ID is empty")
+	}
+	if trimmed := bytes.TrimSpace(raw); len(trimmed) == 0 || trimmed[0] != '{' || !json.Valid(trimmed) {
+		return errors.New("result must be a JSON object")
+	}
+	const canonical = "conversation_id"
+	decoder := json.NewDecoder(bytes.NewReader(raw))
+	if _, err := decoder.Token(); err != nil {
+		return errors.New("invalid result JSON")
+	}
+	seen := false
+	for decoder.More() {
+		token, err := decoder.Token()
+		if err != nil {
+			return errors.New("invalid result JSON")
+		}
+		key, ok := token.(string)
+		if !ok {
+			return errors.New("invalid result JSON")
+		}
+		var value json.RawMessage
+		if err := decoder.Decode(&value); err != nil {
+			return errors.New("invalid result JSON")
+		}
+		if key != canonical {
+			if strings.EqualFold(key, canonical) {
+				return errors.New("noncanonical conversation_id property")
+			}
+			continue
+		}
+		if seen {
+			return errors.New("duplicate conversation_id property")
+		}
+		seen = true
+		var id string
+		if err := json.Unmarshal(value, &id); err != nil || id == "" {
+			return errors.New("conversation_id must be a nonempty string")
+		}
+		if id != expectedID {
+			return errors.New("mismatched conversation_id")
+		}
+	}
+	if required && !seen {
+		return errors.New("missing conversation_id")
+	}
+	return nil
+}
+
+// parseBatchResults confirms every response's position before the caller can
+// publish any member. Raw JSON is retained for normal result persistence.
+func parseBatchResults(expectedIDs []string, payload []byte) ([]json.RawMessage, error) {
+	if err := validateExpectedIDs(expectedIDs); err != nil {
+		return nil, err
+	}
+	payload = resultPayload(payload)
+	var results []json.RawMessage
+	switch {
+	case len(payload) != 0 && payload[0] == '[':
+		if err := json.Unmarshal(payload, &results); err != nil {
+			return nil, errors.New("invalid batch JSON")
+		}
+	case len(expectedIDs) == 1:
 		results = []json.RawMessage{payload}
+	default:
+		return nil, errors.New("batch response must be a JSON array")
 	}
 	if len(results) != len(expectedIDs) {
-		return nil, fmt.Errorf("batch returned %d results for %d conversations", len(results), len(expectedIDs))
+		return nil, errors.New("batch result count does not match input count")
 	}
 	for i, raw := range results {
-		var identity struct {
-			ConversationID *string `json:"conversation_id"`
-		}
-		if err := json.Unmarshal(raw, &identity); err != nil || len(raw) == 0 || raw[0] != '{' {
-			return nil, fmt.Errorf("batch result %d must be a JSON object", i)
-		}
-		if identity.ConversationID != nil && *identity.ConversationID != expectedIDs[i] {
-			return nil, fmt.Errorf("batch result %d has a mismatched conversation_id", i)
+		if err := validateResultIdentity(raw, expectedIDs[i], len(expectedIDs) > 1); err != nil {
+			return nil, fmt.Errorf("batch result %d: %w", i, err)
 		}
 	}
 	return results, nil

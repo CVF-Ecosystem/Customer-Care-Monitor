@@ -42759,6 +42759,27 @@
       "path": "docs/work_orders/CCMAI_RUNTIME_168_F05_RESULT_IDENTITY.md",
       "status": "ACTIVE",
       "description": "R168 exact F05 action."
+    },
+    {
+      "id": "r168-return-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R168_F05_RESULT_IDENTITY_WORKER_RETURN_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "R168 F05 worker return and attempt accounting."
+    },
+    {
+      "id": "r168-candidate-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R168_F05_ATTEMPT_1_CANDIDATE_INDEPENDENT_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent F05 candidate review."
+    },
+    {
+      "id": "r168-attempt1-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R168_F05_ATTEMPT_01_AND_FIXTURE_REPAIR_INDEPENDENT_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent failed attempt and fixture correction review."
     }
   ]
 }

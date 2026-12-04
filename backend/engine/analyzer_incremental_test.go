@@ -94,10 +94,25 @@ func (p *incProvider) AnalyzeChatBatch(_ context.Context, _ string, items []ai.B
 	}
 	out := make([]json.RawMessage, len(items))
 	for i, it := range items {
-		out[i] = p.result(it.Transcript)
+		out[i] = bindSyntheticBatchResult(p.result(it.Transcript), it.ConversationID)
 	}
 	b, _ := json.Marshal(out)
 	return ai.AIResponse{Content: string(b), Model: "test-double", Provider: "test-double"}, nil
+}
+
+// Bind the existing fixture payload to its actual input without changing any
+// semantic or evidence assertions in retained Analyzer tests.
+func bindSyntheticBatchResult(raw json.RawMessage, id string) json.RawMessage {
+	var member map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &member); err != nil || member == nil {
+		return raw
+	}
+	if _, exists := member["conversation_id"]; exists {
+		return raw
+	}
+	member["conversation_id"], _ = json.Marshal(id)
+	bound, _ := json.Marshal(member)
+	return bound
 }
 
 // analyzed returns the conversation IDs seen by the provider (from message IDs in transcripts).

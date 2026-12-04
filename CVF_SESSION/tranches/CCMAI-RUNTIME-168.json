@@ -63,15 +63,16 @@
     "docs/reviews/R168_F05_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md",
     "docs/reviews/R168_F05_REPAIR_CRITERIA_INDEPENDENCE_2026-12-04.md"
   ],
-  "disposition": "ACTIVE_ACTION_REVIEW_PENDING",
+  "disposition": "PENDING_INDEPENDENT_OUTCOME_REVIEW",
   "freeze": "OPEN",
   "history": [
     "WORK_ORDER",
-    "BUILD"
+    "BUILD",
+    "REVIEW_PENDING"
   ],
   "parentTranche": "CCMAI-RUNTIME-171",
-  "status": "BUILD",
-  "phase": "BUILD",
+  "status": "REVIEW_PENDING",
+  "phase": "REVIEW",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "ACTIVE"
+  "workOrderStatus": "COMPLETE_PENDING_REVIEW"
 }

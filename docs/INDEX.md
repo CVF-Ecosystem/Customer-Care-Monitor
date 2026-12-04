@@ -5527,7 +5527,10 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - R167 action and review state.: `CVF_SESSION/tranches/CCMAI-RUNTIME-167.json`
 - F03 raw identity worker return; fourth UI batch retained failing.: `docs/reviews/R167_F03_RAW_IDENTITY_WORKER_RETURN_2026-12-04.md`
 - R168 exact F05 action.: `docs/work_orders/CCMAI_RUNTIME_168_F05_RESULT_IDENTITY.md`
+- Independent failed attempt and fixture correction review.: `docs/reviews/R168_F05_ATTEMPT_01_AND_FIXTURE_REPAIR_INDEPENDENT_REVIEW_2026-12-04.md`
+- Independent F05 candidate review.: `docs/reviews/R168_F05_ATTEMPT_1_CANDIDATE_INDEPENDENT_REVIEW_2026-12-04.md`
 - Independent F05 criteria separation.: `docs/reviews/R168_F05_REPAIR_CRITERIA_INDEPENDENCE_2026-12-04.md`
+- R168 F05 worker return and attempt accounting.: `docs/reviews/R168_F05_RESULT_IDENTITY_WORKER_RETURN_2026-12-04.md`
 - R168 F05 authority.: `CVF_SESSION/authority/CCMAI-RUNTIME-168.json`
 - F05 result identity SPEC.: `docs/specs/CR7_F05_RESULT_IDENTITY_2026-12-04.md`
 - Independent F05 SPEC and seed review.: `docs/reviews/R168_F05_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md`

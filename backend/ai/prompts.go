@@ -110,6 +110,7 @@ func WrapBatchPrompt(basePrompt string, count int) string {
 
 QUAN TRỌNG: Bạn sẽ nhận được %d cuộc hội thoại, mỗi cuộc được đánh dấu "=== CUỘC HỘI THOẠI N (ID: xxx) ===".
 Trả về JSON ARRAY chứa %d phần tử, mỗi phần tử là kết quả đánh giá cho 1 cuộc hội thoại theo đúng thứ tự.
+Trong mỗi phần tử, ghi đúng một trường "conversation_id" và sao chép nguyên văn ID từ tiêu đề của cuộc hội thoại tương ứng.
 Format: [{"conversation_id": "xxx", ...kết quả...}, ...]
 CHỈ trả về JSON array, không thêm text khác.`, basePrompt, count, count)
 }

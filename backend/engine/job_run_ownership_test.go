@@ -82,7 +82,7 @@ func (b *barrierProvider) AnalyzeChatBatch(ctx context.Context, sys string, item
 	}
 	out := make([]json.RawMessage, len(items))
 	for i, it := range items {
-		out[i] = b.result(it.Transcript)
+		out[i] = bindSyntheticBatchResult(b.result(it.Transcript), it.ConversationID)
 	}
 	raw, _ := json.Marshal(out)
 	return ai.AIResponse{Content: string(raw), Model: "test-double", Provider: "test-double"}, nil
