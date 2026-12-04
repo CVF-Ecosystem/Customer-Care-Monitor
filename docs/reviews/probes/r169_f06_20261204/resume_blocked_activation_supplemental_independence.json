@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
+    "sha256": "9eadcd4b7de2ff674a0d556b8cf60e62bbc47ac01f4a6cab0e14348a3439abd8",
+    "criteria": [
+      "F06"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-169.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "Exact blocked F06 diagnostic review holds the guarded outcome and preserves repair history. It grants zero effects and leaves R173 independently governed.",
+  "evidence": {
+    "path": "docs/reviews/R169_F06_RESUME_BLOCKED_ACTION_INDEPENDENT_REVIEW_2026-12-04.md",
+    "sha256": "f9634770aab583f068d47f39647ace83ae4231f31b22c7402653545a43ab8373"
+  }
+}

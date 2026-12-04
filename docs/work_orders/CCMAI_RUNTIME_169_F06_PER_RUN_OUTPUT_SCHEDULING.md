@@ -2,7 +2,7 @@
 
 ACTIVE preparation grants no implementation or fixture effects before independent exact action review, activation, gates, committed continuity and Root release.
 
-Status: ACTIVE
+Status: BLOCKED_WITH_REASON
 Tranche: CCMAI-RUNTIME-169
 Risk: R2
 Worker: Assigned R169 backend and frontend IMPLEMENTATION_WORKERs
@@ -93,19 +93,17 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
       "decision": "Admit only F06 after exact source, action, F01/F03 repair criteria and accepted F05 integration review."
     }
   },
-  "phase": "DISPATCH",
+  "phase": "REVIEW",
   "action": {
-    "kind": "VERIFY",
+    "kind": "REVIEW",
     "selected": [
       "F06"
     ],
-    "owner": "Assigned R169 backend and frontend IMPLEMENTATION_WORKERs",
+    "owner": "Independent R169 R2 REVIEWER",
     "output": "docs/reviews/R169_F06_RESUME_WORKER_RETURN_2026-12-04.md",
-    "budgetMinutes": 40,
-    "stop": "Stop on source/binary/packet drift, unknown output, unauthorized effect, exhausted cap or cleanup ambiguity.",
-    "next": "Independent review of the resumed UI, typecheck and native evidence.",
-    "question": "Can the pinned R169 candidate complete the reviewed local UI, typecheck and native evidence after correcting only the launcher path?",
-    "sourceBoundary": "Previously compiled three binaries and exact 455 source inputs, guarded local UI, one fresh isolated MySQL fixture and original scoped SMTP matrix."
+    "budgetMinutes": 15,
+    "stop": "Stop on receipt, scope or effect mismatch.",
+    "next": "Preserve F06 hold and prepare independent F03 repair."
   },
   "rows": [
     {
@@ -252,11 +250,11 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   ],
   "supportingWork": [],
   "conclusions": {
-    "tranche": "PENDING",
-    "trancheSummary": "Resumed diagnostic awaits independent release and outcome review.",
+    "tranche": "BLOCKED",
+    "trancheSummary": "F06 guarded UI launch stopped before a report; native effects remain unspent.",
     "trancheEvidence": [],
-    "product": "PENDING",
-    "productSummary": "F03 and F06 remain held pending separately reviewed results; F07 remains open.",
+    "product": "BLOCKED",
+    "productSummary": "F03 and F06 remain blocked; F07 is separately open.",
     "acceptance": [],
     "owner": "Root ORCHESTRATOR"
   }
@@ -270,3 +268,7 @@ Initial attempt 1 receipt `docs/reviews/probes/r169_f06_20261204/worker_attempt_
 ## Attempt 2 blocked disposition
 
 Attempt 2 corrected compile passed, then the UI launcher failed before a report; exact receipt and causal facts are retained in `docs/reviews/R169_F06_ATTEMPT_02_UNMET_2026-12-04.md`. No typecheck, DB or SMTP effect began. The committed blocked predecessor granted no further implementation or runtime. This successor remains subject to the separately reviewed causal assessment, exact activation and Root release.
+
+## Resumed diagnostic blocked
+
+The no-compile continuation stopped on a guarded frontend network-attempt signal before JSON; no operation was localized and no typecheck or native fixture started. Receipt `a4b8e57187e29f1242619cb420e670f7e234224f3a7bc3f4aa19efae3f673eec` remains retained. This blocked action grants no further effects. The spent diagnostic audit pointer is cleared; its artifacts and all repair history remain.

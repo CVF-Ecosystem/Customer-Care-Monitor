@@ -75,10 +75,7 @@
         "F03",
         "F06"
       ],
-      "audit": {
-        "path": "docs/reviews/probes/r169_f06_20261204/resume_chain_assessment.json",
-        "sha256": "b690d7853762cc1df20fb891493c757a2931aa1303181eb1bb49e69094c7db61"
-      }
+      "audit": null
     }
   }
 }
