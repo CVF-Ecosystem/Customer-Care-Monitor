@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_173_F03_EXACT_SAVED_IDENTITY.md",
+    "sha256": "3c8ea10d2419f5291021ecfee72ea33bbdf7047ea8fa9f57905e9eb0c1c3124b",
+    "criteria": [
+      "F03"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-173.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "Exact pending F03 review binds the two completed local cases and spent runtime. The underlying F01 and F06 independence and historical repair evidence remain retained.",
+  "evidence": {
+    "path": "docs/reviews/R173_F03_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+    "sha256": "2411daa8821526b5a59fbc0bffd3ce4be2eaa5942fb6a49154dbd89a1ead1284"
+  }
+}

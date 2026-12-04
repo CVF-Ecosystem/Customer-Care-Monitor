@@ -1,6 +1,6 @@
 # R173 F03 exact saved destination repair
 
-Status: ACTIVE
+Status: COMPLETE_PENDING_REVIEW
 Tranche: CCMAI-RUNTIME-173
 Risk: R2
 Worker: Assigned F03 frontend REPAIR_WORKER

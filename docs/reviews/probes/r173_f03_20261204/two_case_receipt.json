@@ -1,0 +1,21 @@
+{
+  "command": [
+    "npm.cmd",
+    "test",
+    "--",
+    "--run",
+    "--reporter=verbose",
+    "--retry=0",
+    "src/__tests__/ai-settings-binding.spec.ts",
+    "-t",
+    "^AI settings destination binding (exact_saved_unusual_authority_retains_key|changed_unusual_authority_requires_reentry)$"
+  ],
+  "cwd": "frontend/",
+  "npm_config_offline": "true",
+  "exit": 0,
+  "timedOut": false,
+  "seconds": 64.812,
+  "outputSha256": "9ed5de44b7795411ecae1f3ce0dd6cc90f872a7d333f2fcebafb1a2a592f58ef",
+  "testFileSha256": "75fc3a06788209f41b5dd35a35ccc0a5f0bd86d8c7c1a1c81dcd383706e6ab94",
+  "settingsSha256": "b32165a4f855d290898d92b2148d222b40d8722fe6aebadce349824d2e18f5e8"
+}

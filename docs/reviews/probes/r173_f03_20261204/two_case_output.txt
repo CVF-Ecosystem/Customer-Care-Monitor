@@ -1,0 +1,33 @@
+
+> frontend@0.0.0 test
+> vitest run --run --reporter=verbose --retry=0 src/__tests__/ai-settings-binding.spec.ts -t ^AI settings destination binding (exact_saved_unusual_authority_retains_key|changed_unusual_authority_requires_reentry)$
+
+
+ RUN  v4.1.0 D:/UNG DUNG AI/TOOL AI 2026/CVF-Workspace/Customer-Care-Monitor/frontend
+
+ ↓ src/__tests__/ai-settings-binding.spec.ts > AI settings destination binding > retains a key for a model-only save and sends the saved revision
+ ↓ src/__tests__/ai-settings-binding.spec.ts > AI settings destination binding > requires a new key for a changed destination and for an unbound saved key
+ ↓ src/__tests__/ai-settings-binding.spec.ts > AI settings destination binding > discards old and wrong-revision test and catalog replies
+ ↓ src/__tests__/ai-settings-binding.spec.ts > AI settings destination binding > does not let an earlier refresh error or finally overwrite a newer result
+ ↓ src/__tests__/ai-settings-binding.spec.ts > AI settings destination binding > drops an in-flight response after tenant change and unmount
+ ↓ src/__tests__/ai-settings-binding.spec.ts > AI settings destination binding > settles old test loading on save without touching a newer action
+ ↓ src/__tests__/ai-settings-binding.spec.ts > AI settings destination binding > settles old refresh loading on save without touching a newer action
+ ↓ src/__tests__/ai-settings-binding.spec.ts > AI settings destination binding > blocks invalid edited destinations but accepts the equivalent default
+ ↓ src/__tests__/ai-settings-binding.spec.ts > AI settings destination binding > does not save an old form while the next tenant is loading
+ ↓ src/__tests__/ai-settings-binding.spec.ts > AI settings destination binding > never erases raw empty userinfo or ambiguous authority into the saved identity
+ ↓ src/__tests__/ai-settings-binding.spec.ts > AI settings destination binding > does not collapse a raw alternate authority into https://127.0.0.1/v1
+ ↓ src/__tests__/ai-settings-binding.spec.ts > AI settings destination binding > does not collapse a raw alternate authority into https://127.0.0.1/v1
+ ↓ src/__tests__/ai-settings-binding.spec.ts > AI settings destination binding > does not collapse a raw alternate authority into https://bücher.example/v1
+ ↓ src/__tests__/ai-settings-binding.spec.ts > AI settings destination binding > does not collapse a raw alternate authority into https://[::ffff:127.0.0.1]/v1
+ ↓ src/__tests__/ai-settings-binding.spec.ts > AI settings destination binding > keeps an exact unusual saved custom address and treats default toggle as changed
+ ↓ src/__tests__/ai-settings-binding.spec.ts > AI settings destination binding > requires fresh input when the server identity is missing, then accepts a guarded saved base
+ ↓ src/__tests__/ai-settings-binding.spec.ts > AI settings destination binding > allows a valid changed custom destination only with explicit new key and uses returned identity
+ ✓ src/__tests__/ai-settings-binding.spec.ts > AI settings destination binding > exact_saved_unusual_authority_retains_key 219ms
+ ✓ src/__tests__/ai-settings-binding.spec.ts > AI settings destination binding > changed_unusual_authority_requires_reentry 169ms
+ ↓ src/__tests__/ai-settings-binding.spec.ts > AI settings destination binding > uses a friendly conflict message without exposing server text
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 18 skipped (20)
+   Start at  14:14:25
+   Duration  55.49s (transform 31.91s, setup 0ms, import 47.86s, tests 390ms, environment 6.46s)
+

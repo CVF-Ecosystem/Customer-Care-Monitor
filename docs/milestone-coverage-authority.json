@@ -76,8 +76,8 @@
         "F06"
       ],
       "audit": {
-        "path": "docs/reviews/probes/r173_f03_20261204/repair_chain_assessment_active.json",
-        "sha256": "094e4bded629b9a2e18c74b6fa4443d558a0e2e2e67923105d32b6e20e9df308"
+        "path": "docs/reviews/probes/r173_f03_20261204/repair_chain_assessment_return.json",
+        "sha256": "a8d964470eede60eb8b3a858c5e313f686a0eb9b91152d52d8015bbc0d207ec2"
       }
     }
   }

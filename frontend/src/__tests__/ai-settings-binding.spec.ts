@@ -220,6 +220,33 @@ describe('AI settings destination binding', () => {
     expect(put).toHaveBeenCalledWith('/tenants/t1/settings/ai', expect.objectContaining({ base_url: 'https://new.example/v1', api_key: 'synthetic-new-key' }))
     expect(state.canUseSavedKey).toBe(true)
   })
+  it('exact_saved_unusual_authority_retains_key', async () => {
+    effectiveBase = 'https://svc.123/v1'; configuredBase = effectiveBase
+    put.mockResolvedValueOnce({ data: { ai_config_revision: 'r2', ai_key_state: 'ready', ai_effective_base_url: effectiveBase } })
+    const { state } = await setup()
+    expect(state.canUseSavedKey).toBe(true)
+    state.aiSettings.model = 'gpt-5-mini'
+    await state.saveAI(); await flushPromises()
+    expect(put).toHaveBeenCalledWith('/tenants/t1/settings/ai', expect.objectContaining({ api_key: '', base_url: effectiveBase, model: 'gpt-5-mini', expected_revision: 'r1' }))
+    expect(state.savedAI.revision).toBe('r2')
+    expect(state.canUseSavedKey).toBe(true)
+    expect(wrapper!.get('[data-testid="st-test-key"]').attributes('disabled')).toBeUndefined()
+  })
+  it('changed_unusual_authority_requires_reentry', async () => {
+    effectiveBase = 'https://svc.123/v1'; configuredBase = effectiveBase
+    const { state } = await setup()
+    expect(state.canUseSavedKey).toBe(true)
+    state.aiSettings.baseUrl = 'https://svc.124/v1'
+    expect(state.canUseSavedKey).toBe(false)
+    await state.saveAI(); expect(put).not.toHaveBeenCalled()
+    state.aiSettings.baseUrl = 'https://new.example/v1'
+    await state.saveAI(); expect(put).not.toHaveBeenCalled()
+    state.aiSettings.apiKey = 'synthetic-new-key'
+    put.mockResolvedValueOnce({ data: { ai_config_revision: 'r2', ai_key_state: 'ready', ai_effective_base_url: 'https://new.example/v1' } })
+    await state.saveAI(); await flushPromises()
+    expect(put).toHaveBeenCalledWith('/tenants/t1/settings/ai', expect.objectContaining({ api_key: 'synthetic-new-key', base_url: 'https://new.example/v1' }))
+    expect(state.canUseSavedKey).toBe(true)
+  })
   it('uses a friendly conflict message without exposing server text', async () => {
     const { state } = await setup()
     put.mockRejectedValueOnce({ response: { data: { error: 'ai_settings_conflict', message: 'raw-secret-message' } } })

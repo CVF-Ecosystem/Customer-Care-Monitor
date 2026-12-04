@@ -370,10 +370,11 @@ const defaultBases: Record<string, string> = {
 // Compare raw text only to the server-authorized identity and a narrow set of
 // variants. Browser URL normalization is validation, never an equality oracle.
 function matchesSavedDestination(draft: string, provider: string, effective: string): boolean {
-  if (!effective || !normalizedBase(effective, provider)) return false
   const candidate = draft || defaultBases[provider] || ''
-  if (!candidate || !normalizedBase(candidate, provider)) return false
+  if (!effective || !candidate) return false
+  // Exact identity comes from the server, before browser parsing can reject it.
   if (candidate === effective) return true
+  if (!normalizedBase(effective, provider) || !normalizedBase(candidate, provider)) return false
   // Unusual saved authorities and escaped paths remain valid on exact match,
   // but are not expanded into inferred aliases.
   const pattern = /^(https?):\/\/([A-Za-z0-9.-]+)(?::([0-9]+))?(\/.*)?$/i
@@ -558,7 +559,8 @@ async function saveAnalysis() {
 
 async function saveAI() {
   if (!mounted || loading.value || loadError.value || !savedAI.tenant || savedAI.tenant !== tenantId.value) return
-  if (!currentDestination.value) { showSnack(t('st_url_scheme'), 'error'); return }
+  const exactSaved = aiSettings.provider === savedAI.provider && !!savedAI.effective && (currentBase() || defaultBases[aiSettings.provider] || '') === savedAI.effective
+  if (!currentDestination.value && !exactSaved) { showSnack(t('st_url_scheme'), 'error'); return }
   const apiKeyToSend = aiSettings.apiKey === '••••••••' ? '' : aiSettings.apiKey
   if (!apiKeyToSend && (!hasSavedKey.value || requiresKey.value)) {
     showSnack(t('st_ai_reenter_key'), 'error')
