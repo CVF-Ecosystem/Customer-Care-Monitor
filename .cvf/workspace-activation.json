@@ -17,7 +17,7 @@
   "actions": [
     {
       "packet": "docs/work_orders/CCMAI_RUNTIME_170_F07_INVITE_ATOMICITY.md",
-      "sha256": "3d669780b60781b748d8446aede8825346cf5b58d5d5051219e0d2429e952393",
+      "sha256": "a8c5bfcd0defbc01f98d618356091d7d1022fdec5f120fb30003495183f30083",
       "criteria": [
         "F07"
       ]
@@ -37,15 +37,15 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_170_F07_INVITE_ATOMICITY.md",
-          "sha256": "3d669780b60781b748d8446aede8825346cf5b58d5d5051219e0d2429e952393",
+          "sha256": "a8c5bfcd0defbc01f98d618356091d7d1022fdec5f120fb30003495183f30083",
           "criteria": [
             "F07"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r170_f07_20261204/active_pre_activation_receipt.txt",
-        "sha256": "f1cb745215d3dad8aa36301693651acb6763264604a27da5dd67f2fc2b7894ea"
+        "path": "docs/reviews/probes/r170_f07_20261204/review_pre_activation_receipt.txt",
+        "sha256": "3b3628d1940625c700b46032553f327cbe4f4878a60aedd656f461ac9d5f43a2"
       },
       "disposition": "APPLIED",
       "reason": "Independent reviewer assessed exact action and observed invocation.",
@@ -55,8 +55,8 @@
       },
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r170_f07_20261204/active_activation_review_cvf_dg_inst_01.json",
-          "sha256": "943c2d3822f7aaccf2060888eb24c7dae731f7bc834f9d2402c7f30457540981"
+          "path": "docs/reviews/probes/r170_f07_20261204/review_activation_review_cvf_dg_inst_01.json",
+          "sha256": "875233ca5ba50fdb94467bcae59158ee666d61b716ed92ab98bed7a02e6e4eda"
         }
       ]
     },
@@ -73,15 +73,15 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_170_F07_INVITE_ATOMICITY.md",
-          "sha256": "3d669780b60781b748d8446aede8825346cf5b58d5d5051219e0d2429e952393",
+          "sha256": "a8c5bfcd0defbc01f98d618356091d7d1022fdec5f120fb30003495183f30083",
           "criteria": [
             "F07"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r170_f07_20261204/active_pre_activation_receipt.txt",
-        "sha256": "f1cb745215d3dad8aa36301693651acb6763264604a27da5dd67f2fc2b7894ea"
+        "path": "docs/reviews/probes/r170_f07_20261204/review_pre_activation_receipt.txt",
+        "sha256": "3b3628d1940625c700b46032553f327cbe4f4878a60aedd656f461ac9d5f43a2"
       },
       "disposition": "APPLIED",
       "reason": "Independent reviewer assessed exact action and observed invocation.",
@@ -91,8 +91,8 @@
       },
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r170_f07_20261204/active_activation_review_cvf_dg_cont_01.json",
-          "sha256": "d61f2d0356736fb5378638034f297aa6e39bc7494f981a94c76b05fd47161f8b"
+          "path": "docs/reviews/probes/r170_f07_20261204/review_activation_review_cvf_dg_cont_01.json",
+          "sha256": "60bcb90fb85939eef571741d4202d73024cb9d0574fb7d7b03c5f1a943a9d71c"
         }
       ]
     },
@@ -109,15 +109,15 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_170_F07_INVITE_ATOMICITY.md",
-          "sha256": "3d669780b60781b748d8446aede8825346cf5b58d5d5051219e0d2429e952393",
+          "sha256": "a8c5bfcd0defbc01f98d618356091d7d1022fdec5f120fb30003495183f30083",
           "criteria": [
             "F07"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r170_f07_20261204/active_pre_activation_receipt.txt",
-        "sha256": "f1cb745215d3dad8aa36301693651acb6763264604a27da5dd67f2fc2b7894ea"
+        "path": "docs/reviews/probes/r170_f07_20261204/review_pre_activation_receipt.txt",
+        "sha256": "3b3628d1940625c700b46032553f327cbe4f4878a60aedd656f461ac9d5f43a2"
       },
       "disposition": "APPLIED",
       "reason": "Independent reviewer assessed exact action and observed invocation.",
@@ -127,8 +127,8 @@
       },
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r170_f07_20261204/active_activation_review_cvf_dg_range_01.json",
-          "sha256": "5f2b63b0941307750069ec6b1b7460ca58929de59c90a0bc74b3dd00c335f87e"
+          "path": "docs/reviews/probes/r170_f07_20261204/review_activation_review_cvf_dg_range_01.json",
+          "sha256": "71503689a63bc6602392c697d07917608a008a1cf641d05e762cf24d022fc790"
         }
       ]
     },
@@ -145,28 +145,24 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_170_F07_INVITE_ATOMICITY.md",
-          "sha256": "3d669780b60781b748d8446aede8825346cf5b58d5d5051219e0d2429e952393",
+          "sha256": "a8c5bfcd0defbc01f98d618356091d7d1022fdec5f120fb30003495183f30083",
           "criteria": [
             "F07"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r170_f07_20261204/active_pre_activation_receipt.txt",
-        "sha256": "f1cb745215d3dad8aa36301693651acb6763264604a27da5dd67f2fc2b7894ea"
+        "path": "docs/reviews/probes/r170_f07_20261204/review_pre_activation_receipt.txt",
+        "sha256": "3b3628d1940625c700b46032553f327cbe4f4878a60aedd656f461ac9d5f43a2"
       },
-      "disposition": "APPLIED",
-      "reason": "Exact ACTIVE action and closeability reviewed.",
+      "disposition": "NOT_APPLICABLE_WITH_EVIDENCE",
+      "reason": "Pending review packet is not an active dispatch action.",
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r170_f07_20261204/active_activation_review_cvf_dg_appl_01.json",
-          "sha256": "90f5d8f74c76c2963e22e570f0ce3e86cad0d654de0e6b7d3862e520409499df"
+          "path": "docs/reviews/probes/r170_f07_20261204/review_activation_review_cvf_dg_appl_01.json",
+          "sha256": "28b5bd18203715ec3b79b494f943c1eb0eb128593ee088b6d0523c4aa48a7b0c"
         }
-      ],
-      "configuredInvocation": {
-        "path": "docs/reviews/probes/r161_f01_20261203/capture_exact_pre_dispatch.py",
-        "sha256": "1654a364e7aee349c8e1673f30ae8a0f5f64cdd3b23c52ad3639b19caa6073d3"
-      }
+      ]
     },
     {
       "id": "CVF-DG-ROUTE-01",
@@ -181,22 +177,22 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_170_F07_INVITE_ATOMICITY.md",
-          "sha256": "3d669780b60781b748d8446aede8825346cf5b58d5d5051219e0d2429e952393",
+          "sha256": "a8c5bfcd0defbc01f98d618356091d7d1022fdec5f120fb30003495183f30083",
           "criteria": [
             "F07"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r170_f07_20261204/active_pre_activation_receipt.txt",
-        "sha256": "f1cb745215d3dad8aa36301693651acb6763264604a27da5dd67f2fc2b7894ea"
+        "path": "docs/reviews/probes/r170_f07_20261204/review_pre_activation_receipt.txt",
+        "sha256": "3b3628d1940625c700b46032553f327cbe4f4878a60aedd656f461ac9d5f43a2"
       },
       "disposition": "NOT_APPLICABLE_WITH_EVIDENCE",
       "reason": "No dispatchKind; routing control explicitly not applicable.",
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r170_f07_20261204/active_activation_review_cvf_dg_route_01.json",
-          "sha256": "171cac2817b48e90ff9aec46db4be275c82f069c3c4960ea6234b589662e8436"
+          "path": "docs/reviews/probes/r170_f07_20261204/review_activation_review_cvf_dg_route_01.json",
+          "sha256": "c5ad3ab769eca87dd30c64d8f71b074818bfe9ddccac8005db93ae66ed8c390c"
         }
       ]
     },
@@ -213,15 +209,15 @@
       "actionBindings": [
         {
           "packet": "docs/work_orders/CCMAI_RUNTIME_170_F07_INVITE_ATOMICITY.md",
-          "sha256": "3d669780b60781b748d8446aede8825346cf5b58d5d5051219e0d2429e952393",
+          "sha256": "a8c5bfcd0defbc01f98d618356091d7d1022fdec5f120fb30003495183f30083",
           "criteria": [
             "F07"
           ]
         }
       ],
       "evidence": {
-        "path": "docs/reviews/probes/r170_f07_20261204/active_pre_activation_receipt.txt",
-        "sha256": "f1cb745215d3dad8aa36301693651acb6763264604a27da5dd67f2fc2b7894ea"
+        "path": "docs/reviews/probes/r170_f07_20261204/review_pre_activation_receipt.txt",
+        "sha256": "3b3628d1940625c700b46032553f327cbe4f4878a60aedd656f461ac9d5f43a2"
       },
       "disposition": "APPLIED",
       "reason": "Independent reviewer assessed exact action and observed invocation.",
@@ -231,8 +227,8 @@
       },
       "invocationEvidence": [
         {
-          "path": "docs/reviews/probes/r170_f07_20261204/active_activation_review_cvf_dg_cov_01.json",
-          "sha256": "a41cc0909c517f92009c69716dd2f61be67444d4c6614fcd04f8bdae20529705"
+          "path": "docs/reviews/probes/r170_f07_20261204/review_activation_review_cvf_dg_cov_01.json",
+          "sha256": "78046bbd55b2fde261d7e554538d7ec41343a29da085f7c4dd197de0b2641a99"
         }
       ]
     }
@@ -246,8 +242,8 @@
       "owner": "Root ORCHESTRATOR",
       "independenceEvidence": [
         {
-          "path": "docs/reviews/probes/r170_f07_20261204/active_activation_supplemental_independence.json",
-          "sha256": "1ff7f9f8042d11d31353fd921d5444f7494cf47312ad280dc3cca3216fb0ee85"
+          "path": "docs/reviews/probes/r170_f07_20261204/review_activation_supplemental_independence.json",
+          "sha256": "70758df83af3e03dc92240102782e2aa19815d9d3266e747744a35420eea2c1a"
         }
       ],
       "actions": [

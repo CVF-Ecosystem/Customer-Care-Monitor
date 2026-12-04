@@ -2,15 +2,15 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R170_F07_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-170", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "REVIEW", "activePhase": "REVIEW", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R170_F07_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-170", "parked": true} -->
 
 ## Current R170 F07 — 2026-12-04
 
-- Current mode: BUILD
-- Active phase: BUILD
+- Current mode: REVIEW
+- Active phase: REVIEW
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R170_F07_2026-12-04.md
 
-CCMAI-RUNTIME-170 BUILD: independently review and bind the exact F07 action, then Root may release source-only implementation.
+CCMAI-RUNTIME-170 REVIEW_PENDING: independently review the invitation and password outcome, then prepare the scoped material commit.
 
 ## Current R172 F06 UTC — 2026-12-04
 
@@ -353,11 +353,11 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: BUILD
-- Active phase: BUILD
+- Current mode: REVIEW
+- Active phase: REVIEW
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R170_F07_2026-12-04.md
 
-CCMAI-RUNTIME-170 BUILD: independently review and bind the exact F07 action, then Root may release source-only implementation.
+CCMAI-RUNTIME-170 REVIEW_PENDING: independently review the invitation and password outcome, then prepare the scoped material commit.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 

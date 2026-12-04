@@ -52,10 +52,11 @@
   "freeze": "OPEN",
   "history": [
     "WORK_ORDER",
-    "BUILD"
+    "BUILD",
+    "REVIEW_PENDING"
   ],
-  "status": "BUILD",
-  "phase": "BUILD",
+  "status": "REVIEW_PENDING",
+  "phase": "REVIEW",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "ACTIVE"
+  "workOrderStatus": "COMPLETE_PENDING_REVIEW"
 }

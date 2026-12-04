@@ -8,11 +8,14 @@ import (
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/api/middleware"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db/models"
+	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/pkg/password"
 	"github.com/gin-gonic/gin"
+	"github.com/go-sql-driver/mysql"
 	"github.com/google/uuid"
 	"golang.org/x/crypto/bcrypt"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
+	"gorm.io/gorm/logger"
 )
 
 type TenantUserResponse struct {
@@ -57,7 +60,7 @@ func InviteUser(c *gin.Context) {
 		Permissions string `json:"permissions"` // JSON permissions for member role
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid_request", "details": err.Error()})
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid_request"})
 		return
 	}
 	if err := validatePasswordComplexity(req.Password); err != nil {
@@ -65,47 +68,79 @@ func InviteUser(c *gin.Context) {
 		return
 	}
 
-	// Check if user already exists
+	errMembershipConflict := errors.New("user_already_in_tenant")
+	errAccountConflict := errors.New("invite_conflict")
+	var membership models.UserTenant
 	var user models.User
-	err := db.DB.Where("email = ?", req.Email).First(&user).Error
-	if err != nil {
-		// User doesn't exist — create new user
-		hash, _ := bcrypt.GenerateFromPassword([]byte(req.Password), bcrypt.DefaultCost)
-		user = models.User{
-			ID:           uuid.New().String(),
-			Email:        req.Email,
-			Name:         req.Name,
-			PasswordHash: string(hash),
-			Language:     "vi",
+	err := db.DB.WithContext(c.Request.Context()).Session(&gorm.Session{Logger: logger.Discard}).Transaction(func(tx *gorm.DB) error {
+		readErr := tx.Where("email = ?", req.Email).Take(&user).Error
+		switch {
+		case errors.Is(readErr, gorm.ErrRecordNotFound):
+			hash, err := password.Hash(req.Password)
+			if err != nil {
+				return err
+			}
+			user = models.User{
+				ID:           uuid.New().String(),
+				Email:        req.Email,
+				Name:         req.Name,
+				PasswordHash: hash,
+				Language:     "vi",
+			}
+			if err := tx.Create(&user).Error; err != nil {
+				if inviteDuplicate(err) {
+					return errAccountConflict
+				}
+				return err
+			}
+		case readErr != nil:
+			return readErr
 		}
-		if err := db.DB.Create(&user).Error; err != nil {
-			c.JSON(http.StatusBadRequest, gin.H{"error": "failed_to_create_user"})
-			return
-		}
-	}
 
-	// Check if already in tenant
-	var existing models.UserTenant
-	if db.DB.Where("user_id = ? AND tenant_id = ?", user.ID, tenantID).First(&existing).Error == nil {
+		var existing models.UserTenant
+		readErr = tx.Where("user_id = ? AND tenant_id = ?", user.ID, tenantID).Take(&existing).Error
+		switch {
+		case readErr == nil:
+			return errMembershipConflict
+		case !errors.Is(readErr, gorm.ErrRecordNotFound):
+			return readErr
+		}
+
+		membership = models.UserTenant{
+			UserID: user.ID, TenantID: tenantID, Role: req.Role, Permissions: req.Permissions,
+		}
+		if err := tx.Create(&membership).Error; err != nil {
+			if inviteDuplicate(err) {
+				return errMembershipConflict
+			}
+			return err
+		}
+		return nil
+	})
+	switch {
+	case errors.Is(err, errMembershipConflict):
 		c.JSON(http.StatusConflict, gin.H{"error": "user_already_in_tenant"})
+		return
+	case errors.Is(err, errAccountConflict):
+		c.JSON(http.StatusConflict, gin.H{"error": "invite_conflict"})
+		return
+	case err != nil:
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "invite_unavailable"})
 		return
 	}
 
-	// Add to tenant
-	ut := models.UserTenant{
-		UserID:      user.ID,
-		TenantID:    tenantID,
-		Role:        req.Role,
-		Permissions: req.Permissions,
-	}
-	db.DB.Create(&ut)
-
 	c.JSON(http.StatusOK, TenantUserResponse{
-		UserID: user.ID,
-		Email:  user.Email,
-		Name:   user.Name,
-		Role:   req.Role,
+		UserID:      membership.UserID,
+		Email:       user.Email,
+		Name:        user.Name,
+		Role:        membership.Role,
+		Permissions: membership.Permissions,
 	})
+}
+
+func inviteDuplicate(err error) bool {
+	var native *mysql.MySQLError
+	return errors.As(err, &native) && native.Number == 1062
 }
 
 func UpdateUserRole(c *gin.Context) {

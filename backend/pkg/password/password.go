@@ -27,6 +27,9 @@ func ValidateComplexity(pw string) error {
 	if !hasDigit.MatchString(pw) {
 		return fmt.Errorf("Mật khẩu phải có ít nhất 1 chữ số")
 	}
+	if len(pw) > 72 {
+		return fmt.Errorf("Mật khẩu không được vượt quá 72 byte")
+	}
 	return nil
 }
 

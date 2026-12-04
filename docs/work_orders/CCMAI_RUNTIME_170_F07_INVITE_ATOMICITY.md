@@ -2,7 +2,7 @@
 
 ACTIVE preparation grants no effects before exact independent review, activation, gates and Root release.
 
-Status: ACTIVE
+Status: COMPLETE_PENDING_REVIEW
 Tranche: CCMAI-RUNTIME-170
 Risk: R2
 Worker: Assigned R170 invite and password IMPLEMENTATION_WORKER

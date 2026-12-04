@@ -1,11 +1,54 @@
 package password
 
 import (
+	"errors"
+	"fmt"
 	"strings"
 	"testing"
 
 	"golang.org/x/crypto/bcrypt"
 )
+
+func TestF07PasswordByteBoundary(t *testing.T) {
+	const prefix = "F07Fixture9"
+	for _, tc := range []struct {
+		name  string
+		value string
+		bytes int
+	}{
+		{"ascii_72", prefix + strings.Repeat("a", 72-len(prefix)), 72},
+		{"ascii_73", prefix + strings.Repeat("a", 73-len(prefix)), 73},
+		{"utf8_72", prefix + strings.Repeat("é", 30) + "x", 72},
+		{"utf8_73", prefix + strings.Repeat("é", 30) + "xy", 73},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			fail := func(message string) {
+				fmt.Printf("F07-DIAG %s PASSWORD_BOUNDARY\n", tc.name)
+				t.Fatal(message)
+			}
+			if len(tc.value) != tc.bytes {
+				fail("invalid synthetic fixture byte count")
+			}
+			validationErr := ValidateComplexity(tc.value)
+			hash, hashErr := Hash(tc.value)
+			valid, verified := 0, 0
+			if tc.bytes == 72 {
+				if validationErr != nil || hashErr != nil {
+					fail("valid 72-byte password was rejected")
+				}
+				changed := tc.value[:len(tc.value)-1] + "z"
+				if bcrypt.CompareHashAndPassword([]byte(hash), []byte(tc.value)) != nil ||
+					bcrypt.CompareHashAndPassword([]byte(hash), []byte(changed)) == nil {
+					fail("bcrypt did not distinguish the complete 72-byte password")
+				}
+				valid, verified = 1, 1
+			} else if validationErr == nil || !errors.Is(hashErr, bcrypt.ErrPasswordTooLong) || hash != "" {
+				fail("73-byte password did not fail without a usable hash")
+			}
+			fmt.Printf("F07-PASSWORD %s %d %d %d\n", tc.name, len(tc.value), valid, verified)
+		})
+	}
+}
 
 func TestValidateComplexity(t *testing.T) {
 	cases := []struct {

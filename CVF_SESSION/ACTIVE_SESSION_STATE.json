@@ -275,8 +275,8 @@
   },
   "schemaVersion": "1.0",
   "projectName": "Customer-Care-Monitor-AI",
-  "currentMode": "BUILD",
-  "activePhase": "BUILD",
+  "currentMode": "REVIEW",
+  "activePhase": "REVIEW",
   "phaseModel": [
     "INTAKE",
     "DESIGN",
@@ -288,9 +288,9 @@
   ],
   "activeTranche": "CCMAI-RUNTIME-170",
   "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R170_F07_2026-12-04.md",
-  "nextAllowedMove": "CCMAI-RUNTIME-170 BUILD: independently review and bind the exact F07 action, then Root may release source-only implementation.",
+  "nextAllowedMove": "CCMAI-RUNTIME-170 REVIEW_PENDING: independently review the invitation and password outcome, then prepare the scoped material commit.",
   "parkedOperatorCheckpoint": "OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS: Facebook account and Zalo OA account setup/credentials/connectivity/live tests parked until owner resumes; prior local acceptance preserved.",
-  "activeRole": "Root ORCHESTRATOR / WORK_ORDER_AUTHOR; independent R2 REVIEWER",
+  "activeRole": "Root ORCHESTRATOR / SESSION_SYNC_STEWARD; independent R2 REVIEWER",
   "updatedAt": "2026-12-01",
   "x-resolvedCoreCommit": "15e39450853184eb65dbde73398c69c3171a6241",
   "x-ownerRoadmapDiscipline": {

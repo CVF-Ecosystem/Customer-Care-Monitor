@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_170_F07_INVITE_ATOMICITY.md",
+    "sha256": "a8c5bfcd0defbc01f98d618356091d7d1022fdec5f120fb30003495183f30083",
+    "criteria": [
+      "F07"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-170.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "Reviewer is independent of the F07 worker. Reviewed owned fixture result, exact four-path candidate and status-only transition. Existing CR7 repair history remains unchanged. No reviewer product or runtime effects.",
+  "evidence": {
+    "path": "docs/reviews/R170_F07_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+    "sha256": "b8bc36fbc65d4dcfab2a2f355accb2b87fda05c43dc7ce5b238799e9f5560942"
+  }
+}
