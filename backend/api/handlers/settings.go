@@ -2,19 +2,20 @@ package handlers
 
 import (
 	"context"
+	"errors"
 	"fmt"
-	"log"
 	"net/http"
 	"strings"
 	"time"
 
-	"github.com/gin-gonic/gin"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/ai"
+	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/aisettings"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/api/middleware"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/config"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db/models"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/pkg"
+	"github.com/gin-gonic/gin"
 	"golang.org/x/crypto/bcrypt"
 )
 
@@ -31,30 +32,63 @@ func GetSettings(c *gin.Context) {
 	tenantID := middleware.GetTenantID(c)
 
 	var settings []models.AppSetting
-	db.DB.Where("tenant_id = ?", tenantID).Find(&settings)
-
+	if err := db.DB.WithContext(c.Request.Context()).Where("tenant_id = ?", tenantID).Find(&settings).Error; err != nil {
+		writeAISettingsError(c, aisettings.ErrUnavailable)
+		return
+	}
+	var encryption string
+	if cfg, err := config.Load(); err == nil {
+		encryption = cfg.EncryptionKey
+	}
+	snapshot := aisettings.FromRows(tenantID, encryption, settings)
 	result := make(map[string]string)
-	for _, s := range settings {
-		if s.ValuePlain != "" {
-			result[s.SettingKey] = s.ValuePlain
-		} else if len(s.ValueEncrypted) > 0 {
-			// Return masked value for encrypted settings
-			result[s.SettingKey] = "••••••••"
+	for _, row := range settings {
+		switch {
+		case aisettings.InternalSetting(row.SettingKey), row.SettingKey == "ai_api_key":
+			continue
+		case row.SettingKey == "ai_base_url":
+			if snapshot.BaseURL != "" {
+				result[row.SettingKey] = snapshot.BaseURL
+			}
+		case row.SettingKey == "ai_model":
+			result[row.SettingKey] = snapshot.Model
+		case row.ValuePlain != "":
+			result[row.SettingKey] = row.ValuePlain
+		case len(row.ValueEncrypted) > 0:
+			result[row.SettingKey] = aisettings.Mask
 		}
 	}
-
-	// Also get tenant info
+	if snapshot.HasStoredKey {
+		result["ai_api_key"] = aisettings.Mask
+	}
 	var tenant models.Tenant
 	db.DB.First(&tenant, "id = ?", tenantID)
+	response := aiSettingsProjection(snapshot)
+	response["settings"] = result
+	response["tenant"] = gin.H{
+		"name":     tenant.Name,
+		"timezone": getSettingValue(settings, "timezone", "Asia/Ho_Chi_Minh"),
+		"language": getSettingValue(settings, "language", "vi"),
+	}
+	c.JSON(http.StatusOK, response)
+}
 
-	c.JSON(http.StatusOK, gin.H{
-		"settings": result,
-		"tenant": gin.H{
-			"name":     tenant.Name,
-			"timezone": getSettingValue(settings, "timezone", "Asia/Ho_Chi_Minh"),
-			"language": getSettingValue(settings, "language", "vi"),
-		},
-	})
+func aiSettingsProjection(snapshot aisettings.Snapshot) gin.H {
+	return gin.H{"ai_config_revision": snapshot.Revision, "ai_key_state": snapshot.KeyState,
+		"ai_effective_base_url": snapshot.EffectiveBaseURL}
+}
+
+func writeAISettingsError(c *gin.Context, err error) {
+	switch {
+	case errors.Is(err, aisettings.ErrConflict):
+		c.JSON(http.StatusConflict, gin.H{"error": "ai_settings_conflict"})
+	case errors.Is(err, aisettings.ErrKeyRequired):
+		c.JSON(http.StatusConflict, gin.H{"error": "ai_destination_key_required"})
+	case errors.Is(err, aisettings.ErrInvalid):
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid_request"})
+	default:
+		c.JSON(http.StatusServiceUnavailable, gin.H{"error": "ai_settings_unavailable"})
+	}
 }
 
 func getSettingValue(settings []models.AppSetting, key, defaultVal string) string {
@@ -66,97 +100,55 @@ func getSettingValue(settings []models.AppSetting, key, defaultVal string) strin
 	return defaultVal
 }
 
-// SaveAISettings saves AI provider and API key
+// SaveAISettings saves one complete tenant provider configuration.
 func SaveAISettings(c *gin.Context) {
-	tenantID := middleware.GetTenantID(c)
 	var req struct {
-		Provider string `json:"provider" binding:"required,oneof=claude gemini openai xai"`
-		// Để trống nghĩa là giữ nguyên key đã lưu — người dùng không phải nhập
-		// lại key mỗi lần chỉ muốn đổi model hay cỡ lô.
-		APIKey    string `json:"api_key"`
-		Model     string `json:"model"`
-		BaseURL   string `json:"base_url"`
-		BatchMode string `json:"batch_mode"`
-		BatchSize string `json:"batch_size"`
+		Provider         string  `json:"provider" binding:"required,oneof=claude gemini openai xai"`
+		APIKey           string  `json:"api_key"`
+		Model            string  `json:"model"`
+		BaseURL          *string `json:"base_url"`
+		ExpectedRevision *string `json:"expected_revision"`
+		BatchMode        string  `json:"batch_mode"`
+		BatchSize        string  `json:"batch_size"`
 	}
-	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid_request", "details": err.Error()})
+	if err := c.ShouldBindJSON(&req); err != nil || req.ExpectedRevision == nil {
+		writeAISettingsError(c, aisettings.ErrInvalid)
 		return
 	}
-
 	cfg, err := config.Load()
 	if err != nil {
-		log.Printf("[security] loading config failed while saving AI settings: %v", err)
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "config_error"})
+		writeAISettingsError(c, err)
 		return
 	}
-
-	// Save provider (plain)
-	upsertSetting(tenantID, "ai_provider", req.Provider, nil)
-
-	// Save model (plain)
-	if req.Model != "" {
-		upsertSetting(tenantID, "ai_model", req.Model, nil)
+	snapshot, err := aisettings.Save(c.Request.Context(), db.DB, middleware.GetTenantID(c), cfg.EncryptionKey,
+		aisettings.Input{Provider: req.Provider, APIKey: req.APIKey, Model: req.Model, BaseURL: req.BaseURL,
+			ExpectedRevision: *req.ExpectedRevision, BatchMode: req.BatchMode, BatchSize: req.BatchSize})
+	if err != nil {
+		writeAISettingsError(c, err)
+		return
 	}
-
-	// Save base URL (plain, optional — empty string clears it)
-	if req.BaseURL != "" {
-		upsertSetting(tenantID, "ai_base_url", req.BaseURL, nil)
-	} else {
-		// Explicitly clear: delete the setting if empty
-		db.DB.Where("tenant_id = ? AND setting_key = ?", tenantID, "ai_base_url").Delete(&models.AppSetting{})
-	}
-
-	// Save API key (encrypted). Bỏ trống thì giữ key cũ, nhưng phải có sẵn key
-	// từ trước, nếu không thì cấu hình sẽ không dùng được.
-	if req.APIKey != "" {
-		encrypted, err := pkg.Encrypt([]byte(req.APIKey), cfg.EncryptionKey)
-		if err != nil {
-			c.JSON(http.StatusInternalServerError, gin.H{"error": "encryption_failed"})
-			return
-		}
-		upsertSetting(tenantID, "ai_api_key", "", encrypted)
-	} else {
-		var existing models.AppSetting
-		if err := db.DB.Where("tenant_id = ? AND setting_key = ?", tenantID, "ai_api_key").First(&existing).Error; err != nil {
-			c.JSON(http.StatusBadRequest, gin.H{"error": "api_key_required"})
-			return
-		}
-	}
-
-	// Save batch settings
-	if req.BatchMode != "" {
-		upsertSetting(tenantID, "ai_batch_mode", req.BatchMode, nil)
-	}
-	if req.BatchSize != "" {
-		upsertSetting(tenantID, "ai_batch_size", req.BatchSize, nil)
-	}
-
-	c.JSON(http.StatusOK, gin.H{"message": "saved"})
+	response := aiSettingsProjection(snapshot)
+	response["message"] = "saved"
+	c.JSON(http.StatusOK, response)
 }
 
-// SaveAnalysisSettings saves batch mode and batch size settings
+// SaveAnalysisSettings saves the batch preferences together.
 func SaveAnalysisSettings(c *gin.Context) {
-	tenantID := middleware.GetTenantID(c)
 	var req struct {
 		BatchMode string `json:"batch_mode" binding:"required"`
 		BatchSize string `json:"batch_size"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid_request", "details": err.Error()})
+		writeAISettingsError(c, aisettings.ErrInvalid)
 		return
 	}
-
-	upsertSetting(tenantID, "ai_batch_mode", req.BatchMode, nil)
-	if req.BatchSize != "" {
-		upsertSetting(tenantID, "ai_batch_size", req.BatchSize, nil)
+	if err := aisettings.SaveBatch(c.Request.Context(), db.DB, middleware.GetTenantID(c), req.BatchMode, req.BatchSize); err != nil {
+		writeAISettingsError(c, err)
+		return
 	}
-
 	c.JSON(http.StatusOK, gin.H{"message": "saved"})
 }
 
-// testKeyTimeout giới hạn thời gian chờ khi thử API key, để nút kiểm tra không
-// treo quá lâu khi nhà cung cấp chậm hoặc đang chặn vì hết hạn mức.
 const testKeyTimeout = 30 * time.Second
 
 // classifyProviderError quy lỗi từ nhà cung cấp về một lý do dễ hiểu cho người
@@ -184,93 +176,45 @@ func classifyProviderError(err error) (code string, message string) {
 	}
 }
 
-// TestAIKey thử API key bằng một lượt gọi thật tới nhà cung cấp.
-//
-// Trước đây hàm này chỉ kiểm tra có key trong database rồi báo thành công, nên
-// key sai hay hết hạn mức vẫn hiện xanh và người dùng chỉ phát hiện khi công
-// việc chạy thật mà không ra kết quả.
+// TestAIKey tests only the saved configuration captured at request entry.
 func TestAIKey(c *gin.Context) {
-	tenantID := middleware.GetTenantID(c)
-	cfg, err := config.Load()
+	snapshot, err := readAISettings(c)
 	if err != nil {
-		log.Printf("[security] loading config failed while testing AI key: %v", err)
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "config_error"})
+		writeAISettingsError(c, err)
 		return
 	}
-
-	// Get the encrypted API key
-	var setting models.AppSetting
-	if err := db.DB.Where("tenant_id = ? AND setting_key = ?", tenantID, "ai_api_key").First(&setting).Error; err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "no_api_key_configured", "message": "Chưa cấu hình API key"})
-		return
-	}
-
-	apiKeyBytes, err := pkg.Decrypt(setting.ValueEncrypted, cfg.EncryptionKey)
+	reply := gin.H{"ai_config_revision": snapshot.Revision}
+	key, err := snapshot.Credential()
 	if err != nil {
-		// Hay gặp khi ENCRYPTION_KEY bị đổi sau khi đã lưu key: dữ liệu cũ không
-		// giải mã được nữa và phải nhập lại key.
-		log.Printf("[security] decrypt AI key failed: tenant=%s", tenantID)
-		c.JSON(http.StatusBadRequest, gin.H{
-			"error":   "decrypt_failed",
-			"message": "Không giải mã được API key đã lưu, vui lòng nhập lại. Thường xảy ra khi ENCRYPTION_KEY trong .env bị thay đổi",
-		})
+		reply["error"] = "ai_destination_key_required"
+		c.JSON(http.StatusConflict, reply)
 		return
 	}
-
-	provider := "claude"
-	var providerSetting models.AppSetting
-	if err := db.DB.Where("tenant_id = ? AND setting_key = ?", tenantID, "ai_provider").First(&providerSetting).Error; err == nil && providerSetting.ValuePlain != "" {
-		provider = providerSetting.ValuePlain
-	}
-
-	var model string
-	var modelSetting models.AppSetting
-	if err := db.DB.Where("tenant_id = ? AND setting_key = ?", tenantID, "ai_model").First(&modelSetting).Error; err == nil {
-		model = modelSetting.ValuePlain
-	}
-
-	var baseURL string
-	var baseURLSetting models.AppSetting
-	if err := db.DB.Where("tenant_id = ? AND setting_key = ?", tenantID, "ai_base_url").First(&baseURLSetting).Error; err == nil {
-		baseURL = baseURLSetting.ValuePlain
-	}
-
-	var client ai.AIProvider
-	switch provider {
-	case "claude":
-		client = ai.NewClaudeProvider(string(apiKeyBytes), model, testKeyMaxTokens, baseURL)
-	case "gemini":
-		client = ai.NewGeminiProvider(string(apiKeyBytes), model, baseURL)
-	case "openai":
-		client = ai.NewOpenAIProvider(string(apiKeyBytes), model, testKeyMaxTokens, baseURL)
-	case "xai":
-		client = ai.NewXAIProvider(string(apiKeyBytes), model, testKeyMaxTokens, baseURL)
-	default:
-		c.JSON(http.StatusBadRequest, gin.H{"error": "unsupported_provider", "message": "Nhà cung cấp không được hỗ trợ: " + provider})
+	client, err := ai.NewBoundProvider(snapshot.Provider, snapshot.EffectiveBaseURL, snapshot.Model, key, testKeyMaxTokens)
+	if err != nil {
+		reply["error"] = "invalid_request"
+		c.JSON(http.StatusBadRequest, reply)
 		return
 	}
-
 	ctx, cancel := context.WithTimeout(c.Request.Context(), testKeyTimeout)
 	defer cancel()
-
-	resp, err := client.AnalyzeChat(ctx, testKeySystemPrompt, testKeyUserMessage)
+	_, err = client.AnalyzeChat(ctx, testKeySystemPrompt, testKeyUserMessage)
 	if err != nil {
-		code, message := classifyProviderError(err)
-		log.Printf("[ai] test key failed: tenant=%s provider=%s reason=%s", tenantID, provider, code)
-		c.JSON(http.StatusBadRequest, gin.H{"error": code, "message": message, "provider": provider})
+		reply["error"], reply["message"] = classifyProviderError(err)
+		c.JSON(http.StatusBadRequest, reply)
 		return
 	}
+	reply["status"], reply["message"] = "ok", "Kết nối thành công"
+	reply["provider"], reply["model"] = snapshot.Provider, snapshot.Model
+	c.JSON(http.StatusOK, reply)
+}
 
-	usedModel := resp.Model
-	if usedModel == "" {
-		usedModel = model
+func readAISettings(c *gin.Context) (aisettings.Snapshot, error) {
+	cfg, err := config.Load()
+	if err != nil {
+		return aisettings.Snapshot{}, aisettings.ErrUnavailable
 	}
-	c.JSON(http.StatusOK, gin.H{
-		"status":   "ok",
-		"provider": provider,
-		"model":    usedModel,
-		"message":  "Kết nối thành công",
-	})
+	return aisettings.Read(c.Request.Context(), db.DB, middleware.GetTenantID(c), cfg.EncryptionKey)
 }
 
 // SaveGeneralSettings saves general tenant settings

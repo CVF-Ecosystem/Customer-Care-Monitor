@@ -1,6 +1,6 @@
 # R164 — F03 AI credential destination binding
 
-Status: ACTIVE
+Status: BLOCKED_WITH_REASON
 Tranche: CCMAI-RUNTIME-164
 Risk: R2
 Worker: two Sol backend IMPLEMENTATION_WORKERs (persistence and transport) and Terra frontend IMPLEMENTATION_WORKER
@@ -69,17 +69,17 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
       "decision": "Admit bounded scope and retain ownership of remaining criteria"
     }
   },
-  "phase": "DISPATCH",
+  "phase": "REVIEW",
   "action": {
-    "kind": "IMPLEMENT",
+    "kind": "REVIEW",
     "selected": [
       "F03"
     ],
-    "owner": "Sol 6.2 Medium backend and Terra 6.1 High frontend IMPLEMENTATION_WORKER",
-    "output": "docs/reviews/R164_F03_AI_DESTINATION_WORKER_RETURN_2026-12-04.md",
+    "owner": "Sol independent R2 REVIEWER",
+    "output": "docs/reviews/R164_F03_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
     "budgetMinutes": 180,
-    "stop": "Stop on source drift, unknown tuple writers, unsafe fixture or destination, unsupported SDK assumptions, failure, budget or cleanup uncertainty.",
-    "next": "Independent R2 review of exact source, application tests, effects and remaining CR7 criteria."
+    "stop": "Stop dependent implementation until the actual unmet repair is enrolled and causal audit independently reviewed.",
+    "next": "Assess the causal chain, finite discriminating checks and remaining budget before any dependent repair."
   },
   "rows": [
     {
@@ -114,11 +114,16 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
     },
     {
       "id": "F03",
-      "state": "NOT_STARTED",
-      "gap": "Credential binding, atomic writes, immutable readers and catalog generation remain unimplemented and unproved.",
+      "state": "BLOCKED",
+      "gap": "Completed combined repair and synthetic native success did not satisfy F03-E: independent review found stale pending flags, unsafe URL comparison and tenant/save readiness gaps.",
       "owner": "Root ORCHESTRATOR",
-      "destination": "Independently reviewed F03 implementation and isolated synthetic application verification.",
-      "evidence": []
+      "destination": "Autonomously enroll failed repair, independently audit cause and authorize bounded corrective work.",
+      "evidence": [
+        {
+          "path": "docs/reviews/R164_F03_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+          "sha256": "b4174f6bc481dcd6bb62c8527bb035a4c6437fccc7010552dd8d98ee69961330"
+        }
+      ]
     },
     {
       "id": "F04",
@@ -155,13 +160,22 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   ],
   "supportingWork": [],
   "conclusions": {
-    "tranche": "PENDING",
-    "trancheSummary": "Candidate F03 work order awaits independent SPEC and immutable seed review.",
-    "trancheEvidence": [],
-    "product": "PENDING",
-    "productSummary": "CR7 F03-F07 remain open; F01 and F02 have scoped review only.",
+    "tranche": "BLOCKED",
+    "trancheSummary": "F03 failed integrated UI acceptance after a completed repair; independent causal audit required.",
+    "trancheEvidence": [
+      {
+        "path": "docs/reviews/R164_F03_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+        "sha256": "b4174f6bc481dcd6bb62c8527bb035a4c6437fccc7010552dd8d98ee69961330"
+      }
+    ],
+    "product": "BLOCKED",
+    "productSummary": "F03 blocked and F04–F07 remain open.",
     "acceptance": [],
     "owner": "Root ORCHESTRATOR"
   }
 }
 ```
+
+## Independent outcome and repair convergence hold
+
+Independent review `docs/reviews/R164_F03_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md` SHA-256 `b4174f6bc481dcd6bb62c8527bb035a4c6437fccc7010552dd8d98ee69961330` found F03-E unmet after the completed consolidated repair, despite scoped backend native pass. Retained failed repair projection `docs/reviews/probes/r164_f03_20261204/repair_attempt_unmet.json` SHA-256 `f96a29f9a41d414abbac7e0d93bbca38d730fc2dce6f72fa0d8dfd64927a418e` is enrolled in CR7 repairControls without erasing F01 history. Dependent implementation is held until an independently reviewed causal audit is admitted. Preserve prior initial compile failure, frontend batch failure, 2/3 compile attempts, 1/3 fixture attempts, frontend 2/3 batches, 1/3 typecheck and UNKNOWNs. This review action grants no source, fixture or provider effects.

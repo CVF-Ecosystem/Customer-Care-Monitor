@@ -5482,8 +5482,15 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - Draft bounded F02 repair and R116 test-only successor; no execution admitted.: `docs/work_orders/CCMAI_RUNTIME_163_F02_R116_SUCCESSOR.md`
 - R163 governed successor tranche in WORK_ORDER.: `CVF_SESSION/tranches/CCMAI-RUNTIME-163.json`
 - R163 source and synthetic native verification worker return; independent review required.: `docs/reviews/R163_F02_R116_WORKER_RETURN_2026-12-04.md`
+- Draft causal analysis and bounded UI continuation; no execution admission.: `docs/reviews/R164_F03_CAUSAL_ASSESSMENT_DRAFT_2026-12-04.md`
+- Independent F03 causal narrative review; successor admission pending.: `docs/reviews/R164_F03_CAUSAL_ASSESSMENT_INDEPENDENT_REVIEW_2026-12-04.md`
+- Root-accounted F03 native and frontend receipts; independent review pending.: `docs/reviews/R164_F03_CONSOLIDATED_RETURN_2026-12-04.md`
+- Independent F03 review finding unmet UI acceptance after repair.: `docs/reviews/R164_F03_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md`
+- Independent review of initial compile failure and one consolidated repair.: `docs/reviews/R164_F03_INITIAL_COMPILE_AND_REPAIR_INDEPENDENT_REVIEW_2026-12-04.md`
+- Corrected F03 synthetic native campaign with scoped cleanup.: `docs/reviews/probes/r164_f03_20261204/worker_corrected_native_receipt.json`
 - F03 bounded work order pending exact action and fixture review.: `docs/work_orders/CCMAI_RUNTIME_164_F03_AI_DESTINATION_BINDING.md`
 - Independent exact F03 dispatch-ready action and fixture review.: `docs/reviews/R164_F03_DISPATCH_READY_INDEPENDENT_REVIEW_2026-12-04.md`
+- Enrolled F03 failed completed repair; source and evidence retained.: `docs/reviews/probes/r164_f03_20261204/repair_attempt_unmet.json`
 - Committed bounded F03 authority seed.: `CVF_SESSION/authority/CCMAI-RUNTIME-164.json`
 - F03 destination-bound AI settings SPEC, independently reviewed.: `docs/specs/CR7_F03_AI_DESTINATION_BINDING_2026-12-04.md`
 - Independent F03 SPEC and seed review.: `docs/reviews/R164_F03_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md`

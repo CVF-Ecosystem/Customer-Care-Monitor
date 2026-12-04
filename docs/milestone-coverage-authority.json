@@ -52,10 +52,15 @@
         {
           "path": "docs/reviews/probes/r161_f01_20261203/repair_attempt_resolved_scoped.json",
           "sha256": "aad2cb646fb25131f3d1847801fd1e3260d2b88ab1d747ec3ab25b18f5ff4c26"
+        },
+        {
+          "path": "docs/reviews/probes/r164_f03_20261204/repair_attempt_unmet.json",
+          "sha256": "f96a29f9a41d414abbac7e0d93bbca38d730fc2dce6f72fa0d8dfd64927a418e"
         }
       ],
       "affectedCriteria": [
-        "F01"
+        "F01",
+        "F03"
       ],
       "audit": null
     }

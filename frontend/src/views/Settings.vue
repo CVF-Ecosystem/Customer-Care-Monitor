@@ -43,7 +43,7 @@
 
         <div class="d-flex align-start ga-2">
           <v-select v-model="aiSettings.model" :label="$t('ai_model')" :items="modelOptions" variant="outlined" hide-details="auto" class="flex-grow-1" />
-          <v-btn icon variant="outlined" size="56" rounded="lg" :loading="refreshingModels" :aria-label="$t('refresh_model_list')" :title="$t('refresh_model_list')" @click="refreshModelList">
+          <v-btn icon variant="outlined" size="56" rounded="lg" :loading="refreshingModels" :disabled="!canUseSavedKey" :aria-label="$t('refresh_model_list')" :title="$t('refresh_model_list')" @click="refreshModelList">
             <v-icon>mdi-refresh</v-icon>
           </v-btn>
         </div>
@@ -60,6 +60,7 @@
           @click:append-inner="showKey = !showKey"
         />
         <p v-if="hasSavedKey" class="st-note">{{ $t('st_key_saved_note') }}</p>
+        <p v-if="requiresKey" class="st-note" data-testid="st-key-reentry">{{ $t('st_ai_reenter_key') }}</p>
 
         <v-switch v-model="useCustomBaseUrl" :label="$t('st_custom_url')" color="primary" density="compact" hide-details />
         <p class="st-note">{{ useCustomBaseUrl ? $t('st_custom_url_on') : $t('st_custom_url_off') }}</p>
@@ -80,7 +81,7 @@
 
         <footer class="st-actions">
           <v-btn color="primary" height="44" :loading="savingAI" data-testid="st-save-ai" @click="saveAI">{{ $t('save_settings') }}</v-btn>
-          <v-btn variant="outlined" height="44" :loading="testingKey" data-testid="st-test-key" @click="testKey">{{ $t('st_test_saved_key') }}</v-btn>
+          <v-btn variant="outlined" height="44" :loading="testingKey" :disabled="!canUseSavedKey" data-testid="st-test-key" @click="testKey">{{ $t('st_test_saved_key') }}</v-btn>
           <span class="st-note">{{ $t('st_test_saved_note') }}</span>
         </footer>
       </section>
@@ -226,7 +227,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useDisplay } from 'vuetify'
 import { useI18n } from 'vue-i18n'
@@ -341,6 +342,42 @@ const hasSavedKey = ref(false)
 const aiSettings = reactive({ provider: 'claude', model: 'claude-sonnet-5', apiKey: '', baseUrl: '', batchMode: true, batchSize: 5 })
 const generalSettings = reactive({ companyName: '', timezone: 'Asia/Ho_Chi_Minh', language: 'vi', exchangeRate: 26000, appUrl: '' })
 
+// Keep the saved identity separate from the editable form and from each request.
+const savedAI = reactive({ tenant: '', provider: '', base: '', revision: '', keyState: 'missing' })
+let aiGeneration = 0
+let mounted = true
+let loadingSettings = false
+let initGeneration = 0
+const currentBase = () => useCustomBaseUrl.value ? (aiSettings.baseUrl || '') : ''
+function normalizedBase(value: string, provider: string): string {
+  if (!value) value = ({ claude: 'https://api.anthropic.com', gemini: 'https://generativelanguage.googleapis.com', openai: 'https://api.openai.com/v1', xai: 'https://api.x.ai/v1' } as Record<string, string>)[provider] || ''
+  try { const u = new URL(value); return `${u.origin}${u.pathname.replace(/\/$/, '')}` } catch { return value }
+}
+const destinationChanged = computed(() => aiSettings.provider !== savedAI.provider || normalizedBase(currentBase(), aiSettings.provider) !== normalizedBase(savedAI.base, savedAI.provider))
+const requiresKey = computed(() => destinationChanged.value || savedAI.keyState !== 'ready')
+const canUseSavedKey = computed(() => !!savedAI.tenant && savedAI.tenant === tenantId.value && !requiresKey.value)
+type AIContext = { tenant: string; revision: string; generation: number }
+function aiContext(): AIContext { return { tenant: tenantId.value, revision: savedAI.revision, generation: aiGeneration } }
+function contextCurrent(c: AIContext, data?: any): boolean {
+  return mounted && c.tenant === tenantId.value && c.tenant === savedAI.tenant && c.revision === savedAI.revision && c.generation === aiGeneration &&
+    (data?.ai_config_revision === undefined || data.ai_config_revision === c.revision)
+}
+function invalidateAI() {
+  aiGeneration++
+  modelGeneration++
+  fetchedModels.value = []
+  modelsSource.value = ''
+  refreshingModels.value = false
+  testingKey.value = false
+  savingAI.value = false
+}
+watch(() => [aiSettings.provider, aiSettings.model, aiSettings.apiKey, aiSettings.baseUrl, useCustomBaseUrl.value], () => {
+  if (!loadingSettings) invalidateAI()
+}, { flush: 'sync' })
+watch(tenantId, () => { invalidateAI(); initGeneration++; void init() })
+onBeforeUnmount(() => { mounted = false; aiGeneration++; initGeneration++ })
+
+
 const appUrlRules = [
   (v: string) => !v || /^https?:\/\/.+/.test(v) || t('st_url_scheme'),
   (v: string) => !v || !v.endsWith('/') || t('st_url_trailing'),
@@ -391,31 +428,43 @@ const modelOptions = computed(() => {
 })
 
 async function loadModelList() {
+  const c = aiContext()
+  const operation = ++modelGeneration
   try {
-    const { data } = await api.get(`/tenants/${tenantId.value}/settings/ai/models`)
+    const { data } = await api.get(`/tenants/${c.tenant}/settings/ai/models`)
+    if (operation !== modelGeneration || !contextCurrent(c, data) || data.ai_config_revision === undefined) return
     fetchedModels.value = data.models || []
     modelsSource.value = data.source || ''
-  } catch {
-    // Không lấy được thì im lặng dùng danh sách kèm sẵn
+  } catch (err: any) {
+    if (operation !== modelGeneration || !contextCurrent(c, err.response?.data)) return
     fetchedModels.value = []
     modelsSource.value = 'static'
   }
 }
 
 async function refreshModelList() {
+  if (!canUseSavedKey.value) return
+  const c = aiContext()
+  const operation = ++refreshGeneration
+  const modelOperation = ++modelGeneration
   refreshingModels.value = true
   try {
-    const { data } = await api.post(`/tenants/${tenantId.value}/settings/ai/models/refresh`)
+    const { data } = await api.post(`/tenants/${c.tenant}/settings/ai/models/refresh`)
+    if (operation !== refreshGeneration || modelOperation !== modelGeneration || !contextCurrent(c, data) || data.ai_config_revision === undefined) return
     fetchedModels.value = data.models || []
     modelsSource.value = data.source || ''
     showSnack(t('st_models_updated', { n: fetchedModels.value.length }), 'success')
   } catch (err: any) {
-    const res = err.response?.data
-    showSnack(res?.message || res?.error || t('error'), 'error')
+    if (operation !== refreshGeneration || modelOperation !== modelGeneration || !contextCurrent(c, err.response?.data)) return
+    showSnack(t('st_ai_action_failed'), 'error')
   } finally {
-    refreshingModels.value = false
+    if (operation === refreshGeneration && contextCurrent(c)) refreshingModels.value = false
   }
 }
+let modelGeneration = 0
+let refreshGeneration = 0
+let testGeneration = 0
+let saveGeneration = 0
 
 function onProviderChange() {
   // Reset to default model when switching provider
@@ -426,27 +475,33 @@ function onProviderChange() {
 }
 
 // Ném lỗi ra ngoài để init() biết mà chặn biểu mẫu.
-async function loadSettings() {
-  const { data } = await api.get(`/tenants/${tenantId.value}/settings`)
-  if (data.settings.ai_provider) aiSettings.provider = data.settings.ai_provider
-  if (data.settings.ai_model) aiSettings.model = data.settings.ai_model
-  if (data.settings.ai_api_key) {
-    aiSettings.apiKey = data.settings.ai_api_key
-    hasSavedKey.value = true
-  }
-  if (data.settings.ai_base_url) {
-    aiSettings.baseUrl = data.settings.ai_base_url
-    useCustomBaseUrl.value = true
-  }
-  if (data.settings.ai_batch_mode) aiSettings.batchMode = data.settings.ai_batch_mode === 'true'
-  if (data.settings.ai_batch_size) aiSettings.batchSize = parseInt(data.settings.ai_batch_size) || 5
-  if (data.settings.exchange_rate_vnd) generalSettings.exchangeRate = parseFloat(data.settings.exchange_rate_vnd) || 26000
-  if (data.settings.app_url) generalSettings.appUrl = data.settings.app_url
-  if (data.tenant) {
-    generalSettings.companyName = data.tenant.name || ''
-    generalSettings.timezone = data.tenant.timezone || 'Asia/Ho_Chi_Minh'
-    generalSettings.language = data.tenant.language || 'vi'
-  }
+async function loadSettings(requestTenant: string, generation: number) {
+  const { data } = await api.get(`/tenants/${requestTenant}/settings`)
+  if (!mounted || generation !== initGeneration || requestTenant !== tenantId.value) return false
+  loadingSettings = true
+  try {
+    aiSettings.provider = data.settings.ai_provider || 'claude'
+    aiSettings.model = data.settings.ai_model || defaultModelFor(aiSettings.provider)
+    aiSettings.apiKey = data.settings.ai_api_key || ''
+    hasSavedKey.value = !!data.settings.ai_api_key
+    aiSettings.baseUrl = data.settings.ai_base_url || ''
+    useCustomBaseUrl.value = !!aiSettings.baseUrl
+    savedAI.tenant = requestTenant
+    savedAI.provider = aiSettings.provider
+    savedAI.base = currentBase()
+    savedAI.revision = typeof data.ai_config_revision === 'string' ? data.ai_config_revision : ''
+    savedAI.keyState = data.ai_key_state || 'missing'
+    if (data.settings.ai_batch_mode) aiSettings.batchMode = data.settings.ai_batch_mode === 'true'
+    if (data.settings.ai_batch_size) aiSettings.batchSize = parseInt(data.settings.ai_batch_size) || 5
+    if (data.settings.exchange_rate_vnd) generalSettings.exchangeRate = parseFloat(data.settings.exchange_rate_vnd) || 26000
+    if (data.settings.app_url) generalSettings.appUrl = data.settings.app_url
+    if (data.tenant) {
+      generalSettings.companyName = data.tenant.name || ''
+      generalSettings.timezone = data.tenant.timezone || 'Asia/Ho_Chi_Minh'
+      generalSettings.language = data.tenant.language || 'vi'
+    }
+  } finally { loadingSettings = false }
+  return true
 }
 
 const savingAnalysis = ref(false)
@@ -467,47 +522,60 @@ async function saveAnalysis() {
 }
 
 async function saveAI() {
-  // Ô key hiển thị dấu chấm khi đã có key lưu sẵn. Gửi chuỗi rỗng để backend
-  // giữ nguyên key cũ, nhờ vậy đổi model hay cỡ lô không phải nhập lại key.
   const apiKeyToSend = aiSettings.apiKey === '••••••••' ? '' : aiSettings.apiKey
-  if (!apiKeyToSend && !hasSavedKey.value) {
-    showSnack(t('st_need_key'), 'error')
+  if (!apiKeyToSend && (!hasSavedKey.value || requiresKey.value)) {
+    showSnack(t('st_ai_reenter_key'), 'error')
     return
   }
   if (useCustomBaseUrl.value && !aiSettings.baseUrl) {
     showSnack(t('st_base_url_required'), 'error')
     return
   }
+  const c = aiContext()
+  const operation = ++saveGeneration
+  const provider = aiSettings.provider
+  const base = currentBase()
   savingAI.value = true
   try {
-    await api.put(`/tenants/${tenantId.value}/settings/ai`, {
-      provider: aiSettings.provider,
-      model: aiSettings.model,
-      api_key: apiKeyToSend,
-      base_url: useCustomBaseUrl.value ? (aiSettings.baseUrl || '') : '',
-      batch_mode: aiSettings.batchMode ? 'true' : 'false',
-      batch_size: String(aiSettings.batchSize),
+    const { data } = await api.put(`/tenants/${c.tenant}/settings/ai`, {
+      provider, model: aiSettings.model, api_key: apiKeyToSend, base_url: base,
+      expected_revision: c.revision,
+      batch_mode: aiSettings.batchMode ? 'true' : 'false', batch_size: String(aiSettings.batchSize),
     })
+    if (operation !== saveGeneration || !contextCurrent(c) || typeof data.ai_config_revision !== 'string') return
+    loadingSettings = true
+    try {
+      savedAI.provider = provider; savedAI.base = base; savedAI.revision = data.ai_config_revision
+      savedAI.keyState = data.ai_key_state || 'missing'
+      if (apiKeyToSend) { aiSettings.apiKey = '••••••••'; hasSavedKey.value = true }
+    } finally { loadingSettings = false }
+    aiGeneration++
+    fetchedModels.value = []; modelsSource.value = ''
     showSnack(t('st_saved'), 'success')
+    void loadModelList()
   } catch (err: any) {
-    showSnack(err.response?.data?.error || t('st_save_failed'), 'error')
+    if (operation !== saveGeneration || !contextCurrent(c)) return
+    const code = err.response?.data?.error
+    showSnack(t(code === 'ai_settings_conflict' ? 'st_ai_conflict' : code === 'ai_destination_key_required' ? 'st_ai_reenter_key' : 'st_save_failed'), 'error')
   } finally {
-    savingAI.value = false
+    if (operation === saveGeneration && mounted && c.tenant === tenantId.value) savingAI.value = false
   }
 }
 
-// Kiểm tra key ĐÃ LƯU trên máy chủ (gọi nhà cung cấp thật), không phải giá trị đang gõ.
 async function testKey() {
+  if (!canUseSavedKey.value) return
+  const c = aiContext()
+  const operation = ++testGeneration
   testingKey.value = true
   try {
-    const { data } = await api.post(`/tenants/${tenantId.value}/settings/ai/test`)
-    const detail = data.model ? `${data.provider} / ${data.model}` : data.provider
-    showSnack(`${detail}: ${data.message}`, 'success')
+    const { data } = await api.post(`/tenants/${c.tenant}/settings/ai/test`)
+    if (operation !== testGeneration || !contextCurrent(c, data) || data.ai_config_revision === undefined) return
+    showSnack(t('st_ai_test_success'), 'success')
   } catch (err: any) {
-    const res = err.response?.data
-    showSnack(res?.message || res?.error || t('error'), 'error')
+    if (operation !== testGeneration || !contextCurrent(c, err.response?.data)) return
+    showSnack(t('st_ai_action_failed'), 'error')
   } finally {
-    testingKey.value = false
+    if (operation === testGeneration && contextCurrent(c)) testingKey.value = false
   }
 }
 
@@ -621,19 +689,21 @@ function showSnack(text: string, color: string) {
 }
 
 async function init() {
+  const generation = ++initGeneration
+  const requestTenant = tenantId.value
   loading.value = true
   loadError.value = false
   try {
-    await loadSettings()
+    if (!await loadSettings(requestTenant, generation)) return
   } catch {
-    loadError.value = true
+    if (mounted && generation === initGeneration) loadError.value = true
     return
   } finally {
-    loading.value = false
+    if (mounted && generation === initGeneration) loading.value = false
   }
-  // Nạp sau khi đã biết nhà cung cấp và model đang chọn
-  loadModelList()
-  loadStorage()
+  if (!mounted || generation !== initGeneration) return
+  void loadModelList()
+  void loadStorage()
 }
 
 onMounted(init)

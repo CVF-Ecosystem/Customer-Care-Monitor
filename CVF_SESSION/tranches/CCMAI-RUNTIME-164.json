@@ -85,18 +85,20 @@
   "baseCommit": "6314648a1a441a7009340d4f2d11ecb212aa9efc",
   "buildCommit": null,
   "reviewEvidence": [
-    "docs/reviews/R164_F03_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md"
+    "docs/reviews/R164_F03_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md"
   ],
-  "disposition": "ACTIVE_ACTION_PENDING_REVIEW_ACTIVATION_AND_RELEASE",
+  "disposition": "INTEGRATED_F03_UNMET_CAUSAL_AUDIT_REQUIRED",
   "freeze": "OPEN",
   "history": [
     "WORK_ORDER",
     "DISPATCH_READY",
-    "BUILD"
+    "BUILD",
+    "REVIEW_PENDING",
+    "CHANGES_REQUIRED"
   ],
   "parentTranche": "CCMAI-RUNTIME-163",
-  "status": "BUILD",
-  "phase": "BUILD",
+  "status": "CHANGES_REQUIRED",
+  "phase": "REVIEW",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "ACTIVE"
+  "workOrderStatus": "BLOCKED_WITH_REASON"
 }

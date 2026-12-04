@@ -4,6 +4,12 @@
 
 CQA sử dụng AI để đọc và đánh giá cuộc chat. Bạn cần cấu hình AI provider và API key trước khi sử dụng.
 
+## Khóa và địa chỉ đã lưu
+
+Khi chỉ đổi model tại cùng nhà cung cấp và địa chỉ, bạn có thể giữ khóa đã lưu. Nếu đổi nhà cung cấp hoặc địa chỉ, hãy nhập khóa cho địa chỉ mới rồi lưu; việc kiểm tra kết nối và làm mới model dùng cấu hình đã lưu. Một số cấu hình cũ cần nhập lại khóa một lần trước khi phân tích hoặc kiểm tra kết nối. Nếu người khác thay đổi cài đặt cùng lúc, hãy tải lại trang trước khi thử lưu lại.
+
+Khi cập nhật hệ thống, triển khai đồng bộ các thành phần đọc và ghi cài đặt trước khi sử dụng chức năng này. Các tác vụ chưa có nội dung vẫn giữ hành vi cũ; cấu hình cũ chưa được liên kết với địa chỉ sẽ chờ nhập lại khóa trước khi gửi yêu cầu.
+
 ## Cấu hình AI Provider
 
 Vào menu **Cài đặt** > tab **Cấu hình AI**.

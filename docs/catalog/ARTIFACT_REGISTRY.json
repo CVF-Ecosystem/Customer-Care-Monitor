@@ -4,6 +4,55 @@
   "updatedAt": "2026-12-03",
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
+    {
+      "id": "r164-causal-independent-review-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R164_F03_CAUSAL_ASSESSMENT_INDEPENDENT_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent F03 causal narrative review; successor admission pending."
+    },
+      {
+        "id": "r164-independent-outcome-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/R164_F03_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+        "status": "ACTIVE",
+        "description": "Independent F03 review finding unmet UI acceptance after repair."
+      },
+      {
+        "id": "r164-repair-unmet-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/probes/r164_f03_20261204/repair_attempt_unmet.json",
+        "status": "ACTIVE",
+        "description": "Enrolled F03 failed completed repair; source and evidence retained."
+      },
+      {
+        "id": "r164-causal-assessment-draft-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/R164_F03_CAUSAL_ASSESSMENT_DRAFT_2026-12-04.md",
+        "status": "ACTIVE",
+        "description": "Draft causal analysis and bounded UI continuation; no execution admission."
+      },
+      {
+        "id": "r164-consolidated-return-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/R164_F03_CONSOLIDATED_RETURN_2026-12-04.md",
+        "status": "ACTIVE",
+        "description": "Root-accounted F03 native and frontend receipts; independent review pending."
+      },
+      {
+        "id": "r164-native-corrected-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/probes/r164_f03_20261204/worker_corrected_native_receipt.json",
+        "status": "ACTIVE",
+        "description": "Corrected F03 synthetic native campaign with scoped cleanup."
+      },
+      {
+        "id": "r164-initial-repair-review-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/R164_F03_INITIAL_COMPILE_AND_REPAIR_INDEPENDENT_REVIEW_2026-12-04.md",
+        "status": "ACTIVE",
+        "description": "Independent review of initial compile failure and one consolidated repair."
+      },
       {
         "id": "r164-ready-review-20261204",
         "family": "continuity",

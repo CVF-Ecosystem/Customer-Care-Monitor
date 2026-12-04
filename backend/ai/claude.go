@@ -3,12 +3,11 @@ package ai
 import (
 	"context"
 	"fmt"
+	"net/http"
 
 	"github.com/anthropics/anthropic-sdk-go"
 	"github.com/anthropics/anthropic-sdk-go/option"
 )
-
-var claudeHTTPClient = NewHTTPClientWithTimeout()
 
 type ClaudeProvider struct {
 	apiKey    string
@@ -19,7 +18,7 @@ type ClaudeProvider struct {
 
 func NewClaudeProvider(apiKey, model string, maxTokens int, baseURL string) *ClaudeProvider {
 	if model == "" {
-		model = "claude-sonnet-5"
+		model = DefaultModel("claude")
 	}
 	if maxTokens <= 0 {
 		maxTokens = 16384
@@ -33,16 +32,18 @@ func NewClaudeProvider(apiKey, model string, maxTokens int, baseURL string) *Cla
 }
 
 func (c *ClaudeProvider) AnalyzeChat(ctx context.Context, systemPrompt string, chatTranscript string) (AIResponse, error) {
+	base, httpClient, err := ordinaryClient("claude", c.baseURL, c.model, c.apiKey)
+	if err != nil {
+		return AIResponse{}, err
+	}
+	client := anthropic.NewClient(
+		option.WithBaseURL(base+"/"),
+		option.WithAPIKey(c.apiKey),
+		option.WithHTTPClient(httpClient),
+		option.WithHeaderDel("Authorization"),
+	)
 	return withRetry(ctx, "claude", func() (AIResponse, error) {
-		opts := []option.RequestOption{
-			option.WithAPIKey(c.apiKey),
-			option.WithHTTPClient(claudeHTTPClient),
-		}
-		if c.baseURL != "" {
-			opts = append(opts, option.WithBaseURL(c.baseURL))
-		}
-		client := anthropic.NewClient(opts...)
-
+		var wireResponse *http.Response
 		message, err := client.Messages.New(ctx, anthropic.MessageNewParams{
 			Model:     anthropic.Model(c.model),
 			MaxTokens: int64(c.maxTokens),
@@ -52,9 +53,12 @@ func (c *ClaudeProvider) AnalyzeChat(ctx context.Context, systemPrompt string, c
 			Messages: []anthropic.MessageParam{
 				anthropic.NewUserMessage(anthropic.NewTextBlock(chatTranscript)),
 			},
-		})
+		}, option.WithResponseInto(&wireResponse))
+		if wireResponse != nil && (wireResponse.StatusCode < 200 || wireResponse.StatusCode >= 300) {
+			return AIResponse{}, providerStatusError(wireResponse.StatusCode)
+		}
 		if err != nil {
-			return AIResponse{}, fmt.Errorf("claude api error: %w", err)
+			return AIResponse{}, providerRequestError(err)
 		}
 
 		// Extract text from response content blocks
@@ -74,7 +78,7 @@ func (c *ClaudeProvider) AnalyzeChat(ctx context.Context, systemPrompt string, c
 			InputTokens:   int(message.Usage.InputTokens),
 			OutputTokens:  int(message.Usage.OutputTokens),
 			UsagePresence: anthropicUsagePresence(message),
-			Model:         string(message.Model),
+			Model:         ordinaryResponseModel("claude", c.model, c.apiKey),
 			Provider:      "claude",
 		}, nil
 	})

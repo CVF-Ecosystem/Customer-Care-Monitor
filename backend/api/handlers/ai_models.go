@@ -5,26 +5,20 @@ import (
 	"encoding/json"
 	"log"
 	"net/http"
+	"strings"
 	"time"
 
-	"github.com/gin-gonic/gin"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/ai/catalog"
-	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/api/middleware"
-	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/config"
+	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/aisettings"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db"
-	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db/models"
-	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/pkg"
+	"github.com/gin-gonic/gin"
 )
 
 // Danh sách model đổi rất hiếm, nên bản lưu dùng được cả ngày.
 const modelCacheTTL = 24 * time.Hour
 
-const (
-	settingModelsCache   = "ai_models_cache"
-	settingModelsFetched = "ai_models_fetched_at"
-)
-
 type modelListResponse struct {
+	Revision  string          `json:"ai_config_revision"`
 	Provider  string          `json:"provider"`
 	Models    []catalog.Model `json:"models"`
 	Source    string          `json:"source"` // provider | cache | static
@@ -74,174 +68,123 @@ func staticModels(provider string) []catalog.Model {
 	}
 }
 
-// ListAIModels trả danh sách model cho phần cấu hình AI.
-//
-// Trả ngay bản đã lưu để trang mở không phải chờ mạng; bản lưu quá hạn thì làm
-// mới ngầm cho lần sau. Model đang được chọn luôn có mặt trong danh sách, kể cả
-// khi nhà cung cấp đã gỡ nó đi.
-func ListAIModels(c *gin.Context) {
-	tenantID := middleware.GetTenantID(c)
-	provider := settingValue(tenantID, "ai_provider")
-	if provider == "" {
-		provider = "claude"
-	}
-	currentModel := settingValue(tenantID, "ai_model")
-
-	cached, fetchedAt := readModelCache(tenantID, provider)
-	if len(cached) > 0 {
-		fresh := time.Since(fetchedAt) < modelCacheTTL
-		if !fresh {
-			// Làm mới ngầm, người dùng vẫn nhận danh sách cũ ngay lập tức.
-			go refreshModelsInBackground(tenantID, provider)
-		}
-		c.JSON(http.StatusOK, modelListResponse{
-			Provider:  provider,
-			Models:    catalog.EnsureContains(cached, currentModel),
-			Source:    "cache",
-			FetchedAt: fetchedAt.Format(time.RFC3339),
-		})
-		return
-	}
-
-	// Chưa có bản lưu nào: thử lấy ngay, hỏng thì dùng danh sách dự phòng.
-	fetched, err := fetchModels(c.Request.Context(), tenantID, provider)
-	if err != nil {
-		c.JSON(http.StatusOK, modelListResponse{
-			Provider: provider,
-			Models:   catalog.EnsureContains(staticModels(provider), currentModel),
-			Source:   "static",
-			Message:  "Chưa lấy được danh sách từ nhà cung cấp, đang hiển thị danh sách có sẵn",
-		})
-		return
-	}
-
-	saveModelCache(tenantID, provider, fetched)
-	c.JSON(http.StatusOK, modelListResponse{
-		Provider:  provider,
-		Models:    catalog.EnsureContains(fetched, currentModel),
-		Source:    "provider",
-		FetchedAt: time.Now().Format(time.RFC3339),
-	})
+type modelCache struct {
+	Revision  string          `json:"revision"`
+	Provider  string          `json:"provider"`
+	Endpoint  string          `json:"endpoint"`
+	Models    []catalog.Model `json:"models"`
+	FetchedAt time.Time       `json:"fetched_at"`
 }
 
-// RefreshAIModels ép lấy lại danh sách ngay, phục vụ nút Làm mới.
-func RefreshAIModels(c *gin.Context) {
-	tenantID := middleware.GetTenantID(c)
-	provider := settingValue(tenantID, "ai_provider")
+func safeCatalogModels(models []catalog.Model, credential string) []catalog.Model {
+	safe := make([]catalog.Model, 0, len(models))
+	for _, model := range models {
+		if model.ID == "" || strings.Contains(model.ID, credential) {
+			continue
+		}
+		if strings.Contains(model.Title, credential) {
+			model.Title = model.ID
+		}
+		safe = append(safe, catalog.Model{ID: model.ID, Title: model.Title})
+	}
+	return safe
+}
+
+func catalogReply(snapshot aisettings.Snapshot, models []catalog.Model, source string, fetched time.Time) modelListResponse {
+	provider := snapshot.Provider
 	if provider == "" {
 		provider = "claude"
 	}
-	currentModel := settingValue(tenantID, "ai_model")
+	reply := modelListResponse{Revision: snapshot.Revision, Provider: provider, Source: source,
+		Models: catalog.EnsureContains(models, snapshot.Model)}
+	if credential, err := snapshot.Credential(); err == nil {
+		reply.Models = safeCatalogModels(reply.Models, credential)
+	}
+	if !fetched.IsZero() {
+		reply.FetchedAt = fetched.Format(time.RFC3339)
+	}
+	return reply
+}
 
-	fetched, err := fetchModels(c.Request.Context(), tenantID, provider)
+// ListAIModels returns a same-revision cache or fetches using the captured settings.
+func ListAIModels(c *gin.Context) {
+	snapshot, err := readAISettings(c)
+	if err != nil {
+		writeAISettingsError(c, err)
+		return
+	}
+	credential, err := snapshot.Credential()
+	if err == nil {
+		var cached modelCache
+		if json.Unmarshal([]byte(snapshot.Cache()), &cached) == nil && cached.Revision == snapshot.Revision &&
+			cached.Provider == snapshot.Provider && cached.Endpoint == snapshot.EffectiveBaseURL && !cached.FetchedAt.IsZero() {
+			if time.Since(cached.FetchedAt) >= modelCacheTTL {
+				go refreshModelsInBackground(snapshot, credential)
+			}
+			c.JSON(http.StatusOK, catalogReply(snapshot, cached.Models, "cache", cached.FetchedAt))
+			return
+		}
+		reply, err := fetchAndPublishModels(c.Request.Context(), snapshot, credential)
+		if err == nil {
+			c.JSON(http.StatusOK, reply)
+			return
+		}
+	}
+	reply := catalogReply(snapshot, staticModels(snapshot.Provider), "static", time.Time{})
+	reply.Message = "Chưa lấy được danh sách từ nhà cung cấp, đang hiển thị danh sách có sẵn"
+	c.JSON(http.StatusOK, reply)
+}
+
+func RefreshAIModels(c *gin.Context) {
+	snapshot, err := readAISettings(c)
+	if err != nil {
+		writeAISettingsError(c, err)
+		return
+	}
+	credential, err := snapshot.Credential()
+	if err != nil {
+		c.JSON(http.StatusConflict, gin.H{"error": "ai_destination_key_required", "ai_config_revision": snapshot.Revision})
+		return
+	}
+	reply, err := fetchAndPublishModels(c.Request.Context(), snapshot, credential)
 	if err != nil {
 		code, message := classifyProviderError(err)
-		// classifyProviderError viết cho việc thử key; với việc lấy danh sách thì
-		// lỗi chung chung cần câu chữ đúng ngữ cảnh hơn.
 		if code == "test_failed" {
 			code = "model_list_failed"
-			message = "Không lấy được danh sách model từ nhà cung cấp. Kiểm tra lại API key và kết nối mạng"
+			message = "Không lấy được danh sách model từ nhà cung cấp"
 		}
-		log.Printf("[ai] làm mới danh sách model thất bại: tenant=%s provider=%s reason=%s", tenantID, provider, code)
-		c.JSON(http.StatusBadRequest, gin.H{"error": code, "message": message})
+		c.JSON(http.StatusBadRequest, gin.H{"error": code, "message": message, "ai_config_revision": snapshot.Revision})
 		return
 	}
-
-	saveModelCache(tenantID, provider, fetched)
-	c.JSON(http.StatusOK, modelListResponse{
-		Provider:  provider,
-		Models:    catalog.EnsureContains(fetched, currentModel),
-		Source:    "provider",
-		FetchedAt: time.Now().Format(time.RFC3339),
-	})
+	c.JSON(http.StatusOK, reply)
 }
 
-func fetchModels(ctx context.Context, tenantID, provider string) ([]catalog.Model, error) {
-	cfg, err := config.Load()
-	if err != nil {
-		return nil, err
-	}
-
-	var setting models.AppSetting
-	if err := db.DB.Where("tenant_id = ? AND setting_key = ?", tenantID, "ai_api_key").First(&setting).Error; err != nil {
-		return nil, err
-	}
-	apiKey, err := pkg.Decrypt(setting.ValueEncrypted, cfg.EncryptionKey)
-	if err != nil {
-		return nil, err
-	}
-
-	baseURL := settingValue(tenantID, "ai_base_url")
-	switch provider {
-	case "gemini":
-		return catalog.FetchGemini(ctx, string(apiKey), baseURL)
-	case "openai":
-		return catalog.FetchOpenAICompatible(ctx, string(apiKey), baseURL, "https://api.openai.com/v1")
-	case "xai":
-		return catalog.FetchOpenAICompatible(ctx, string(apiKey), baseURL, "https://api.x.ai/v1")
-	default:
-		return catalog.FetchClaude(ctx, string(apiKey), baseURL)
-	}
-}
-
-func refreshModelsInBackground(tenantID, provider string) {
+func refreshModelsInBackground(snapshot aisettings.Snapshot, credential string) {
 	defer func() {
-		if r := recover(); r != nil {
-			log.Printf("[security] panic recovered khi làm mới danh sách model: %v", r)
+		if recover() != nil {
+			log.Print("[ai] background catalog refresh stopped")
 		}
 	}()
-
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
-
-	fetched, err := fetchModels(ctx, tenantID, provider)
-	if err != nil {
-		log.Printf("[ai] làm mới ngầm danh sách model thất bại: tenant=%s provider=%s", tenantID, provider)
-		return
-	}
-	saveModelCache(tenantID, provider, fetched)
+	_, _ = fetchAndPublishModels(ctx, snapshot, credential)
 }
 
-func readModelCache(tenantID, provider string) ([]catalog.Model, time.Time) {
-	raw := settingValue(tenantID, settingModelsCache)
-	if raw == "" {
-		return nil, time.Time{}
-	}
-	var stored struct {
-		Provider string          `json:"provider"`
-		Models   []catalog.Model `json:"models"`
-	}
-	if err := json.Unmarshal([]byte(raw), &stored); err != nil {
-		return nil, time.Time{}
-	}
-	// Đổi nhà cung cấp thì bản lưu cũ không dùng được.
-	if stored.Provider != provider {
-		return nil, time.Time{}
-	}
-	fetchedAt, err := time.Parse(time.RFC3339, settingValue(tenantID, settingModelsFetched))
+func fetchAndPublishModels(ctx context.Context, snapshot aisettings.Snapshot, credential string) (modelListResponse, error) {
+	fetched, err := catalog.Fetch(ctx, snapshot.Provider, credential, snapshot.EffectiveBaseURL)
 	if err != nil {
-		return stored.Models, time.Time{}
+		return modelListResponse{}, err
 	}
-	return stored.Models, fetchedAt
-}
-
-func saveModelCache(tenantID, provider string, list []catalog.Model) {
-	payload, err := json.Marshal(struct {
-		Provider string          `json:"provider"`
-		Models   []catalog.Model `json:"models"`
-	}{provider, list})
-	if err != nil {
-		log.Printf("[ai] không lưu được danh sách model: %v", err)
-		return
+	fetched = safeCatalogModels(fetched, credential)
+	now := time.Now().UTC()
+	payload, err := json.Marshal(modelCache{Revision: snapshot.Revision, Provider: snapshot.Provider,
+		Endpoint: snapshot.EffectiveBaseURL, Models: fetched, FetchedAt: now})
+	published := false
+	if err == nil {
+		published, _ = aisettings.PublishCache(ctx, db.DB, snapshot, string(payload))
 	}
-	upsertSetting(tenantID, settingModelsCache, string(payload), nil)
-	upsertSetting(tenantID, settingModelsFetched, time.Now().Format(time.RFC3339), nil)
-}
-
-func settingValue(tenantID, key string) string {
-	var s models.AppSetting
-	if err := db.DB.Where("tenant_id = ? AND setting_key = ?", tenantID, key).First(&s).Error; err != nil {
-		return ""
+	if !published {
+		now = time.Time{}
 	}
-	return s.ValuePlain
+	return catalogReply(snapshot, fetched, "provider", now), nil
 }

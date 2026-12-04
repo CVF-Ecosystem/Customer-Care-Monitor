@@ -631,11 +631,10 @@ func TestLP03EligibleWorkInitializesProviderOnceAndRespectsPrecedence(t *testing
 	t.Run("undecryptable API key fails with earlyProviderUnavailable on eligible work", func(t *testing.T) {
 		f := setupIncFixture(t, false, "qc_analysis")
 		f.addConv(t, f.tenantID, f.channelID, "work", []time.Time{f.clock.Add(-time.Hour)})
-		f.exec(t, `INSERT INTO app_settings (id, tenant_id, setting_key, value_plain, value_encrypted, created_at, updated_at) VALUES (?, ?, 'ai_api_key', '', X'01020304', NOW(), NOW())`,
-			pkg.NewUUID(), f.tenantID)
+		seedR164Undecryptable(t, f, []byte{1, 2, 3, 4})
 
 		nt := trapJobNotifications(t)
-		analyzer := NewAnalyzer(&config.Config{EncryptionKey: "01234567890123456789012345678901"})
+		analyzer := NewAnalyzer(&config.Config{EncryptionKey: r164RegressionCipherKey})
 		run, err := analyzer.RunJob(context.Background(), f.job(t))
 		if err == nil || run == nil {
 			t.Fatalf("expected error on undecryptable key, got run=%v, err=%v", run, err)
@@ -1056,12 +1055,11 @@ func TestLP06EagerInitializationDetectorNegativeAndPositive(t *testing.T) {
 		f.addConv(t, f.tenantID, f.channelID, "pos-work-corrupt", []time.Time{f.clock.Add(-time.Hour)})
 
 		f.exec(t, `DELETE FROM app_settings WHERE tenant_id = ? AND setting_key LIKE 'ai_%'`, f.tenantID)
-		f.exec(t, `INSERT INTO app_settings (id, tenant_id, setting_key, value_plain, value_encrypted, created_at, updated_at) VALUES (?, ?, 'ai_api_key', '', X'DEADBEEF', NOW(), NOW())`,
-			pkg.NewUUID(), f.tenantID)
+		seedR164Undecryptable(t, f, []byte{0xDE, 0xAD, 0xBE, 0xEF})
 
 		queries := trapAISettingsQueries(t)
 		nt := trapJobNotifications(t)
-		analyzer := NewAnalyzer(&config.Config{EncryptionKey: "01234567890123456789012345678901"})
+		analyzer := NewAnalyzer(&config.Config{EncryptionKey: r164RegressionCipherKey})
 		run, err := analyzer.RunJob(context.Background(), f.job(t))
 		if err == nil || run == nil || run.Status != "error" {
 			t.Fatalf("positive control corrupt key failed: expected error, got run=%v, err=%v", run, err)

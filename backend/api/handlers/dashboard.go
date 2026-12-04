@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"strconv"
 
+	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/aisettings"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/api/middleware"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db/models"
@@ -163,8 +164,8 @@ func GetOnboardingStatus(c *gin.Context) {
 	db.DB.Model(&models.Conversation{}).Where("tenant_id = ?", tenantID).Count(&convCount)
 
 	// Step 3: AI configured?
-	var aiSetting models.AppSetting
-	aiConfigured := db.DB.Where("tenant_id = ? AND setting_key = ? AND value_plain != ''", tenantID, "ai_provider").First(&aiSetting).Error == nil
+	aiSettings, aiErr := readAISettings(c)
+	aiConfigured := aiErr == nil && aiSettings.KeyState == aisettings.KeyReady
 
 	// Step 4: Has jobs?
 	var jobCount int64

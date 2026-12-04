@@ -12,6 +12,7 @@ import (
 	"gorm.io/gorm/clause"
 
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/ai"
+	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/aisettings"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/config"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db/models"
@@ -183,43 +184,32 @@ func (a *Analyzer) executeReserved(res *JobRunReservation, job models.Job, plan 
 		goto complete
 	}
 
-	// Initialize AI provider once per run for eligible work (injected > override > resolver > settings)
-	if injectedProvider != nil {
-		provider = injectedProvider
-	} else if a.providerOverride != nil {
-		provider = a.providerOverride
-	} else if a.providerResolver != nil {
-		var provErr error
-		provider, provErr = a.providerResolver(job)
-		if provErr != nil {
-			return a.failOwnedRun(owner, &run, job, "Không khởi tạo được AI provider; kiểm tra cấu hình AI trong Cài đặt.", earlyProviderUnavailable, observation.freeze(), rules.freeze(), execution)
-		}
-	} else {
-		var provErr error
-		provider, provErr = a.getProvider(job)
-		if provErr != nil {
-			return a.failOwnedRun(owner, &run, job, "Không khởi tạo được AI provider; kiểm tra cấu hình AI trong Cài đặt.", earlyProviderUnavailable, observation.freeze(), rules.freeze(), execution)
-		}
-	}
-
-	// Check batch mode setting (default: enabled with batch size 5)
 	{
-		batchMode := true
-		batchSize := 5
-		var batchSetting models.AppSetting
-		if err := db.DB.Where("tenant_id = ? AND setting_key = ?", job.TenantID, "ai_batch_mode").First(&batchSetting).Error; err == nil {
-			batchMode = batchSetting.ValuePlain != "false"
-		}
-		var batchSizeSetting models.AppSetting
-		if err := db.DB.Where("tenant_id = ? AND setting_key = ?", job.TenantID, "ai_batch_size").First(&batchSizeSetting).Error; err == nil {
-			var n int
-			if _, err := fmt.Sscanf(batchSizeSetting.ValuePlain, "%d", &n); err == nil && n > 0 && n <= 30 {
-				batchSize = n
+		// Resolve once, only after source preparation and cancellation checks.
+		// Injected test providers continue to bypass production credential resolution.
+		batchMode, batchSize := true, 5
+		switch {
+		case injectedProvider != nil:
+			provider = injectedProvider
+		case a.providerOverride != nil:
+			provider = a.providerOverride
+		case a.providerResolver != nil:
+			var provErr error
+			provider, provErr = a.providerResolver(job)
+			if provErr != nil {
+				return a.failOwnedRun(owner, &run, job, "Không khởi tạo được AI provider; kiểm tra cấu hình AI trong Cài đặt.", earlyProviderUnavailable, observation.freeze(), rules.freeze(), execution)
 			}
+		default:
+			var settings aisettings.Snapshot
+			var provErr error
+			provider, settings, provErr = a.getProvider(ctx, job)
+			if provErr != nil {
+				return a.failOwnedRun(owner, &run, job, "Không khởi tạo được AI provider; kiểm tra cấu hình AI trong Cài đặt.", earlyProviderUnavailable, observation.freeze(), rules.freeze(), execution)
+			}
+			batchMode, batchSize = settings.BatchMode, settings.BatchSize
 		}
-		// Safety net: prevent infinite loop if batchSize somehow becomes 0
-		if batchSize < 1 {
-			batchSize = 5
+		if injectedProvider != nil || a.providerOverride != nil || a.providerResolver != nil {
+			batchMode, batchSize = aisettings.ReadBatch(ctx, db.DB, job.TenantID)
 		}
 
 		if batchMode {
@@ -257,7 +247,7 @@ func (a *Analyzer) executeReserved(res *JobRunReservation, job models.Job, plan 
 				aiResp, err := provider.AnalyzeChat(ctx, systemPrompt, transcript)
 				execution.returned(err)
 				if err != nil {
-					log.Printf("[analyzer] AI error for conversation %s: %v", conv.ID, err)
+					log.Printf("[analyzer] AI call failed for conversation %s", conv.ID)
 					errorCount++
 					// Update progress even on error
 					errProgressJSON := observedSummary(map[string]interface{}{
@@ -427,56 +417,17 @@ func defaultSendJobNotifications(ctx context.Context, job models.Job, run models
 	return notifications.NewDispatcher().SendJobResults(ctx, job, run)
 }
 
-func (a *Analyzer) getProvider(job models.Job) (ai.AIProvider, error) {
-	// Get AI provider from tenant settings (fallback to job's ai_provider)
-	provider := job.AIProvider
-	var providerSetting models.AppSetting
-	if err := db.DB.Where("tenant_id = ? AND setting_key = ?", job.TenantID, "ai_provider").First(&providerSetting).Error; err == nil {
-		provider = providerSetting.ValuePlain
+func (a *Analyzer) getProvider(ctx context.Context, job models.Job) (ai.AIProvider, aisettings.Snapshot, error) {
+	settings, err := aisettings.Read(ctx, db.DB, job.TenantID, a.cfg.EncryptionKey)
+	if err != nil {
+		return nil, settings, err
 	}
-
-	// Get API key from tenant settings
-	var setting models.AppSetting
-	result := db.DB.Where("tenant_id = ? AND setting_key = ?", job.TenantID, "ai_api_key").First(&setting)
-	if result.Error != nil {
-		return nil, fmt.Errorf("API key not configured - go to Settings > AI Config")
+	credential, err := settings.Credential()
+	if err != nil {
+		return nil, settings, err
 	}
-
-	apiKey := setting.ValuePlain
-	if setting.ValueEncrypted != nil && len(setting.ValueEncrypted) > 0 {
-		decrypted, err := pkg.Decrypt(setting.ValueEncrypted, a.cfg.EncryptionKey)
-		if err != nil {
-			return nil, fmt.Errorf("failed to decrypt API key: %w", err)
-		}
-		apiKey = string(decrypted)
-	}
-
-	// Get model from tenant settings (fallback to job's ai_model)
-	model := job.AIModel
-	var modelSetting models.AppSetting
-	if err := db.DB.Where("tenant_id = ? AND setting_key = ?", job.TenantID, "ai_model").First(&modelSetting).Error; err == nil && modelSetting.ValuePlain != "" {
-		model = modelSetting.ValuePlain
-	}
-
-	// Get base URL from tenant settings (optional)
-	var baseURL string
-	var baseURLSetting models.AppSetting
-	if err := db.DB.Where("tenant_id = ? AND setting_key = ?", job.TenantID, "ai_base_url").First(&baseURLSetting).Error; err == nil {
-		baseURL = baseURLSetting.ValuePlain
-	}
-
-	switch provider {
-	case "claude":
-		return ai.NewClaudeProvider(apiKey, model, a.cfg.AIMaxTokens, baseURL), nil
-	case "gemini":
-		return ai.NewGeminiProvider(apiKey, model, baseURL), nil
-	case "openai":
-		return ai.NewOpenAIProvider(apiKey, model, a.cfg.AIMaxTokens, baseURL), nil
-	case "xai":
-		return ai.NewXAIProvider(apiKey, model, a.cfg.AIMaxTokens, baseURL), nil
-	default:
-		return nil, fmt.Errorf("unsupported AI provider: %s", provider)
-	}
+	provider, err := ai.NewBoundProvider(settings.Provider, settings.EffectiveBaseURL, settings.Model, credential, a.cfg.AIMaxTokens)
+	return provider, settings, err
 }
 
 func (a *Analyzer) saveResults(runID string, snap *conversationSnapshot, jobType, aiResponse string) (int, bool, error) {
@@ -799,7 +750,7 @@ func (a *Analyzer) runBatchMode(owner *JobRunOwner, provider ai.AIProvider, job 
 		aiResp, err := provider.AnalyzeChatBatch(ctx, systemPrompt, items)
 		execution.returned(err)
 		if err != nil {
-			log.Printf("[analyzer-batch] AI error for batch starting at %d: %v", i, err)
+			log.Printf("[analyzer-batch] AI call failed for batch starting at %d", i)
 			errorCount += len(batch)
 			batchHadError = true
 		} else {

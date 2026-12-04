@@ -84,12 +84,12 @@ func TestEarlyFailureClassesNeverLogOrStoreTheUnderlyingCause(t *testing.T) {
 			}, func(*testing.T) []string { return []string{"Settings > AI Config"} }},
 		{"provider selection (undecryptable key)", "provider_unavailable",
 			func(t *testing.T, f *incFixture) func() (*models.JobRun, error) {
-				f.exec(t, `INSERT INTO app_settings (id, tenant_id, setting_key, value_plain, value_encrypted, created_at, updated_at) VALUES (?, ?, 'ai_api_key', '', X'0102', NOW(), NOW())`, pkg.NewUUID(), f.tenantID)
+				seedR164Undecryptable(t, f, []byte{1, 2})
 				return func() (*models.JobRun, error) {
-					return NewAnalyzer(&config.Config{}).RunJob(context.Background(), f.job(t))
+					return NewAnalyzer(&config.Config{EncryptionKey: r164RegressionCipherKey}).RunJob(context.Background(), f.job(t))
 				}
 			}, func(*testing.T) []string {
-				_, derr := pkg.Decrypt([]byte{1, 2}, "")
+				_, derr := pkg.Decrypt([]byte{1, 2}, r164RegressionCipherKey)
 				if derr == nil {
 					return []string{"failed to decrypt"}
 				}

@@ -2,6 +2,7 @@ package ai
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	"google.golang.org/genai"
@@ -15,7 +16,7 @@ type GeminiProvider struct {
 
 func NewGeminiProvider(apiKey, model string, baseURL string) *GeminiProvider {
 	if model == "" {
-		model = "gemini-3.8-flash"
+		model = DefaultModel("gemini")
 	}
 	return &GeminiProvider{
 		apiKey:  apiKey,
@@ -25,27 +26,35 @@ func NewGeminiProvider(apiKey, model string, baseURL string) *GeminiProvider {
 }
 
 func (g *GeminiProvider) AnalyzeChat(ctx context.Context, systemPrompt string, chatTranscript string) (AIResponse, error) {
-	return withRetry(ctx, "gemini", func() (AIResponse, error) {
-		clientCfg := &genai.ClientConfig{
-			APIKey:     g.apiKey,
-			Backend:    genai.BackendGeminiAPI,
-			HTTPClient: NewHTTPClientWithTimeout(),
-		}
-		if g.baseURL != "" {
-			clientCfg.HTTPOptions = genai.HTTPOptions{
-				BaseURL: g.baseURL,
-			}
-		}
-		client, err := genai.NewClient(ctx, clientCfg)
-		if err != nil {
-			return AIResponse{}, fmt.Errorf("gemini client error: %w", err)
-		}
+	base, httpClient, err := ordinaryClient("gemini", g.baseURL, g.model, g.apiKey)
+	if err != nil {
+		return AIResponse{}, err
+	}
+	client, err := genai.NewClient(ctx, &genai.ClientConfig{
+		APIKey:     g.apiKey,
+		Backend:    genai.BackendGeminiAPI,
+		HTTPClient: httpClient,
+		HTTPOptions: genai.HTTPOptions{
+			BaseURL:    base,
+			APIVersion: "v1beta",
+		},
+	})
+	if err != nil {
+		return AIResponse{}, providerRequestError(err)
+	}
 
+	return withRetry(ctx, "gemini", func() (AIResponse, error) {
 		result, err := client.Models.GenerateContent(ctx, g.model, genai.Text(chatTranscript), &genai.GenerateContentConfig{
 			SystemInstruction: genai.NewContentFromText(systemPrompt, "user"),
 		})
 		if err != nil {
-			return AIResponse{}, fmt.Errorf("gemini api error: %w", err)
+			// The bound transport withholds error bodies so Code comes
+			// from HTTP status instead of provider-controlled JSON.
+			var providerErr genai.APIError
+			if errors.As(err, &providerErr) {
+				return AIResponse{}, providerStatusError(providerErr.Code)
+			}
+			return AIResponse{}, providerRequestError(err)
 		}
 
 		text := result.Text()
@@ -55,7 +64,7 @@ func (g *GeminiProvider) AnalyzeChat(ctx context.Context, systemPrompt string, c
 
 		aiResp := AIResponse{
 			Content:  text,
-			Model:    g.model,
+			Model:    ordinaryResponseModel("gemini", g.model, g.apiKey),
 			Provider: "gemini",
 		}
 		if result.UsageMetadata != nil {

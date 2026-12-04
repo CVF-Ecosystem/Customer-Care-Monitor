@@ -2,15 +2,15 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R164_F03_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-164", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "REVIEW", "activePhase": "REVIEW", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R164_F03_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-164", "parked": true} -->
 
 ## Current R164 F03 — 2026-12-04
 
-- Current mode: BUILD
-- Active phase: BUILD
+- Current mode: REVIEW
+- Active phase: REVIEW
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R164_F03_2026-12-04.md
 
-CCMAI-RUNTIME-164 BUILD preparation: independently review and activate the exact ACTIVE action, pass gates and commit continuity before Root releases the scoped F03 workers and fixture; preserve all prior holds.
+CCMAI-RUNTIME-164 CHANGES_REQUIRED: preserve the actual unmet F03 repair and evidence, then complete an independently reviewed causal audit before dependent implementation; preserve all prior holds.
 
 ## Current R163 successor — 2026-12-04
 
@@ -273,11 +273,11 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: BUILD
-- Active phase: BUILD
+- Current mode: REVIEW
+- Active phase: REVIEW
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R164_F03_2026-12-04.md
 
-CCMAI-RUNTIME-164 BUILD preparation: independently review and activate the exact ACTIVE action, pass gates and commit continuity before Root releases the scoped F03 workers and fixture; preserve all prior holds.
+CCMAI-RUNTIME-164 CHANGES_REQUIRED: preserve the actual unmet F03 repair and evidence, then complete an independently reviewed causal audit before dependent implementation; preserve all prior holds.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 

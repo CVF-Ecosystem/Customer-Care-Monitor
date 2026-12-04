@@ -22,6 +22,7 @@ type OpenAICompatibleProvider struct {
 	apiKey              string
 	model               string
 	baseURL             string
+	ordinaryBaseURL     string
 	maxTokens           int
 	onceDisableThinking bool
 }
@@ -37,7 +38,7 @@ const (
 // NewOpenAIProvider tạo provider cho OpenAI.
 func NewOpenAIProvider(apiKey, model string, maxTokens int, baseURL string) *OpenAICompatibleProvider {
 	if model == "" {
-		model = "gpt-5"
+		model = DefaultModel("openai")
 	}
 	if baseURL == "" {
 		baseURL = openAIDefaultBaseURL
@@ -48,7 +49,7 @@ func NewOpenAIProvider(apiKey, model string, maxTokens int, baseURL string) *Ope
 // NewXAIProvider tạo provider cho xAI (Grok).
 func NewXAIProvider(apiKey, model string, maxTokens int, baseURL string) *OpenAICompatibleProvider {
 	if model == "" {
-		model = "grok-4"
+		model = DefaultModel("xai")
 	}
 	if baseURL == "" {
 		baseURL = xaiDefaultBaseURL
@@ -61,11 +62,12 @@ func newOpenAICompatible(name, apiKey, model string, maxTokens int, baseURL stri
 		maxTokens = 16384
 	}
 	return &OpenAICompatibleProvider{
-		providerName: name,
-		apiKey:       apiKey,
-		model:        model,
-		baseURL:      strings.TrimSuffix(baseURL, "/"),
-		maxTokens:    maxTokens,
+		providerName:    name,
+		apiKey:          apiKey,
+		model:           model,
+		baseURL:         strings.TrimSuffix(baseURL, "/"),
+		ordinaryBaseURL: baseURL,
+		maxTokens:       maxTokens,
 	}
 }
 
@@ -91,25 +93,11 @@ type chatCompletionResponse struct {
 	Error json.RawMessage `json:"error"`
 }
 
-// errorMessage rút thông báo lỗi ra khỏi phần error, bất kể nó là chuỗi hay object.
-func (r chatCompletionResponse) errorMessage() string {
-	if len(r.Error) == 0 {
-		return ""
-	}
-	var asString string
-	if err := json.Unmarshal(r.Error, &asString); err == nil {
-		return asString
-	}
-	var asObject struct {
-		Message string `json:"message"`
-	}
-	if err := json.Unmarshal(r.Error, &asObject); err == nil {
-		return asObject.Message
-	}
-	return ""
-}
-
 func (p *OpenAICompatibleProvider) AnalyzeChat(ctx context.Context, systemPrompt string, chatTranscript string) (AIResponse, error) {
+	base, client, err := ordinaryClient(p.providerName, p.ordinaryBaseURL, p.model, p.apiKey)
+	if err != nil {
+		return AIResponse{}, err
+	}
 	return withRetry(ctx, p.providerName, func() (AIResponse, error) {
 		body := map[string]any{
 			"model": p.model,
@@ -128,35 +116,33 @@ func (p *OpenAICompatibleProvider) AnalyzeChat(ctx context.Context, systemPrompt
 
 		payload, err := json.Marshal(body)
 		if err != nil {
-			return AIResponse{}, fmt.Errorf("%s marshal request: %w", p.providerName, err)
+			return AIResponse{}, fmt.Errorf("%s request_invalid", p.providerName)
 		}
 
-		req, err := http.NewRequestWithContext(ctx, http.MethodPost, p.baseURL+"/chat/completions", bytes.NewReader(payload))
+		req, err := http.NewRequestWithContext(ctx, http.MethodPost, base+"/chat/completions", bytes.NewReader(payload))
 		if err != nil {
-			return AIResponse{}, fmt.Errorf("%s create request: %w", p.providerName, err)
+			return AIResponse{}, fmt.Errorf("%s request_invalid", p.providerName)
 		}
 		req.Header.Set("Content-Type", "application/json")
 		req.Header.Set("Authorization", "Bearer "+p.apiKey)
 
-		resp, err := NewHTTPClientWithTimeout().Do(req)
+		resp, err := client.Do(req)
 		if err != nil {
-			return AIResponse{}, fmt.Errorf("%s api error: %w", p.providerName, err)
+			return AIResponse{}, providerRequestError(err)
 		}
 		defer resp.Body.Close()
+		if resp.StatusCode != http.StatusOK {
+			return AIResponse{}, providerStatusError(resp.StatusCode)
+		}
 
 		raw, err := io.ReadAll(io.LimitReader(resp.Body, maxCompletionResponseSize))
 		if err != nil {
-			return AIResponse{}, fmt.Errorf("%s read response: %w", p.providerName, err)
+			return AIResponse{}, providerRequestError(err)
 		}
 
 		var parsed chatCompletionResponse
 		if err := json.Unmarshal(raw, &parsed); err != nil {
-			// Mã lỗi phải nằm trong thông báo để lớp thử lại nhận ra lỗi tạm thời.
-			return AIResponse{}, fmt.Errorf("%s api error: mã %d, phản hồi không đọc được", p.providerName, resp.StatusCode)
-		}
-
-		if resp.StatusCode != http.StatusOK {
-			return AIResponse{}, fmt.Errorf("%s api error: mã %d %s", p.providerName, resp.StatusCode, parsed.errorMessage())
+			return AIResponse{}, errProviderResponse
 		}
 
 		if len(parsed.Choices) == 0 {
@@ -164,7 +150,7 @@ func (p *OpenAICompatibleProvider) AnalyzeChat(ctx context.Context, systemPrompt
 		}
 		choice := parsed.Choices[0]
 		if choice.Message.Refusal != "" {
-			return AIResponse{}, fmt.Errorf("%s từ chối yêu cầu: %s", p.providerName, choice.Message.Refusal)
+			return AIResponse{}, fmt.Errorf("%s từ chối yêu cầu", p.providerName)
 		}
 		if strings.TrimSpace(choice.Message.Content) == "" {
 			return AIResponse{}, fmt.Errorf("%s api returned empty content", p.providerName)
@@ -172,7 +158,7 @@ func (p *OpenAICompatibleProvider) AnalyzeChat(ctx context.Context, systemPrompt
 
 		return AIResponse{
 			Content:       choice.Message.Content,
-			Model:         p.model,
+			Model:         ordinaryResponseModel(p.providerName, p.model, p.apiKey),
 			Provider:      p.providerName,
 			InputTokens:   parsed.Usage.PromptTokens,
 			OutputTokens:  parsed.Usage.CompletionTokens,

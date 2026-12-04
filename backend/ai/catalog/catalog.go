@@ -15,6 +15,9 @@ import (
 	"sort"
 	"strings"
 	"time"
+	"unicode"
+
+	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/ai"
 )
 
 const (
@@ -53,43 +56,78 @@ func validID(id string) bool {
 	return id != "" && len(id) <= maxModelNameLen && validModelID.MatchString(id)
 }
 
-func httpClient() *http.Client {
-	return &http.Client{Timeout: fetchTimeout}
+// Fetch retrieves the catalog from the effective base captured in an ordinary
+// settings snapshot.
+func Fetch(ctx context.Context, provider, apiKey, effectiveBase string) ([]Model, error) {
+	base, err := ai.NormalizeDestination(provider, effectiveBase)
+	if err != nil || effectiveBase != base {
+		return nil, fmt.Errorf("ai_destination_invalid")
+	}
+	switch provider {
+	case "claude":
+		return fetchClaude(ctx, apiKey, base)
+	case "gemini":
+		return fetchGemini(ctx, apiKey, base)
+	case "openai", "xai":
+		return fetchOpenAICompatible(ctx, apiKey, base)
+	default:
+		return nil, fmt.Errorf("ai_destination_invalid")
+	}
 }
 
-func readLimited(resp *http.Response) ([]byte, error) {
-	body, err := io.ReadAll(io.LimitReader(resp.Body, maxResponseSize))
+func fetchModelList(ctx context.Context, base, suffix, apiKey string, headers map[string]string) ([]byte, error) {
+	if apiKey == "" || strings.IndexFunc(apiKey, unicode.IsControl) >= 0 {
+		return nil, fmt.Errorf("ai_key_invalid")
+	}
+	client, err := ai.NewBoundHTTPClient(base, fetchTimeout)
 	if err != nil {
-		return nil, fmt.Errorf("reading model list: %w", err)
+		return nil, err
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base+suffix, nil)
+	if err != nil {
+		return nil, fmt.Errorf("model_catalog_request_invalid")
+	}
+	for name, value := range headers {
+		req.Header.Set(name, value)
+	}
+	resp, err := client.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("model_catalog_connection_failed")
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("provider_status_%d", resp.StatusCode)
+	}
+	body, err := io.ReadAll(io.LimitReader(resp.Body, maxResponseSize+1))
+	if err != nil || len(body) > maxResponseSize {
+		return nil, fmt.Errorf("model_catalog_response_invalid")
 	}
 	return body, nil
 }
 
+func safeTitle(title, id, apiKey string) string {
+	title = strings.TrimSpace(title)
+	if title == "" || len(title) > maxModelNameLen || strings.Contains(title, apiKey) ||
+		strings.Contains(title, "//") || strings.IndexFunc(title, unicode.IsControl) >= 0 {
+		return id
+	}
+	return title
+}
+
 // FetchClaude lấy danh sách model Claude khả dụng với API key đã cho.
 func FetchClaude(ctx context.Context, apiKey, baseURL string) ([]Model, error) {
-	endpoint := strings.TrimSuffix(baseURL, "/")
-	if endpoint == "" {
-		endpoint = "https://api.anthropic.com"
-	}
-	endpoint += "/v1/models?limit=100"
-
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint, nil)
+	base, err := ai.NormalizeDestination("claude", baseURL)
 	if err != nil {
-		return nil, fmt.Errorf("creating claude models request: %w", err)
+		return nil, err
 	}
-	req.Header.Set("x-api-key", apiKey)
-	req.Header.Set("anthropic-version", "2023-06-01")
+	return fetchClaude(ctx, apiKey, base)
+}
 
-	resp, err := httpClient().Do(req)
-	if err != nil {
-		return nil, fmt.Errorf("fetching claude models: %w", err)
-	}
-	defer resp.Body.Close()
-	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("nhà cung cấp trả mã %d", resp.StatusCode)
-	}
-
-	body, err := readLimited(resp)
+func fetchClaude(ctx context.Context, apiKey, base string) ([]Model, error) {
+	body, err := fetchModelList(ctx, base, "/v1/models?limit=100", apiKey, map[string]string{
+		"x-api-key":         apiKey,
+		"anthropic-version": "2023-06-01",
+	})
 	if err != nil {
 		return nil, err
 	}
@@ -102,7 +140,7 @@ func FetchClaude(ctx context.Context, apiKey, baseURL string) ([]Model, error) {
 		} `json:"data"`
 	}
 	if err := json.Unmarshal(body, &payload); err != nil {
-		return nil, fmt.Errorf("parsing claude models: %w", err)
+		return nil, fmt.Errorf("model_catalog_response_invalid")
 	}
 
 	type dated struct {
@@ -111,14 +149,10 @@ func FetchClaude(ctx context.Context, apiKey, baseURL string) ([]Model, error) {
 	}
 	var items []dated
 	for _, m := range payload.Data {
-		if !validID(m.ID) || !usableForChat(m.ID) {
+		if !validID(m.ID) || !usableForChat(m.ID) || strings.Contains(m.ID, apiKey) {
 			continue
 		}
-		title := strings.TrimSpace(m.DisplayName)
-		if title == "" || len(title) > maxModelNameLen {
-			title = m.ID
-		}
-		items = append(items, dated{Model{ID: m.ID, Title: title}, m.CreatedAt})
+		items = append(items, dated{Model{ID: m.ID, Title: safeTitle(m.DisplayName, m.ID, apiKey)}, m.CreatedAt})
 		if len(items) >= maxModels {
 			break
 		}
@@ -135,29 +169,17 @@ func FetchClaude(ctx context.Context, apiKey, baseURL string) ([]Model, error) {
 
 // FetchGemini lấy danh sách model Gemini khả dụng với API key đã cho.
 func FetchGemini(ctx context.Context, apiKey, baseURL string) ([]Model, error) {
-	endpoint := strings.TrimSuffix(baseURL, "/")
-	if endpoint == "" {
-		endpoint = "https://generativelanguage.googleapis.com"
-	}
-	endpoint += "/v1beta/models?pageSize=200"
-
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint, nil)
+	base, err := ai.NormalizeDestination("gemini", baseURL)
 	if err != nil {
-		return nil, fmt.Errorf("creating gemini models request: %w", err)
+		return nil, err
 	}
-	// Key đặt ở header, không nhét vào query để không lọt vào log máy chủ.
-	req.Header.Set("x-goog-api-key", apiKey)
+	return fetchGemini(ctx, apiKey, base)
+}
 
-	resp, err := httpClient().Do(req)
-	if err != nil {
-		return nil, fmt.Errorf("fetching gemini models: %w", err)
-	}
-	defer resp.Body.Close()
-	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("nhà cung cấp trả mã %d", resp.StatusCode)
-	}
-
-	body, err := readLimited(resp)
+func fetchGemini(ctx context.Context, apiKey, base string) ([]Model, error) {
+	body, err := fetchModelList(ctx, base, "/v1beta/models?pageSize=200", apiKey, map[string]string{
+		"x-goog-api-key": apiKey,
+	})
 	if err != nil {
 		return nil, err
 	}
@@ -170,24 +192,21 @@ func FetchGemini(ctx context.Context, apiKey, baseURL string) ([]Model, error) {
 		} `json:"models"`
 	}
 	if err := json.Unmarshal(body, &payload); err != nil {
-		return nil, fmt.Errorf("parsing gemini models: %w", err)
+		return nil, fmt.Errorf("model_catalog_response_invalid")
 	}
 
 	var out []Model
 	for _, m := range payload.Models {
 		id := strings.TrimPrefix(m.Name, "models/")
-		if !validID(id) || !usableForChat(id) {
+		if len(id) > maxModelNameLen || ai.ValidateModel("gemini", m.Name) != nil ||
+			!usableForChat(id) || strings.Contains(m.Name, apiKey) {
 			continue
 		}
 		// Chỉ giữ model sinh nội dung; bỏ embedding và các loại khác.
 		if !supports(m.SupportedGenerationMethods, "generateContent") {
 			continue
 		}
-		title := strings.TrimSpace(m.DisplayName)
-		if title == "" || len(title) > maxModelNameLen {
-			title = id
-		}
-		out = append(out, Model{ID: id, Title: title})
+		out = append(out, Model{ID: id, Title: safeTitle(m.DisplayName, id, apiKey)})
 		if len(out) >= maxModels {
 			break
 		}
@@ -209,28 +228,20 @@ func supports(methods []string, want string) bool {
 // FetchOpenAICompatible lấy danh sách model từ dịch vụ theo chuẩn OpenAI
 // (OpenAI, xAI, và các proxy tương thích).
 func FetchOpenAICompatible(ctx context.Context, apiKey, baseURL, defaultBaseURL string) ([]Model, error) {
-	endpoint := strings.TrimSuffix(baseURL, "/")
-	if endpoint == "" {
-		endpoint = defaultBaseURL
+	if baseURL == "" {
+		baseURL = defaultBaseURL
 	}
-	endpoint += "/models"
-
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint, nil)
+	base, err := ai.NormalizeDestination("openai", baseURL)
 	if err != nil {
-		return nil, fmt.Errorf("creating models request: %w", err)
+		return nil, err
 	}
-	req.Header.Set("Authorization", "Bearer "+apiKey)
+	return fetchOpenAICompatible(ctx, apiKey, base)
+}
 
-	resp, err := httpClient().Do(req)
-	if err != nil {
-		return nil, fmt.Errorf("fetching models: %w", err)
-	}
-	defer resp.Body.Close()
-	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("nhà cung cấp trả mã %d", resp.StatusCode)
-	}
-
-	body, err := readLimited(resp)
+func fetchOpenAICompatible(ctx context.Context, apiKey, base string) ([]Model, error) {
+	body, err := fetchModelList(ctx, base, "/models", apiKey, map[string]string{
+		"Authorization": "Bearer " + apiKey,
+	})
 	if err != nil {
 		return nil, err
 	}
@@ -242,7 +253,7 @@ func FetchOpenAICompatible(ctx context.Context, apiKey, baseURL, defaultBaseURL 
 		} `json:"data"`
 	}
 	if err := json.Unmarshal(body, &payload); err != nil {
-		return nil, fmt.Errorf("parsing models: %w", err)
+		return nil, fmt.Errorf("model_catalog_response_invalid")
 	}
 
 	type dated struct {
@@ -251,7 +262,7 @@ func FetchOpenAICompatible(ctx context.Context, apiKey, baseURL, defaultBaseURL 
 	}
 	var items []dated
 	for _, m := range payload.Data {
-		if !validID(m.ID) || !usableForChat(m.ID) {
+		if !validID(m.ID) || !usableForChat(m.ID) || strings.Contains(m.ID, apiKey) {
 			continue
 		}
 		items = append(items, dated{Model{ID: m.ID, Title: m.ID}, m.Created})
