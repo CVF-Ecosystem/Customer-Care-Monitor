@@ -2,15 +2,15 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R171_F03_FIXTURE_VERIFY_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-171", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "REVIEW", "activePhase": "REVIEW", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R171_F03_FIXTURE_VERIFY_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-171", "parked": true} -->
 
 ## Current R171 fixture verification — 2026-12-04
 
-- Current mode: BUILD
-- Active phase: BUILD
+- Current mode: REVIEW
+- Active phase: REVIEW
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R171_F03_FIXTURE_VERIFY_2026-12-04.md
 
-CCMAI-RUNTIME-171 BUILD preparation: independently review and activate the exact one-case fixture verification before Root release; F03 product remains blocked.
+CCMAI-RUNTIME-171 REVIEW_PENDING: independently review the one-case fixture verification; F03 product and prior holds remain blocked.
 
 ## Current R165 F04 storage — 2026-12-04
 
@@ -305,8 +305,8 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: BUILD
-- Active phase: BUILD
+- Current mode: REVIEW
+- Active phase: REVIEW
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R171_F03_FIXTURE_VERIFY_2026-12-04.md
 
 CCMAI-RUNTIME-165 FREEZE: retain the independently reviewed local F04 outcome and prepare separate R171 fixture-only verification; F03 and other holds remain.

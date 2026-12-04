@@ -39,15 +39,16 @@
   "baseCommit": "9581889593c6bdefdc0170888d19aa06e3cdf72b",
   "buildCommit": null,
   "reviewEvidence": [],
-  "disposition": "ACTIVE_ACTION_REVIEW_PENDING",
+  "disposition": "PENDING_INDEPENDENT_FIXTURE_REVIEW",
   "freeze": "OPEN",
   "history": [
     "WORK_ORDER",
-    "BUILD"
+    "BUILD",
+    "REVIEW_PENDING"
   ],
   "parentTranche": "CCMAI-RUNTIME-167",
-  "status": "BUILD",
-  "phase": "BUILD",
+  "status": "REVIEW_PENDING",
+  "phase": "REVIEW",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "ACTIVE"
+  "workOrderStatus": "COMPLETE_PENDING_REVIEW"
 }

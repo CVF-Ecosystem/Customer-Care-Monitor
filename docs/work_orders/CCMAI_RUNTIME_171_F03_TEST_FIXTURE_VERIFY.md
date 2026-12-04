@@ -1,6 +1,6 @@
 # R171 — F03 test fixture verification
 
-Status: ACTIVE
+Status: COMPLETE_PENDING_REVIEW
 Risk: R2
 Worker: Assigned test-only VERIFICATION_WORKER
 Reviewer: Independent R2 REVIEWER distinct from worker

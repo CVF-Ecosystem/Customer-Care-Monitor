@@ -1,0 +1,21 @@
+{
+  "command": [
+    "npm.cmd",
+    "test",
+    "--",
+    "--run",
+    "--reporter=verbose",
+    "--retry=0",
+    "src/__tests__/ai-settings-binding.spec.ts",
+    "-t",
+    "^AI settings destination binding keeps an exact unusual saved custom address and treats default toggle as changed$"
+  ],
+  "cwd": "frontend/",
+  "npm_config_offline": "true",
+  "exit": 0,
+  "timedOut": false,
+  "seconds": 56.125,
+  "outputSha256": "5b0feec9fe9166dc3443612094a6f7251fdb76954a3615a746fd47b4e28e4cbb",
+  "testFileSha256": "a74cb477a2361a27465b3b10a665d6dcd14ea69cb1f65a785a55db5cd3fe0f62",
+  "settingsSha256": "9d99194164cea8810609b717cfa4260fc93bb1a1a4feb88fea7a46ed3b11a544"
+}

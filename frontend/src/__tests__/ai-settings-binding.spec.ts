@@ -189,6 +189,7 @@ describe('AI settings destination binding', () => {
     const { state } = await setup()
     expect(state.canUseSavedKey).toBe(true)
     state.aiSettings.model = 'gpt-5-mini'
+    put.mockResolvedValueOnce({ data: { ai_config_revision: 'r2', ai_key_state: 'ready', ai_effective_base_url: effectiveBase } })
     await state.saveAI()
     expect(put).toHaveBeenCalledWith('/tenants/t1/settings/ai', expect.objectContaining({ api_key: '' }))
     state.useCustomBaseUrl = false
