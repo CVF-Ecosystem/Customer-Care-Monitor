@@ -1,6 +1,6 @@
 # R171 F03 fixture-only verification
 
-Status: ACTIVE
+Status: CLOSED
 
 ## Current State
 

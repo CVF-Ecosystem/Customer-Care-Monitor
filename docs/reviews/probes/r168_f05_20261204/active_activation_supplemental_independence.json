@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_168_F05_RESULT_IDENTITY.md",
+    "sha256": "ee502c9065c7c1dbe8ce63c265f48f6cb9d7053b4f4edc6cab27e201e4e9567f",
+    "criteria": [
+      "F05"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-168.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "Exact F05 action uses independent project controls and newly owned Analyzer fixtures. Held supplemental sources and earlier F01/F03 work grant no effect or acceptance authority. Shared backend conditions are separately pinned and reviewed.",
+  "evidence": {
+    "path": "docs/reviews/R168_F05_ACTIVE_ACTION_INDEPENDENT_REVIEW_2026-12-04.md",
+    "sha256": "76a6e9477cc7693ccefe3320bd0feb0b6e128a296c2721da99f21e787e560b21"
+  }
+}

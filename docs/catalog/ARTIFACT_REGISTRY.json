@@ -7322,9 +7322,9 @@
     {
       "id": "continuity-initial-handoff",
       "family": "continuity",
-      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R171_F03_FIXTURE_VERIFY_2026-12-04.md",
+      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R168_F05_2026-12-04.md",
       "status": "ACTIVE",
-      "description": "Current R165 F04 storage migration handoff."
+      "description": "Current R168 F05 result identity handoff."
     },
     {
       "id": "r060-work-order",
@@ -42717,6 +42717,48 @@
       "path": "docs/reviews/R171_F03_TEST_FIXTURE_CAUSAL_ASSESSMENT_2026-12-04.md",
       "status": "ACTIVE",
       "description": "R171 fixture failure causal assessment."
+    },
+    {
+      "id": "r168-seed-20261204",
+      "family": "continuity",
+      "path": "CVF_SESSION/authority/CCMAI-RUNTIME-168.json",
+      "status": "ACTIVE",
+      "description": "R168 F05 authority."
+    },
+    {
+      "id": "r168-tranche-20261204",
+      "family": "continuity",
+      "path": "CVF_SESSION/tranches/CCMAI-RUNTIME-168.json",
+      "status": "ACTIVE",
+      "description": "R168 F05 tranche state."
+    },
+    {
+      "id": "r168-spec-20261204",
+      "family": "continuity",
+      "path": "docs/specs/CR7_F05_RESULT_IDENTITY_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "F05 result identity SPEC."
+    },
+    {
+      "id": "r168-spec-review-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R168_F05_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent F05 SPEC and seed review."
+    },
+    {
+      "id": "r168-independence-20261204",
+      "family": "continuity",
+      "path": "docs/reviews/R168_F05_REPAIR_CRITERIA_INDEPENDENCE_2026-12-04.md",
+      "status": "ACTIVE",
+      "description": "Independent F05 criteria separation."
+    },
+    {
+      "id": "r168-action-20261204",
+      "family": "continuity",
+      "path": "docs/work_orders/CCMAI_RUNTIME_168_F05_RESULT_IDENTITY.md",
+      "status": "ACTIVE",
+      "description": "R168 exact F05 action."
     }
   ]
 }

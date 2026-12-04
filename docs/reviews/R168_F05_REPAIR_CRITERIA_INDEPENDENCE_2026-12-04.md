@@ -1,0 +1,14 @@
+# R168 F05 independence from the CR7 repair criteria
+
+Date: 2026-12-04
+Risk: R2
+Worker: Assigned F05 parser and native fixture IMPLEMENTATION_WORKER
+Reviewer: Sol 6.2 High independent R2 REVIEWER
+Disposition: F05_INDEPENDENCE_SUPPORTED_FOR_PACKET_PREPARATION
+
+The integrated baseline `85483b4d5d403c4db5643e910ea693107b5ff2a2` retains all five CR7 repair history records and the held F03 product finding. The R168 worker allowlist has no intersection with F01 R161 or frontend-only F03 R166, R167 and R171. It shares `backend/engine/analyzer.go` with R164's reviewed backend scope. Scope independence therefore requires both a claim boundary and review of the shared file. [CR7 registry](../milestone-coverage-authority.json) · [F05 seed](../../CVF_SESSION/authority/CCMAI-RUNTIME-168.json)
+
+- **F01.** The established criterion concerns job and MCP output projection and redaction, edit-time merging of stored Telegram and SMTP credentials and scoped delivery. F05 enters through the Analyzer with a pre-seeded synthetic job, empty outputs, `output_schedule=none` and a zero-send observer. Its effect assertions concern SQL result, snapshot, usage and checkpoint behavior. The Analyzer's existing notification dispatch branch must remain unchanged, and exact test review must verify the zero-send configuration and observer. The previously resolved F01 allowance supplies no F05 fixture or effect authority. [F01 bounded closure](R161_F01_COMMITTED_CLOSURE_READBACK_2026-12-03.md) · [Analyzer completion](../../backend/engine/analyzer.go:406)
+- **F03.** The unresolved criterion is the Settings raw saved-URL parser discrepancy. R171 proved the selected mock case only. The F05 fixture bypasses the Settings component, browser URL parser and catalog UI, uses fresh synthetic settings and stays within the ordinary Analyzer. F05 must preserve the one bound settings and credential snapshot read after eligible preparation, provider construction from the snapshot and reuse across the run, and existing transport. R164's two-destination concurrent-save regression is in single mode and its singleton object without an ID remains admitted under the F05 contract. The separate two-response bound SDK fixture contributes compatibility evidence for F05, with no claim that it replays the earlier concurrent save. Review the Analyzer candidate against the exact baseline at these seams before release. [F03 fixture-only readback](R171_F03_COMMITTED_MATERIAL_READBACK_2026-12-04.md) · [Held F03 source issue](R167_F03_EXACT_SAVED_URL_STATIC_FINDING_2026-12-04.md) · [Bound provider initialization](../../backend/engine/analyzer.go:420) · [Existing race regression](../../backend/engine/analyzer_provider_binding_test.go:48)
+
+The exact F05 packet must pin both independence declarations and preserve inherited source, history and claims. This static review supports preparation only.

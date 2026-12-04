@@ -1,0 +1,424 @@
+{
+  "schemaVersion": "ccma.f05.nativeFixtureMatrix@1.0.0",
+  "tests": {
+    "ai": {
+      "TestCR7F05BatchPromptRequiresOrderedIDs": [],
+      "TestPromptsRequireEvidenceRefs": []
+    },
+    "engine": {
+      "TestCR7F05StoredBatchResultIdentity": [
+        "distinct_pass_details",
+        "classification_empty_tags"
+      ],
+      "TestCR7F05BatchRejectsUnboundWholeResponse": [
+        "missing_id",
+        "null_id",
+        "empty_id",
+        "numeric_id",
+        "duplicate_literal_key",
+        "duplicate_escaped_key",
+        "case_alias_key",
+        "duplicate_member_id",
+        "unexpected_id",
+        "extra_item",
+        "missing_item",
+        "reordered_items",
+        "non_object_item",
+        "invalid_json"
+      ],
+      "TestCR7F05RejectedMembersStayEligible": [],
+      "TestCR7F05SingleAndSingletonIdentity": [
+        "single_missing",
+        "single_matching",
+        "single_mismatch",
+        "single_null",
+        "single_duplicate",
+        "batch_object_missing",
+        "batch_array_missing",
+        "batch_array_matching",
+        "batch_null",
+        "batch_duplicate",
+        "batch_extra"
+      ],
+      "TestCR7F05BoundProviderBatchApplication": [
+        "valid_ordered",
+        "invalid_late_identity"
+      ],
+      "TestParseBatchResultsPreservesConversationBinding": [
+        "matching_ids",
+        "ordered_without_ids",
+        "swapped_ids",
+        "missing_result",
+        "extra_result",
+        "object_for_multiple_chats",
+        "object_for_one_chat",
+        "invalid_json",
+        "trailing_json",
+        "empty_expected",
+        "empty_expected_member",
+        "duplicate_expected_members",
+        "single_escaped_key",
+        "duplicate_escaped_after_literal",
+        "duplicate_literal_after_escaped",
+        "nested_key_only",
+        "raw_membership"
+      ],
+      "TestValidateAIResultRejectsIncompleteOrFabricatedEvidence": [
+        "valid_pass",
+        "missing_verdict",
+        "score_outside_range",
+        "fail_without_evidence",
+        "valid_failure",
+        "invalid_confidence",
+        "valid_classification"
+      ],
+      "TestEXBatchBindingAndParserRejection": [
+        "false",
+        "true"
+      ],
+      "TestEXCancellationDuringProviderAndBatchPrefix": [
+        "single_running",
+        "batch_running",
+        "batch_prefix"
+      ],
+      "TestEXResponseAndErrorWinsInBothModes": [
+        "batchfalse_explicitfalse",
+        "batchtrue_explicitfalse",
+        "batchfalse_explicittrue",
+        "batchtrue_explicittrue"
+      ],
+      "TestEXUsageWriteFailurePreservesSavedResult": [
+        "false",
+        "true"
+      ],
+      "TestUOStoredTerminalBatchSuccess": [],
+      "TestSingleAndBatchShareSnapshotContract": [],
+      "TestBatchRejectsCrossConversationRef": [],
+      "TestR091ParseAndSaveBatchFailuresPersistProgressAndUseCommonBackoffTail": [
+        "parse",
+        "save"
+      ],
+      "TestOrdinaryRunFailuresKeepCheckpoint": [
+        "batch=false",
+        "batch=true"
+      ]
+    }
+  },
+  "caseColumns": [
+    "providerResponses",
+    "usageRows",
+    "persistedEvaluations",
+    "persistedSnapshots",
+    "rejectedPublicationAttempts",
+    "loopbackRequests",
+    "notificationAttempts"
+  ],
+  "cases": {
+    "distinct_pass_details": [
+      1,
+      1,
+      2,
+      2,
+      0,
+      0,
+      0
+    ],
+    "classification_empty_tags": [
+      1,
+      1,
+      2,
+      2,
+      0,
+      0,
+      0
+    ],
+    "missing_id": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "null_id": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "empty_id": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "numeric_id": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "duplicate_literal_key": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "duplicate_escaped_key": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "case_alias_key": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "duplicate_member_id": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "unexpected_id": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "extra_item": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "missing_item": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "reordered_items": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "non_object_item": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "invalid_json": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "retry_eligible": [
+      3,
+      3,
+      4,
+      4,
+      0,
+      0,
+      0
+    ],
+    "single_missing": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "single_matching": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "single_mismatch": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "single_null": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "single_duplicate": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "batch_object_missing": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "batch_array_missing": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "batch_array_matching": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "batch_null": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "batch_duplicate": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "batch_extra": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "valid_ordered": [
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      0
+    ],
+    "invalid_late_identity": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  "witnesses": [
+    "outbound_order_and_distinct_linked_fields",
+    "empty_tags_skip_and_zero_tag_rows",
+    "late_identity_rejects_before_any_publication",
+    "durable_usage_actual_tokens_cost_and_attribution",
+    "partial_then_exact_retry_and_no_work",
+    "checkpoint_and_backoff_preserved",
+    "single_and_singleton_accounting_preserved",
+    "bound_sdk_destination_credential_and_order"
+  ],
+  "limits": {
+    "compileSeconds": 240,
+    "nativeSeconds": 900,
+    "cleanupReserveSeconds": 300,
+    "dbReadinessSeconds": 60,
+    "aiRunnerSeconds": 45,
+    "engineRunnerSeconds": 300,
+    "loopbackSinkStarts": 1,
+    "loopbackSinkPeak": 1,
+    "loopbackRequests": 2,
+    "newProviderResponses": 32
+  },
+  "diagnosticCodes": [
+    "SETUP",
+    "OUTBOUND_ORDER",
+    "CONTENT_BINDING",
+    "UNEXPECTED_PUBLICATION",
+    "USAGE_LEDGER",
+    "RETRY",
+    "CHECKPOINT",
+    "BACKOFF",
+    "NOTIFICATION",
+    "LOOPBACK_SCOPE",
+    "EFFECT_COUNT",
+    "OTHER_ASSERTION"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0",
+  "trancheId": "CCMAI-RUNTIME-168",
+  "authorityKind": "DISPATCHER_OWNED_F05_ORDINARY_ANALYZER_RESULT_IDENTITY",
+  "riskCeiling": "R2",
+  "roles": {
+    "workOrderAuthor": "Root ORCHESTRATOR / WORK_ORDER_AUTHOR",
+    "implementationWorker": "Assigned F05 parser and native fixture IMPLEMENTATION_WORKER",
+    "reviewer": "Independent F05 R2 REVIEWER",
+    "commitSteward": "Root COMMIT_STEWARD",
+    "closer": "Root CLOSER / SESSION_SYNC_STEWARD"
+  },
+  "workerAllowedPaths": [
+    "backend/ai/prompts.go",
+    "backend/ai/prompts_test.go",
+    "backend/engine/analyzer.go",
+    "backend/engine/result_validation.go",
+    "backend/engine/result_validation_test.go",
+    "backend/engine/analyzer_result_identity_db_test.go",
+    "backend/engine/analyzer_incremental_test.go",
+    "backend/engine/snapshot_db_test.go",
+    "backend/engine/job_run_ownership_test.go"
+  ],
+  "prohibitedEffects": [
+    "No product or fixture effects before exact independent action review, activation, gates, continuity commit and Root BUILD release.",
+    "No customer or production data, live providers, real credentials, external recipient, browser, network fetch, remote Docker, deployment, publication or edits to parked work.",
+    "Use only newly owned, reviewed and pinned isolated local application fixtures within the exact finite approved counts. No automatic retry, cleanup outside owned resources, prior-tranche fixture reuse or broad test discovery.",
+    "No edits to F03 configuration, providers, transport, cache or test files. No behavior changes to admission, evidence refs, controller limits, schema, AI usage policy, analysis modes, intervention or notifications.",
+    "Existing helper fixtures may change only to include the actual batch input ID on successful positives. Preserve deliberate negatives, failure observers, controls and subsystem assertions.",
+    "Workers do not modify dispatcher authority or commit artifacts.",
+    "No historical reanalysis, replay, backfill or production claim."
+  ],
+  "workOrder": "docs/work_orders/CCMAI_RUNTIME_168_F05_RESULT_IDENTITY.md",
+  "ownerAuthorization": "Owner-approved CR7 roadmap selects F05's ordered whole-response identity contract. Root admits only the exact independent-reviewed F05 action and releases each admitted attempt.",
+  "scope": "Ordinary Analyzer F05. Tighten the existing parser, align batch prompt, preserve identifiable singleton compatibility and prove native result/snapshot identity and retry eligibility on the integrated F03 base.",
+  "claimBoundary": "Scoped local ordinary Analyzer association, usage and persistence on the integrated backend. Historical associations, live governance, AI quality, production readiness and F03 frontend closure remain outside this claim.",
+  "bootstrapException": false,
+  "allowedPaths": [
+    "backend/ai/prompts.go",
+    "backend/ai/prompts_test.go",
+    "backend/engine/analyzer.go",
+    "backend/engine/result_validation.go",
+    "backend/engine/result_validation_test.go",
+    "backend/engine/analyzer_result_identity_db_test.go",
+    "backend/engine/analyzer_incremental_test.go",
+    "backend/engine/snapshot_db_test.go",
+    "backend/engine/job_run_ownership_test.go",
+    ".cvf/workspace-activation.json",
+    "CVF_SESSION/**",
+    "CVF_SESSION_MEMORY.md",
+    "IMPLEMENTATION_STATUS.json",
+    "docs/INDEX.md",
+    "docs/catalog/ARTIFACT_REGISTRY.json",
+    "docs/milestone-coverage-authority.json",
+    "docs/specs/CR7_F05_RESULT_IDENTITY_2026-12-04.md",
+    "docs/work_orders/CCMAI_RUNTIME_168_F05_RESULT_IDENTITY.md",
+    "docs/reviews/R168_F05_*.md",
+    "docs/reviews/probes/r168_f05_20261204/**"
+  ],
+  "baseCommit": "5c2fb8f55fb55410fe1a0202ab7855facb2aff06",
+  "buildCommit": null,
+  "reviewEvidence": [
+    "docs/reviews/R168_F05_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md",
+    "docs/reviews/R168_F05_REPAIR_CRITERIA_INDEPENDENCE_2026-12-04.md"
+  ],
+  "disposition": "ACTIVE_ACTION_REVIEW_PENDING",
+  "freeze": "OPEN",
+  "history": [
+    "WORK_ORDER",
+    "BUILD"
+  ],
+  "parentTranche": "CCMAI-RUNTIME-171",
+  "status": "BUILD",
+  "phase": "BUILD",
+  "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
+  "workOrderStatus": "ACTIVE"
+}
