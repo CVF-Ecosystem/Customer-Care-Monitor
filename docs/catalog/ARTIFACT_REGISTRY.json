@@ -5,6 +5,20 @@
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
       {
+        "id": "r164-ready-review-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/R164_F03_DISPATCH_READY_INDEPENDENT_REVIEW_2026-12-04.md",
+        "status": "ACTIVE",
+        "description": "Independent exact F03 dispatch-ready action and fixture review."
+      },
+      {
+        "id": "r163-frozen-closure-readback-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/R163_F02_R116_COMMITTED_CLOSURE_READBACK_2026-12-04.md",
+        "status": "ACTIVE",
+        "description": "Independent committed R163 closure readback."
+      },
+      {
         "id": "r164-seed-20261204",
         "family": "continuity",
         "path": "CVF_SESSION/authority/CCMAI-RUNTIME-164.json",

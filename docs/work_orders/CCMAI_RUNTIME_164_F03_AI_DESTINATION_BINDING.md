@@ -1,6 +1,6 @@
 # R164 — F03 AI credential destination binding
 
-Status: DISPATCH_READY
+Status: ACTIVE
 Tranche: CCMAI-RUNTIME-164
 Risk: R2
 Worker: two Sol backend IMPLEMENTATION_WORKERs (persistence and transport) and Terra frontend IMPLEMENTATION_WORKER

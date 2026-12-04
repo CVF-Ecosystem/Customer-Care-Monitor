@@ -2,15 +2,15 @@
 
 Memory class: POINTER_RECORD
 
-<!-- cvf-front-marker {"currentMode": "WORK_ORDER", "activePhase": "WORK_ORDER", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R164_F03_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-164", "parked": true} -->
+<!-- cvf-front-marker {"currentMode": "BUILD", "activePhase": "BUILD", "activeHandoff": "CVF_SESSION/handoffs/AGENT_HANDOFF_R164_F03_2026-12-04.md", "activeTranche": "CCMAI-RUNTIME-164", "parked": true} -->
 
 ## Current R164 F03 — 2026-12-04
 
-- Current mode: WORK_ORDER
-- Active phase: WORK_ORDER
+- Current mode: BUILD
+- Active phase: BUILD
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R164_F03_2026-12-04.md
 
-CCMAI-RUNTIME-164 WORK_ORDER: complete exact F03 action and isolated fixture design, independently review and activate before source or fixture effects; preserve all prior holds and parked Facebook/Zalo OA.
+CCMAI-RUNTIME-164 BUILD preparation: independently review and activate the exact ACTIVE action, pass gates and commit continuity before Root releases the scoped F03 workers and fixture; preserve all prior holds.
 
 ## Current R163 successor — 2026-12-04
 
@@ -273,11 +273,11 @@ Owner explicitly agrees: pin Core/profile for an admitted campaign, separate Git
 ## Current Truth
 
 - Contract: cvf.downstreamContinuityContract@1.0.0
-- Current mode: WORK_ORDER
-- Active phase: WORK_ORDER
+- Current mode: BUILD
+- Active phase: BUILD
 - Active handoff: CVF_SESSION/handoffs/AGENT_HANDOFF_R164_F03_2026-12-04.md
 
-CCMAI-RUNTIME-164 WORK_ORDER: complete exact F03 action and isolated fixture design, independently review and activate before source or fixture effects; preserve all prior holds and parked Facebook/Zalo OA.
+CCMAI-RUNTIME-164 BUILD preparation: independently review and activate the exact ACTIVE action, pass gates and commit continuity before Root releases the scoped F03 workers and fixture; preserve all prior holds.
 
 ### Historical pre-G0 checkpoint — superseded 2026-10-27
 

@@ -5475,6 +5475,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - F02 BUILD preparation pending independent action review and activation.: `CVF_SESSION/tranches/CCMAI-RUNTIME-162.json`
 - Independent terminal F02/R116 review action and claim boundary.: `docs/reviews/R163_F02_R116_CLOSED_ACTION_INDEPENDENT_REVIEW_2026-12-04.md`
 - Independent committed R163 material readback; scoped F02 and R116 evidence.: `docs/reviews/R163_F02_R116_COMMITTED_MATERIAL_READBACK_2026-12-04.md`
+- Independent committed R163 closure readback.: `docs/reviews/R163_F02_R116_COMMITTED_CLOSURE_READBACK_2026-12-04.md`
 - Independent scoped F02 and R116 material review; final committed readback pending.: `docs/reviews/R163_F02_R116_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md`
 - R163 native scoped tests, SQL controls and fixture cleanup receipt.: `docs/reviews/probes/r163_f02_r116_20261204/worker_native_receipt.json`
 - Committed successor authority for bounded F02 repair and R116 test-only compatibility.: `CVF_SESSION/authority/CCMAI-RUNTIME-163.json`
@@ -5482,6 +5483,7 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - R163 governed successor tranche in WORK_ORDER.: `CVF_SESSION/tranches/CCMAI-RUNTIME-163.json`
 - R163 source and synthetic native verification worker return; independent review required.: `docs/reviews/R163_F02_R116_WORKER_RETURN_2026-12-04.md`
 - F03 bounded work order pending exact action and fixture review.: `docs/work_orders/CCMAI_RUNTIME_164_F03_AI_DESTINATION_BINDING.md`
+- Independent exact F03 dispatch-ready action and fixture review.: `docs/reviews/R164_F03_DISPATCH_READY_INDEPENDENT_REVIEW_2026-12-04.md`
 - Committed bounded F03 authority seed.: `CVF_SESSION/authority/CCMAI-RUNTIME-164.json`
 - F03 destination-bound AI settings SPEC, independently reviewed.: `docs/specs/CR7_F03_AI_DESTINATION_BINDING_2026-12-04.md`
 - Independent F03 SPEC and seed review.: `docs/reviews/R164_F03_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md`
