@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_168_F05_RESULT_IDENTITY.md",
+    "sha256": "0347c953686f204c28f971be479d27bf36a044c3adb976b410d4676d89d106bf",
+    "criteria": [
+      "F05"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-168.json",
+  "decision": "ACCEPTED",
+  "purpose": "INVOCATION",
+  "controlId": "CVF-DG-COV-01",
+  "observedInvocation": {
+    "path": "docs/reviews/probes/r168_f05_20261204/closed_pre_activation_receipt.txt",
+    "sha256": "c5069ce158f55fc27cdbbfd3e88a122e2f6c7f8bf716723e49c663a47de823ac"
+  },
+  "observedOutcome": "PASS"
+}

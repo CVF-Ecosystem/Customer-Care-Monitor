@@ -1,8 +1,8 @@
 # R168 F05 ordinary Analyzer result identity
 
-ACTIVE preparation grants no source or fixture effects until independent exact review, activation, gates, committed continuity and Root release.
+This CLOSED record grants no further source or fixture effects.
 
-Status: COMPLETE_PENDING_REVIEW
+Status: CLOSED
 Tranche: CCMAI-RUNTIME-168
 Risk: R2
 Worker: Assigned F05 parser and native fixture IMPLEMENTATION_WORKER
@@ -90,17 +90,17 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
       "decision": "Admit F05 only after review of the current integrated backend and criteria independence."
     }
   },
-  "phase": "DISPATCH",
+  "phase": "REVIEW",
   "action": {
-    "kind": "IMPLEMENT",
+    "kind": "REVIEW",
     "selected": [
       "F05"
     ],
-    "owner": "Assigned F05 parser and native fixture IMPLEMENTATION_WORKER",
-    "output": "docs/reviews/R168_F05_RESULT_IDENTITY_WORKER_RETURN_2026-12-04.md",
-    "budgetMinutes": 180,
-    "stop": "Stop on failed identity or SQL witness, scope or pin drift, unknown fixture cleanup or exhausted effect or time budget.",
-    "next": "Independent R2 review of result identity, usage, retry, source compatibility and retained effects."
+    "owner": "Independent F05 R2 REVIEWER",
+    "output": "docs/reviews/R168_F05_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+    "budgetMinutes": 15,
+    "stop": "Stop on source, material, evidence, range or cleanup mismatch.",
+    "next": "Preserve F05 scoped outcome and prepare separately governed F06."
   },
   "rows": [
     {
@@ -209,11 +209,20 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
     },
     {
       "id": "F05",
-      "state": "NOT_STARTED",
-      "gap": "Exact prepared-input result identity and the associated SQL witnesses remain pending.",
-      "owner": "Assigned F05 parser and native fixture IMPLEMENTATION_WORKER",
-      "destination": "Return the pinned F05 source and bounded native campaign for independent review.",
-      "evidence": []
+      "state": "VERIFIED",
+      "gap": "Scoped ordinary Analyzer identity and persistence accepted; historical associations and live provider behavior remain unverified.",
+      "owner": "Root ORCHESTRATOR",
+      "destination": "Preserve committed scoped outcome and existing integration boundaries.",
+      "evidence": [
+        {
+          "path": "docs/reviews/R168_F05_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+          "sha256": "2f6eeb59c7c262ffcfaee64464316d146250ed374f61d6d39823dd8bf5660f33"
+        },
+        {
+          "path": "docs/reviews/R168_F05_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+          "sha256": "f95472921b23fd93c5206afeea91b159182658807cd9c25ad5f278d75187e816"
+        }
+      ]
     },
     {
       "id": "F06",
@@ -234,13 +243,26 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   ],
   "supportingWork": [],
   "conclusions": {
-    "tranche": "PENDING",
-    "trancheSummary": "F05 exact parser and persistence outcomes await independent review and dispatch.",
-    "trancheEvidence": [],
-    "product": "PENDING",
-    "productSummary": "F01, F02 and F04 retain scoped outcomes. F03, F05, F06 and F07 remain separately governed.",
+    "tranche": "COMPLETE",
+    "trancheSummary": "F05 scoped ordinary Analyzer source and native evidence independently reviewed and committed.",
+    "trancheEvidence": [
+      {
+        "path": "docs/reviews/R168_F05_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+        "sha256": "2f6eeb59c7c262ffcfaee64464316d146250ed374f61d6d39823dd8bf5660f33"
+      },
+      {
+        "path": "docs/reviews/R168_F05_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+        "sha256": "f95472921b23fd93c5206afeea91b159182658807cd9c25ad5f278d75187e816"
+      }
+    ],
+    "product": "BLOCKED",
+    "productSummary": "F03 remains blocked; F06 and F07 remain open. Historical F05 associations are unverified.",
     "acceptance": [],
     "owner": "Root ORCHESTRATOR"
   }
 }
 ```
+
+## Terminal disposition
+
+F05 scoped material `20be12a26d5989fecee0e5ba91faffecc4c19bcf` independently accepted and read back. First failed native attempt and both consumed campaigns remain recorded. Historical associations, F03 frontend product issue and F06/F07 remain open; no live governance or deployment claim.
