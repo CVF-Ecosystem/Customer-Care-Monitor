@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "trancheId": "CCMAI-RUNTIME-163",
+  "authorityKind": "DISPATCHER_OWNED_F02_REPAIR_AND_R116_TEST_COMPATIBILITY",
+  "riskCeiling": "R2",
+  "roles": {
+    "workOrderAuthor": "Root ORCHESTRATOR / Terra 6.1 High WORK_ORDER_AUTHOR",
+    "implementationWorker": "Sol 6.2 Medium backend and Terra 6.1 High frontend IMPLEMENTATION_WORKER",
+    "reviewer": "Sol 6.2 High independent REVIEWER",
+    "commitSteward": "Root COMMIT_STEWARD",
+    "closer": "Root CLOSER / SESSION_SYNC_STEWARD"
+  },
+  "allowedPaths": [
+    "backend/api/handlers/demo.go",
+    "backend/api/handlers/demo_provenance.go",
+    "backend/api/handlers/demo_test.go",
+    "backend/api/handlers/demo_reset_contract_test.go",
+    "backend/api/handlers/jobs.go",
+    "backend/api/handlers/job_outputs_test.go",
+    "frontend/src/views/Dashboard.vue",
+    "frontend/src/i18n/vi.ts",
+    "frontend/src/i18n/en.ts",
+    "frontend/src/__tests__/dashboard-demo-reset.spec.ts",
+    "docs/admin/demo-data.md",
+    "backend/api/router.go",
+    "backend/api/router_cors_test.go",
+    "backend/api/handlers/intervention_waitdata_executor_r116_test.go",
+    ".cvf/workspace-activation.json",
+    "CVF_SESSION/**",
+    "CVF_SESSION_MEMORY.md",
+    "IMPLEMENTATION_STATUS.json",
+    "docs/INDEX.md",
+    "docs/catalog/ARTIFACT_REGISTRY.json",
+    "docs/milestone-coverage-authority.json",
+    "docs/work_orders/CCMAI_RUNTIME_163_F02_R116_SUCCESSOR.md",
+    "docs/reviews/R163_*.md",
+    "docs/reviews/probes/r163_f02_r116_20261204/**"
+  ],
+  "workerAllowedPaths": [
+    "backend/api/handlers/demo_provenance.go",
+    "backend/api/handlers/demo_reset_contract_test.go",
+    "backend/api/handlers/intervention_waitdata_executor_r116_test.go"
+  ],
+  "prohibitedEffects": [
+    "No real credentials, production/customer data, AI provider or external recipient, remote Docker daemon, external storage effects, browser, deployment, publication or changes to held work.",
+    "Exactly one additional owner-approved owned local synthetic MySQL fixture, internal network, no host published ports; only reviewed separate F02 and r116_fixture synthetic schemas and exact runner sharing owned DB namespace after review, activation, gates and release.",
+    "No provider governance claim or secrets in evidence. Workers do not commit or edit authority seeds."
+  ],
+  "workOrder": "docs/work_orders/CCMAI_RUNTIME_163_F02_R116_SUCCESSOR.md",
+  "ownerAuthorization": "Owner 2026-12-04 authorized one additional MySQL fixture (cumulative 4/4), 15 additional independent reviewer minutes, and R163 test-only adaptation of the two historical R116 test functions; continuation remains subject to reviewed exact action.",
+  "scope": "Successor to blocked R162: bounded pre-reviewed F02 physical-source lock repair and scoped historical R116 test compatibility, combined verification on one owned fixture; preserve every prior attempt, outcome, limit and UNKNOWN.",
+  "claimBoundary": "Scoped F02 application and synthetic R116 test evidence only; no live CVF governance, complete product, or release claim.",
+  "bootstrapException": false
+}
