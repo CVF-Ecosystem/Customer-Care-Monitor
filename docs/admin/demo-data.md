@@ -29,17 +29,15 @@ Sau khi import, bạn có thể:
 4. Xem kết quả, xuất CSV/Excel
 5. Xem Dashboard với dữ liệu
 
-## Xóa dữ liệu demo
+## Xóa dữ liệu mẫu
 
-Khi đã trải nghiệm xong, xóa dữ liệu demo trước khi dùng thật:
+Trên Dashboard, chọn **Xóa dữ liệu mẫu** và xác nhận lần nhập hiện tại. Ứng dụng chỉ xóa các bản ghi chứng minh được thuộc lần nhập mẫu đó; dữ liệu và cài đặt khác được giữ lại. Một yêu cầu lặp sau khi dữ liệu mẫu đã được xóa có kết quả ổn định.
 
-1. Vào **Dashboard**
-2. Bấm **Xóa dữ liệu demo**
-3. Xác nhận xóa
+Nếu dữ liệu mẫu đã thay đổi, đang được sử dụng, hoặc có dữ liệu khác tham chiếu tới dữ liệu mẫu, hệ thống từ chối thao tác và giữ nguyên dữ liệu. Hãy kiểm tra tình trạng sử dụng rồi tải lại trước khi thực hiện lại.
 
-::: warning Lưu ý
-Xóa dữ liệu demo sẽ xóa toàn bộ cuộc hội thoại, tin nhắn và kết quả phân tích liên quan đến dữ liệu demo. Dữ liệu thật (nếu có) không bị ảnh hưởng.
-:::
+Các bản nhập cũ có thể không có thông tin để xác định chính xác dữ liệu thuộc lần nhập. Khi Dashboard thông báo không thể xác định dữ liệu an toàn, không có thao tác xóa tự động. Quản trị viên cần quyết định một quy trình xử lý riêng, dựa trên bản sao lưu đã kiểm tra; không xóa rộng toàn workspace để thay thế.
+
+Nếu cửa sổ xác nhận được mở trước khi dữ liệu mẫu thay đổi, yêu cầu cũ sẽ không xóa lần nhập mới. Hãy đóng cửa sổ, tải lại trạng thái và xem lại trước khi xác nhận.
 
 ## Kịch bản trải nghiệm đề xuất
 

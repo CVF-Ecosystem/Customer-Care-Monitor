@@ -5,268 +5,91 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"reflect"
+	"strings"
 	"testing"
 	"time"
 
 	"github.com/gin-gonic/gin"
+	"gorm.io/gorm"
 
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db/models"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/pkg"
 )
 
-// demoResetFixtureIDs names every row seedDemoResetFixture creates. snapshotID
-// is optional: leave it empty to seed a legacy job_result with no
-// analysis_snapshot link (the pre-R3-E1-T1 shape of these tests), or set it to
-// also seed an analysis_snapshot and link the job_result to it.
-type demoResetFixtureIDs struct {
-	tenantID   string
-	channelID  string
-	convID     string
-	msgID      string
-	jobID      string
-	runID      string
-	resultID   string
-	snapshotID string
-}
-
-func seedDemoResetFixture(t *testing.T, ids demoResetFixtureIDs) {
-	t.Helper()
-	exec := func(sql string, args ...interface{}) {
-		if err := db.DB.Exec(sql, args...).Error; err != nil {
-			t.Fatalf("fixture: %v", err)
-		}
-	}
-	exec(`INSERT INTO tenants (id, name, slug, settings, created_at, updated_at) VALUES (?, 'Demo Reset Test', ?, '{"is_demo_data":true}', NOW(), NOW())`,
-		ids.tenantID, ids.tenantID)
-	exec(`INSERT INTO channels (id, tenant_id, channel_type, name, external_id, credentials_encrypted, is_active, metadata, created_at, updated_at) VALUES (?, ?, 'pancake', 'Kenh demo', 'fake', X'00', true, '{}', NOW(), NOW())`,
-		ids.channelID, ids.tenantID)
-	exec(`INSERT INTO conversations (id, tenant_id, channel_id, external_conversation_id, customer_name, last_message_at, message_count, metadata, created_at, updated_at) VALUES (?, ?, ?, 'ext-demo', 'Khach', NOW(), 1, '{}', NOW(), NOW())`,
-		ids.convID, ids.tenantID, ids.channelID)
-	exec(`INSERT INTO messages (id, tenant_id, conversation_id, external_message_id, sender_type, sender_name, content, content_type, attachments, sent_at, created_at) VALUES (?, ?, ?, 'm1', 'customer', 'Khach', 'Xin chao', 'text', '[]', NOW(), NOW())`,
-		ids.msgID, ids.tenantID, ids.convID)
-	exec(`INSERT INTO jobs (id, tenant_id, name, description, job_type, input_channel_ids, outputs, is_active, created_at, updated_at) VALUES (?, ?, 'QC demo', '', 'qc_analysis', ?, '[]', true, NOW(), NOW())`,
-		ids.jobID, ids.tenantID, fmt.Sprintf(`["%s"]`, ids.channelID))
-	exec(`INSERT INTO job_runs (id, job_id, tenant_id, started_at, status, created_at) VALUES (?, ?, ?, NOW(), 'success', NOW())`,
-		ids.runID, ids.jobID, ids.tenantID)
-
-	if ids.snapshotID != "" {
-		exec(`INSERT INTO analysis_snapshots (id, tenant_id, job_run_id, conversation_id, schema_version, digest, coverage, coverage_reasons, message_count, manifest, created_at) VALUES (?, ?, ?, ?, 'ccma.snapshot.v1', 'deadbeef', 'complete', '[]', 1, '{}', NOW())`,
-			ids.snapshotID, ids.tenantID, ids.runID, ids.convID)
-		exec(`INSERT INTO job_results (id, job_run_id, tenant_id, conversation_id, result_type, severity, rule_name, evidence, detail, confidence, analysis_snapshot_id, created_at) VALUES (?, ?, ?, ?, 'qc_violation', 'NGHIEM_TRONG', 'rule', 'evidence', '{}', 1, ?, NOW())`,
-			ids.resultID, ids.runID, ids.tenantID, ids.convID, ids.snapshotID)
-		return
-	}
-	// Legacy shape: no snapshot, result.analysis_snapshot_id stays NULL. Kept as
-	// an option (rather than removed) so this fixture still covers the
-	// pre-snapshot/legacy result path this handler must also reset correctly;
-	// the JobResult.AfterFind "legacy_unverified" derivation itself is already
-	// covered by backend/engine's TestLegacyResultsAreMarkedUnverified.
-	exec(`INSERT INTO job_results (id, job_run_id, tenant_id, conversation_id, result_type, severity, rule_name, evidence, detail, confidence, created_at) VALUES (?, ?, ?, ?, 'qc_violation', 'NGHIEM_TRONG', 'rule', 'evidence', '{}', 1, NOW())`,
-		ids.resultID, ids.runID, ids.tenantID, ids.convID)
-}
-
-func cleanupDemoResetFixture(tenantID, channelID string) {
-	for _, table := range []string{"job_results", "analysis_snapshots", "messages", "conversations", "job_runs", "jobs", "activity_logs"} {
-		db.DB.Exec("DELETE FROM "+table+" WHERE tenant_id = ?", tenantID)
-	}
-	db.DB.Exec("DELETE FROM channels WHERE id = ?", channelID)
-	db.DB.Exec("DELETE FROM tenants WHERE id = ?", tenantID)
-}
-
-// TestResetDemoDataHappyPathClearsAllTenantData proves ResetDemoData still
-// deletes every tenant row — including a snapshot-bound analysis_snapshot and
-// its linked job_result — and clears the demo flag on the ordinary success
-// path, after it was rewritten to run inside db.DB.Transaction.
-func TestResetDemoDataHappyPathClearsAllTenantData(t *testing.T) {
-	connectChannelsTestDB(t)
-	suffix := pkg.NewUUID()[:8]
-	ids := demoResetFixtureIDs{
-		tenantID:   "reset-ok-" + suffix,
-		channelID:  "ch-reset-ok-" + suffix,
-		convID:     "conv-reset-ok-" + suffix,
-		msgID:      pkg.NewUUID(),
-		jobID:      "job-reset-ok-" + suffix,
-		runID:      "run-reset-ok-" + suffix,
-		resultID:   pkg.NewUUID(),
-		snapshotID: pkg.NewUUID(),
-	}
-
-	seedDemoResetFixture(t, ids)
-	t.Cleanup(func() { cleanupDemoResetFixture(ids.tenantID, ids.channelID) })
-
-	gin.SetMode(gin.TestMode)
-	rec := httptest.NewRecorder()
-	c, _ := gin.CreateTestContext(rec)
-	c.Set("tenant_id", ids.tenantID)
-	c.Request = httptest.NewRequest("POST", "/api/v1/demo/reset", nil)
-
-	ResetDemoData(c)
-
-	if rec.Code != http.StatusOK {
-		t.Fatalf("ResetDemoData status = %d, body = %s", rec.Code, rec.Body.String())
-	}
-
-	var channelCount, convCount, msgCount, jobCount, runCount, resultCount, snapCount int64
-	if err := db.DB.Model(&models.Channel{}).Where("tenant_id = ?", ids.tenantID).Count(&channelCount).Error; err != nil {
-		t.Fatalf("count channels: %v", err)
-	}
-	if err := db.DB.Model(&models.Conversation{}).Where("tenant_id = ?", ids.tenantID).Count(&convCount).Error; err != nil {
-		t.Fatalf("count conversations: %v", err)
-	}
-	if err := db.DB.Model(&models.Message{}).Where("tenant_id = ?", ids.tenantID).Count(&msgCount).Error; err != nil {
-		t.Fatalf("count messages: %v", err)
-	}
-	if err := db.DB.Model(&models.Job{}).Where("tenant_id = ?", ids.tenantID).Count(&jobCount).Error; err != nil {
-		t.Fatalf("count jobs: %v", err)
-	}
-	if err := db.DB.Model(&models.JobRun{}).Where("tenant_id = ?", ids.tenantID).Count(&runCount).Error; err != nil {
-		t.Fatalf("count job_runs: %v", err)
-	}
-	if err := db.DB.Model(&models.JobResult{}).Where("tenant_id = ?", ids.tenantID).Count(&resultCount).Error; err != nil {
-		t.Fatalf("count job_results: %v", err)
-	}
-	if err := db.DB.Model(&models.AnalysisSnapshot{}).Where("tenant_id = ?", ids.tenantID).Count(&snapCount).Error; err != nil {
-		t.Fatalf("count analysis_snapshots: %v", err)
-	}
-	if channelCount != 0 || convCount != 0 || msgCount != 0 || jobCount != 0 || runCount != 0 || resultCount != 0 || snapCount != 0 {
-		t.Errorf("du lieu tenant chua duoc xoa het: channels=%d conversations=%d messages=%d jobs=%d job_runs=%d job_results=%d analysis_snapshots=%d",
-			channelCount, convCount, msgCount, jobCount, runCount, resultCount, snapCount)
-	}
-
-	var tenant models.Tenant
-	if err := db.DB.Where("id = ?", ids.tenantID).First(&tenant).Error; err != nil {
-		t.Fatalf("reload tenant: %v", err)
-	}
-	if tenant.Settings != "{}" {
-		t.Errorf("demo flag khong duoc xoa, settings = %q", tenant.Settings)
-	}
-}
-
-// TestResetDemoDataFailureRollsBackEverything is the permanent regression test
-// for R3-E1/R3-E1-T1: ResetDemoData used to ignore every DELETE/UPDATE
-// statement's .Error inside a hand-rolled tx.Begin()/Commit(), so a mid-reset
-// failure (forced here via a MySQL BEFORE DELETE trigger on job_results,
-// matching the review's failure-injection reproduction) still committed,
-// deleting parents while leaving an orphaned job_result and reporting
-// success. This seeds a snapshot-bound job_result (analysis_snapshot_id set,
-// per R3-E1-T1) rather than a legacy one, so the assertions below cover the
-// snapshot-preservation acceptance the work order requires. After the fix,
-// the same forced failure must roll back the whole reset: a non-2xx response,
-// and every seeded row — including the message and the analysis_snapshot —
-// plus the demo flag, left exactly as they were.
-func TestResetDemoDataFailureRollsBackEverything(t *testing.T) {
-	connectChannelsTestDB(t)
-	suffix := pkg.NewUUID()[:8]
-	failResultID := "FORCEFAILRESET" + suffix
-	ids := demoResetFixtureIDs{
-		tenantID:   "reset-fail-" + suffix,
-		channelID:  "ch-reset-fail-" + suffix,
-		convID:     "conv-reset-fail-" + suffix,
-		msgID:      pkg.NewUUID(),
-		jobID:      "job-reset-fail-" + suffix,
-		runID:      "run-reset-fail-" + suffix,
-		resultID:   failResultID,
-		snapshotID: pkg.NewUUID(),
-	}
-	triggerName := "trg_ccma_test_resetfail_" + suffix
-
-	seedDemoResetFixture(t, ids)
-
-	// failResultID is a generated alphanumeric string with no quotes, safe to
-	// inline: a trigger body cannot bind query parameters.
-	if err := db.DB.Exec(fmt.Sprintf(`CREATE TRIGGER %s BEFORE DELETE ON job_results
-FOR EACH ROW
-BEGIN
-	IF OLD.id = '%s' THEN
-		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'forced failure for reset-demo-data rollback test';
-	END IF;
-END`, triggerName, failResultID)).Error; err != nil {
-		t.Fatalf("fixture trigger: %v", err)
-	}
-
-	t.Cleanup(func() {
-		db.DB.Exec("DROP TRIGGER IF EXISTS " + triggerName)
-		cleanupDemoResetFixture(ids.tenantID, ids.channelID)
-	})
-
-	rec := httptest.NewRecorder()
-	c, _ := gin.CreateTestContext(rec)
-	gin.SetMode(gin.TestMode)
-	c.Set("tenant_id", ids.tenantID)
-	c.Request = httptest.NewRequest("POST", "/api/v1/demo/reset", nil)
-
-	ResetDemoData(c)
-
-	if rec.Code == http.StatusOK || rec.Code < 300 {
-		t.Fatalf("ResetDemoData status = %d, muon non-2xx vi delete bi ep loi, body = %s", rec.Code, rec.Body.String())
-	}
-
-	var channelCount, convCount, msgCount, jobCount, runCount, resultCount, snapCount int64
-	if err := db.DB.Model(&models.Channel{}).Where("id = ?", ids.channelID).Count(&channelCount).Error; err != nil {
-		t.Fatalf("count channels: %v", err)
-	}
-	if err := db.DB.Model(&models.Conversation{}).Where("id = ?", ids.convID).Count(&convCount).Error; err != nil {
-		t.Fatalf("count conversations: %v", err)
-	}
-	if err := db.DB.Model(&models.Message{}).Where("id = ?", ids.msgID).Count(&msgCount).Error; err != nil {
-		t.Fatalf("count messages: %v", err)
-	}
-	if err := db.DB.Model(&models.Job{}).Where("id = ?", ids.jobID).Count(&jobCount).Error; err != nil {
-		t.Fatalf("count jobs: %v", err)
-	}
-	if err := db.DB.Model(&models.JobRun{}).Where("id = ?", ids.runID).Count(&runCount).Error; err != nil {
-		t.Fatalf("count job_runs: %v", err)
-	}
-	if err := db.DB.Model(&models.JobResult{}).Where("id = ?", failResultID).Count(&resultCount).Error; err != nil {
-		t.Fatalf("count job_results: %v", err)
-	}
-	if err := db.DB.Model(&models.AnalysisSnapshot{}).Where("id = ?", ids.snapshotID).Count(&snapCount).Error; err != nil {
-		t.Fatalf("count analysis_snapshots: %v", err)
-	}
-
-	if channelCount != 1 {
-		t.Errorf("channel khong con nguyen ven sau reset that bai: %d", channelCount)
-	}
-	if convCount != 1 {
-		t.Errorf("conversation khong con nguyen ven sau reset that bai: %d", convCount)
-	}
-	if msgCount != 1 {
-		t.Errorf("message khong con nguyen ven sau reset that bai: %d", msgCount)
-	}
-	if jobCount != 1 {
-		t.Errorf("job khong con nguyen ven sau reset that bai: %d", jobCount)
-	}
-	if runCount != 1 {
-		t.Errorf("job_run khong con nguyen ven sau reset that bai (orphan neu bi xoa): %d", runCount)
-	}
-	if resultCount != 1 {
-		t.Errorf("job_result khong con nguyen ven sau reset that bai: %d", resultCount)
-	}
-	if snapCount != 1 {
-		t.Errorf("analysis_snapshot khong con nguyen ven sau reset that bai (mat snapshot-preservation acceptance): %d", snapCount)
-	}
-
-	var result models.JobResult
-	if err := db.DB.Where("id = ?", failResultID).First(&result).Error; err != nil {
-		t.Fatalf("reload job_result: %v", err)
-	}
-	if result.AnalysisSnapshotID == nil || *result.AnalysisSnapshotID != ids.snapshotID {
-		t.Errorf("job_result mat lien ket toi snapshot sau reset that bai: %+v", result.AnalysisSnapshotID)
-	}
-
-	var tenant models.Tenant
-	if err := db.DB.Where("id = ?", ids.tenantID).First(&tenant).Error; err != nil {
-		t.Fatalf("reload tenant: %v", err)
-	}
-	// MySQL's JSON column type re-serializes stored text (e.g. adds a space
-	// after ':'), so compare the decoded flag rather than the raw string.
-	var settings map[string]interface{}
-	if err := json.Unmarshal([]byte(tenant.Settings), &settings); err != nil {
-		t.Fatalf("parse tenant settings %q: %v", tenant.Settings, err)
-	}
-	if isDemo, _ := settings["is_demo_data"].(bool); !isDemo {
-		t.Errorf("demo flag bi xoa du reset that bai (khong atomic), settings = %q", tenant.Settings)
+// TestR162DemoNativeRollback verifies a real SQL failure after earlier writes
+// leaves both the data and its import provenance unchanged.
+func TestR162DemoNativeRollback(t *testing.T) {
+	for _, scenario := range []struct {
+		name, event, table, condition string
+		importing                     bool
+	}{
+		{"last-import-insert", "INSERT", "ai_usage_logs", "NEW.tenant_id", true},
+		{"mid-reset-delete", "DELETE", "messages", "OLD.tenant_id", false},
+		{"last-reset-settings", "UPDATE", "tenants", "OLD.id", false},
+		{"last-import-settings", "UPDATE", "tenants", "OLD.id", true},
+	} {
+		t.Run(scenario.name, func(t *testing.T) {
+			r := newDemoRig(t, "{}")
+			witness := ""
+			if !scenario.importing {
+				witness, _ = r.imported(t)
+			}
+			trigger := "r162_rollback_" + strings.ReplaceAll(pkg.NewUUID(), "-", "")
+			// Owned fixture UUIDs and fixed identifiers only. The error is
+			// checked through HTTP and never includes the native marker.
+			ddl := fmt.Sprintf("CREATE TRIGGER %s BEFORE %s ON %s FOR EACH ROW BEGIN IF %s = '%s' THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'synthetic SQL marker'; END IF; END",
+				trigger, scenario.event, scenario.table, scenario.condition, r.tenant)
+			demoExec(t, r, ddl)
+			t.Cleanup(func() { demoExec(t, r, "DROP TRIGGER IF EXISTS "+trigger) })
+			hit := false
+			capture := func(tx *gorm.DB) {
+				if tx.Error != nil && strings.Contains(tx.Error.Error(), "synthetic SQL marker") {
+					hit = true
+				}
+			}
+			switch scenario.event {
+			case "INSERT":
+				callbacks := r.db.Callback().Create()
+				if err := callbacks.After("gorm:create").Register(trigger, capture); err != nil {
+					t.Fatal("could not register native insert failure observer")
+				}
+				t.Cleanup(func() { _ = callbacks.Remove(trigger) })
+			case "DELETE":
+				callbacks := r.db.Callback().Delete()
+				if err := callbacks.After("gorm:delete").Register(trigger, capture); err != nil {
+					t.Fatal("could not register native delete failure observer")
+				}
+				t.Cleanup(func() { _ = callbacks.Remove(trigger) })
+			case "UPDATE":
+				callbacks := r.db.Callback().Update()
+				if err := callbacks.After("gorm:update").Register(trigger, capture); err != nil {
+					t.Fatal("could not register native settings failure observer")
+				}
+				t.Cleanup(func() { _ = callbacks.Remove(trigger) })
+			}
+			before := demoReadback(t, r)
+			if scenario.importing {
+				checkDemoReply(t, r.call(http.MethodPost, "/demo/import", nil), http.StatusInternalServerError, "import_demo_data_failed")
+			} else {
+				checkDemoReply(t, r.call(http.MethodDelete, "/demo/reset", nil, witness), http.StatusInternalServerError, "reset_demo_data_failed")
+			}
+			if !hit {
+				t.Fatal("the request did not reach the injected SQL failure")
+			}
+			if !reflect.DeepEqual(before, demoReadback(t, r)) {
+				t.Fatal("native failure changed the workspace or manifest")
+			}
+			// Healthy retry after clearing only the injected failure proves
+			// the request could otherwise reach and commit the operation.
+			demoExec(t, r, "DROP TRIGGER "+trigger)
+			if scenario.importing {
+				r.imported(t)
+			} else {
+				checkDemoReply(t, r.call(http.MethodDelete, "/demo/reset", nil, witness), http.StatusOK, "reset")
+			}
+		})
 	}
 }
 

@@ -1,10 +1,12 @@
 package handlers
 
 import (
+	cryptorand "crypto/rand"
+	"database/sql"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
-	"log"
 	"math/rand"
 	"net/http"
 	"strings"
@@ -12,7 +14,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
-	"gorm.io/gorm/clause"
+	"gorm.io/gorm/logger"
 
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/api/middleware"
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/db"
@@ -21,42 +23,41 @@ import (
 	"github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/pkg"
 )
 
-// GetDemoStatus returns whether tenant has data and if it's demo data.
+// GetDemoStatus reads the tenant marker and channel count from one snapshot.
 func GetDemoStatus(c *gin.Context) {
+	c.Header("Cache-Control", "no-store")
 	tenantID := middleware.GetTenantID(c)
-
-	var channelCount int64
-	db.DB.Model(&models.Channel{}).Where("tenant_id = ?", tenantID).Count(&channelCount)
-
-	var tenant models.Tenant
-	db.DB.Where("id = ?", tenantID).First(&tenant)
-	isDemo := false
-	if tenant.Settings != "" {
-		var s map[string]interface{}
-		if json.Unmarshal([]byte(tenant.Settings), &s) == nil {
-			if v, ok := s["is_demo_data"]; ok {
-				isDemo, _ = v.(bool)
+	var payload gin.H
+	err := db.DB.WithContext(c.Request.Context()).Session(&gorm.Session{Logger: logger.Discard}).
+		Transaction(func(tx *gorm.DB) error {
+			var tenant models.Tenant
+			if err := tx.Select("id", "settings").Where("id = ?", tenantID).Take(&tenant).Error; err != nil {
+				return err
 			}
-		}
+			var count int64
+			if err := tx.Model(&models.Channel{}).Where("tenant_id = ?", tenantID).Count(&count).Error; err != nil {
+				return err
+			}
+			_, isDemo, manifest, err := readDemoSettings(tenant.Settings, tenant.ID)
+			payload = gin.H{"has_data": count > 0, "is_demo": isDemo, "reset_state": "none"}
+			if err != nil {
+				payload["reset_state"] = "provenance_unavailable"
+			} else if manifest != nil {
+				payload["reset_state"] = "ready"
+				payload["reset_witness"] = manifest.Witness
+			}
+			return nil
+		}, &sql.TxOptions{Isolation: sql.LevelRepeatableRead, ReadOnly: true})
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "demo_status_unavailable"})
+		return
 	}
-
-	c.JSON(http.StatusOK, gin.H{
-		"has_data": channelCount > 0,
-		"is_demo":  isDemo,
-	})
+	c.JSON(http.StatusOK, payload)
 }
 
 // ImportDemoData creates demo data for a tenant.
 func ImportDemoData(c *gin.Context) {
 	tenantID := middleware.GetTenantID(c)
-
-	// Check no existing channels
-	var channelCount int64
-	db.DB.Model(&models.Channel{}).Where("tenant_id = ?", tenantID).Count(&channelCount)
-	if channelCount > 0 {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "tenant_has_data"})
-		return
-	}
 
 	now := demoNow()
 	rng := rand.New(rand.NewSource(now.UnixNano()))
@@ -330,70 +331,81 @@ func ImportDemoData(c *gin.Context) {
 		{ID: classRunID, JobID: classJobID, TenantID: tenantID, StartedAt: now.Add(-1 * time.Hour), FinishedAt: &runFinished, Status: "success", Summary: string(classSummary), CreatedAt: now.Add(-1 * time.Hour)},
 	}
 
-	// === Save all in transaction ===
-	tx := db.DB.Begin()
-
-	for _, ch := range channels {
-		if err := tx.Create(&ch).Error; err != nil {
-			tx.Rollback()
-			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
-			return
-		}
+	var secret [32]byte
+	if _, err := cryptorand.Read(secret[:]); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "import_demo_data_failed"})
+		return
 	}
+	manifest := demoManifest{Version: 1, TenantID: tenantID, ImportID: pkg.NewUUID(), Witness: hex.EncodeToString(secret[:])}
+	err := db.DB.WithContext(c.Request.Context()).Session(&gorm.Session{Logger: logger.Discard}).
+		Transaction(func(tx *gorm.DB) error {
+			tenant, err := lockDemoTenant(tx, tenantID)
+			if err != nil {
+				return err
+			}
+			settings, _, prior, err := readDemoSettings(tenant.Settings, tenant.ID)
+			if err != nil {
+				return err
+			}
+			var channel []struct{ ID string }
+			if err := demoCurrent(tx.Model(&models.Channel{})).Select("id").Where("tenant_id = ?", tenantID).
+				Limit(1).Find(&channel).Error; err != nil {
+				return err
+			}
+			if prior != nil || len(channel) != 0 {
+				return errDemoHasData
+			}
+			for _, batch := range []struct {
+				rows any
+				size int
+			}{
+				{&channels, 50}, {&allConversations, 50}, {&allMessages, 100}, {&jobs, 50},
+				{&jobRuns, 50}, {&allResults, 100}, {&allUsageLogs, 100},
+			} {
+				if err := tx.CreateInBatches(batch.rows, batch.size).Error; err != nil {
+					return err
+				}
+			}
 
-	// Batch insert conversations
-	if len(allConversations) > 0 {
-		if err := tx.CreateInBatches(allConversations, 50).Error; err != nil {
-			tx.Rollback()
-			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
-			return
-		}
-	}
-
-	// Batch insert messages
-	if len(allMessages) > 0 {
-		if err := tx.CreateInBatches(allMessages, 100).Error; err != nil {
-			tx.Rollback()
-			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
-			return
-		}
-	}
-
-	for _, j := range jobs {
-		if err := tx.Create(&j).Error; err != nil {
-			tx.Rollback()
-			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
-			return
-		}
-	}
-	for _, r := range jobRuns {
-		if err := tx.Create(&r).Error; err != nil {
-			tx.Rollback()
-			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
-			return
-		}
-	}
-
-	if len(allResults) > 0 {
-		if err := tx.CreateInBatches(allResults, 100).Error; err != nil {
-			tx.Rollback()
-			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
-			return
-		}
-	}
-	if len(allUsageLogs) > 0 {
-		if err := tx.CreateInBatches(allUsageLogs, 100).Error; err != nil {
-			tx.Rollback()
-			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
-			return
-		}
-	}
-
-	// Set demo flag
-	tx.Model(&models.Tenant{}).Where("id = ?", tenantID).Update("settings", `{"is_demo_data":true}`)
-
-	if err := tx.Commit().Error; err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+			ids := demoIDs{}
+			for _, row := range channels {
+				ids.channels = append(ids.channels, row.ID)
+			}
+			for _, row := range allConversations {
+				ids.conversations = append(ids.conversations, row.ID)
+			}
+			for _, row := range allMessages {
+				ids.messages = append(ids.messages, row.ID)
+			}
+			for _, row := range jobs {
+				ids.jobs = append(ids.jobs, row.ID)
+			}
+			for _, row := range jobRuns {
+				ids.runs = append(ids.runs, row.ID)
+			}
+			for _, row := range allResults {
+				ids.results = append(ids.results, row.ID)
+			}
+			for _, row := range allUsageLogs {
+				ids.usage = append(ids.usage, row.ID)
+			}
+			if err := readDemoRows(tx, &manifest, ids); err != nil {
+				return err
+			}
+			encoded, err := json.Marshal(manifest)
+			if err != nil || len(encoded) > demoMaxBytes || !manifest.valid(tenantID) {
+				return errors.New("new demo provenance is invalid")
+			}
+			settings[demoMarkerKey] = json.RawMessage("true")
+			settings[demoManifestKey] = encoded
+			return writeDemoSettings(tx, tenantID, settings)
+		})
+	switch {
+	case errors.Is(err, errDemoProvenance), errors.Is(err, errDemoHasData):
+		c.JSON(http.StatusConflict, gin.H{"error": err.Error()})
+		return
+	case err != nil:
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "import_demo_data_failed"})
 		return
 	}
 
@@ -407,109 +419,56 @@ func ImportDemoData(c *gin.Context) {
 	})
 }
 
-// ResetDemoData deletes all tenant data except users.
+// ResetDemoData deletes only records verified against the current import.
 func ResetDemoData(c *gin.Context) {
 	tenantID := middleware.GetTenantID(c)
-
-	// Check demo flag
-	var tenant models.Tenant
-	if err := db.DB.Where("id = ?", tenantID).First(&tenant).Error; err != nil {
-		c.JSON(http.StatusNotFound, gin.H{"error": "tenant_not_found"})
+	matches := c.Request.Header.Values("If-Match")
+	if len(matches) != 1 || len(matches[0]) != 66 || matches[0][0] != '"' || matches[0][65] != '"' || !demoHex(matches[0][1:65]) {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid_demo_reset_witness"})
 		return
 	}
-	isDemo := false
-	if tenant.Settings != "" {
-		var s map[string]interface{}
-		if json.Unmarshal([]byte(tenant.Settings), &s) == nil {
-			isDemo, _ = s["is_demo_data"].(bool)
-		}
-	}
-	if !isDemo {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "not_demo_data"})
-		return
-	}
-
-	// Every step below runs inside db.DB.Transaction so any returned error rolls
-	// back the whole reset (R3-E1): the previous hand-rolled tx.Begin()/Commit()
-	// never checked each DELETE/UPDATE's .Error, so a mid-cascade failure (e.g. a
-	// blocked job_results delete) still committed, leaving orphan evidence behind
-	// deleted parents while returning HTTP 200.
-	err := db.DB.Transaction(func(tx *gorm.DB) error {
-		if err := engine.GuardWaitDataLineage(tx, tenantID, "", ""); err != nil {
-			return err
-		}
-		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).Where("tenant_id = ?", tenantID).Order("id ASC").Find(&[]models.Job{}).Error; err != nil {
-			return err
-		}
-		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).Where("tenant_id = ?", tenantID).Order("id ASC").Find(&[]models.Channel{}).Error; err != nil {
-			return err
-		}
-		// Lock conversations and job runs first — same parent-first protocol as
-		// DeleteChannel/DeleteJob (R2-RR3): a concurrent saveResults() holding one
-		// of these locks is waited out, and once it releases, the child deletes
-		// below (job_results, analysis_snapshots, messages) see everything it
-		// just wrote.
-		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).
-			Where("tenant_id = ?", tenantID).Order("id ASC").Find(&[]models.Conversation{}).Error; err != nil {
-			return fmt.Errorf("lock conversations: %w", err)
-		}
-		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).
-			Where("tenant_id = ?", tenantID).Order("id ASC").Find(&[]models.JobRun{}).Error; err != nil {
-			return fmt.Errorf("lock job runs: %w", err)
-		}
-
-		// Delete in dependency order, checking every statement's error.
-		if err := tx.Where("tenant_id = ?", tenantID).Delete(&models.Message{}).Error; err != nil {
-			return fmt.Errorf("delete messages: %w", err)
-		}
-		if err := tx.Where("tenant_id = ?", tenantID).Delete(&models.JobResult{}).Error; err != nil {
-			return fmt.Errorf("delete job results: %w", err)
-		}
-		if err := tx.Where("tenant_id = ?", tenantID).Delete(&models.AnalysisSnapshot{}).Error; err != nil {
-			return fmt.Errorf("delete analysis snapshots: %w", err)
-		}
-		if err := tx.Where("tenant_id = ?", tenantID).Delete(&models.AIUsageLog{}).Error; err != nil {
-			return fmt.Errorf("delete AI usage logs: %w", err)
-		}
-		if err := tx.Where("tenant_id = ?", tenantID).Delete(&models.NotificationLog{}).Error; err != nil {
-			return fmt.Errorf("delete notification logs: %w", err)
-		}
-		if err := tx.Where("tenant_id = ?", tenantID).Delete(&models.ActivityLog{}).Error; err != nil {
-			return fmt.Errorf("delete activity logs: %w", err)
-		}
-		if err := tx.Where("tenant_id = ?", tenantID).Delete(&models.JobRun{}).Error; err != nil {
-			return fmt.Errorf("delete job runs: %w", err)
-		}
-		if err := tx.Where("tenant_id = ?", tenantID).Delete(&models.Job{}).Error; err != nil {
-			return fmt.Errorf("delete jobs: %w", err)
-		}
-		if err := tx.Where("tenant_id = ?", tenantID).Delete(&models.Conversation{}).Error; err != nil {
-			return fmt.Errorf("delete conversations: %w", err)
-		}
-		if err := tx.Where("tenant_id = ?", tenantID).Delete(&models.AppSetting{}).Error; err != nil {
-			return fmt.Errorf("delete app settings: %w", err)
-		}
-		if err := tx.Where("tenant_id = ?", tenantID).Delete(&models.Channel{}).Error; err != nil {
-			return fmt.Errorf("delete channels: %w", err)
-		}
-
-		// Clear demo flag
-		if err := tx.Model(&models.Tenant{}).Where("id = ?", tenantID).Update("settings", "{}").Error; err != nil {
-			return fmt.Errorf("clear demo flag: %w", err)
-		}
-		return nil
-	})
-	if errors.Is(err, engine.ErrWaitDataLineage) {
+	witness := matches[0][1:65]
+	payload := gin.H{"status": "already_absent"}
+	err := db.DB.WithContext(c.Request.Context()).Session(&gorm.Session{Logger: logger.Discard}).
+		Transaction(func(tx *gorm.DB) error {
+			tenant, err := lockDemoTenant(tx, tenantID)
+			if err != nil {
+				return err
+			}
+			settings, _, manifest, err := readDemoSettings(tenant.Settings, tenant.ID)
+			if err != nil || manifest == nil {
+				return err
+			}
+			if manifest.Witness != witness {
+				return errDemoConflict
+			}
+			ids := manifest.ids()
+			if err := checkDemoRows(tx, manifest, ids); err != nil {
+				return err
+			}
+			if err := deleteDemoRows(tx, tenantID, ids); err != nil {
+				return err
+			}
+			delete(settings, demoMarkerKey)
+			delete(settings, demoManifestKey)
+			if err := writeDemoSettings(tx, tenantID, settings); err != nil {
+				return err
+			}
+			payload = gin.H{"status": "reset", "channels": len(ids.channels), "conversations": len(ids.conversations),
+				"messages": len(ids.messages), "jobs": len(ids.jobs), "job_runs": len(ids.runs),
+				"job_results": len(ids.results), "ai_usage_logs": len(ids.usage)}
+			return nil
+		})
+	switch {
+	case err == nil:
+		c.JSON(http.StatusOK, payload)
+	case errors.Is(err, errDemoProvenance), errors.Is(err, errDemoConflict):
+		c.JSON(http.StatusConflict, gin.H{"error": err.Error()})
+	case errors.Is(err, engine.ErrWaitDataLineage):
 		c.JSON(http.StatusConflict, gin.H{"error": "intervention_history_in_use"})
-		return
-	}
-	if err != nil {
-		log.Printf("[error] reset demo data for tenant %s: %v", tenantID, err)
+	default:
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "reset_demo_data_failed"})
-		return
 	}
-
-	c.JSON(http.StatusOK, gin.H{"message": "All demo data deleted"})
 }
 
 // --- Demo conversation templates ---

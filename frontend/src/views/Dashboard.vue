@@ -1,43 +1,28 @@
 <template>
   <div>
-    <!-- Demo Import Banner -->
-    <v-alert v-if="demoStatus && !demoStatus.has_data" type="info" variant="tonal" class="mb-4" prominent>
-      <div>
-        <div class="text-subtitle-1 font-weight-bold mb-1">Chào mừng! Bắt đầu với dữ liệu demo</div>
-        <div class="text-body-2 mb-3">Hệ thống chưa có dữ liệu. Nhập dữ liệu demo để trải nghiệm cách AI đánh giá chất lượng CSKH và phân loại cuộc chat. Dữ liệu mẫu chỉ dùng để thử tính năng.</div>
-        <v-btn color="primary" variant="flat" :loading="importingDemo" @click="importDemo">
-          <v-icon start>mdi-database-import</v-icon>
-          Nhập dữ liệu demo
-        </v-btn>
-      </div>
+    <v-alert v-if="demoNotice" :type="demoNotice === 'demo_reset_done' ? 'success' : 'warning'" variant="tonal" class="mb-4" data-testid="demo-notice" role="status">{{ $t(demoNotice) }}</v-alert>
+    <v-alert v-if="canManageDemo && demoStatus && !demoStatus.has_data && demoStatus.reset_state === 'none'" type="info" variant="tonal" class="mb-4" prominent>
+      <div class="text-subtitle-1 font-weight-bold mb-1">{{ $t('demo_import_title') }}</div>
+      <div class="text-body-2 mb-3">{{ $t('demo_import_description') }}</div>
+      <v-btn color="primary" variant="flat" :loading="importingDemo" data-testid="demo-import" @click="importDemo">{{ $t('demo_import_action') }}</v-btn>
     </v-alert>
 
-    <!-- Demo Reset Banner -->
-    <v-alert v-if="demoStatus && demoStatus.is_demo" type="warning" variant="tonal" class="mb-4" density="compact">
+    <v-alert v-if="demoStatus?.reset_state === 'provenance_unavailable'" type="warning" variant="tonal" class="mb-4" data-testid="demo-unavailable">{{ $t('demo_provenance_unavailable') }}</v-alert>
+    <v-alert v-else-if="demoCanReset" type="warning" variant="tonal" class="mb-4" density="compact">
       <div class="d-flex align-center">
-        <v-icon start size="small">mdi-information</v-icon>
-        <span class="text-body-2 flex-grow-1">Bạn đang sử dụng dữ liệu demo. Khi sẵn sàng, hãy xóa để bắt đầu với dữ liệu thật.</span>
-        <v-btn color="error" variant="text" size="small" @click="resetDialog = true">
-          <v-icon start size="small">mdi-delete</v-icon>
-          Xóa dữ liệu demo
-        </v-btn>
+        <span class="text-body-2 flex-grow-1">{{ $t('demo_reset_banner') }}</span>
+        <v-btn color="error" variant="text" size="small" data-testid="demo-reset-open" @click="openResetDialog">{{ $t('demo_reset_action') }}</v-btn>
       </div>
     </v-alert>
 
-    <!-- Reset confirm dialog -->
-    <v-dialog v-model="resetDialog" max-width="480">
+    <v-dialog v-model="resetDialog" max-width="480" @update:model-value="onResetDialogChange">
       <v-card>
-        <v-card-title class="text-error">Xóa toàn bộ dữ liệu demo</v-card-title>
-        <v-card-text>
-          <v-alert type="error" variant="tonal" class="mb-3">
-            Tất cả dữ liệu sẽ bị xóa bao gồm: kênh chat, tin nhắn, công việc, kết quả đánh giá, nhật ký chi phí. Chỉ giữ lại danh sách thành viên.
-          </v-alert>
-          <div class="text-body-2">Hành động này không thể hoàn tác. Bạn có chắc chắn?</div>
-        </v-card-text>
+        <v-card-title class="text-error">{{ $t('demo_reset_title') }}</v-card-title>
+        <v-card-text>{{ $t('demo_reset_confirmation') }}</v-card-text>
         <v-card-actions>
           <v-spacer />
-          <v-btn variant="text" @click="resetDialog = false">Hủy</v-btn>
-          <v-btn color="error" variant="flat" :loading="resettingDemo" @click="resetDemo">Xóa tất cả</v-btn>
+          <v-btn variant="text" :disabled="resettingDemo" data-testid="demo-reset-cancel" @click="closeResetDialog">{{ $t('demo_cancel') }}</v-btn>
+          <v-btn color="error" variant="flat" :loading="resettingDemo" :disabled="!resetCanConfirm" data-testid="demo-reset-confirm" @click="resetDemo">{{ $t('demo_reset_action') }}</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -465,11 +450,19 @@ async function loadDashboard() {
   }
 }
 
-// Demo data state
-const demoStatus = ref<{ has_data: boolean; is_demo: boolean } | null>(null)
+// The confirmation holds the batch observed when it opened, even if status refreshes.
+type DemoStatus = { has_data: boolean; is_demo: boolean; reset_state: 'ready' | 'none' | 'provenance_unavailable'; reset_witness?: string }
+type ResetSnapshot = { tenantId: string; generation: number; witness: string }
+const demoStatus = ref<DemoStatus | null>(null)
 const importingDemo = ref(false)
 const resettingDemo = ref(false)
 const resetDialog = ref(false)
+const resetSnapshot = ref<ResetSnapshot | null>(null)
+const demoNotice = ref('')
+let demoGeneration = 0
+const canManageDemo = computed(() => dashboardPermissionsReady.value && (dashboardRole.value === 'owner' || dashboardRole.value === 'admin'))
+const demoCanReset = computed(() => canManageDemo.value && demoStatus.value?.reset_state === 'ready' && /^[0-9a-f]{64}$/.test(demoStatus.value.reset_witness || ''))
+const resetCanConfirm = computed(() => resetDialog.value && canManageDemo.value && !!resetSnapshot.value && resetSnapshot.value.tenantId === tenantId.value && resetSnapshot.value.generation === demoGeneration && !resettingDemo.value)
 
 async function loadDemoStatus(requestTenantId = tenantId.value) {
   const requestId = ++demoStatusRequestId
@@ -477,40 +470,75 @@ async function loadDemoStatus(requestTenantId = tenantId.value) {
     const { data } = await api.get(`/tenants/${requestTenantId}/demo/status`)
     if (requestId !== demoStatusRequestId || requestTenantId !== tenantId.value) return
     demoStatus.value = data
-  } catch { /* ignore */ }
+  } catch {
+    if (requestId === demoStatusRequestId && requestTenantId === tenantId.value) demoStatus.value = null
+  }
+}
+
+function openResetDialog() {
+  if (!demoCanReset.value || !demoStatus.value?.reset_witness) return
+  resetSnapshot.value = { tenantId: tenantId.value, generation: demoGeneration, witness: demoStatus.value.reset_witness }
+  resetDialog.value = true
+}
+function closeResetDialog() {
+  resetSnapshot.value = null
+  resetDialog.value = false
+}
+function onResetDialogChange(open: boolean) {
+  if (!open) closeResetDialog()
 }
 
 async function importDemo() {
+  if (!canManageDemo.value) return
+  const requestTenantId = tenantId.value
+  const generation = demoGeneration
   importingDemo.value = true
+  demoNotice.value = ''
   try {
-    await api.post(`/tenants/${tenantId.value}/demo/import`)
-    await loadDemoStatus()
-    await loadDashboard()
-  } catch (e: any) {
-    alert(e.response?.data?.error || 'Import failed')
+    await api.post(`/tenants/${requestTenantId}/demo/import`)
+    if (generation !== demoGeneration || requestTenantId !== tenantId.value) return
+    await loadDemoStatus(requestTenantId)
+    if (generation === demoGeneration) await loadDashboard()
+  } catch {
+    if (generation === demoGeneration && requestTenantId === tenantId.value) demoNotice.value = 'demo_import_failed'
   } finally {
-    importingDemo.value = false
+    if (generation === demoGeneration) importingDemo.value = false
   }
 }
 
 async function resetDemo() {
+  const snapshot = resetSnapshot.value
+  if (!snapshot || !resetCanConfirm.value) return
   resettingDemo.value = true
+  demoNotice.value = ''
   try {
-    await api.delete(`/tenants/${tenantId.value}/demo/reset`)
-    resetDialog.value = false
-    await loadDemoStatus()
-    await loadDashboard()
-  } catch (e: any) {
-    alert(e.response?.data?.error || 'Reset failed')
+    await api.delete(`/tenants/${snapshot.tenantId}/demo/reset`, { headers: { 'If-Match': `"${snapshot.witness}"` } })
+    if (snapshot.generation !== demoGeneration || snapshot.tenantId !== tenantId.value || resetSnapshot.value !== snapshot || !resetDialog.value) return
+    closeResetDialog()
+    demoNotice.value = 'demo_reset_done'
+    await loadDemoStatus(snapshot.tenantId)
+    if (snapshot.generation === demoGeneration) await loadDashboard()
+  } catch (error: any) {
+    if (snapshot.generation !== demoGeneration || snapshot.tenantId !== tenantId.value || resetSnapshot.value !== snapshot || !resetDialog.value) return
+    closeResetDialog()
+    demoNotice.value = error?.response?.status === 409 ? 'demo_reset_conflict' : 'demo_reset_failed'
   } finally {
-    resettingDemo.value = false
+    if (snapshot.generation === demoGeneration) resettingDemo.value = false
   }
 }
 
 watch(tenantId, async (requestTenantId, _oldTenantId, onCleanup) => {
   const requestId = ++permissionRequestId
+  demoGeneration++
+  closeResetDialog()
+  demoNotice.value = ''
+  importingDemo.value = false
+  resettingDemo.value = false
   dashboardRequestId++
   onCleanup(() => {
+    demoGeneration++
+    demoStatusRequestId++
+    closeResetDialog()
     if (permissionRequestId === requestId) permissionRequestId++
     dashboardRequestId++
   })

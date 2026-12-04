@@ -31,6 +31,12 @@ type r161JobResponse struct {
 func TestR161JobOutputHTTP(t *testing.T) {
 	f := setupJobDispatchFixture(t)
 	quiet := db.DB.Session(&gorm.Session{Logger: logger.Discard})
+	channel := models.Channel{ID: pkg.NewUUID(), TenantID: f.tenantID, Name: "Synthetic input",
+		ChannelType: "facebook", ExternalID: "r161-synthetic-input", CredentialsEncrypted: []byte{0}, Metadata: "{}"}
+	if err := quiet.Create(&channel).Error; err != nil {
+		t.Fatal("could not seed job input channel")
+	}
+	t.Cleanup(func() { quiet.Delete(&channel) })
 	middleware.SetJWTSecret("invented-r161-jwt-fixture")
 	t.Cleanup(func() { middleware.SetJWTSecret("") })
 	tokens := make(map[bool]string)
@@ -179,7 +185,7 @@ func TestR161JobOutputHTTP(t *testing.T) {
 	originalDB := db.DB
 	db.DB = originalDB.Session(&gorm.Session{Logger: logger.New(log.New(&logs, "", 0), logger.Config{LogLevel: logger.Info, SlowThreshold: time.Second})})
 	defer func() { db.DB = originalDB }()
-	create := map[string]any{"name": "Protected output", "job_type": "qc_analysis", "input_channel_ids": []string{"channel"}, "output_schedule": "none", "schedule_type": "manual",
+	create := map[string]any{"name": "Protected output", "job_type": "qc_analysis", "input_channel_ids": []string{channel.ID}, "output_schedule": "none", "schedule_type": "manual",
 		"outputs": json.RawMessage(old)}
 	created := call(http.MethodPost, jobsURL, create, true)
 	check(created, http.StatusCreated)
@@ -197,7 +203,14 @@ func TestR161JobOutputHTTP(t *testing.T) {
 	if quiet.Where("id = ?", createdJob.ID).Take(&storedBeforeReplacement).Error != nil || storedBeforeReplacement.OutputsVersion != createdJob.Version {
 		t.Fatal("failed SQL statement changed the output version")
 	}
-	check(call(http.MethodPut, jobsURL+"/"+createdJob.ID, map[string]any{"outputs_version": createdJob.Version, "outputs": []map[string]any{change}}, true), http.StatusOK)
+	both := map[string]any{"outputs_version": createdJob.Version, "outputs": []map[string]any{change}, "input_channel_ids": []string{"absent-synthetic-input"}}
+	check(call(http.MethodPut, jobsURL+"/"+createdJob.ID, both, true), http.StatusConflict)
+	var unchanged models.Job
+	if quiet.Where("id = ?", createdJob.ID).Take(&unchanged).Error != nil || unchanged.OutputsVersion != createdJob.Version || unchanged.InputChannelIDs != storedBeforeReplacement.InputChannelIDs {
+		t.Fatal("unavailable input changed the output version or input")
+	}
+	both["input_channel_ids"] = []string{channel.ID}
+	check(call(http.MethodPut, jobsURL+"/"+createdJob.ID, both, true), http.StatusOK)
 	if strings.Contains(logs.String(), r161HTTPToken) || strings.Contains(logs.String(), r161HTTPPassword) {
 		t.Fatal("database logger received a plaintext output credential")
 	}

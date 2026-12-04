@@ -5473,9 +5473,12 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - Initial F02 worker return blocked after native backend campaign failures.: `docs/reviews/R162_F02_DEMO_RESET_WORKER_RETURN_2026-12-03.md`
 - Independent F02 SPEC and seed preparation review.: `docs/reviews/R162_F02_SPEC_AND_SEED_REVIEW_2026-12-03.md`
 - F02 BUILD preparation pending independent action review and activation.: `CVF_SESSION/tranches/CCMAI-RUNTIME-162.json`
+- Independent scoped F02 and R116 material review; final committed readback pending.: `docs/reviews/R163_F02_R116_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md`
+- R163 native scoped tests, SQL controls and fixture cleanup receipt.: `docs/reviews/probes/r163_f02_r116_20261204/worker_native_receipt.json`
 - Committed successor authority for bounded F02 repair and R116 test-only compatibility.: `CVF_SESSION/authority/CCMAI-RUNTIME-163.json`
 - Draft bounded F02 repair and R116 test-only successor; no execution admitted.: `docs/work_orders/CCMAI_RUNTIME_163_F02_R116_SUCCESSOR.md`
 - R163 governed successor tranche in WORK_ORDER.: `CVF_SESSION/tranches/CCMAI-RUNTIME-163.json`
+- R163 source and synthetic native verification worker return; independent review required.: `docs/reviews/R163_F02_R116_WORKER_RETURN_2026-12-04.md`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.json`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/manifest.json`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.stdout.bin`

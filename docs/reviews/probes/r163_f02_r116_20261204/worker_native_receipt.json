@@ -1,0 +1,625 @@
+{
+  "dispatchCommit": "3e66f2de57327df751a5ee928de64659d6cbcc0d",
+  "packetSha256": [
+    "4d09f5595a692e44bb20e34774dd9bb21b12fa921b78a2dd3f663a01b085a811",
+    "8182100606bdf5015adcc7fe8db4c76e133277031a9ccb9e6b8f241768de9e44"
+  ],
+  "owner": "a207af948b8d41f39bbb5e08870d46ac",
+  "startedUtc": "2026-12-04T00:43:16.044445+00:00",
+  "harnessSha256": "f9a428aa6ae4ca845bdda3a62eb699cf4ca268e936072fe21e690a1e0ef93ce8",
+  "sourcePinsSha256": "d694725b947985946e8648aa982bfb6de8ae6d2947010c5d3b98d1efb0c66283",
+  "baselineConsumedFixtureAttempts": 3,
+  "fixtureAttemptsThisRun": 1,
+  "providerCalls": 0,
+  "runs": [
+    {
+      "name": "ccma-r162-dec4-a207af948b8d-api",
+      "createArgv": [
+        "create",
+        "--name",
+        "ccma-r162-dec4-a207af948b8d-api",
+        "--label",
+        "cvf.r162.f02-dec4-owner=a207af948b8d41f39bbb5e08870d46ac",
+        "--network",
+        "container:54d32603ccdb8aa2675a25f43b04885bc83d3fe9e023e3b093d53fc72ec194a8",
+        "--pull",
+        "never",
+        "--mount",
+        "type=bind,source=D:\\UNG DUNG AI\\TOOL AI 2026\\CVF-Workspace\\Customer-Care-Monitor\\.cvf\\runtime\\ccma-r162-dec4-release-3e66f2de57327df751a5ee928de64659d6cbcc0d\\bin,target=/tests,readonly",
+        "--env",
+        "TEST_DB_DSN",
+        "--entrypoint",
+        "/tests/api.test",
+        "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "-test.run=^(TestR162DemoResetCORS)$",
+        "-test.v",
+        "-test.count=1",
+        "-test.timeout=15s"
+      ],
+      "expectedCases": [
+        "TestR162DemoResetCORS"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "identity": {
+        "id": "7b3b3311bf5f5a718d76c62798e8448c7e3394228e0d56c40ffd7f47e216fd8e",
+        "networkMode": "container:54d32603ccdb8aa2675a25f43b04885bc83d3fe9e023e3b093d53fc72ec194a8",
+        "imageId": "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "binaryMountReadOnly": true
+      },
+      "seconds": 1.11,
+      "started": [
+        "TestR162DemoResetCORS"
+      ],
+      "verdicts": [
+        [
+          "PASS",
+          "TestR162DemoResetCORS"
+        ]
+      ],
+      "safeNativeErrors": [],
+      "outputSha256": "1217b953721dadd4424603503370caa87325bf7a9dc874bc84656ab685046369",
+      "containerExit": 0,
+      "pass": true
+    },
+    {
+      "name": "ccma-r162-dec4-a207af948b8d-handlers",
+      "createArgv": [
+        "create",
+        "--name",
+        "ccma-r162-dec4-a207af948b8d-handlers",
+        "--label",
+        "cvf.r162.f02-dec4-owner=a207af948b8d41f39bbb5e08870d46ac",
+        "--network",
+        "container:54d32603ccdb8aa2675a25f43b04885bc83d3fe9e023e3b093d53fc72ec194a8",
+        "--pull",
+        "never",
+        "--mount",
+        "type=bind,source=D:\\UNG DUNG AI\\TOOL AI 2026\\CVF-Workspace\\Customer-Care-Monitor\\.cvf\\runtime\\ccma-r162-dec4-release-3e66f2de57327df751a5ee928de64659d6cbcc0d\\bin,target=/tests,readonly",
+        "--env",
+        "TEST_DB_DSN",
+        "--entrypoint",
+        "/tests/handlers.test",
+        "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "-test.run=^(TestFreshDemoImportMarksBothFixturesAndTheMarkerIsNotExposedOrForgeable|TestImportDemoDataPlacesNothingInTheFuture|TestImportDemoDataStoresNoInventedConfidence|TestManualSyncRefusesMarkedFixtureBeforeConfigAndDispatch|TestManualSyncRejectsMarkerSetBetweenReadAndReservation|TestR161JobOutputHTTP|TestR162CanonicalDemoJSON|TestR162DemoImportRaceAndStaleWitness|TestR162DemoInboundAndChangedRows|TestR162DemoJobInputLegacyAndReservations|TestR162DemoLegacyAndCorruptManifest|TestR162DemoMixedPreservesRowsAndIdempotence|TestR162DemoNativeRollback|TestR162DemoWriterLockOrder)$",
+        "-test.v",
+        "-test.count=1",
+        "-test.timeout=160s"
+      ],
+      "expectedCases": [
+        "TestFreshDemoImportMarksBothFixturesAndTheMarkerIsNotExposedOrForgeable",
+        "TestImportDemoDataPlacesNothingInTheFuture",
+        "TestImportDemoDataStoresNoInventedConfidence",
+        "TestManualSyncRefusesMarkedFixtureBeforeConfigAndDispatch",
+        "TestManualSyncRejectsMarkerSetBetweenReadAndReservation",
+        "TestR161JobOutputHTTP",
+        "TestR162CanonicalDemoJSON",
+        "TestR162DemoImportRaceAndStaleWitness",
+        "TestR162DemoImportRaceAndStaleWitness/channel-before-import",
+        "TestR162DemoImportRaceAndStaleWitness/import-before-channel",
+        "TestR162DemoInboundAndChangedRows",
+        "TestR162DemoInboundAndChangedRows/busy-channel",
+        "TestR162DemoInboundAndChangedRows/busy-run",
+        "TestR162DemoInboundAndChangedRows/case",
+        "TestR162DemoInboundAndChangedRows/changed-message",
+        "TestR162DemoInboundAndChangedRows/collation-equivalent-input",
+        "TestR162DemoInboundAndChangedRows/delivery-set",
+        "TestR162DemoInboundAndChangedRows/execution",
+        "TestR162DemoInboundAndChangedRows/foreign-child",
+        "TestR162DemoInboundAndChangedRows/input",
+        "TestR162DemoInboundAndChangedRows/missing-result",
+        "TestR162DemoInboundAndChangedRows/new-message",
+        "TestR162DemoInboundAndChangedRows/result",
+        "TestR162DemoInboundAndChangedRows/snapshot",
+        "TestR162DemoInboundAndChangedRows/unverified-channel",
+        "TestR162DemoJobInputLegacyAndReservations",
+        "TestR162DemoLegacyAndCorruptManifest",
+        "TestR162DemoLegacyAndCorruptManifest/manifest_shape",
+        "TestR162DemoMixedPreservesRowsAndIdempotence",
+        "TestR162DemoNativeRollback",
+        "TestR162DemoNativeRollback/last-import-insert",
+        "TestR162DemoNativeRollback/last-import-settings",
+        "TestR162DemoNativeRollback/last-reset-settings",
+        "TestR162DemoNativeRollback/mid-reset-delete",
+        "TestR162DemoWriterLockOrder",
+        "TestR162DemoWriterLockOrder/admission-before-reset",
+        "TestR162DemoWriterLockOrder/child-before-reset",
+        "TestR162DemoWriterLockOrder/create",
+        "TestR162DemoWriterLockOrder/edit",
+        "TestR162DemoWriterLockOrder/import-before-reset",
+        "TestR162DemoWriterLockOrder/reset-before-admission",
+        "TestR162DemoWriterLockOrder/reset-before-create",
+        "TestR162DemoWriterLockOrder/reset-before-edit",
+        "TestR162DemoWriterLockOrder/reset-before-import"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "identity": {
+        "id": "9f492825a566b4d2f681d34ec916d2e1c5669a59419332ce13338c8d4da233fb",
+        "networkMode": "container:54d32603ccdb8aa2675a25f43b04885bc83d3fe9e023e3b093d53fc72ec194a8",
+        "imageId": "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "binaryMountReadOnly": true
+      },
+      "seconds": 124.594,
+      "started": [
+        "TestFreshDemoImportMarksBothFixturesAndTheMarkerIsNotExposedOrForgeable",
+        "TestManualSyncRefusesMarkedFixtureBeforeConfigAndDispatch",
+        "TestManualSyncRejectsMarkerSetBetweenReadAndReservation",
+        "TestR162DemoMixedPreservesRowsAndIdempotence",
+        "TestR162DemoLegacyAndCorruptManifest",
+        "TestR162DemoLegacyAndCorruptManifest/manifest_shape",
+        "TestR162DemoInboundAndChangedRows",
+        "TestR162DemoInboundAndChangedRows/changed-message",
+        "TestR162DemoInboundAndChangedRows/missing-result",
+        "TestR162DemoInboundAndChangedRows/unverified-channel",
+        "TestR162DemoInboundAndChangedRows/foreign-child",
+        "TestR162DemoInboundAndChangedRows/busy-channel",
+        "TestR162DemoInboundAndChangedRows/busy-run",
+        "TestR162DemoInboundAndChangedRows/input",
+        "TestR162DemoInboundAndChangedRows/collation-equivalent-input",
+        "TestR162DemoInboundAndChangedRows/new-message",
+        "TestR162DemoInboundAndChangedRows/result",
+        "TestR162DemoInboundAndChangedRows/snapshot",
+        "TestR162DemoInboundAndChangedRows/case",
+        "TestR162DemoInboundAndChangedRows/delivery-set",
+        "TestR162DemoInboundAndChangedRows/execution",
+        "TestR162DemoImportRaceAndStaleWitness",
+        "TestR162DemoImportRaceAndStaleWitness/channel-before-import",
+        "TestR162DemoImportRaceAndStaleWitness/import-before-channel",
+        "TestR162DemoJobInputLegacyAndReservations",
+        "TestR162DemoWriterLockOrder",
+        "TestR162DemoWriterLockOrder/create",
+        "TestR162DemoWriterLockOrder/edit",
+        "TestR162DemoWriterLockOrder/reset-before-create",
+        "TestR162DemoWriterLockOrder/reset-before-edit",
+        "TestR162DemoWriterLockOrder/reset-before-admission",
+        "TestR162DemoWriterLockOrder/admission-before-reset",
+        "TestR162DemoWriterLockOrder/child-before-reset",
+        "TestR162DemoWriterLockOrder/reset-before-import",
+        "TestR162DemoWriterLockOrder/import-before-reset",
+        "TestR162CanonicalDemoJSON",
+        "TestR162DemoNativeRollback",
+        "TestR162DemoNativeRollback/last-import-insert",
+        "TestR162DemoNativeRollback/mid-reset-delete",
+        "TestR162DemoNativeRollback/last-reset-settings",
+        "TestR162DemoNativeRollback/last-import-settings",
+        "TestImportDemoDataStoresNoInventedConfidence",
+        "TestImportDemoDataPlacesNothingInTheFuture",
+        "TestR161JobOutputHTTP"
+      ],
+      "verdicts": [
+        [
+          "PASS",
+          "TestFreshDemoImportMarksBothFixturesAndTheMarkerIsNotExposedOrForgeable"
+        ],
+        [
+          "PASS",
+          "TestManualSyncRefusesMarkedFixtureBeforeConfigAndDispatch"
+        ],
+        [
+          "PASS",
+          "TestManualSyncRejectsMarkerSetBetweenReadAndReservation"
+        ],
+        [
+          "PASS",
+          "TestR162DemoMixedPreservesRowsAndIdempotence"
+        ],
+        [
+          "PASS",
+          "TestR162DemoLegacyAndCorruptManifest"
+        ],
+        [
+          "PASS",
+          "TestR162DemoLegacyAndCorruptManifest/manifest_shape"
+        ],
+        [
+          "PASS",
+          "TestR162DemoInboundAndChangedRows"
+        ],
+        [
+          "PASS",
+          "TestR162DemoInboundAndChangedRows/changed-message"
+        ],
+        [
+          "PASS",
+          "TestR162DemoInboundAndChangedRows/missing-result"
+        ],
+        [
+          "PASS",
+          "TestR162DemoInboundAndChangedRows/unverified-channel"
+        ],
+        [
+          "PASS",
+          "TestR162DemoInboundAndChangedRows/foreign-child"
+        ],
+        [
+          "PASS",
+          "TestR162DemoInboundAndChangedRows/busy-channel"
+        ],
+        [
+          "PASS",
+          "TestR162DemoInboundAndChangedRows/busy-run"
+        ],
+        [
+          "PASS",
+          "TestR162DemoInboundAndChangedRows/input"
+        ],
+        [
+          "PASS",
+          "TestR162DemoInboundAndChangedRows/collation-equivalent-input"
+        ],
+        [
+          "PASS",
+          "TestR162DemoInboundAndChangedRows/new-message"
+        ],
+        [
+          "PASS",
+          "TestR162DemoInboundAndChangedRows/result"
+        ],
+        [
+          "PASS",
+          "TestR162DemoInboundAndChangedRows/snapshot"
+        ],
+        [
+          "PASS",
+          "TestR162DemoInboundAndChangedRows/case"
+        ],
+        [
+          "PASS",
+          "TestR162DemoInboundAndChangedRows/delivery-set"
+        ],
+        [
+          "PASS",
+          "TestR162DemoInboundAndChangedRows/execution"
+        ],
+        [
+          "PASS",
+          "TestR162DemoImportRaceAndStaleWitness"
+        ],
+        [
+          "PASS",
+          "TestR162DemoImportRaceAndStaleWitness/channel-before-import"
+        ],
+        [
+          "PASS",
+          "TestR162DemoImportRaceAndStaleWitness/import-before-channel"
+        ],
+        [
+          "PASS",
+          "TestR162DemoJobInputLegacyAndReservations"
+        ],
+        [
+          "PASS",
+          "TestR162DemoWriterLockOrder"
+        ],
+        [
+          "PASS",
+          "TestR162DemoWriterLockOrder/create"
+        ],
+        [
+          "PASS",
+          "TestR162DemoWriterLockOrder/edit"
+        ],
+        [
+          "PASS",
+          "TestR162DemoWriterLockOrder/reset-before-create"
+        ],
+        [
+          "PASS",
+          "TestR162DemoWriterLockOrder/reset-before-edit"
+        ],
+        [
+          "PASS",
+          "TestR162DemoWriterLockOrder/reset-before-admission"
+        ],
+        [
+          "PASS",
+          "TestR162DemoWriterLockOrder/admission-before-reset"
+        ],
+        [
+          "PASS",
+          "TestR162DemoWriterLockOrder/child-before-reset"
+        ],
+        [
+          "PASS",
+          "TestR162DemoWriterLockOrder/reset-before-import"
+        ],
+        [
+          "PASS",
+          "TestR162DemoWriterLockOrder/import-before-reset"
+        ],
+        [
+          "PASS",
+          "TestR162CanonicalDemoJSON"
+        ],
+        [
+          "PASS",
+          "TestR162DemoNativeRollback"
+        ],
+        [
+          "PASS",
+          "TestR162DemoNativeRollback/last-import-insert"
+        ],
+        [
+          "PASS",
+          "TestR162DemoNativeRollback/mid-reset-delete"
+        ],
+        [
+          "PASS",
+          "TestR162DemoNativeRollback/last-reset-settings"
+        ],
+        [
+          "PASS",
+          "TestR162DemoNativeRollback/last-import-settings"
+        ],
+        [
+          "PASS",
+          "TestImportDemoDataStoresNoInventedConfidence"
+        ],
+        [
+          "PASS",
+          "TestImportDemoDataPlacesNothingInTheFuture"
+        ],
+        [
+          "PASS",
+          "TestR161JobOutputHTTP"
+        ]
+      ],
+      "safeNativeErrors": [],
+      "outputSha256": "770b5b59b8abf4107c4a6c36dd05b84b159e551436b3e595845b4b3a5faaed96",
+      "containerExit": 0,
+      "pass": true
+    },
+    {
+      "name": "ccma-r162-dec4-a207af948b8d-historical",
+      "createArgv": [
+        "create",
+        "--name",
+        "ccma-r162-dec4-a207af948b8d-historical",
+        "--label",
+        "cvf.r162.f02-dec4-owner=a207af948b8d41f39bbb5e08870d46ac",
+        "--network",
+        "container:54d32603ccdb8aa2675a25f43b04885bc83d3fe9e023e3b093d53fc72ec194a8",
+        "--pull",
+        "never",
+        "--mount",
+        "type=bind,source=D:\\UNG DUNG AI\\TOOL AI 2026\\CVF-Workspace\\Customer-Care-Monitor\\.cvf\\runtime\\ccma-r162-dec4-release-3e66f2de57327df751a5ee928de64659d6cbcc0d\\bin,target=/tests,readonly",
+        "--env",
+        "CCMAI_R116_NATIVE",
+        "--env",
+        "CCMAI_R116_MYSQL_DSN",
+        "--entrypoint",
+        "/tests/handlers.test",
+        "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "-test.run=^(TestR116WaitDataNativeA1A2A8|TestR116WaitDataNativeA3A4)$",
+        "-test.v",
+        "-test.count=1",
+        "-test.timeout=90s"
+      ],
+      "expectedCases": [
+        "TestR116WaitDataNativeA1A2A8",
+        "TestR116WaitDataNativeA3A4",
+        "TestR116WaitDataNativeA3A4/revoke",
+        "TestR116WaitDataNativeA3A4/source"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "identity": {
+        "id": "3efee1ac6c088dd9368b5c750202393619518ef0218d954fc4251e65426fa8fc",
+        "networkMode": "container:54d32603ccdb8aa2675a25f43b04885bc83d3fe9e023e3b093d53fc72ec194a8",
+        "imageId": "sha256:157302a8dde318c1053041ea962ce46edb97952b3493f98c5181b0c85957441a",
+        "binaryMountReadOnly": true
+      },
+      "seconds": 10.437,
+      "started": [
+        "TestR116WaitDataNativeA1A2A8",
+        "TestR116WaitDataNativeA3A4",
+        "TestR116WaitDataNativeA3A4/revoke",
+        "TestR116WaitDataNativeA3A4/source"
+      ],
+      "verdicts": [
+        [
+          "PASS",
+          "TestR116WaitDataNativeA1A2A8"
+        ],
+        [
+          "PASS",
+          "TestR116WaitDataNativeA3A4"
+        ],
+        [
+          "PASS",
+          "TestR116WaitDataNativeA3A4/revoke"
+        ],
+        [
+          "PASS",
+          "TestR116WaitDataNativeA3A4/source"
+        ]
+      ],
+      "safeNativeErrors": [],
+      "outputSha256": "7ee1033d6aeda21070450ebde04341f1ad58806ff6f64e3b6b4986a98d222b78",
+      "containerExit": 0,
+      "pass": true
+    }
+  ],
+  "sql": [
+    {
+      "stage": "create_owned_historical_schema",
+      "exit": 0,
+      "rows": 0,
+      "statementSha256": "db8a92bd1eaf8a7a78634d95ac3883e58dc83669d312df7e21cd7659a7fb3bb9",
+      "error": null,
+      "unexpectedStderr": false
+    },
+    {
+      "stage": "historical_schema_loopback",
+      "exit": 0,
+      "rows": 1,
+      "statementSha256": "1f693763a8adc13f34500ac75ded5fa02f594620d85055b734e1f4bea712580f",
+      "error": null,
+      "unexpectedStderr": false
+    },
+    {
+      "stage": "r162_json_target_id_collations",
+      "exit": 0,
+      "rows": 2,
+      "statementSha256": "6daf9268fa5b890e4ce16610ef6a4adb4f5ba61b69a28cb5fb452fcde2839ffd",
+      "error": null,
+      "unexpectedStderr": false
+    },
+    {
+      "stage": "jobs_broad",
+      "exit": 1,
+      "rows": 0,
+      "statementSha256": "3d57dc2905757dfebac9bb3268942a2d502d36be0ab339b96d1390e57dcae0ef",
+      "error": [
+        3569,
+        "HY000"
+      ],
+      "unexpectedStderr": false
+    },
+    {
+      "stage": "jobs_source_only",
+      "exit": 0,
+      "rows": 0,
+      "statementSha256": "4521ad2df9c02e120aebb2e1ecc5834ab5084f6de4bd983166663831acf79968",
+      "error": null,
+      "unexpectedStderr": false
+    },
+    {
+      "stage": "notification_delivery_manifests_broad",
+      "exit": 1,
+      "rows": 0,
+      "statementSha256": "211f36a6d9cff586aeda0c7bf7ace4289db22de7194f7721caceff6f6042c8e7",
+      "error": [
+        3569,
+        "HY000"
+      ],
+      "unexpectedStderr": false
+    },
+    {
+      "stage": "notification_delivery_manifests_source_only",
+      "exit": 0,
+      "rows": 0,
+      "statementSha256": "74360157fe41e843c22117fe3b8a0c6b4e8b49ad736caa8d2c9a519c3562ee2f",
+      "error": null,
+      "unexpectedStderr": false
+    }
+  ],
+  "cleanup": [
+    {
+      "kind": "container",
+      "name": "ccma-r162-dec4-a207af948b8d-historical",
+      "removed": true,
+      "absent": true
+    },
+    {
+      "kind": "container",
+      "name": "ccma-r162-dec4-a207af948b8d-handlers",
+      "removed": true,
+      "absent": true
+    },
+    {
+      "kind": "container",
+      "name": "ccma-r162-dec4-a207af948b8d-api",
+      "removed": true,
+      "absent": true
+    },
+    {
+      "kind": "container",
+      "name": "ccma-r162-dec4-a207af948b8d-db",
+      "removed": true,
+      "absent": true
+    },
+    {
+      "kind": "network",
+      "name": "ccma-r162-dec4-a207af948b8d-net",
+      "removed": true,
+      "absent": true
+    }
+  ],
+  "sourceFileCount": 283,
+  "localDocker": {
+    "context": "desktop-linux",
+    "endpoint": "npipe:////./pipe/dockerDesktopLinuxEngine",
+    "overridesUnset": true
+  },
+  "compile": {
+    "argv": [
+      "D:\\UNG DUNG AI\\TOOL AI 2026\\CVF-Workspace\\Customer-Care-Monitor\\.cvf\\runtime\\toolchain\\go\\bin\\go.exe",
+      "test",
+      "-c",
+      "-o",
+      "D:\\UNG DUNG AI\\TOOL AI 2026\\CVF-Workspace\\Customer-Care-Monitor\\.cvf\\runtime\\ccma-r162-dec4-release-3e66f2de57327df751a5ee928de64659d6cbcc0d\\bin",
+      "./api",
+      "./api/handlers"
+    ],
+    "invocations": 1,
+    "exit": 0,
+    "timedOut": false,
+    "seconds": 108.578,
+    "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "binaries": {
+    "api.test": "d8058a8dc7223a04380a1661b547ac8edc93eff5a987caf4aa129ee8ef6359a5",
+    "handlers.test": "d8d23fe51e5bc8f7f9d19330e42d41f0fb0f0c72bd830646a0443b117f28d46c"
+  },
+  "networkCreateArgv": [
+    "network",
+    "create",
+    "--driver",
+    "bridge",
+    "--internal",
+    "--label",
+    "cvf.r162.f02-dec4-owner=a207af948b8d41f39bbb5e08870d46ac",
+    "ccma-r162-dec4-a207af948b8d-net"
+  ],
+  "databaseRunArgv": [
+    "run",
+    "--detach",
+    "--name",
+    "ccma-r162-dec4-a207af948b8d-db",
+    "--label",
+    "cvf.r162.f02-dec4-owner=a207af948b8d41f39bbb5e08870d46ac",
+    "--network",
+    "ccma-r162-dec4-a207af948b8d-net",
+    "--pull",
+    "never",
+    "--tmpfs",
+    "/var/lib/mysql",
+    "--env",
+    "MYSQL_ROOT_PASSWORD",
+    "--env",
+    "MYSQL_PASSWORD",
+    "--env",
+    "MYSQL_USER",
+    "--env",
+    "MYSQL_DATABASE",
+    "mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+    "--skip-log-bin"
+  ],
+  "fixture": {
+    "networkId": "ea565362da2c3972b5115334c0dab7ca84cfab24be20202e60489fe51a587be4",
+    "databaseId": "54d32603ccdb8aa2675a25f43b04885bc83d3fe9e023e3b093d53fc72ec194a8",
+    "imageId": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+    "internal": true,
+    "publishedPorts": 0,
+    "tmpfs": "/var/lib/mysql"
+  },
+  "readinessAttempts": 14,
+  "nativeTargetCollations": {
+    "channels": [
+      "utf8mb4",
+      "utf8mb4_0900_ai_ci"
+    ],
+    "job_results": [
+      "utf8mb4",
+      "utf8mb4_0900_ai_ci"
+    ]
+  },
+  "nativeLockComparison": true,
+  "ownedResidualsAbsent": true,
+  "fixtureSeconds": 170.125,
+  "postPinsMatch": true,
+  "finishedUtc": "2026-12-04T00:47:59.757224+00:00",
+  "pass": true
+}

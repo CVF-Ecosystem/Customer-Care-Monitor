@@ -5,6 +5,27 @@
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
       {
+        "id": "r163-worker-return-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/R163_F02_R116_WORKER_RETURN_2026-12-04.md",
+        "status": "ACTIVE",
+        "description": "R163 source and synthetic native verification worker return; independent review required."
+      },
+      {
+        "id": "r163-independent-review-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/R163_F02_R116_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+        "status": "ACTIVE",
+        "description": "Independent scoped F02 and R116 material review; final committed readback pending."
+      },
+      {
+        "id": "r163-native-receipt-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/probes/r163_f02_r116_20261204/worker_native_receipt.json",
+        "status": "ACTIVE",
+        "description": "R163 native scoped tests, SQL controls and fixture cleanup receipt."
+      },
+      {
         "id": "r163-successor-authority-20261204",
         "family": "continuity",
         "path": "CVF_SESSION/authority/CCMAI-RUNTIME-163.json",

@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -9,6 +10,7 @@ import (
 	"net/http"
 	"net/url"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -37,7 +39,7 @@ type CreateJobRequest struct {
 	Name            string          `json:"name" binding:"required,min=2,max=255"`
 	Description     string          `json:"description"`
 	JobType         string          `json:"job_type" binding:"required,oneof=qc_analysis classification"`
-	InputChannelIDs []string        `json:"input_channel_ids" binding:"required,min=1"`
+	InputChannelIDs json.RawMessage `json:"input_channel_ids"`
 	RulesContent    string          `json:"rules_content"`
 	RulesConfig     json.RawMessage `json:"rules_config"`
 	SkipConditions  string          `json:"skip_conditions"`
@@ -81,7 +83,12 @@ func CreateJob(c *gin.Context) {
 		return
 	}
 
-	channelIDsJSON, _ := json.Marshal(req.InputChannelIDs)
+	inputIDs, err := parseJobInputIDs(req.InputChannelIDs, false)
+	if err != nil || len(inputIDs) == 0 {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid_job_input_channels"})
+		return
+	}
+	channelIDsJSON, _ := json.Marshal(inputIDs)
 	rulesConfig := "{}"
 	if req.RulesConfig != nil {
 		rulesConfig = string(req.RulesConfig)
@@ -118,7 +125,21 @@ func CreateJob(c *gin.Context) {
 		return
 	}
 	// SQL interpolation must never log the credential-bearing outputs column.
-	if err := db.DB.WithContext(c.Request.Context()).Session(&gorm.Session{Logger: logger.Discard}).Create(&job).Error; err != nil {
+	err = db.DB.WithContext(c.Request.Context()).Session(&gorm.Session{Logger: logger.Discard}).
+		Transaction(func(tx *gorm.DB) error {
+			if _, err := lockDemoTenant(tx, tenantID); err != nil {
+				return err
+			}
+			if err := validateJobInputChannels(tx, tenantID, inputIDs); err != nil {
+				return err
+			}
+			return tx.Create(&job).Error
+		})
+	if errors.Is(err, errJobInputUnavailable) {
+		c.JSON(http.StatusConflict, gin.H{"error": "job_input_channel_unavailable"})
+		return
+	}
+	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "create_job_failed"})
 		return
 	}
@@ -161,11 +182,64 @@ func GetJob(c *gin.Context) {
 // allowedJobUpdateFields is a whitelist of fields that can be updated via the UpdateJob API.
 var allowedJobUpdateFields = map[string]bool{
 	"name": true, "description": true, "type": true, "status": true,
-	"input_channel_ids": true, "rules_config": true,
+	"rules_config":  true,
 	"rules_content": true, "skip_conditions": true,
 	"ai_provider": true, "ai_model": true, "ai_system_prompt": true,
 	"schedule_type": true, "schedule_cron": true, "schedule_enabled": true,
 	"date_from": true, "date_to": true, "max_conversations": true,
+}
+
+var errJobInputUnavailable = errors.New("job_input_channel_unavailable")
+
+// parseJobInputIDs retains list order for storage and handles the historical
+// update payload that wrapped a JSON array in a string.
+func parseJobInputIDs(raw []byte, allowWrapped bool) ([]string, error) {
+	raw = bytes.TrimSpace(raw)
+	if allowWrapped && len(raw) != 0 && raw[0] == '"' {
+		var wrapped string
+		if err := json.Unmarshal(raw, &wrapped); err != nil {
+			return nil, err
+		}
+		raw = bytes.TrimSpace([]byte(wrapped))
+	}
+	var ids []string
+	if len(raw) == 0 || raw[0] != '[' || json.Unmarshal(raw, &ids) != nil || len(ids) > demoMaxRows {
+		return nil, errors.New("invalid input channel array")
+	}
+	for _, id := range ids {
+		if strings.TrimSpace(id) == "" {
+			return nil, errors.New("empty input channel ID")
+		}
+	}
+	return ids, nil
+}
+
+func canonicalJobInputSet(ids []string) []string {
+	ordered := slices.Clone(ids)
+	slices.Sort(ordered)
+	return slices.Compact(ordered)
+}
+
+func validateJobInputChannels(tx *gorm.DB, tenantID string, ids []string) error {
+	for chunk := range slices.Chunk(canonicalJobInputSet(ids), demoChunkSize) {
+		var rows []models.Channel
+		if err := demoCurrent(tx).Select("id", "tenant_id").Where("id IN ?", chunk).
+			Order("id ASC").Find(&rows).Error; err != nil {
+			return err
+		}
+		found := make([]string, 0, len(rows))
+		for _, row := range rows {
+			if row.TenantID != tenantID {
+				return errJobInputUnavailable
+			}
+			found = append(found, row.ID)
+		}
+		slices.Sort(found)
+		if !slices.Equal(found, chunk) {
+			return errJobInputUnavailable
+		}
+	}
+	return nil
 }
 
 func UpdateJob(c *gin.Context) {
@@ -190,14 +264,22 @@ func UpdateJob(c *gin.Context) {
 		}
 	}
 
-	// JSON-encode array/object fields that are stored as strings in DB
-	for _, key := range []string{"input_channel_ids", "rules_config"} {
-		if v, ok := req[key]; ok {
-			switch v.(type) {
-			case []interface{}, map[string]interface{}:
-				encoded, _ := json.Marshal(v)
-				req[key] = string(encoded)
-			}
+	// JSON-encode array/object rule config stored as a string.
+	if v, ok := req["rules_config"]; ok {
+		switch v.(type) {
+		case []interface{}, map[string]interface{}:
+			encoded, _ := json.Marshal(v)
+			req["rules_config"] = string(encoded)
+		}
+	}
+	var inputIDs []string
+	input, editInputs := raw["input_channel_ids"]
+	if editInputs {
+		var err error
+		inputIDs, err = parseJobInputIDs(input, true)
+		if err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "invalid_job_input_channels"})
+			return
 		}
 	}
 
@@ -210,6 +292,11 @@ func UpdateJob(c *gin.Context) {
 	fixtureLocked := errors.New("intervention_fixture_locked")
 	query := db.DB.WithContext(c.Request.Context()).Session(&gorm.Session{Logger: logger.Discard})
 	err := query.Transaction(func(tx *gorm.DB) error {
+		if editInputs {
+			if _, err := lockDemoTenant(tx, tenantID); err != nil {
+				return err
+			}
+		}
 		var current models.Job
 		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).
 			Where("id = ? AND tenant_id = ?", jobID, tenantID).Take(&current).Error; err != nil {
@@ -217,6 +304,21 @@ func UpdateJob(c *gin.Context) {
 		}
 		if current.JobType == "intervention" {
 			return fixtureLocked
+		}
+		if editInputs {
+			stored, storedErr := parseJobInputIDs([]byte(current.InputChannelIDs), true)
+			oldSet, newSet := canonicalJobInputSet(stored), canonicalJobInputSet(inputIDs)
+			if storedErr != nil || !slices.Equal(oldSet, newSet) {
+				added := slices.DeleteFunc(slices.Clone(newSet), func(id string) bool {
+					_, existed := slices.BinarySearch(oldSet, id)
+					return existed
+				})
+				if err := validateJobInputChannels(tx, tenantID, added); err != nil {
+					return err
+				}
+				encoded, _ := json.Marshal(inputIDs)
+				req["input_channel_ids"] = string(encoded)
+			}
 		}
 		if editOutputs {
 			revised, err := notifications.MergeJobOutputs(current, version, outputs)
@@ -243,6 +345,9 @@ func UpdateJob(c *gin.Context) {
 		return
 	case errors.Is(err, notifications.ErrJobOutputConflict):
 		c.JSON(http.StatusConflict, gin.H{"error": "job_outputs_conflict"})
+		return
+	case errors.Is(err, errJobInputUnavailable):
+		c.JSON(http.StatusConflict, gin.H{"error": "job_input_channel_unavailable"})
 		return
 	case errors.Is(err, notifications.ErrInvalidJobOutputs):
 		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid_job_outputs"})
