@@ -1,0 +1,67 @@
+--- a/backend/api/handlers/settings.go
++++ b/backend/api/handlers/settings.go
+@@ -4,7 +4,6 @@
+ 	"context"
+ 	"errors"
+ 	"fmt"
+-	"log"
+ 	"net/http"
+ 	"strings"
+ 	"time"
+--- a/backend/engine/analyzer_provider_binding_test.go
++++ b/backend/engine/analyzer_provider_binding_test.go
+@@ -26,7 +26,7 @@
+ func seedR164Undecryptable(t *testing.T, f *incFixture, ciphertext []byte) {
+ 	t.Helper()
+ 	saved, err := aisettings.Save(context.Background(), db.DB, f.tenantID, r164RegressionCipherKey,
+-		aisettings.Input{Provider: "openai", APIKey: "fixture-r164-undecryptable"}) // cvf-allow-secret-fixture
++		aisettings.Input{Provider: "openai", APIKey: "fixture-r164-undecryptable"}) // cvf-allow-secret-fixture
+ 	if err != nil {
+ 		t.Fatal("could not create initial bound regression state")
+ 	}
+--- a/backend/api/handlers/ai_settings_binding_test.go
++++ b/backend/api/handlers/ai_settings_binding_test.go
+@@ -368,7 +368,28 @@
+ 			if got["ai_config_revision"] != revisionB {
+ 				t.Fatal("B fetch returned a stale revision")
+ 			}
++			expectedCacheRevision := revisionB
++			if scenario == "miss" {
++				// Return to A at a new revision while the first A fetch is still held.
++				revisionA3 := r.save(t, a.base(), f03KeyA, revisionB)
++				if revisionA3 == revisionA || revisionA3 == revisionB {
++					t.Fatal("returning to A did not create a distinct revision")
++				}
++				fresh := f03Response(t, r.request(http.MethodGet, "/ai/models", r.ownerToken, nil), http.StatusOK)
++				a.expect(t, http.MethodGet, "/models")
++				if fresh["ai_config_revision"] != revisionA3 || fresh["source"] != "provider" || fresh["fetched_at"] == nil {
++					t.Fatal("new A fetch did not publish its own cache")
++				}
++				expectedCacheRevision = revisionA3
++			}
+ 			before := r.cache(t)
++			var published struct {
++				Revision string `json:"revision"`
++			}
++			mustF03(t, json.Unmarshal([]byte(before.ValuePlain), &published))
++			if published.Revision != expectedCacheRevision {
++				t.Fatal("cache winner is not the latest admitted revision")
++			}
+ 			// A blocked before publication. Observe its conditional transaction
+ 			// reach the already-committed tenant when the refresh is asynchronous.
+ 			locked := make(chan struct{}, 1)
+@@ -385,8 +406,12 @@
+ 				t.Cleanup(func() { _ = db.DB.Callback().Query().Remove(callback) })
+ 			}
+ 			release.Do(func() { close(gate) })
+-			if got := f03Response(t, <-old, http.StatusOK); got["ai_config_revision"] != revisionA {
+-				t.Fatal("A completion was mislabeled as B")
++			oldReply := f03Response(t, <-old, http.StatusOK)
++			if oldReply["ai_config_revision"] != revisionA {
++				t.Fatal("A completion was mislabeled with a later revision")
++			}
++			if scenario != "stale_background" && oldReply["fetched_at"] != nil {
++				t.Fatal("stale synchronous work claimed durable cache publication")
+ 			}
+ 			if scenario == "stale_background" {
+ 				select {

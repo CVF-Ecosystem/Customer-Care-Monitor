@@ -1,0 +1,62 @@
+{
+  "dispatchCommit": "4e3645fdfb9286616200fb0c13652fd1890740f8",
+  "packetSha256": "c1b5c8e3e3a1db308530da445cd4d2e68ff34eb20ebd5aff966257d88816a0c4",
+  "specSha256": "8333cad9d6ed3adc5b3e35d47777e012024452442280060f758da2044bb568da",
+  "sourceSha256": "ec584946552a9e993d57b9281e6e94ccac37d9a8f47d8e7b821302688ca21079",
+  "harnessSha256": "1e53f244136aa98ae2482e2f1ed437f5076ccd782d65bdfc23f0365f22cca6ac",
+  "start": "2026-12-04T01:43:08.730381+00:00",
+  "ownedFixtureAttempts": 0,
+  "providerCalls": 0,
+  "reviewedListenerStartCap": 26,
+  "owner": "2f2c50118df9458ba33089ca40124fb0",
+  "runs": [],
+  "cleanup": [],
+  "sourceCount": 290,
+  "context": {
+    "context": "desktop-linux",
+    "endpoint": "npipe:////./pipe/dockerDesktopLinuxEngine",
+    "overridesUnset": true
+  },
+  "compile": {
+    "argv": [
+      "D:\\UNG DUNG AI\\TOOL AI 2026\\CVF-Workspace\\Customer-Care-Monitor\\.cvf\\runtime\\toolchain\\go\\bin\\go.exe",
+      "test",
+      "-mod=readonly",
+      "-c",
+      "-o",
+      "D:\\UNG DUNG AI\\TOOL AI 2026\\CVF-Workspace\\Customer-Care-Monitor\\.cvf\\runtime\\ccma-r164-release-4e3645fdfb9286616200fb0c13652fd1890740f8\\bin",
+      "./ai",
+      "./ai/catalog",
+      "./aisettings",
+      "./api",
+      "./api/handlers",
+      "./engine"
+    ],
+    "offline": {
+      "GOPROXY": "off",
+      "GOSUMDB": "off",
+      "GOTOOLCHAIN": "local",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "GOFLAGS": "",
+      "GONOPROXY": "none",
+      "GOVCS": "*:off",
+      "GOOS": "linux",
+      "GOARCH": "amd64",
+      "CGO_ENABLED": "0"
+    },
+    "exit": 1,
+    "invocations": 1,
+    "timedOut": false,
+    "seconds": 24.453,
+    "outputSha256": "d4ba43bed5556d2ff4d9dcc9e4bc35fd2a010890f7388581a9cd4c80d2dd7223"
+  },
+  "error": "Offline compile batch failed",
+  "loopbackStarts": {
+    "retainedReviewedUpperBound": 12,
+    "observedNew": 0,
+    "observedNewPeak": 0
+  },
+  "finish": "2026-12-04T01:43:33.727876+00:00",
+  "pass": false
+}

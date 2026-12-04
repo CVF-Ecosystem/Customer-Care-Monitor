@@ -1,0 +1,8 @@
+{
+  "exactReviewedPatchSha256": "2bdf9d106ba0b9d1e2017520f4898050933c67fcf3a7c2169e41d313aa740c3d",
+  "exactIgnoredPatch": ".cvf/runtime/r164-f03-prepare/consolidated_repair.diff",
+  "annotatedReviewCopySha256": "b1a23af523eedd0801e6cd6c920e64d9eab7a30dc89c67887b3e72355b2f2e3c",
+  "annotatedReviewCopy": "docs/reviews/probes/r164_f03_20261204/worker_consolidated_repair.diff.txt",
+  "copyOnlyChange": "Added a synthetic fixture allow-marker to the removed line for repository review. The exact applied patch and source fingerprints remain authoritative.",
+  "sourceDeltaSha256": "d3bff4ac8432d522ab715f06868cb2ae7c09d5a77d8174621fc685347c783c71"
+}

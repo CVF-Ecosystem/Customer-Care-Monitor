@@ -1,0 +1,17 @@
+from itertools import combinations, permutations, product
+import hashlib
+
+target = "d4ba43bed5556d2ff4d9dcc9e4bc35fd2a010890f7388581a9cd4c80d2dd7223"
+go_pkg = "github.com/CVF-Ecosystem/Customer-Care-Monitor/backend/api/handlers"
+headers = ["# " + go_pkg, "# " + go_pkg + " [" + go_pkg + ".test]"]
+paths = ["api/handlers/settings.go", "api\\handlers\\settings.go", "./api/handlers/settings.go", ".\\api\\handlers\\settings.go", "settings.go", "./settings.go"]
+for num in (1, 2):
+    for groups in permutations(headers, num):
+        for path in paths:
+            for eol in ("\n", "\r\n"):
+                report = "".join(header+eol+path+':7:2: "log" imported and not used'+eol for header in groups)
+                if hashlib.sha256(report.encode()).hexdigest() == target:
+                    print("Reconstructed compiler digest match:")
+                    print(repr(report))
+                    raise SystemExit(0)
+print("No bounded reconstruction matched the console digest")

@@ -1,0 +1,6 @@
+Focused frontend grouped batch
+Command: npm test -- --run src/__tests__/ai-settings-binding.spec.ts src/__tests__/settings-users-auth.spec.ts
+Exit: 0
+Result: 2 files, 13 tests passed; no skips.
+Typecheck: npx vue-tsc -b --pretty false; exit 0.
+The prior 10/11 batch and its failed teleported-snackbar assertion are retained separately. These mocked UI tests do not prove CVF governance.

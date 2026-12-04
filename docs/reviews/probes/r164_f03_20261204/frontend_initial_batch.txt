@@ -1,0 +1,4 @@
+Initial frontend grouped test batch
+Command: npm test -- --run src/__tests__/ai-settings-binding.spec.ts src/__tests__/settings-users-auth.spec.ts
+Exit: 1
+Result: 10 passed, 1 failed; failure in conflict-message assertion: wrapper.text did not include Vuetify teleported snackbar. Runtime output showed no raw server message. The assertion was corrected to inspect the component snackbar text; no product claim follows from this failure.

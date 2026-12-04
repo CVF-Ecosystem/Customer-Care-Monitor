@@ -1,0 +1,17 @@
+[
+  {
+    "path": "backend/api/handlers/ai_settings_binding_test.go",
+    "before": "6739de5834a7d6d1358c96b2c78ff5070cd9fcf8743bffe5e86e86c2bae3442b",
+    "after": "2600b301f7d5f68ebd628075dd7c2c656d1f80a19ea3004834dee2e59c9b3254"
+  },
+  {
+    "path": "backend/api/handlers/settings.go",
+    "before": "a4e2d7c6a5e4574fb8c8b6f6983a4f5c69ab152a0c3ebaf30ef74e38d52e770e",
+    "after": "29764a13fedf185c32950d374f27fbb196bb3234948df19901ee93f111185eb9"
+  },
+  {
+    "path": "backend/engine/analyzer_provider_binding_test.go",
+    "before": "4277d4cf697470bb3b088988d260318c77b7566677dfd9eb14e65dbb5abe8ca7",
+    "after": "d1fabe37aec71fde4a17f1af80c9b214c0d767560aef5a3f9b750e8a72c06485"
+  }
+]
