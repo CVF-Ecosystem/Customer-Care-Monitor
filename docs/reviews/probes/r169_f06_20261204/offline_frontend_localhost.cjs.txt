@@ -1,0 +1,50 @@
+'use strict'
+
+const net = require('node:net')
+const dgram = require('node:dgram')
+const dns = require('node:dns')
+
+function argumentClass(value) {
+  if (value === 'localhost') return 'EXACT_LOCALHOST'
+  if (typeof value !== 'string') return 'UNPARSED'
+  if (net.isIP(value)) return 'NUMERIC_ADDRESS'
+  return 'NON_LOCAL_NAME'
+}
+
+function denied(primitive, address) {
+  process.stderr.write(`F06_FRONTEND_NETWORK_ATTEMPT ${primitive} ${argumentClass(address)}\n`)
+  throw new Error('F06_FRONTEND_NETWORK_ATTEMPT')
+}
+
+net.Socket.prototype.connect = function (...args) {
+  return denied('SOCKET_CONNECT', typeof args[1] === 'string' ? args[1] : args[0])
+}
+net.Server.prototype.listen = function (...args) {
+  return denied('SERVER_LISTEN', typeof args[1] === 'string' ? args[1] : args[0])
+}
+dgram.createSocket = () => denied('UDP_SOCKET')
+
+for (const [scope, resolver] of [
+  ['DNS', dns], ['DNS_PROMISES', dns.promises],
+  ['DNS_RESOLVER', dns.Resolver?.prototype], ['DNS_PROMISES_RESOLVER', dns.promises.Resolver?.prototype],
+]) {
+  if (!resolver) continue
+  for (const name of Object.getOwnPropertyNames(resolver)) {
+    if (typeof resolver[name] !== 'function' || !/^(lookup|resolve|reverse)/.test(name)) continue
+    const primitive = `${scope}_${name.startsWith('lookup') ? 'LOOKUP' : name === 'reverse' ? 'REVERSE' : 'RESOLVE'}`
+    resolver[name] = (...args) => denied(primitive, args[0])
+  }
+}
+
+dns.promises.lookup = async (...args) => {
+  const [hostname, options] = args
+  let localShape = args.length === 1 ? 'DEFAULT' : null
+  if (args.length === 2 && options && typeof options === 'object' && Object.getPrototypeOf(options) === Object.prototype) {
+    const ownKeys = Reflect.ownKeys(options)
+    const verbatim = Object.getOwnPropertyDescriptor(options, 'verbatim')
+    if (ownKeys.length === 1 && ownKeys[0] === 'verbatim' && verbatim?.value === true) localShape = 'VERBATIM'
+  }
+  if (hostname !== 'localhost' || localShape === null) return denied('DNS_PROMISES_LOOKUP', hostname)
+  process.stderr.write(`F06_LOCALHOST_LOOKUP ${localShape}\n`)
+  return { address: '127.0.0.1', family: 4 }
+}

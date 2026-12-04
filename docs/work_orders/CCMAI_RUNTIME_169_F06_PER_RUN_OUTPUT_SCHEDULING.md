@@ -1,8 +1,6 @@
-# R169 F06 per-run output scheduling
+# R169 F06 separate native and offline UI verification
 
-ACTIVE preparation grants no implementation or fixture effects before independent exact action review, activation, gates, committed continuity and Root release.
-
-Status: BLOCKED_WITH_REASON
+Status: ACTIVE
 Tranche: CCMAI-RUNTIME-169
 Risk: R2
 Worker: Assigned R169 backend and frontend IMPLEMENTATION_WORKERs
@@ -10,45 +8,23 @@ Reviewer: Independent R169 R2 REVIEWER
 Commit steward and closer: Root
 workOrderStatusGrammar: cvf.workOrderStatusGrammar@1.0.0
 
-## Scope and current dependency
+R173 scoped repaired flow is independently accepted and terminal committed `234e71de2488da555a3769cdd20f42868a4b6afd`. Prepare only until exact independent review, activation, gates, committed R169 continuity and Root release. This VERIFY action confers zero product edits, compiles, external requests or permission to repeat a spent fixture or UI slot. Current diagnostic base `234e71de2488da555a3769cdd20f42868a4b6afd` already contains the unchanged R169 seed; original R169 base `e1f060acc5302aa04ef47f2233ae2bd2e45d4a99` and material `465ffbc565a85fdd9a08273e3a6dec8b872b1b61` remain lineage, blocked predecessor `db765ba2a57e16f5522383b1e231e1570715114f`, original seed `c7de10a64bd4f3ae4ee73944037c8755b3279b3e76600ff182859f2c2744e65a` and scheduling SPEC `a82ffa02fc0276447cf97a48c97ebe6f51a2e19cadb249d3ce495124bd538b1e` remain in force. Preserve the first failed compile, the successful 6.312-second recovery compile, both blocked UI launch returns, all repair history and cumulative UNKNOWNs. Run the original untouched native allowance before R170/R172 or any backend changes can invalidate the binary-source association.
 
-Each eligible completed analysis run enrolls one durable delivery obligation for each stable output identity, including when two runs share a due minute. Validate and round-trip `none`, `instant`, explicit RFC3339 `scheduled`, and five-field workspace `cron`. Use the current tenant IANA zone from the existing setting, default to Vietnam only when absent, and preserve UTC due timestamps across later timing and timezone edits. Neither SMTP nor another sender runs before a known committed claim at or after due. Test workspace/browser timezone mismatch, DST gaps and overlaps and exact minute boundaries. Store due and fixed reasons without credentials or raw payload. Use existing manifest and receipt tables, unique keys and additive indexed columns, with no backfill. Enrollment shares Analyzer terminal/job/run lock and persisted result IDs. The startup sweep and optional instant fast path share one durable claim.
+## Exact arm 1 — native application evidence
 
-Claim startup catch-up once for demonstrably unsent due output and persist the allowance as spent in the claim. Stale sending, ambiguous acceptance and unclassified historical failure remain held. Disable/remove/changed destination and render template cancel eligible unclaimed output with scoped persisted reason. A winning claim keeps the validated pre-edit output; edit-first forbids an old send. Same F01 stable destination can retain the receipt across reorder and credential rotation. A timer edit alone keeps existing due dates. Marker reconciliation observes all accepted durable receipts and sends nothing. Retained review limits evidence to the scoped local application and simulated SMTP behavior.
+Use `verify_f06_native_only.py` SHA-256 `c94b0ce28fab846134fe8c3d84cb258b9a17f1f648bc7dc5aac6159bcc6a29ad` and exact matrix `0b4266a5276360604b5828fc3db4ada02736319cef978872ef74a379dbfe9250`. Bind attempt-02 receipt `eb088d67e3d5bb90b67df86746a3dc8f8d373c54d929ec88bbb752c7e7bc593a`, the guarded-resume receipt `a4b8e57187e29f1242619cb420e670f7e234224f3a7bc3f4aa19efae3f673eec`, full attempt-02 source manifest `86e0cc930d0a11932a896d74de1cabd88b66fa4d9f7e2c1613d74c5924210bc7`, the reviewed resume/original helper chain and the three exact binary bytes. Recompute the 302 Go inputs from the original inventory with no changed/missing/extra backend input. This verifier reads no frontend source and starts no Node or product compile. Reuse the retained binaries only through freshly owned read-only copies, with pre/post hash and cleanup proof. Use the existing `NATIVE_ONLY_ACTION_DRAFT.md` command, under this final ACTIVE packet hash.
 
-SPEC `docs/specs/CR7_F06_PER_RUN_OUTPUT_SCHEDULING_2026-12-04.md` SHA-256 `a82ffa02fc0276447cf97a48c97ebe6f51a2e19cadb249d3ce495124bd538b1e`. Immutable dispatcher seed `CVF_SESSION/authority/CCMAI-RUNTIME-169.json` candidate SHA-256 `c7de10a64bd4f3ae4ee73944037c8755b3279b3e76600ff182859f2c2744e65a`. Seed first commit and common dispatch base are `e1f060acc5302aa04ef47f2233ae2bd2e45d4a99`. Independent SPEC, seed and affected-criteria review `docs/reviews/R169_F06_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md` SHA `424add1347768dd1420e5c560dcd3fba0640d5556575f96d8b38dce19e3592b3`. The current source baseline is the verified F05 material commit `20be12a26d5989fecee0e5ba91faffecc4c19bcf`. Combined 448-entry `POST_F05_SOURCE_PINS.json` SHA-256 `20b3e455b893759484986161c5e58784197b5d4d33091df7deeda62b67faf493` matches all 297 accepted F05 backend pins and all prior 151 frontend pins. The nine changed raw Git blobs match the accepted F05 source manifest. The archived pre-F05 manifest remains historical. F03 remains held beyond R171's scoped fixture result. Preserve accepted F05 material and terminal commit `2b1eabd05f61645378f27ce9e2246d2511a7b55f`. Prepare a separate exact candidate manifest after edits.
+One original native matrix and isolated fixture only. Exactly 14 native top-level tests and 62 named subcases, zero skips, 17 new and six retained synthetic SMTP sessions, six listener starts peak two, and the original joined restart children. One fresh internal bridge, one tmpfs MySQL daemon, up to three sequential owned runners with original no-pull image pins. Original 1140-second ceiling and 300 cleanup reserve, individual runner timeouts and no retry apply. Stop on native matrix/effect divergence. Preserve three domain receipts or the completed prefix and failure evidence. A scoped native assertion failure with completed owned cleanup may leave the separate UI arm eligible. No UI result is required for the native run or its review.
 
-| Source | Raw SHA-256 |
-| --- | --- |
-| `backend/api/handlers/jobs.go` | `15f7703049cec371f75b39c651e6a2c84d137147ae1b67f3507e22abb6e47f0c` |
-| `backend/api/handlers/tenants.go` | `0a86c470fa11932843a3ffb9ab52d420d7abd51bce89d788a85dac9b714554cc` |
-| `backend/db/models/notification_delivery.go` | `06d7c3933d58e7a595783750b1f086eb221c6c802f41efff1b085c619e808c54` |
-| `backend/engine/analyzer.go` | `1cb7749ad5f31ff8f5d468307dfdf24ff151ee2588c816eb7bcbad9ff9af3ad4` |
-| `backend/engine/analyzer_incremental.go` | `3a58cb686d1b8c61d073f62b180a4be4ee2ee1b049fff096c068840df3944430` |
-| `backend/engine/scheduler.go` | `335c5fccf1d64c0b8fdfece4c19b7f6d2e51f49494ca7fe203c587376724ffc5` |
-| `backend/notifications/job_outputs.go` | `5d59425b62ea4200c6a4240e815d893c4a00911bf775a1573ea58dd4479ef1cc` |
-| `backend/notifications/delivery_attempt.go` | `224c8304f5c3bec3e1f0d481815d986dea67d073cc38a5d5e0809499da1d5611` |
-| `backend/notifications/delivery_manifest.go` | `a1704cb1ab08d4e5f310805cf50177b12f4bbebfeebbeb4929b8d1187aa4e207` |
-| `backend/notifications/dispatcher.go` | `3eb03ad33c5669e98ca520f47e82f6613890eb965275878cbb836149b8045fb9` |
-| `frontend/src/components/JobWizard/StepOutputSchedule.vue` | `64547b316a78edee7e552a3862561c4bb8077d37b655ee3db022e04e99abafd7` |
-| `frontend/src/stores/jobs.ts` | `3ec630313c848c10f96da1f52105a6ca2243faf4316698aebba17a47286ba176` |
-| `frontend/package-lock.json` | `da41e1de5d5b853295a303092aab9433aeea8168fda2cf0420dd94e9f579fb00` |
-| `backend/go.mod` | `15fe056859327cce63780c0390c82f93a7fa3c421adaffc9c289cd5961e24716` |
-| `backend/go.sum` | `a7a5ba1e28e08702c104401b436cb139db1cea922fd07fdec27f99fa8308d67b` |
+## Exact arm 2 — offline UI diagnostic
 
-The seed allows 16 backend and ten frontend paths. Use the existing F01 output management and writer, receipt/manifest stores, scoped Analyzer finalizer and scheduler, mounted tenant detail and job endpoints and current editors. Backend owns validation, zone, due/enrollment, claim/receipt and scoped run projection; frontend owns timezone inputs, display and canonical API data without editing shared analysis scheduling. Allowed retained fixture edits only instrument native SMTP counts and adapt HTTP doubles for the new timezone read while retaining existing assertions. Preserve F01 secret projection and optimistic revisions, F03 bound backend configuration and provider reads, F05 result membership/usage, existing scheduler analysis semantics and intervention. Optional `go.mod` change only promotes the existing cron module to direct with an unchanged version. Reuse existing DB migration model registration.
+Use `verify_f06_ui_only.py` SHA-256 `6fce3ea1f945fa67084a1652a675d9db9952eb76712c5a4611c8de7097dc093a`; diagnostic preload `offline_frontend_localhost.cjs` SHA-256 `cf44fc06266d8656a5f543b7cf04ab28ca274452bbc0f6ca730245227e1153b0`; candidate frontend inventory `89d083007226784ba382da7a153785e444ce1c933238cef84ee2d7c1a9dce795` (153 entries); tool inventory `ed0fd1cddaf49e7cdacacd69690f3bf9317216e190941d885ba41aae89746c4d` (11,765). Independently read back the two allowed R173 differences at its settled commit, `frontend/src/views/Settings.vue` and `frontend/src/__tests__/ai-settings-binding.spec.ts`. None is in the three selected F06 test paths or the F06 form/recipient implementation. The pinned frontend manifest must match the settled R173 checkout exactly. If those two bytes drift from the candidate manifest, regenerate the manifest and re-review before activation. A typecheck result is an exact current application-snapshot result given the broader input inventory.
 
-The worker contract `F06-INTEGRATION.md` SHA-256 `82677020dd1f964b6c417bbb1c3321efd5df5b6dae336ac6087b7aad186108ce` fixes exported signatures, transaction and lock ownership, F01 outputs merge and wire projection. Commit readback `F05_TO_F06_REBIND.md` SHA-256 `a0e4f6c898555743f7d41ac4b6ea0d175dd1bce8bbcc190960897ffb0a796d4f` records the exact integrated boundary. Archive both ignored inputs as part of independent review if used in the eventual packet.
+The old network-blocking preload remains untouched. The latest old denial provides no primitive attribution. Pinned Vite source shows two promises lookups for default host `localhost`. The new preload maps precisely those two literal shapes to separate in-memory `127.0.0.1`/family 4 objects. OS resolver, networking, callback lookup, nonliteral addresses and socket calls remain blocked. A fake-module Node VM contract `preload_localhost_contract.cjs` SHA-256 `7668728ddf442504ab09f83b2120d989bee030b04054c62435dc6501db4a8c31` already returned two synthetic results, nine denials and zero original primitive calls. It executed no application, Vite, Vitest, TypeScript or Docker.
 
-## Exact resumed verification action and stop
+The UI adapter requires a terminal native receipt from this exact packet with verified owned cleanup and protected-resource digest; it may use a clean native matrix-failure receipt. The exact UI command recipe `UI_ONLY_COMMAND_DRAFT.md` is SHA `d2802a658fd3d95d5c815a20e08e732a73cdc4d159ab34cf61fa686a0c780dae`. Use one pinned offline Vitest process with exact original JSON arguments, selected files, 22 named cases and 150-second deadline. At most one original unspent pinned typecheck with its 120-second deadline may follow exact pass or fully enumerated known assertion failure. Never continue after a guard denial, unknown failure, incomplete report, timeout, pin or clean-exit ambiguity. Report accepted in-memory lookup counts and bounded primitive/address classes only. Store no raw argument, hostname, URL, options, stack or credential. The old guarded failure remains committed; a fresh result supports only its scoped UI assertions. No npm installation, browser, application server, provider, real SMTP, reviewer rerun or retry.
 
-This ACTIVE packet authorizes a separately reviewed diagnostic continuation, not source editing or a new compile. The prior R169 action and both original receipts remain committed at `465ffbc565a85fdd9a08273e3a6dec8b872b1b61`; its completed repair was UNMET. Initial compile failed at missing logger; corrected compile passed; UI launch then failed before reporting. The retained Node no-op diagnostic `docs/reviews/probes/r169_f06_20261204/launcher_noop_diagnostic.json` raw SHA `741c927bd5f5ed157b9899c79d9991ec7d95d0ed2f0d81530ff185ad916189c6` supports Windows preload-path parsing as cause. No UI test result, typecheck, MySQL or SMTP was observed. Keep every original effect, source pin and UNKNOWN.
-
-Use exact independently reviewed `.cvf/runtime/r169-f06-prepare/verify_f06_resume.py` SHA-256 `6807be631dec4d0057b6670017abd4583635055497af6f535be9f14f5ca571c1` and `RESUME_REVIEW.md` SHA-256 `6b4f64d5976849802244b8af30766354f0d8ede56e6da77466c583c993278a9a`; archive those bytes. The adapter requires historical receipt raw SHA `eb088d67e3d5bb90b67df86746a3dc8f8d373c54d929ec88bbb752c7e7bc593a`, 455-source manifest `86e0cc930d0a11932a896d74de1cabd88b66fa4d9f7e2c1613d74c5924210bc7`, original verifier `069f9604ade2c4bcf5c2d46860163c62d45cddde6f511b5e711d2fd0e5524e1d`, matrix `0b4266a5276360604b5828fc3db4ada02736319cef978872ef74a379dbfe9250`, exact SPEC/seed, guard, tools, three precompiled binary hashes and owner-controlled attempt-2 directory. Verify original receipt and bytes before and after the resumed action; copy binaries to a fresh owned directory for read-only mounts. No source mutation, compilation or reuse of original runtime resources.
-
-After exact independent action, adapter and causal review, workspace activation and gates, committed continuity and Root release, run the exact command in `RESUME_REVIEW.md` with released HEAD and current packet SHA. One offline Vitest invocation, at most one typecheck, and at most the original one fresh owned native fixture are admitted; no SMTP or other effect beyond the original matrix. A complete exact Vitest file/case inventory containing only recognized bounded assertion failures can continue to typecheck and native; a typecheck may continue only when every nonblank diagnostic is a bounded pinned-source TypeScript error header. Any unrecognized, duplicate/missing/partial output, startup error, timeout, network/pin or guard error stops. Known UI or typecheck failure remains a FAIL for aggregate outcome. Native stops on matrix or locality divergence; keep per-phase incremental evidence and prior independent results. No extra compile, retry, provider, browser, external recipient, package install or deployment. Use the reviewed adapter's process and cleanup deadlines.
-
-Preserve the original 320 measured worker / 150 reviewer minute ceilings including prior work; Root records conservative remaining capacity before release. One additional bounded UI launch is admitted as part of this action; original typecheck and native fixture remain unspent. Stop on any pin drift, ordinal reuse, unknown output, exhausted capacity, unauthorized effect or cleanup ambiguity. Independent outcome review must decide actual F06 state; no product or live governance claim follows. Core pinned `5e31218cb0942839d075a324f8696e84b004d7ee`; original gate, toolchain and image pins remain those of the committed predecessor.
+Run both arms under the same exact ACTIVE packet. Native starts first. For UI use the exact command in `UI_ONLY_COMMAND_DRAFT.md`, binding the finalized native receipt's SHA-256 as produced. Each result retains its own receipt and return status. Use a 40-minute finite verification ceiling subject to the original cumulative 320 worker/150 reviewer caps; record elapsed and UNKNOWN totals without reset. Independent review decides each scoped result, any still-held F06 behavior and the next governed action. The native clock matrix does not establish R172 persistence behavior or whole-product release.
 
 ## Gate-To-Role Closeability Contract
 
@@ -60,7 +36,7 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
 
 | gateId | mustPassBy | repairOwner | repairPhase | mutationSurface | topology | commitOwner | commitPhase | dependsOn |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| authorization_review | PRE_DISPATCH | orchestrator | PRE_DISPATCH | immutable F06 seed, scheduling SPEC, integrated baseline and fixture scope | EXACT_PATHS | commit-steward | DISPATCH_COMMIT | NONE |
+| authorization_review | PRE_DISPATCH | orchestrator | PRE_DISPATCH | original R169 seed and SPEC, native custody, exact current UI source and bounded verification | EXACT_PATHS | commit-steward | DISPATCH_COMMIT | NONE |
 | pre_dispatch_gate | PRE_DISPATCH | orchestrator | PRE_DISPATCH | R169 work order, independence and exact activation | EXACT_PATHS | commit-steward | DISPATCH_COMMIT | authorization_review |
 | dispatch_continuity | IMPLEMENTATION | session-sync-steward | IMPLEMENTATION | CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md material-SHA marker | EXACT_PATHS | session-sync-steward | DISPATCH_CONTINUITY_COMMIT | pre_dispatch_gate |
 | focused_checker_tests | WORKER_RETURN | implementation-worker | WORKER_RETURN | time, durable enrollment, SMTP claims, mounted and form tests | EXACT_PATHS | commit-steward | MATERIAL_COMMIT | dispatch_continuity |
@@ -68,8 +44,8 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
 | pre_implementation_autorun | IMPLEMENTATION | implementation-worker | IMPLEMENTATION | seed-path acknowledgment, pinned candidate and authorized attempt | EXACT_PATHS | commit-steward | MATERIAL_COMMIT | dispatch_continuity |
 | worker_return_fast | WORKER_RETURN | implementation-worker | WORKER_RETURN | scoped API, engine, notifications, forms and exact case receipts | EXACT_PATHS | commit-steward | MATERIAL_COMMIT | focused_checker_tests,adif_integrity,pre_implementation_autorun |
 | reviewer_fast | REVIEW | reviewer | REVIEW | independent timezone, outcome, crash and edit ordering, F01/F03/F05 integration | EXACT_PATHS | commit-steward | MATERIAL_COMMIT | worker_return_fast |
-| pre_commit | PRE_MATERIAL_COMMIT | reviewer | PRE_MATERIAL_COMMIT | seeded F06 source and exact reviewed evidence | EXACT_PATHS | commit-steward | MATERIAL_COMMIT | reviewer_fast |
-| terminal_completion_review | POST_MATERIAL | reviewer | POST_MATERIAL | scoped native scheduled output outcome and CR7 remainder | EXACT_PATHS | commit-steward | CONTINUITY_COMMIT | pre_commit |
+| pre_commit | PRE_MATERIAL_COMMIT | reviewer | PRE_MATERIAL_COMMIT | exact verified R169 evidence and unchanged product source | EXACT_PATHS | commit-steward | MATERIAL_COMMIT | reviewer_fast |
+| terminal_completion_review | POST_MATERIAL | reviewer | POST_MATERIAL | separate native and UI results and CR7 remainder | EXACT_PATHS | commit-steward | CONTINUITY_COMMIT | pre_commit |
 | continuity | CONTINUITY_COMMIT | session-sync-steward | CONTINUITY_COMMIT | R169 handoff, status, index and catalog | EXACT_PATHS | session-sync-steward | CONTINUITY_COMMIT | terminal_completion_review |
 | committed_range_closure | POST_MATERIAL_CLOSURE | reviewer | POST_MATERIAL_CLOSURE | exact R169 committed range and scoped claim | EXACT_PATHS | session-sync-steward | CONTINUITY_COMMIT | continuity |
 
@@ -90,20 +66,22 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
     "checkpoint": {
       "trigger": "Before each implementation dispatch",
       "owner": "ORCHESTRATOR",
-      "decision": "Admit only F06 after exact source, action, F01/F03 repair criteria and accepted F05 integration review."
+      "decision": "Admit one native-only and one separately gated offline UI evidence arm for unchanged F06 material."
     }
   },
-  "phase": "REVIEW",
+  "phase": "DISPATCH",
   "action": {
-    "kind": "REVIEW",
+    "kind": "VERIFY",
     "selected": [
       "F06"
     ],
-    "owner": "Independent R169 R2 REVIEWER",
-    "output": "docs/reviews/R169_F06_RESUME_WORKER_RETURN_2026-12-04.md",
-    "budgetMinutes": 15,
-    "stop": "Stop on receipt, scope or effect mismatch.",
-    "next": "Preserve F06 hold and prepare independent F03 repair."
+    "owner": "Assigned R169 backend and frontend IMPLEMENTATION_WORKERs",
+    "output": "docs/reviews/R169_F06_NATIVE_AND_UI_WORKER_RETURN_2026-12-04.md",
+    "budgetMinutes": 40,
+    "question": "Do the unchanged R169 Go binaries satisfy the isolated native scheduling matrix, and can the separately gated offline UI diagnostic localize the prior guarded failure and produce the exact form and typecheck evidence?",
+    "stop": "Stop on scope, pins, time, guard, ownership or clearance ambiguity. Retain each observed phase separately; an out-of-scope or ambiguous effect stops dependent work.",
+    "next": "Independent review of native and UI evidence as separate bounded claims.",
+    "sourceBoundary": "No tracked source edits. Use the original 302 pinned R169 backend inputs and retained executables, then exactly 153 independently pinned committed frontend inputs including the two R173-only changes."
   },
   "rows": [
     {
@@ -152,10 +130,10 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
     },
     {
       "id": "F03",
-      "state": "BLOCKED",
-      "gap": "R171 supported the fixture-only discriminator. The separately found exact saved URL frontend product boundary and F03 product claim remain held.",
+      "state": "VERIFIED",
+      "gap": "Scoped F03 saved-identity correction and earlier bounded F03 outcomes are independently accepted. Overall current suite and live provider claims remain outside this evidence.",
       "owner": "Root ORCHESTRATOR",
-      "destination": "Keep the existing causal and effect history and govern any authorized successor separately.",
+      "destination": "Keep the R173 terminal commit, two-case evidence and all original failed attempts.",
       "evidence": [
         {
           "path": "docs/reviews/R164_F03_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
@@ -184,6 +162,14 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
         {
           "path": "docs/reviews/R171_F03_CLOSED_TERMINAL_INDEPENDENT_REVIEW_2026-12-04.md",
           "sha256": "4dd61f0aa484c6f3c851beb5d3150e1a665427ddbab446b2f1096869da977dd2"
+        },
+        {
+          "path": "docs/reviews/R173_F03_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+          "sha256": "2411daa8821526b5a59fbc0bffd3ce4be2eaa5942fb6a49154dbd89a1ead1284"
+        },
+        {
+          "path": "docs/reviews/R173_F03_COMMITTED_MATERIAL_READBACK_2026-12-04.md",
+          "sha256": "a1b35b46817a5c0ebfaed74b72535b8d4832840a836dfa0640d4b9758c0ca41f"
         }
       ],
       "independence": {
@@ -234,10 +220,15 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
     {
       "id": "F06",
       "state": "BLOCKED",
-      "gap": "Corrected compile passed; UI launcher failed before a report. F06 completed recovery is UNMET and requires independent causal assessment.",
+      "gap": "R169 compile passed; two UI launch attempts returned no report, the latest with an unclassified guard denial. Native, typecheck and accepted results are absent.",
       "owner": "Assigned R169 backend and frontend IMPLEMENTATION_WORKERs",
-      "destination": "Preserve both attempts; review launcher cause and exact resumed verification before dependent effects.",
-      "evidence": []
+      "destination": "Review immutable native artifacts and separately bounded UI diagnostic before release.",
+      "evidence": [
+        {
+          "path": "docs/reviews/probes/r169_f06_20261204/worker_resume_receipt.json",
+          "sha256": "b629622479f0051d40e76f62a11bc1881e0ffa73829173bbdf0ba40cc690f277"
+        }
+      ]
     },
     {
       "id": "F07",
@@ -250,25 +241,13 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   ],
   "supportingWork": [],
   "conclusions": {
-    "tranche": "BLOCKED",
-    "trancheSummary": "F06 guarded UI launch stopped before a report; native effects remain unspent.",
+    "tranche": "PENDING",
+    "trancheSummary": "R169 native and frontend diagnostic evidence are pending and will be judged independently.",
     "trancheEvidence": [],
-    "product": "BLOCKED",
-    "productSummary": "F03 and F06 remain blocked; F07 is separately open.",
+    "product": "PENDING",
+    "productSummary": "F06 remains held. R173 F03 and R170 F07 remain separately accounted; no whole CR7 result.",
     "acceptance": [],
     "owner": "Root ORCHESTRATOR"
   }
 }
 ```
-
-## Reviewed same-scope compile recovery
-
-Initial attempt 1 receipt `docs/reviews/probes/r169_f06_20261204/worker_attempt_01_receipt.json` SHA-256 `97c9460e5e651d0f7f210f41ad5b0d77457cbd50b0276c143e9e27a6f7e8b378`: one offline compile exited 1 after 43.625 seconds at two undefined `logger` references in `backend/notifications/delivery_manifest.go`; no frontend, typecheck, database, listener or external effect began. Retain its original source manifest and receipt. A separately independently reviewed same-scope correction adds only the existing `gorm.io/gorm/logger` import. Root explicitly authorizes at most one corrected compile using the exact same pinned verifier and ordinal 2 after a fresh source inventory, independent exact candidate and action review, activation, gates, committed continuity and release. If successful, use the still-unspent original one UI batch, one typecheck and one native campaign through that same invocation. No separate diagnostic compile, additional runner, SMTP, provider, install, external network, retry or scope widening is implied. Existing 320 worker and 150 reviewer minute caps remain cumulative. This is the initial candidate failure; no completed repair outcome is inferred until the corrected attempt returns.
-
-## Attempt 2 blocked disposition
-
-Attempt 2 corrected compile passed, then the UI launcher failed before a report; exact receipt and causal facts are retained in `docs/reviews/R169_F06_ATTEMPT_02_UNMET_2026-12-04.md`. No typecheck, DB or SMTP effect began. The committed blocked predecessor granted no further implementation or runtime. This successor remains subject to the separately reviewed causal assessment, exact activation and Root release.
-
-## Resumed diagnostic blocked
-
-The no-compile continuation stopped on a guarded frontend network-attempt signal before JSON; no operation was localized and no typecheck or native fixture started. Receipt `a4b8e57187e29f1242619cb420e670f7e234224f3a7bc3f4aa19efae3f673eec` remains retained. This blocked action grants no further effects. The spent diagnostic audit pointer is cleared; its artifacts and all repair history remain.

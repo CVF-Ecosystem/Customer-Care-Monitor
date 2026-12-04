@@ -1,14 +1,14 @@
 # R169 F06 per-run output scheduling
 
-Status: BLOCKED_WITH_REASON
+Status: ACTIVE
 
 ## Current State
 
-- Current mode: REVIEW
-- Active phase: REVIEW
+- Current mode: BUILD
+- Active phase: BUILD
 - Active role: Root ORCHESTRATOR / SESSION_SYNC_STEWARD; Sol independent REVIEWER
 - Active tranche: CCMAI-RUNTIME-169
-- Next allowed move: CCMAI-RUNTIME-169 CHANGES_REQUIRED: retain guarded diagnostic failure and F06 hold; prepare separately approved R173 F03 repair.
+- Next allowed move: CCMAI-RUNTIME-169 BUILD preparation: independently review the bounded native and UI verification against the settled F03 baseline.
 - Parked operator checkpoint: OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS
 
 ## Transition acknowledgment
@@ -30,3 +30,5 @@ Diagnostic continuation only: reuse pinned attempt-2 binaries; exact adapter, ac
 Root releases the exact no-compile continuation at 5735da7757b4d69e5ea5768a33e66f7c529a5b2f after independent trusted replay 2cd43f8b909e75007d26eb2ec75cdb92a38c213f5a0406287886fd055273f871. The three executables are reused from attempt 2. Any reported failure keeps the overall result failed.
 
 No-compile continuation stopped on guard signal before a UI report; no typecheck or native fixture. F06 remains held, actual operation unlocalized. The spent diagnostic audit pointer is cleared; histories retained.
+
+WORK_ORDER_AUTHOR rehydrated scoped F03 terminal `234e71de2488da555a3769cdd20f42868a4b6afd` as current verification base, preserving original R169 base e1f060ac and material 465ffbc. No product source edits or new compile; exact separate native and UI arms require independent action/fixture review, activation and individual Root releases. F06 remains held until evidence is reviewed.

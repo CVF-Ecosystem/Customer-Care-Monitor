@@ -91,12 +91,12 @@
     "docs/reviews/probes/r169_f06_20261204/**"
   ],
   "scope": "Per-run output scheduling across job forms and mounted API, Analyzer finalization and native owned notification due claims. Legacy receipts and F01 identity and secret management retain their contract.",
-  "baseCommit": "e1f060acc5302aa04ef47f2233ae2bd2e45d4a99",
+  "baseCommit": "234e71de2488da555a3769cdd20f42868a4b6afd",
   "buildCommit": null,
   "reviewEvidence": [
     "docs/reviews/R169_F06_SPEC_AND_SEED_INDEPENDENT_REVIEW_2026-12-04.md"
   ],
-  "disposition": "F06_DIAGNOSTIC_BLOCKED",
+  "disposition": "NATIVE_AND_UI_VERIFY_REVIEW_PENDING",
   "freeze": "OPEN",
   "history": [
     "WORK_ORDER",
@@ -105,11 +105,13 @@
     "CHANGES_REQUIRED",
     "BUILD",
     "REVIEW_PENDING",
-    "CHANGES_REQUIRED"
+    "CHANGES_REQUIRED",
+    "BUILD"
   ],
   "parentTranche": "CCMAI-RUNTIME-168",
-  "status": "CHANGES_REQUIRED",
-  "phase": "REVIEW",
+  "status": "BUILD",
+  "phase": "BUILD",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "BLOCKED_WITH_REASON"
+  "workOrderStatus": "ACTIVE",
+  "x-originalBaseCommit": "e1f060acc5302aa04ef47f2233ae2bd2e45d4a99"
 }

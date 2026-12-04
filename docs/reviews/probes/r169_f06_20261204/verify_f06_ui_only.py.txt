@@ -1,0 +1,226 @@
+"""F06 offline UI diagnostic following the independently bounded native action."""
+
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import hashlib
+import importlib.util
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+import uuid
+
+HERE = Path(__file__).resolve().parent
+DEPENDENCY = HERE / "verify_f06_native_only.py"
+DEPENDENCY_SHA = "c94b0ce28fab846134fe8c3d84cb258b9a17f1f648bc7dc5aac6159bcc6a29ad"
+GUARD = HERE / "offline_frontend_localhost.cjs"
+GUARD_SHA = "cf44fc06266d8656a5f543b7cf04ab28ca274452bbc0f6ca730245227e1153b0"
+UI_SOURCE = HERE / "frontend_source_pins.json"
+sys.dont_write_bytecode = True
+if DEPENDENCY.is_symlink() or hashlib.sha256(DEPENDENCY.read_bytes()).hexdigest() != DEPENDENCY_SHA:
+    raise SystemExit("Reviewed native-only verifier drift")
+module_spec = importlib.util.spec_from_file_location("r169_native", DEPENDENCY)
+native = importlib.util.module_from_spec(module_spec)
+module_spec.loader.exec_module(native)
+resume, base = native.resume, native.resume.base
+
+LOOKUP = re.compile(rb"F06_LOCALHOST_LOOKUP (DEFAULT|VERBATIM)")
+DENIAL = re.compile(rb"F06_FRONTEND_NETWORK_ATTEMPT (SOCKET_CONNECT|SERVER_LISTEN|UDP_SOCKET|DNS_LOOKUP|"
+                    rb"DNS(?:_PROMISES)?(?:_RESOLVER)?_(?:LOOKUP|RESOLVE|REVERSE)) "
+                    rb"(EXACT_LOCALHOST|NON_LOCAL_NAME|NUMERIC_ADDRESS|UNPARSED)")
+
+
+def guard_report(stdout, stderr):
+    allowed, denied = Counter(), Counter()
+    unclassified = 0
+    remaining_stderr = []
+    for stream, output in (("stdout", stdout), ("stderr", stderr)):
+        for line in output.splitlines():
+            lookup = LOOKUP.fullmatch(line)
+            denial = DENIAL.fullmatch(line)
+            if lookup:
+                allowed[lookup[1].decode("ascii")] += 1
+            elif denial:
+                denied[denial[1].decode("ascii"), denial[2].decode("ascii")] += 1
+            else:
+                unclassified += int(b"F06_FRONTEND_NETWORK_ATTEMPT" in line)
+                if stream == "stderr":
+                    remaining_stderr.append(line)
+    return {
+        "inMemoryLocalhostLookups": dict(sorted(allowed.items())),
+        "guardDenials": [{"primitive": primitive, "addressClass": category, "count": count}
+                         for (primitive, category), count in sorted(denied.items())],
+        "unclassifiedGuardMarkers": unclassified,
+        "deniedNetworkAttempt": bool(denied or unclassified),
+    }, b"\n".join(remaining_stderr)
+
+
+def native_outcome_is_known(receipt, matrix):
+    runs = receipt.get("runs", [])
+    packages = [run.get("package") for run in runs]
+    if "errorType" in receipt or not runs or packages != list(base.PACKAGES[:len(runs)]):
+        return False
+    if receipt.get("pass") is True:
+        return "error" not in receipt and len(runs) == len(base.PACKAGES) and all(
+            run.get("pass") is True for run in runs)
+    if (receipt.get("pass") is not False or receipt.get("error") != "Native runner failed the exact F06 matrix"
+            or not all(run.get("pass") is True for run in runs[:-1])):
+        return False
+    failed = runs[-1]
+    cases = matrix["tests"][failed["package"]]
+    expected = set(cases) | {f"{parent}/{case}" for parent, children in cases.items() for case in children}
+    failed_names = set(failed.get("failedOrSkippedCases", []))
+    passed_names = set(failed.get("passedCases", []))
+    failed_leaves = {name for name in failed_names if not any(child.startswith(name + "/") for child in failed_names)}
+    assertions = {row.get("test") for row in failed.get("diagnostics", [])
+                  if row.get("category") == "TEST_ASSERTION_LOCATION" and isinstance(row.get("line"), int)
+                  and row["line"] > 0}
+    identity = failed.get("identity", {})
+    return (failed.get("exit") == failed.get("containerExit") == 1 and failed.get("timedOut") is False
+            and failed.get("pass") is False and failed.get("exact") is False
+            and failed.get("effectsMatch") is True and failed.get("unexpectedTestCount") == failed.get("skipCount") == 0
+            and failed.get("failureCount") == len(failed_names) > 0
+            and set(failed.get("expectedCases", [])) == expected
+            and passed_names.isdisjoint(failed_names) and passed_names | failed_names == expected
+            and failed_leaves <= assertions
+            and all(identity.get(key) is True for key in ("binaryMountReadOnly", "readonlyRoot", "nonRoot")))
+
+
+def ui_inputs(previous, fixture, args):
+    native_args = argparse.Namespace(**{**vars(args), "harness_sha256": DEPENDENCY_SHA})
+    _, retained = native.native_inputs(previous, fixture, native_args)
+    actual = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    fixture.check(actual == args.harness_sha256, "UI verifier byte drift")
+    packet = (base.ROOT / args.packet_path).read_text(encoding="utf-8-sig")
+    fixture.check(Path(__file__).name in packet and GUARD_SHA in packet and args.ui_source_sha256 in packet,
+                  "ACTIVE packet lacks exact UI diagnostic binding")
+    native_receipts = list(HERE.glob("native-02-*/receipt.json"))
+    fixture.check(len(native_receipts) == 1, "Native-only terminal receipt missing or ambiguous")
+    proof = native_receipts[0]
+    pins = {base.NODE: base.NODE_SHA, base.FRONTEND_TOOLS: args.frontend_tools_sha256,
+            UI_SOURCE: args.ui_source_sha256, GUARD: GUARD_SHA, proof: args.native_receipt_sha256}
+    fixture.check(all(base.SHA64.fullmatch(want) and path.is_file() and not path.is_symlink()
+                      and base.sha(path) == want for path, want in pins.items()), "UI effect input pin drift")
+    receipt = base.load_json(proof)
+    binaries = proof.parent / "bin"
+    fixture.check(receipt.get("binaries") == retained["binaries"] and all(
+        (binaries / name).is_file() and not (binaries / name).is_symlink()
+        and base.sha(binaries / name) == want for name, want in retained["binaries"].items()),
+        "Native-only executed binary custody drift")
+    matrix = base.load_json(base.MATRIX)
+    fixture.check(receipt.get("scope") == "F06_NATIVE_APPLICATION_ONLY"
+                  and receipt.get("owner") == proof.parent.name.removeprefix("native-02-")
+                  and receipt.get("harnessSha256") == DEPENDENCY_SHA and receipt.get("sourcePinsSha256") == args.source_sha256
+                  and receipt.get("matrixSha256") == args.matrix_sha256
+                  and receipt.get("dispatchCommit") == args.dispatch_commit and receipt.get("packetSha256") == args.packet_sha256
+                  and bool(receipt.get("finishedUtc")) and receipt.get("postPinsMatch") is True
+                  and receipt.get("fixtureStarts") == 1 and receipt.get("ownedResidualsAbsent") is True
+                  and receipt.get("protectedUnchanged") is True and len(receipt.get("cleanup", [])) == 5
+                  and all(entry.get("absent") is True for entry in receipt["cleanup"])
+                  and receipt.get("nativeSeconds", float("inf")) <= matrix["limits"]["nativeSeconds"]
+                  and not receipt.get("frontend") and receipt.get("compile") == []
+                  and receipt.get("authorizedExternalRequests") == 0,
+                  "Native-only action unfinished or cleanup unproven")
+    fixture.check(native_outcome_is_known(receipt, matrix), "Native-only outcome lacks exact pass or known assertion failure")
+    current = {name: digest for name, digest in base.source_inventory(previous, fixture).items()
+               if name.startswith("frontend/")}
+    historical = {name: digest for name, digest in base.load_json(native.ARCHIVE / "worker_attempt_02_source_pins.json").items()
+                  if name.startswith("frontend/")}
+    allowed = {"frontend/src/views/Settings.vue", "frontend/src/__tests__/ai-settings-binding.spec.ts"}
+    changes = {name for name in historical.keys() | current.keys() if historical.get(name) != current.get(name)}
+    fixture.check(current == base.load_json(UI_SOURCE) and changes <= allowed,
+                  "Frontend differs from reviewed R169 inputs plus exact R173 paths")
+    return current
+
+
+def run_ui(fixture, matrix, source, evidence, output):
+    env = {key: value for key, value in os.environ.items() if key.upper() in base.BUILD_SYSTEM_ENV}
+    env.update(TZ="America/Los_Angeles", NO_COLOR="1", npm_config_offline="true",
+               NODE_OPTIONS=f'--require "{GUARD.as_posix()}"')
+    expected = matrix["frontendTests"]
+    limits = matrix["limits"]
+    commands = (
+        ("vitest", limits["frontendSeconds"], ("run", "--reporter=json", "--retry=0", "--pool=threads",
+                                              "--maxWorkers=1", "--no-file-parallelism", "--no-cache", *sorted(expected))),
+        ("typecheck", limits["typecheckSeconds"], ("--noEmit", "-p", "tsconfig.app.json")),
+    )
+    for phase, duration, arguments in commands:
+        record = {"phase": phase, "argv": ["pinned_node", "node_modules/" + base.ENTRIES[phase], *arguments],
+                  "exit": None, "timedOut": False}
+        evidence["frontend"].append(record)
+        began = time.monotonic()
+        try:
+            result = subprocess.run([str(base.NODE), *record["argv"][1:]], cwd=base.FRONTEND,
+                                    env=env, capture_output=True, timeout=duration, check=False)
+            record["exit"] = result.returncode
+            stdout, stderr = result.stdout, result.stderr
+        except subprocess.TimeoutExpired as error:
+            record["timedOut"] = True
+            stdout, stderr = error.stdout or b"", error.stderr or b""
+        guard, diagnostic_stderr = guard_report(stdout, stderr)
+        record.update(seconds=round(time.monotonic() - began, 3), stdoutSha256=base.digest(stdout),
+                      stderrSha256=base.digest(stderr), **guard)
+        if phase == "vitest":
+            record.update(base.frontend_report(stdout, expected))
+            record.update(resume.vitest_failure_summary(stdout, diagnostic_stderr, expected, record))
+            if b"Cannot find module" in diagnostic_stderr and GUARD.name.encode("ascii") in diagnostic_stderr:
+                record["diagnostics"].append({"category": "NODE_PRELOAD_NOT_FOUND"})
+        else:
+            record.update(diagnostics=base.typecheck_diagnostics(stdout, diagnostic_stderr, source), exact=True)
+        safe_exit = not record["timedOut"] and not record["deniedNetworkAttempt"]
+        record["pass"] = safe_exit and record["exit"] == 0 and record["exact"]
+        native.save_receipt(output, evidence)
+        complete_assertion_failure = phase == "vitest" and record["exit"] == 1 and record["completeNamedFailure"]
+        fixture.check(record["pass"] or (safe_exit and complete_assertion_failure),
+                      "Offline UI phase blocked or failed reviewed scope")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("dispatch-commit", "tranche", "packet-path", "packet-sha256", "spec-path", "spec-sha256",
+                 "seed-sha256", "harness-sha256", "matrix-sha256", "source-sha256", "frontend-tools-sha256",
+                 "ui-source-sha256", "native-receipt-sha256"):
+        parser.add_argument("--" + name, required=True)
+    args = parser.parse_args()
+    previous, fixture = base.load_helpers()
+    source = ui_inputs(previous, fixture, args)
+    matrix = base.load_json(base.MATRIX)
+    base.verify_matrix(fixture, matrix)
+    fixture.check(base.frontend_tool_inventory(fixture) == base.load_json(base.FRONTEND_TOOLS), "Frontend tool bytes drift")
+    owner = uuid.uuid4().hex
+    with (HERE / "ui-diagnostic-02.lock").open("x", encoding="ascii") as reservation:
+        reservation.write(owner + "\n")
+    output = HERE / f"ui-diagnostic-02-{owner}"
+    output.mkdir()
+    evidence = {
+        "scope": "F06_UI_DIAGNOSTIC_ONLY", "startedUtc": datetime.now(timezone.utc).isoformat(),
+        "dispatchCommit": args.dispatch_commit, "packetSha256": args.packet_sha256,
+        "previousGuardedReceiptSha256": native.BLOCKED_SHA, "nativeReceiptSha256": args.native_receipt_sha256,
+        "harnessSha256": args.harness_sha256, "frontendSourceSha256": args.ui_source_sha256,
+        "frontendToolsSha256": args.frontend_tools_sha256, "guardSha256": GUARD_SHA, "frontend": [], "fixtureStarts": 0,
+    }
+    try:
+        run_ui(fixture, matrix, source, evidence, output)
+    except fixture.VerifyError as error:
+        evidence["error"] = str(error)
+    except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt) as error:
+        evidence["errorType"] = type(error).__name__
+    finally:
+        try:
+            evidence["postPinsMatch"] = (ui_inputs(previous, fixture, args) == source
+                                         and base.frontend_tool_inventory(fixture) == base.load_json(base.FRONTEND_TOOLS))
+        except (fixture.VerifyError, OSError, ValueError, KeyError, subprocess.SubprocessError):
+            evidence["postPinsMatch"] = False
+        evidence["finishedUtc"] = datetime.now(timezone.utc).isoformat()
+        evidence["pass"] = (evidence["postPinsMatch"] is True and "error" not in evidence and "errorType" not in evidence
+                            and len(evidence["frontend"]) == 2 and all(row["pass"] for row in evidence["frontend"]))
+        native.save_receipt(output, evidence)
+        print(f"F06 UI DIAGNOSTIC {'PASS' if evidence['pass'] else 'BLOCKED'} {(output / 'receipt.json').relative_to(base.ROOT)}")
+    return 0 if evidence["pass"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

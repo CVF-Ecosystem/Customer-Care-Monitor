@@ -7322,9 +7322,9 @@
     {
       "id": "continuity-initial-handoff",
       "family": "continuity",
-      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R173_F03_EXACT_IDENTITY_2026-12-04.md",
+      "path": "CVF_SESSION/handoffs/AGENT_HANDOFF_R169_F06_2026-12-04.md",
       "status": "ACTIVE",
-      "description": "Current R173 F03 exact identity handoff."
+      "description": "Current R169 F06 verification handoff."
     },
     {
       "id": "r060-work-order",

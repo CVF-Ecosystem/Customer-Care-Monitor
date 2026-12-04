@@ -1,0 +1,77 @@
+'use strict'
+
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
+const vm = require('node:vm')
+
+const events = []
+let originalInvocations = 0
+const unreachable = () => {
+  originalInvocations += 1
+  throw Error('fake original primitive must not run')
+}
+const mocks = {
+  'node:net': {
+    isIP: address => address === '192.0.2.1' ? 4 : 0,
+    Socket: class { connect() { return unreachable() } },
+    Server: class { listen() { return unreachable() } },
+  },
+  'node:dgram': { createSocket: unreachable },
+  'node:dns': {
+    lookup: unreachable,
+    promises: { lookup: unreachable, resolve: unreachable, Resolver: class { reverse() { return unreachable() } } },
+  },
+}
+const context = vm.createContext({
+  assert, mocks,
+  require: name => {
+    assert(Object.hasOwn(mocks, name))
+    return mocks[name]
+  },
+  process: { stderr: { write: line => events.push(line.trim()) } },
+})
+const guard = fs.readFileSync(path.join(__dirname, 'offline_frontend_localhost.cjs'), 'utf8')
+vm.runInContext(guard, context, { timeout: 1000 })
+
+async function main() {
+  await vm.runInContext(`
+    (async () => {
+      const { promises, lookup } = mocks['node:dns']
+      const result = await promises.lookup('localhost')
+      const verbatim = await promises.lookup('localhost', { verbatim: true })
+      assert.equal(JSON.stringify(result), '{"address":"127.0.0.1","family":4}')
+      assert.equal(JSON.stringify(verbatim), JSON.stringify(result))
+      assert.notEqual(verbatim, result)
+      assert.throws(() => lookup('localhost', () => {}), /F06_FRONTEND_NETWORK_ATTEMPT/)
+      await assert.rejects(promises.lookup('localhost', () => {}), /F06_FRONTEND_NETWORK_ATTEMPT/)
+      await assert.rejects(promises.lookup('localhost', { verbatim: true, all: true }), /F06_FRONTEND_NETWORK_ATTEMPT/)
+      await assert.rejects(promises.lookup('private.invalid'), /F06_FRONTEND_NETWORK_ATTEMPT/)
+      assert.throws(() => promises.resolve('localhost'), /F06_FRONTEND_NETWORK_ATTEMPT/)
+      assert.throws(() => new promises.Resolver().reverse('192.0.2.1'), /F06_FRONTEND_NETWORK_ATTEMPT/)
+      assert.throws(() => new mocks['node:net'].Socket().connect(123, '192.0.2.1'), /F06_FRONTEND_NETWORK_ATTEMPT/)
+      assert.throws(() => new mocks['node:net'].Server().listen(123, 'localhost'), /F06_FRONTEND_NETWORK_ATTEMPT/)
+      assert.throws(() => mocks['node:dgram'].createSocket('udp4'), /F06_FRONTEND_NETWORK_ATTEMPT/)
+    })()
+  `, context, { timeout: 1000 })
+  assert.equal(originalInvocations, 0)
+  assert.deepEqual(events, [
+    'F06_LOCALHOST_LOOKUP DEFAULT',
+    'F06_LOCALHOST_LOOKUP VERBATIM',
+    'F06_FRONTEND_NETWORK_ATTEMPT DNS_LOOKUP EXACT_LOCALHOST',
+    'F06_FRONTEND_NETWORK_ATTEMPT DNS_PROMISES_LOOKUP EXACT_LOCALHOST',
+    'F06_FRONTEND_NETWORK_ATTEMPT DNS_PROMISES_LOOKUP EXACT_LOCALHOST',
+    'F06_FRONTEND_NETWORK_ATTEMPT DNS_PROMISES_LOOKUP NON_LOCAL_NAME',
+    'F06_FRONTEND_NETWORK_ATTEMPT DNS_PROMISES_RESOLVE EXACT_LOCALHOST',
+    'F06_FRONTEND_NETWORK_ATTEMPT DNS_PROMISES_RESOLVER_REVERSE NUMERIC_ADDRESS',
+    'F06_FRONTEND_NETWORK_ATTEMPT SOCKET_CONNECT NUMERIC_ADDRESS',
+    'F06_FRONTEND_NETWORK_ATTEMPT SERVER_LISTEN EXACT_LOCALHOST',
+    'F06_FRONTEND_NETWORK_ATTEMPT UDP_SOCKET UNPARSED',
+  ])
+  console.log('F06 preload contract PASS: two synthetic lookup results, nine denials, zero original primitive calls')
+}
+
+main().catch(error => {
+  console.error(error.name)
+  process.exitCode = 1
+})

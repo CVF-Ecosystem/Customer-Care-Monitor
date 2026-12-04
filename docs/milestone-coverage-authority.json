@@ -79,7 +79,10 @@
         "F03",
         "F06"
       ],
-      "audit": null
+      "audit": {
+        "path": "docs/reviews/probes/r169_f06_20261204/native_and_ui_chain_assessment.json",
+        "sha256": "01048b6a704b4d190b6f362dc4ed5f75ed10014b530edbf0b18b899cc35127b9"
+      }
     }
   }
 }

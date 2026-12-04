@@ -1,0 +1,19 @@
+{
+  "action": {
+    "packet": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
+    "sha256": "6b44e886cdb6973bde12f6a64bdf714c734b94e03041d3d2e3936d93b6a96b0d",
+    "criteria": [
+      "F06"
+    ]
+  },
+  "reviewer": "Sol 6.2 High independent R2 REVIEWER",
+  "authority": "CVF_SESSION/authority/CCMAI-RUNTIME-169.json",
+  "decision": "ACCEPTED",
+  "purpose": "INDEPENDENCE",
+  "controlId": "SUPPLEMENTAL_ASSESSMENT",
+  "reason": "Independent of implementation and verification workers. Reviewed exact dual action, evidence, failure isolation and custody with no reviewer product or fixture effects.",
+  "evidence": {
+    "path": "docs/reviews/R169_F06_NATIVE_AND_UI_INDEPENDENT_ACTION_REVIEW_2026-12-04.md",
+    "sha256": "64fc8ceda8a6040ab04e9174c4b51aaa3ec64b11b59d9adc878b1418fc464b9f"
+  }
+}

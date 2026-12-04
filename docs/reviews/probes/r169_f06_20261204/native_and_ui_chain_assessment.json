@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "cvf.repairChainAssessment@1.0.0",
+  "milestoneId": "CR7",
+  "history": [
+    {
+      "path": "docs/reviews/probes/r161_f01_20261203/repair_attempt_unmet_normalized.json",
+      "sha256": "51a0957444b1c81da542607e5ec86900cfff505bac7bb05f6a7a812aec6352b1"
+    },
+    {
+      "path": "docs/reviews/probes/r161_f01_20261203/repair_attempt_resolved_scoped.json",
+      "sha256": "aad2cb646fb25131f3d1847801fd1e3260d2b88ab1d747ec3ab25b18f5ff4c26"
+    },
+    {
+      "path": "docs/reviews/probes/r164_f03_20261204/repair_attempt_unmet.json",
+      "sha256": "f96a29f9a41d414abbac7e0d93bbca38d730fc2dce6f72fa0d8dfd64927a418e"
+    },
+    {
+      "path": "docs/reviews/probes/r166_f03_ui_20261204/repair_attempt_unmet.json",
+      "sha256": "7174c5040f1c4ccbeebba64adf91c2bc2784370cd1951366f3ff3b5071d3e5cc"
+    },
+    {
+      "path": "docs/reviews/probes/r167_f03_identity_20261204/repair_attempt_unmet.json",
+      "sha256": "bf538a17f8e065b6914215a13baa8e00ed540e1a0e7e3769df2459c3a33731b8"
+    },
+    {
+      "path": "docs/reviews/probes/r169_f06_20261204/repair_attempt_02_unmet.json",
+      "sha256": "29861a17dd132abb367927c9ab87e6ab809dde06984c064be48b3eecea1e161f"
+    },
+    {
+      "path": "docs/reviews/probes/r173_f03_20261204/repair_attempt_met.json",
+      "sha256": "f456fe2823bb5a14dc2f9b38b09fdc7ca3db8c97c23987f413d11916cc71de14"
+    }
+  ],
+  "affectedCriteria": [
+    "F01",
+    "F03",
+    "F06"
+  ],
+  "failureBoundary": "Attempt 2 compiled but hit confirmed Windows preload-path stripping. Corrected launcher reached a guarded denial before Vitest report. The legacy receipt cannot identify the denied primitive. No typecheck, native fixture, SMTP or cleanup began.",
+  "observedEvidence": [
+    {
+      "path": "docs/reviews/probes/r169_f06_20261204/worker_resume_receipt.json",
+      "sha256": "b629622479f0051d40e76f62a11bc1881e0ffa73829173bbdf0ba40cc690f277"
+    }
+  ],
+  "causeStatus": "HYPOTHESIS",
+  "causeOrHypothesis": "Pinned Vite default-host setup performs two literal localhost promise lookups. This may explain the latest denial. Exact immutable native Go binaries and offline UI launch are independent; the fresh guard classifies the next actual denial.",
+  "remainingChain": [
+    "Independently accept exact packet, original backend input inventory and retained binaries. Bind reviewed post-R173 frontend source inventory without changing the original guard, seed or consumed effects.",
+    "After separate activation and Root release, run the one original unspent native campaign first, then the independently pinned offline UI arm only after known safe native teardown.",
+    "Retain both results, all spend and remaining holds. F06 product closure and R172 are separate."
+  ],
+  "discriminator": {
+    "question": "Do the unchanged R169 Go binaries satisfy the isolated native scheduling matrix, and can the separately gated offline UI diagnostic localize the prior guarded failure and produce the exact form and typecheck evidence?",
+    "expected": "Independent native matrix and UI evidence with exact results or bounded failure categories, original watched effects and cleanup. No product changes or external effects.",
+    "budgetMinutes": 40
+  },
+  "correctiveAction": "Run the original native matrix from immutable binaries and independently discriminate the latest UI denial with in-memory localhost resolution for the two exact Vite shapes.",
+  "owner": "Root ORCHESTRATOR; Assigned R169 backend and frontend IMPLEMENTATION_WORKERs; independent R2 REVIEWER",
+  "cumulativeMinutes": "UNKNOWN",
+  "additionalCeilingMinutes": 40,
+  "stopCondition": "Stop on scope, pins, time, guard, ownership or clearance ambiguity. Retain each observed phase separately; an out-of-scope or ambiguous effect stops dependent work.",
+  "reopenCondition": "Bind settled R173 disposition, exact action and artifact review, trusted activation, gates, committed continuity and Root verification release.",
+  "disposition": "DIAGNOSTIC_ONLY",
+  "admittedAction": {
+    "kind": "VERIFY",
+    "selected": [
+      "F06"
+    ],
+    "owner": "Assigned R169 backend and frontend IMPLEMENTATION_WORKERs",
+    "output": "docs/reviews/R169_F06_NATIVE_AND_UI_WORKER_RETURN_2026-12-04.md",
+    "packet": {
+      "path": "docs/work_orders/CCMAI_RUNTIME_169_F06_PER_RUN_OUTPUT_SCHEDULING.md",
+      "sha256": "6b44e886cdb6973bde12f6a64bdf714c734b94e03041d3d2e3936d93b6a96b0d"
+    }
+  },
+  "review": {
+    "reviewer": "Independent R169 R2 REVIEWER",
+    "decision": "ACCEPTED",
+    "evidence": [
+      {
+        "path": "docs/reviews/R169_F06_NATIVE_AND_UI_INDEPENDENT_ACTION_REVIEW_2026-12-04.md",
+        "sha256": "64fc8ceda8a6040ab04e9174c4b51aaa3ec64b11b59d9adc878b1418fc464b9f"
+      }
+    ]
+  }
+}
