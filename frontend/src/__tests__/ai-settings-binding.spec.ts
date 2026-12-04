@@ -18,6 +18,8 @@ const viewport = globalThis as unknown as { visualViewport?: unknown }
 viewport.visualViewport ??= { width: 1280, height: 800, offsetLeft: 0, offsetTop: 0, pageLeft: 0, pageTop: 0, scale: 1, addEventListener() {}, removeEventListener() {} }
 let wrapper: VueWrapper | undefined
 let keyState = 'ready'
+let effectiveBase = 'https://api.openai.com/v1'
+let configuredBase = ''
 function deferred<T>() {
   let resolve!: (value: T) => void
   let reject!: (reason: unknown) => void
@@ -33,13 +35,13 @@ async function setup() {
 }
 describe('AI settings destination binding', () => {
   beforeEach(() => {
-    keyState = 'ready'; get.mockReset(); post.mockReset(); put.mockReset()
+    keyState = 'ready'; effectiveBase = 'https://api.openai.com/v1'; configuredBase = ''; get.mockReset(); post.mockReset(); put.mockReset()
     get.mockImplementation((url: string) => {
-      if (url.endsWith('/settings')) return Promise.resolve({ data: { settings: { ai_provider: 'openai', ai_model: 'gpt-5', ai_api_key: '••••••••' }, ai_config_revision: 'r1', ai_key_state: keyState, ai_effective_base_url: 'https://api.openai.com/v1', tenant: {} } })
+      if (url.endsWith('/settings')) return Promise.resolve({ data: { settings: { ai_provider: 'openai', ai_model: 'gpt-5', ai_api_key: '••••••••', ai_base_url: configuredBase }, ai_config_revision: 'r1', ai_key_state: keyState, ai_effective_base_url: effectiveBase, tenant: {} } })
       if (url.endsWith('/settings/ai/models')) return Promise.resolve({ data: { models: [], source: 'static', ai_config_revision: 'r1' } })
       return Promise.resolve({ data: { backend: 'local' } })
     })
-    put.mockResolvedValue({ data: { ai_config_revision: 'r2', ai_key_state: 'ready' } })
+    put.mockResolvedValue({ data: { ai_config_revision: 'r2', ai_key_state: 'ready', ai_effective_base_url: effectiveBase } })
   })
   afterEach(() => { wrapper?.unmount(); wrapper = undefined; document.body.innerHTML = '' })
   it('retains a key for a model-only save and sends the saved revision', async () => {
@@ -153,6 +155,69 @@ describe('AI settings destination binding', () => {
     expect(put).not.toHaveBeenCalled()
     nextTenant.resolve({ data: { settings: {}, ai_config_revision: '', ai_key_state: 'missing', tenant: {} } })
     await flushPromises()
+  })
+  it('never erases raw empty userinfo or ambiguous authority into the saved identity', async () => {
+    const { state } = await setup()
+    state.useCustomBaseUrl = true
+    for (const value of [
+      'https://@api.openai.com/v1', 'https://user@api.openai.com/v1',
+      'https://api.openai.com./v1', 'https://api%2eopenai.com/v1',
+      'https://api.openai.com/v1/%2fsecret', 'https://api.openai.com/v1//x',
+    ]) {
+      state.aiSettings.baseUrl = value
+      expect(state.canUseSavedKey, value).toBe(false)
+      await state.testKey(); await state.refreshModelList()
+      expect(post, value).not.toHaveBeenCalled()
+    }
+    state.aiSettings.baseUrl = 'HTTPS://API.OPENAI.COM:443/v1/'
+    expect(state.canUseSavedKey).toBe(true)
+  })
+  it.each([
+    ['https://127.0.0.1/v1', 'https://2130706433/v1'],
+    ['https://127.0.0.1/v1', 'https://0177.0.0.1/v1'],
+    ['https://bücher.example/v1', 'https://xn--bcher-kva.example/v1'],
+    ['https://[::ffff:127.0.0.1]/v1', 'https://127.0.0.1/v1'],
+  ])('does not collapse a raw alternate authority into %s', async (saved, alternate) => {
+    effectiveBase = saved; configuredBase = saved
+    const { state } = await setup()
+    expect(state.canUseSavedKey).toBe(true)
+    state.aiSettings.baseUrl = alternate
+    expect(state.canUseSavedKey).toBe(false)
+  })
+  it('keeps an exact unusual saved custom address and treats default toggle as changed', async () => {
+    effectiveBase = 'https://custom.example/tenant/@team'; configuredBase = effectiveBase
+    const { state } = await setup()
+    expect(state.canUseSavedKey).toBe(true)
+    state.aiSettings.model = 'gpt-5-mini'
+    await state.saveAI()
+    expect(put).toHaveBeenCalledWith('/tenants/t1/settings/ai', expect.objectContaining({ api_key: '' }))
+    state.useCustomBaseUrl = false
+    expect(state.canUseSavedKey).toBe(false)
+  })
+  it('requires fresh input when the server identity is missing, then accepts a guarded saved base', async () => {
+    effectiveBase = ''; configuredBase = ''
+    const { state } = await setup()
+    expect(state.canUseSavedKey).toBe(false)
+    await state.saveAI()
+    expect(put).not.toHaveBeenCalled()
+    state.aiSettings.apiKey = 'synthetic-new-key'
+    put.mockResolvedValueOnce({ data: { ai_config_revision: 'r2', ai_key_state: 'ready', ai_effective_base_url: 'https://api.openai.com/v1' } })
+    await state.saveAI(); await flushPromises()
+    expect(put).toHaveBeenCalledWith('/tenants/t1/settings/ai', expect.objectContaining({ api_key: 'synthetic-new-key' }))
+    expect(state.canUseSavedKey).toBe(true)
+  })
+  it('allows a valid changed custom destination only with explicit new key and uses returned identity', async () => {
+    const { state } = await setup()
+    state.useCustomBaseUrl = true
+    state.aiSettings.baseUrl = 'https://new.example/v1'
+    expect(state.canUseSavedKey).toBe(false)
+    await state.saveAI()
+    expect(put).not.toHaveBeenCalled()
+    state.aiSettings.apiKey = 'synthetic-new-key'
+    put.mockResolvedValueOnce({ data: { ai_config_revision: 'r2', ai_key_state: 'ready', ai_effective_base_url: 'https://new.example/v1' } })
+    await state.saveAI(); await flushPromises()
+    expect(put).toHaveBeenCalledWith('/tenants/t1/settings/ai', expect.objectContaining({ base_url: 'https://new.example/v1', api_key: 'synthetic-new-key' }))
+    expect(state.canUseSavedKey).toBe(true)
   })
   it('uses a friendly conflict message without exposing server text', async () => {
     const { state } = await setup()

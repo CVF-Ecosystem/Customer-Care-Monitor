@@ -60,16 +60,17 @@
         {
           "path": "docs/reviews/probes/r166_f03_ui_20261204/repair_attempt_unmet.json",
           "sha256": "7174c5040f1c4ccbeebba64adf91c2bc2784370cd1951366f3ff3b5071d3e5cc"
+        },
+        {
+          "path": "docs/reviews/probes/r167_f03_identity_20261204/repair_attempt_unmet.json",
+          "sha256": "bf538a17f8e065b6914215a13baa8e00ed540e1a0e7e3769df2459c3a33731b8"
         }
       ],
       "affectedCriteria": [
         "F01",
         "F03"
       ],
-      "audit": {
-        "path": "docs/reviews/probes/r167_f03_identity_20261204/repair_chain_assessment_active.json",
-        "sha256": "98fddb74a3fce0cc44b4a3560cde32767c4ef1ad38178d443210959889862894"
-      }
+      "audit": null
     }
   }
 }

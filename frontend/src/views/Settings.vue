@@ -343,7 +343,7 @@ const aiSettings = reactive({ provider: 'claude', model: 'claude-sonnet-5', apiK
 const generalSettings = reactive({ companyName: '', timezone: 'Asia/Ho_Chi_Minh', language: 'vi', exchangeRate: 26000, appUrl: '' })
 
 // Keep the saved identity separate from the editable form and from each request.
-const savedAI = reactive({ tenant: '', provider: '', base: '', revision: '', keyState: 'missing' })
+const savedAI = reactive({ tenant: '', provider: '', base: '', effective: '', revision: '', keyState: 'missing' })
 let aiGeneration = 0
 let mounted = true
 let loadingSettings = false
@@ -354,7 +354,7 @@ function normalizedBase(value: string, provider: string): string | null {
   // Validate raw components before URL can normalize away unsafe input.
   if (!value || value.trim() !== value || /[\u0000-\u001f\u007f-\u009f\\?#]/.test(value)) return null
   const match = /^(https?):\/\/([^/]+)(.*)$/i.exec(value)
-  if (!match || match[2].endsWith(':') || /%2f|%25/i.test(match[3])) return null
+  if (!match || match[2].includes('@') || match[2].endsWith(':') || /%2f|%25/i.test(match[3])) return null
   try {
     const path = decodeURIComponent(match[3])
     if (path.includes('//') || /[\\?#\u0000-\u001f\u007f-\u009f]/.test(path) || path.split('/').some(part => part === '.' || part === '..')) return null
@@ -363,8 +363,31 @@ function normalizedBase(value: string, provider: string): string | null {
     return `${u.origin}${u.pathname.replace(/\/$/, '')}`
   } catch { return null }
 }
+const defaultBases: Record<string, string> = {
+  claude: 'https://api.anthropic.com', gemini: 'https://generativelanguage.googleapis.com',
+  openai: 'https://api.openai.com/v1', xai: 'https://api.x.ai/v1',
+}
+// Compare raw text only to the server-authorized identity and a narrow set of
+// variants. Browser URL normalization is validation, never an equality oracle.
+function matchesSavedDestination(draft: string, provider: string, effective: string): boolean {
+  if (!effective || !normalizedBase(effective, provider)) return false
+  const candidate = draft || defaultBases[provider] || ''
+  if (!candidate || !normalizedBase(candidate, provider)) return false
+  if (candidate === effective) return true
+  // Unusual saved authorities and escaped paths remain valid on exact match,
+  // but are not expanded into inferred aliases.
+  const pattern = /^(https?):\/\/([A-Za-z0-9.-]+)(?::([0-9]+))?(\/.*)?$/i
+  const saved = pattern.exec(effective), edited = pattern.exec(candidate)
+  if (!saved || !edited || /(^|\.)xn--/i.test(saved[2]) || /^[0-9.]+$/.test(saved[2]) || /%/.test(saved[4] || '')) return false
+  if (saved[1].toLowerCase() !== edited[1].toLowerCase() || saved[2].toLowerCase() !== edited[2].toLowerCase()) return false
+  const defaultPort = saved[1].toLowerCase() === 'https' ? '443' : '80'
+  const port = (value?: string) => !value || value === defaultPort ? '' : value
+  if (port(saved[3]) !== port(edited[3])) return false
+  const path = (value?: string) => (value || '').replace(/\/$/, '')
+  return path(saved[4]) === path(edited[4])
+}
 const currentDestination = computed(() => normalizedBase(currentBase(), aiSettings.provider))
-const destinationChanged = computed(() => !currentDestination.value || aiSettings.provider !== savedAI.provider || currentDestination.value !== normalizedBase(savedAI.base, savedAI.provider))
+const destinationChanged = computed(() => aiSettings.provider !== savedAI.provider || !matchesSavedDestination(currentBase(), aiSettings.provider, savedAI.effective))
 const requiresKey = computed(() => destinationChanged.value || savedAI.keyState !== 'ready')
 const canUseSavedKey = computed(() => !loading.value && !loadError.value && !!savedAI.tenant && savedAI.tenant === tenantId.value && !requiresKey.value)
 type AIContext = { tenant: string; revision: string; generation: number }
@@ -500,6 +523,7 @@ async function loadSettings(requestTenant: string, generation: number) {
     savedAI.tenant = requestTenant
     savedAI.provider = aiSettings.provider
     savedAI.base = currentBase()
+    savedAI.effective = typeof data.ai_effective_base_url === 'string' ? data.ai_effective_base_url : ''
     savedAI.revision = typeof data.ai_config_revision === 'string' ? data.ai_config_revision : ''
     savedAI.keyState = data.ai_key_state || 'missing'
     if (data.settings.ai_batch_mode) aiSettings.batchMode = data.settings.ai_batch_mode === 'true'
@@ -558,7 +582,7 @@ async function saveAI() {
     if (operation !== saveGeneration || !contextCurrent(c) || typeof data.ai_config_revision !== 'string') return
     loadingSettings = true
     try {
-      savedAI.provider = provider; savedAI.base = base; savedAI.revision = data.ai_config_revision
+      savedAI.provider = provider; savedAI.base = base; savedAI.effective = typeof data.ai_effective_base_url === 'string' ? data.ai_effective_base_url : ''; savedAI.revision = data.ai_config_revision
       savedAI.keyState = data.ai_key_state || 'missing'
       if (apiKeyToSend) { aiSettings.apiKey = '••••••••'; hasSavedKey.value = true }
     } finally { loadingSettings = false }

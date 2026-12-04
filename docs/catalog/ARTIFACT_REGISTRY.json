@@ -5,6 +5,34 @@
   "claimBoundary": "Registers generated bootstrap authority surfaces only; it does not claim runtime module capability.",
   "artifacts": [
       {
+        "id": "r167-worker-return-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/R167_F03_RAW_IDENTITY_WORKER_RETURN_2026-12-04.md",
+        "status": "ACTIVE",
+        "description": "F03 raw identity worker return; fourth UI batch retained failing."
+      },
+      {
+        "id": "r167-outcome-review-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/R167_F03_RAW_IDENTITY_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+        "status": "ACTIVE",
+        "description": "Independent review of failed fixture assertion and scoped F03 hold."
+      },
+      {
+        "id": "r167-exact-url-static-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/R167_F03_EXACT_SAVED_URL_STATIC_FINDING_2026-12-04.md",
+        "status": "ACTIVE",
+        "description": "Independent static exact saved URL parser boundary."
+      },
+      {
+        "id": "r167-repair-unmet-20261204",
+        "family": "continuity",
+        "path": "docs/reviews/probes/r167_f03_identity_20261204/repair_attempt_unmet.json",
+        "status": "ACTIVE",
+        "description": "Third F03 unmet repair enrolled; review cost escalation retained."
+      },
+      {
         "id": "r167-active-audit-review-20261204",
         "family": "continuity",
         "path": "docs/reviews/R167_F03_ACTIVE_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md",

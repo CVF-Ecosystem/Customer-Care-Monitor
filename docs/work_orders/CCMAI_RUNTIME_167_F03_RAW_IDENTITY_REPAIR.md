@@ -1,6 +1,6 @@
 # R167 — F03 raw destination identity causal repair
 
-Status: ACTIVE
+Status: BLOCKED_WITH_REASON
 Tranche: CCMAI-RUNTIME-167
 Risk: R2
 Worker: Terra frontend REPAIR_WORKER
@@ -75,17 +75,17 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
       "decision": "Admit bounded scope and retain ownership of remaining criteria"
     }
   },
-  "phase": "DISPATCH",
+  "phase": "REVIEW",
   "action": {
-    "kind": "IMPLEMENT",
+    "kind": "REVIEW",
     "selected": [
       "F03"
     ],
-    "owner": "Terra frontend REPAIR_WORKER",
-    "output": "docs/reviews/R167_F03_RAW_IDENTITY_WORKER_RETURN_2026-12-04.md",
+    "owner": "Sol independent R2 REVIEWER",
+    "output": "docs/reviews/R167_F03_RAW_IDENTITY_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
     "budgetMinutes": 30,
-    "stop": "Stop on changed scope or source pins, unapproved effect, failed or skipped check, unproven raw equivalence, insufficient capacity or timeout.",
-    "next": "Independent R2 review of UI semantics, raw URL cases, unchanged backend and inherited native evidence."
+    "stop": "Stop dependent implementation and verification until independently reviewed causal audit and explicit bounded additional test authority.",
+    "next": "Retain third unmet repair, review cost escalation and request separately bounded verification; F04 may proceed independently."
   },
   "rows": [
     {
@@ -121,13 +121,17 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
     {
       "id": "F03",
       "state": "BLOCKED",
-      "gap": "R166 remains unmet because raw empty userinfo normalizes away while backend rejects it; all 3/3 UI batches are consumed.",
+      "gap": "R167 UI batch failed 24/25 because PUT mock returned wrong saved effective URL; static review also found valid server-authorized exact URL may be rejected by browser parsing.",
       "owner": "Root ORCHESTRATOR",
-      "destination": "Independently reviewed causal audit, cost escalation and bounded verification authority before dependent repair.",
+      "destination": "Independently reviewed causal audit and separately authorized bounded verification before F03 completion.",
       "evidence": [
         {
-          "path": "docs/reviews/R166_F03_UI_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
-          "sha256": "d8c9a0951822771b1fb9e2de994a535f673663d6af2651afe85a7db35ea606dd"
+          "path": "docs/reviews/R167_F03_RAW_IDENTITY_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+          "sha256": "75db4f282222cd8990f13cb82f975c581d739fc70ee8747de0157968662f4bbd"
+        },
+        {
+          "path": "docs/reviews/R167_F03_EXACT_SAVED_URL_STATIC_FINDING_2026-12-04.md",
+          "sha256": "a8c3ab4ebede83a19a3300e31cf98b929fe82864a445e51a2ebba56b8a786f30"
         }
       ]
     },
@@ -166,13 +170,26 @@ foreseeableFileSplitDisposition: NOT_REQUIRED_UNDER_SIZE_BUDGET
   ],
   "supportingWork": [],
   "conclusions": {
-    "tranche": "PENDING",
-    "trancheSummary": "Raw identity corrective action pending causal and exact action review.",
-    "trancheEvidence": [],
-    "product": "PENDING",
-    "productSummary": "F03 held; F04–F07 and other product obligations remain open.",
+    "tranche": "BLOCKED",
+    "trancheSummary": "Third F03 repair remains unmet after failed fourth UI batch; cause and static boundary retained.",
+    "trancheEvidence": [
+      {
+        "path": "docs/reviews/R167_F03_RAW_IDENTITY_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+        "sha256": "75db4f282222cd8990f13cb82f975c581d739fc70ee8747de0157968662f4bbd"
+      },
+      {
+        "path": "docs/reviews/R167_F03_EXACT_SAVED_URL_STATIC_FINDING_2026-12-04.md",
+        "sha256": "a8c3ab4ebede83a19a3300e31cf98b929fe82864a445e51a2ebba56b8a786f30"
+      }
+    ],
+    "product": "BLOCKED",
+    "productSummary": "F03 blocked; F04–F07 remain independently owned and open.",
     "acceptance": [],
     "owner": "Root ORCHESTRATOR"
   }
 }
 ```
+
+## Independent outcome and renewed convergence hold
+
+Independent review `docs/reviews/R167_F03_RAW_IDENTITY_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md` SHA-256 `75db4f282222cd8990f13cb82f975c581d739fc70ee8747de0157968662f4bbd` confirms the 24/25 failing assertion used a stale default PUT mock after a custom GET; this is the observed test-fixture cause, not proof of a product failure for that case. Separate static finding `docs/reviews/R167_F03_EXACT_SAVED_URL_STATIC_FINDING_2026-12-04.md` SHA-256 `a8c3ab4ebede83a19a3300e31cf98b929fe82864a445e51a2ebba56b8a786f30` identifies a real unproven exact-saved-address boundary: browser URL parsing rejects some authority forms accepted by backend, before exact server identity comparison. Both require distinct assessment; no full F03 acceptance. Third F03 repair UNMET projection `docs/reviews/probes/r167_f03_identity_20261204/repair_attempt_unmet.json` SHA-256 `bf538a17f8e065b6914215a13baa8e00ed540e1a0e7e3769df2459c3a33731b8` appended without erasing prior history. REVIEW_COST_ESCALATION_REQUIRED and consumed UI 4/4, typecheck 3/3 remain; independently reviewed causal audit and explicit bounded new test authority precede dependent work. F04 remains separately independent.

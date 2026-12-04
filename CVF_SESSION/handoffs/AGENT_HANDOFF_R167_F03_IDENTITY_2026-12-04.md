@@ -4,11 +4,11 @@ Status: ACTIVE
 
 ## Current State
 
-- Current mode: BUILD
-- Active phase: BUILD
+- Current mode: REVIEW
+- Active phase: REVIEW
 - Active role: Root ORCHESTRATOR / SESSION_SYNC_STEWARD; Sol independent REVIEWER
 - Active tranche: CCMAI-RUNTIME-167
-- Next allowed move: CCMAI-RUNTIME-167 BUILD preparation: independently review and bind the exact raw-identity action and causal audit, pass gates and commit continuity before Root releases repair; preserve all prior holds.
+- Next allowed move: CCMAI-RUNTIME-167 CHANGES_REQUIRED: retain third unmet F03 repair and REVIEW_COST_ESCALATION_REQUIRED; independently audit fixture failure and exact saved-address boundary before dependent work; F04 may proceed independently.
 - Parked operator checkpoint: OWNER_DEFERRED_FACEBOOK_ZALO_OA_ACCOUNTS
 
 ## Transition acknowledgment
@@ -18,3 +18,7 @@ WORK_ORDER_AUTHOR rehydrated R166 CHANGES_REQUIRED at `677d50275a4c1ce565c6992e5
 Independent ACTIVE action and causal assessment review `docs/reviews/R167_F03_ACTIVE_AND_CAUSAL_AUDIT_INDEPENDENT_REVIEW_2026-12-04.md` SHA-256 `80559df2b1e33abd1b89f2a2bdd7ee829c7d64d6439dde897fca543921358e2a` accepted exact packet `7d60247a2e9f4cab53b5aa0d3f28bf56cc5890778af8e07ae2a1e31351215b54`. Bound active audit normalized SHA-256 `98fddb74a3fce0cc44b4a3560cde32767c4ef1ad38178d443210959889862894` preserves four CR7 repair records and owner-approved extra UI batch. Independent reviewer conservatively charged <=74m17 of original 90m at 02:55Z, reserving 10 measured review minutes across activation/outcome/closure with standby during implementation; actual activity/billing UNKNOWN. Owner activation bound; installed pre-dispatch INST/CONT/RANGE/APPL/COV/ACT PASS, ROUTE N/A; profile precommit passed seven controls. Independent trusted replay, Root continuity commit and explicit release remain required.
 
 Independent trusted ACTIVE replay `docs/reviews/probes/r167_f03_identity_20261204/active_post_activation_receipt.txt` SHA-256 `a788652c575f01780c741f05edf997459e0da2e137d818e5f2b650f7c524608d` passed INST/CONT/RANGE/APPL/COV/ACT; ROUTE N/A. Root continuity commit and explicit release remain required before effects.
+
+Frontend REPAIR_WORKER rehydrated R167 BUILD after governance-only catalog correction, confirmed prior doctor 29/29 and exact ACTIVE packet `7d60247a2e9f4cab53b5aa0d3f28bf56cc5890778af8e07ae2a1e31351215b54`, and accepted renewed Root release `fb0f9ea99ac5457493faae6eaced0c0a5d7e0794`. Scope Settings.vue and focused UI test only; one owner-approved offline UI batch and at most one remaining typecheck; no backend, fixture, provider or browser effects. No product edit before acknowledgment.
+
+Independent R167 outcome `docs/reviews/R167_F03_RAW_IDENTITY_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md` SHA-256 `75db4f282222cd8990f13cb82f975c581d739fc70ee8747de0157968662f4bbd` confirms fourth UI batch 24/25: observed failing assertion was a stale default PUT mock after a custom GET, not evidence of a product failure for that case. Separate static finding `docs/reviews/R167_F03_EXACT_SAVED_URL_STATIC_FINDING_2026-12-04.md` SHA-256 `a8c3ab4ebede83a19a3300e31cf98b929fe82864a445e51a2ebba56b8a786f30` shows Go accepts `https://svc.123/v1` while browser URL parsing rejects it; current browser validation precedes exact saved identity matching and save. This is a distinct unresolved source boundary, not the observed test failure. Third F03 repair UNMET projection SHA `bf538a17f8e065b6914215a13baa8e00ed540e1a0e7e3769df2459c3a33731b8` appended to CR7 history; F01 and both prior F03 records retained, audit null. UI batches 4/4 and typechecks 3/3 consumed; REVIEW_COST_ESCALATION_REQUIRED holds further dependent implementation/verification pending independent causal review and bounded additional authority. Root has informed the owner of the scope question. F04 may proceed separately with proven independence. No F03 acceptance.

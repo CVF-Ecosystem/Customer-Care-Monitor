@@ -1,0 +1,7 @@
+Command from frontend/ with npm_config_offline=true:
+npm test -- --run src/__tests__/ai-settings-binding.spec.ts src/__tests__/settings-users-auth.spec.ts
+Exit 1: 1 failed, 24 passed (25 total), zero reported skips.
+Failed: keeps an exact unusual saved custom address and treats default toggle as changed. Expected canUseSavedKey false; actual true after toggling. The test PUT mock may return the default effective URL after the test sets a custom saved URL; this hypothesis requires independent review.
+Duration 70.17 seconds.
+Typecheck from frontend/ with npm_config_offline=true: npx --no-install vue-tsc -b --pretty false; exit 0.
+No rerun, package install, provider or fixture effects.

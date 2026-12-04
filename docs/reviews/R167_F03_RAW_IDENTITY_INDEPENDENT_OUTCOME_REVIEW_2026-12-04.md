@@ -1,0 +1,15 @@
+# R167 F03 independent raw destination identity outcome review
+
+Date: 2026-12-04
+Risk: R2
+Worker: Terra frontend REPAIR_WORKER
+Reviewer: Sol 6.2 High independent R2 REVIEWER
+Disposition: CHANGES_REQUIRED_F03_UNMET
+
+The retained additional offline batch exited 1 with 24 of 25 passing and zero reported skips. Typecheck exited 0. I matched the evidence SHA-256 `53b5bb912466dedddac6b93f875277d3bed37ba8289d66870a29573751350c8a`, the worker return SHA-256 `cab8bbbf60326696e03130b2be4704283a20934b594caa0c393b214b433c1ae9`, and both edited source hashes reported in the worker return. The test declarations expand to 18 F03 cases and seven existing settings and authorization cases. The retained result is an execution summary. All 290 inherited backend source pins still match, and `git diff --check` was clean on both source paths. [Batch result](probes/r167_f03_identity_20261204/frontend_batch.txt) · [Worker return](R167_F03_RAW_IDENTITY_WORKER_RETURN_2026-12-04.md) · [Backend pins](probes/r164_f03_20261204/worker_repair_source_pins.json)
+
+The observed failure is a test-response fixture defect. `beforeEach` eagerly captures the default effective URL in the PUT mock. The individual test then sets a custom base for the GET fixture while the earlier PUT response continues to return the default. The component adopts the mock's successful response and therefore sees the later default toggle as the same destination. In the actual backend, the submitted unchanged custom base is normalized, compared to the existing effective base, and returned as `ai_effective_base_url` on a successful model-only update. The minimal test correction is to return the case's custom effective base in a one-time model-only PUT mock. Verify successful key retention and saved-key controls after the response, then verify the default toggle disables those controls and requires key re-entry. [Focused test](../../frontend/src/__tests__/ai-settings-binding.spec.ts:187) · [Save projection](../../backend/api/handlers/settings.go:130) · [Backend update comparison](../../backend/aisettings/configuration.go:274)
+
+One source boundary remains for the exact unusual-address contract. The candidate requires browser validation before reaching raw exact equality, and the save handler also requires browser validation. Its exact match behavior therefore covers saved values accepted by both parsers. The failed test's custom path is in that class, so this boundary did not cause the recorded failure. Full preservation of server-authorized exact values needs focused confirmation or a qualified claim if parser acceptance differs. [Saved identity comparison](../../frontend/src/views/Settings.vue:370) · [Save guard](../../frontend/src/views/Settings.vue:559)
+
+The fourth UI batch and third typecheck consumed their recorded ceilings. The original failure and both earlier F03 unmet outcomes remain part of the causal record. Any additional execution requires a bounded, independently reviewed causal action and explicit authority for the extra invocation. This review ran no UI, backend, parser, fixture or provider checks.

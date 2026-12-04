@@ -42,17 +42,20 @@
   "baseCommit": "ba9cc5fe24e497f1726c1e6a083dcbaeb8bf8951",
   "buildCommit": null,
   "reviewEvidence": [
-    "docs/reviews/R167_F03_RAW_IDENTITY_SEED_AND_CAUSAL_INDEPENDENT_REVIEW_2026-12-04.md"
+    "docs/reviews/R167_F03_RAW_IDENTITY_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md",
+    "docs/reviews/R167_F03_EXACT_SAVED_URL_STATIC_FINDING_2026-12-04.md"
   ],
-  "disposition": "ACTIVE_CAUSAL_ACTION_PENDING_REVIEW_AND_ACTIVATION",
+  "disposition": "THIRD_F03_REPAIR_UNMET_REVIEW_COST_ESCALATION_REQUIRED",
   "freeze": "OPEN",
   "history": [
     "WORK_ORDER",
-    "BUILD"
+    "BUILD",
+    "REVIEW_PENDING",
+    "CHANGES_REQUIRED"
   ],
   "parentTranche": "CCMAI-RUNTIME-166",
-  "status": "BUILD",
-  "phase": "BUILD",
+  "status": "CHANGES_REQUIRED",
+  "phase": "REVIEW",
   "workOrderStatusGrammar": "cvf.workOrderStatusGrammar@1.0.0",
-  "workOrderStatus": "ACTIVE"
+  "workOrderStatus": "BLOCKED_WITH_REASON"
 }

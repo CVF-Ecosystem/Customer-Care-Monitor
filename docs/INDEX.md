@@ -5510,9 +5510,13 @@ Machine-readable source: `docs/catalog/ARTIFACT_REGISTRY.json`
 - F03 renewed causal audit bound to reviewed action.: `docs/reviews/probes/r167_f03_identity_20261204/repair_chain_assessment_active.json`
 - Observed F03 raw identity causal assessment.: `docs/reviews/R167_F03_RAW_IDENTITY_CAUSAL_ASSESSMENT_2026-12-04.md`
 - Independent R167 seed and causal review.: `docs/reviews/R167_F03_RAW_IDENTITY_SEED_AND_CAUSAL_INDEPENDENT_REVIEW_2026-12-04.md`
+- Independent static exact saved URL parser boundary.: `docs/reviews/R167_F03_EXACT_SAVED_URL_STATIC_FINDING_2026-12-04.md`
 - F03 raw destination identity action awaiting review and activation.: `docs/work_orders/CCMAI_RUNTIME_167_F03_RAW_IDENTITY_REPAIR.md`
+- Independent review of failed fixture assertion and scoped F03 hold.: `docs/reviews/R167_F03_RAW_IDENTITY_INDEPENDENT_OUTCOME_REVIEW_2026-12-04.md`
+- Third F03 unmet repair enrolled; review cost escalation retained.: `docs/reviews/probes/r167_f03_identity_20261204/repair_attempt_unmet.json`
 - Committed narrow F03 raw destination identity repair seed.: `CVF_SESSION/authority/CCMAI-RUNTIME-167.json`
 - R167 action and review state.: `CVF_SESSION/tranches/CCMAI-RUNTIME-167.json`
+- F03 raw identity worker return; fourth UI batch retained failing.: `docs/reviews/R167_F03_RAW_IDENTITY_WORKER_RETURN_2026-12-04.md`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.json`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/manifest.json`
 - Owner-resumed read-only Docker capability HOLD; no product start or old-slot reuse.: `docs/reviews/probes/r112_resume_20261017T021300Z/command_001_server_version.stdout.bin`
